@@ -1,0 +1,1395 @@
+{
+  "id": "ch-2",
+  "chapterNumber": 2,
+  "title": "DATA STRUCTURES, GRAPHS এবং HASHING",
+  "description": "Interactive Revision Cheat Sheet ও Interview Guide — যেখানে linear ও non-linear data structures, graphs, hashing, patterns, interview Q&A এবং memory maps অন্তর্ভুক্ত রয়েছে।",
+  "estimatedMinutes": 100,
+  "sections": [
+    {
+      "id": "sec-overview",
+      "title": "Data Structures-এর প্রাথমিক ধারণা",
+      "description": "Data structures-এর মৌলিক পরিচিতি এবং এদের প্রধান ধরনসমূহ।",
+      "topics": [
+        {
+          "id": "top-ds-overview",
+          "title": "DATA STRUCTURES OVERVIEW",
+          "explanation": "-Data Structure: Data structure হলো data এমনভাবে সাজিয়ে (organize) ও সংরক্ষণ (store) করার একটি পদ্ধতি, যাতে তা সহজে ও efficiently access এবং modify করা যায়। এর প্রধান ধরনগুলো হলো:\n->Linear Data Structures : এখানে elements একটার পর একটা ধারাবাহিকভাবে (sequentially) সাজানো থাকে। উদাহরণ: Arrays, Strings, Linked Lists, Stacks, Queues।\n->Non-Linear Data Structures : এখানে elements hierarchical বা network আকারে সাজানো থাকে। উদাহরণ: Trees, Heaps, Graphs, Hash Tables।",
+          "tldr": "Data Structure হলো data এমনভাবে organize করা যাতে efficiently use করা যায়।",
+          "questions": [
+            {
+              "question": "Hash Table কি linear নাকি non-linear data structure?",
+              "answer": "এটিকে সাধারণত আলাদাভাবে hash-based data structure হিসেবে শ্রেণিবদ্ধ করা হয়। Array বা linked list-এর মতো নয়, বরং এটি একটি hash function ব্যবহার করে নির্ধারণ করে যে data কোথায় store হবে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-ds-overview-1",
+              "statement": "Hash Table কি linear নাকি non-linear?",
+              "explanation": "এটিকে সাধারণত আলাদাভাবে hash-based data structure হিসেবে ধরা হয়। Array বা linked list-এর মতো না হয়ে এটি hash function ব্যবহার করে data-র অবস্থান ঠিক করে।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 4
+        }
+      ]
+    },
+    {
+      "id": "sec-linear-ds",
+      "title": "PART 1: LINEAR DATA STRUCTURES",
+      "description": "ধারাবাহিক (sequential) memory এবং node-ভিত্তিক linear data structures।",
+      "topics": [
+        {
+          "id": "top-arrays",
+          "title": "ARRAYS",
+          "explanation": "-Array: Array হলো contiguous memory locations-এ পরপর সাজানো elements-এর একটি collection। Elements পাশাপাশি (continuously) সংরক্ষিত থাকে বলে index ব্যবহার করে যেকোনো element সরাসরি access করা যায়।",
+          "tldr": "Array index দিয়ে খুব fast access দেয়, কিন্তু মাঝখানে insert/delete করতে shifting লাগে।",
+          "keyPoints": [
+            "দ্রুত index access: O(1)",
+            "Contiguous memory-র কারণে এটি cache-friendly",
+            "Implement করা খুবই সহজ",
+            "Traditional array-এর size fixed থাকে",
+            "Insert বা delete করতে গেলে elements shift করতে হতে পারে",
+            "যেকোনো value খুঁজতে (search) O(n) সময় লাগে"
+          ],
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include \nusing namespace std;\nint main() {\n    int arr[10] = {10, 20, 30, 40, 50};\n    int size = 5;\n    // 1. Traversal\n    cout << \"Array: \";\n    for (int i = 0; i < size; i++) {\n        cout << arr[i] << \" \";\n    }\n    cout << endl;\n    // 2. Insert 25 at index 2\n    int insertIndex = 2;\n    int newValue = 25;\n    for (int i = size; i > insertIndex; i--) {\n        arr[i] = arr[i - 1];\n    }\n    arr[insertIndex] = newValue;\n    size++;\n    // 3. Delete element at index 4\n    int deleteIndex = 4;\n    for (int i = deleteIndex; i < size - 1; i++) {\n        arr[i] = arr[i + 1];\n    }\n    size--;\n    return 0;\n}",
+              "explanation": "C++ Array-তে traversal, shift করে insertion এবং shift করে deletion-এর উদাহরণ।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Array Operations",
+              "headers": [
+                "Operation",
+                "Time Complexity",
+                "Space Complexity",
+                "নোটস (Notes)"
+              ],
+              "rows": [
+                [
+                  "Index দিয়ে Access",
+                  "O(1)",
+                  "O(1)",
+                  "সরাসরি (Direct) access"
+                ],
+                [
+                  "Value দিয়ে Search",
+                  "O(n)",
+                  "O(1)",
+                  "Linear search"
+                ],
+                [
+                  "Traversal",
+                  "O(n)",
+                  "O(1)",
+                  "সব element ভিজিট করা"
+                ],
+                [
+                  "শেষে Insert করা",
+                  "O(1)",
+                  "O(1)",
+                  "যদি capacity খালি থাকে"
+                ],
+                [
+                  "শুরুতে/মাঝখানে Insert",
+                  "O(n)",
+                  "O(1)",
+                  "Shifting লাগে"
+                ],
+                [
+                  "শেষে Delete করা",
+                  "O(1)",
+                  "O(1)",
+                  "সাধারণত সরাসরি হয়"
+                ],
+                [
+                  "শুরুতে/মাঝখানে Delete",
+                  "O(n)",
+                  "O(1)",
+                  "Shifting লাগে"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Array-তে searching কি সবসময় O(1)?",
+              "answer": "না। Index দিয়ে access করা O(1), কিন্তু linear search দিয়ে কোনো নির্দিষ্ট value খুঁজতে O(n) সময় লাগে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-array-1",
+              "statement": "Array lookup আর array search দুটোই O(1)।",
+              "explanation": "Index দিয়ে access করা O(1)। কিন্তু কোনো value খুঁজে বের করা (search) সাধারণত O(n)।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-strings",
+          "title": "STRINGS",
+          "explanation": "-String: String হলো characters-এর একটি sequence বা array।\nগুরুত্বপূর্ণ Operations: Length, Character Access, Uppercase, Lowercase, Find, Search, Contains, Substring, Replace, Split, Join, Trim, Concatenate, Compare, Repeat।\nজরুরি নোট: অনেক ভাষায় (যেমন JavaScript, Python) String হলো immutable। এর মানে একবার string তৈরি হয়ে গেলে তার কোনো character সরাসরি বদলানো যায় না। বরং string পরিবর্তন করার operation-গুলো সাধারণত একটি নতুন string তৈরি করে।",
+          "tldr": "JavaScript string-এর character direct change করা যায় না কারণ String immutable।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "let word = \"hello\";\nword[0] = \"y\";\nconsole.log(word);\n// \"hello\"\n\nword = \"y\" + word.slice(1);\nconsole.log(word);\n// \"yello\"",
+              "explanation": "JavaScript-এ string immutability-র উদাহরণ।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Immutability মানে কি variable-এ নতুন মান reassign করা যাবে না?",
+              "answer": "না। String value-টা নিজে immutable, তবে variable-এ নতুন একটি string reassign করা যায়।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "সাধারণ String Operations",
+              "headers": [
+                "Operation",
+                "Time Complexity",
+                "নতুন Memory?",
+                "আচরণ (Behavior)"
+              ],
+              "rows": [
+                [
+                  "Length",
+                  "O(1)",
+                  "না",
+                  "দৈর্ঘ্য (length) return করে"
+                ],
+                [
+                  "Character Access",
+                  "O(1)",
+                  "না",
+                  "নির্দিষ্ট character access করে"
+                ],
+                [
+                  "Find / Contains",
+                  "O(n)",
+                  "না",
+                  "Item না পেলে -1, false বা error return করে"
+                ],
+                [
+                  "Replace",
+                  "O(n)",
+                  "হ্যাঁ",
+                  "নতুন একটি copy return করে"
+                ],
+                [
+                  "Trim",
+                  "O(n)",
+                  "হ্যাঁ",
+                  "নতুন একটি copy return করে"
+                ],
+                [
+                  "Substring",
+                  "O(n)",
+                  "হ্যাঁ",
+                  "নতুন একটি copy return করে"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-string-1",
+              "statement": "Immutability মানে কি variable-এ নতুন value reassign করা যায় না?",
+              "explanation": "না। String value নিজে immutable, কিন্তু variable-কে নতুন একটি string-এ reassign করা যায়।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-vector",
+          "title": "DYNAMIC ARRAYS — C++ VECTOR",
+          "explanation": "-Vector: C++-এ Vector হলো একটি dynamic array। সাধারণ fixed-size array-এর মতো নয়, বরং vector প্রয়োজন অনুযায়ী স্বয়ংক্রিয়ভাবে বড় হতে পারে।\nযদি vector-এর capacity শেষ হয়ে যায়: একটি বড় memory block allocate করা হয়। আগের elements-গুলো সেখানে move বা copy করা হয়। পুরোনো memory release করে দেওয়া হয়। এরপর vector নতুন block-টি ব্যবহার করতে থাকে।",
+          "tldr": "vector::push_back() সাধারণত O(1), তবে resize হলে existing elements copy/move করতে O(n) লাগে।",
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include \nvector numbers = {1, 2, 3};\nnumbers.push_back(4);",
+              "explanation": "Vector initialize করা এবং push_back-এর উদাহরণ।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Vector Complexity",
+              "headers": [
+                "Operation",
+                "Complexity"
+              ],
+              "rows": [
+                [
+                  "Index দিয়ে Access",
+                  "O(1)"
+                ],
+                [
+                  "push_back()",
+                  "O(1)"
+                ],
+                [
+                  "মাঝখানে Insert",
+                  "O(n)"
+                ],
+                [
+                  "মাঝখানে Delete",
+                  "O(n)"
+                ],
+                [
+                  "Search",
+                  "O(n)"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "প্রতিটি push_back() operation কি সবসময় strictly O(1)?",
+              "answer": "না। এটি আসলে amortized O(1)। যখন resize করতে হয়, তখন O(n) সংখ্যক element move করতে হতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-vec-1",
+              "statement": "প্রতিটি vector push_back() সবসময় O(1)।",
+              "explanation": "এটি amortized O(1)। Resize হওয়ার সময় O(n) লাগতে পারে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "top-linked-lists",
+          "title": "LINKED LISTS",
+          "explanation": "-Linked List: Linked list হলো এমন একটি linear data structure যেখানে elements-গুলো node-এর ভেতর সংরক্ষিত থাকে। প্রতিটি node-এ থাকে data এবং অন্য একটি node-এর pointer/reference।\nতুলনা: Array-এর মতো এখানে node-গুলো memory-তে পরপর (contiguously) থাকার দরকার হয় না।\n->Singly Linked List: প্রতিটি node শুধু পরের (next) node-কে point করে।\n->Doubly Linked List: প্রতিটি node-এ next এবং previous উভয় node-এর pointer থাকে, ফলে দুই দিকেই traverse করা যায়, তবে অতিরিক্ত pointer memory লাগে।\n\nজরুরি নোট: C++-এ struct এবং class ক্ষমতার দিক থেকে একদম সমান; একমাত্র default পার্থক্য হলো struct-এর members ডিফল্টভাবে public থাকে, আর class-এর members ডিফল্টভাবে private থাকে।",
+          "tldr": "Array fast indexing দেয়, Linked List fast insertion/deletion দিতে পারে যদি node আগে থেকেই জানা থাকে।",
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include \nusing namespace std;\nstruct Node {\n    int data;\n    Node* next;\n};\n// Insert at head\nvoid insertAtHead(Node*& head, int value) {\n    Node* newNode = new Node();\n    newNode->data = value;\n    newNode->next = head;\n    head = newNode;\n}\n// Delete first node containing value\nvoid deleteNode(Node*& head, int value) {\n    if (head == nullptr) {\n        return;\n    }\n    // Delete head\n    if (head->data == value) {\n        Node* temp = head;\n        head = head->next;\n        delete temp;\n        return;\n    }\n    Node* current = head;\n    while (\n        current->next != nullptr &&\n        current->next->data != value\n    ) {\n        current = current->next;\n    }\n    if (current->next != nullptr) {\n        Node* toDelete = current->next;\n        current->next = current->next->next;\n        delete toDelete;\n    }\n}",
+              "explanation": "C++ Singly Linked List-এ insertion এবং deletion-এর implementation।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Linked List Operations",
+              "headers": [
+                "Operation",
+                "Time Complexity"
+              ],
+              "rows": [
+                [
+                  "Position দিয়ে Access/Search",
+                  "O(n)"
+                ],
+                [
+                  "Head-এ Insert",
+                  "O(1)"
+                ],
+                [
+                  "Head থেকে Delete",
+                  "O(1)"
+                ],
+                [
+                  "জানা Node-এর পরে Insert",
+                  "O(1)"
+                ],
+                [
+                  "জানা Node-এর পরে Delete",
+                  "O(1)"
+                ],
+                [
+                  "Value দিয়ে Node খোঁজা",
+                  "O(n)"
+                ],
+                [
+                  "নির্দিষ্ট Index-এ Insert/Delete",
+                  "O(n) যদি traverse করতে হয়"
+                ]
+              ]
+            },
+            {
+              "title": "Array বনাম Linked List",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "Array",
+                "Linked List"
+              ],
+              "rows": [
+                [
+                  "Memory Layout",
+                  "Contiguous (পরপর)",
+                  "Non-contiguous (ছড়ানো)"
+                ],
+                [
+                  "Index Access",
+                  "O(1)",
+                  "O(n)"
+                ],
+                [
+                  "শুরুতে Insert",
+                  "O(n)",
+                  "O(1)"
+                ],
+                [
+                  "জানা Node-এ Insert",
+                  "প্রযোজ্য নয়",
+                  "O(1)"
+                ],
+                [
+                  "Memory Overhead",
+                  "কম",
+                  "Pointer-এর কারণে বেশি"
+                ],
+                [
+                  "Cache Performance",
+                  "ভালো",
+                  "সাধারণত তুলনামূলক খারাপ"
+                ]
+              ]
+            },
+            {
+              "title": "struct বনাম class Default Access",
+              "headers": [
+                "ধরন (Type)",
+                "Default Access"
+              ],
+              "rows": [
+                [
+                  "struct",
+                  "public"
+                ],
+                [
+                  "class",
+                  "private"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Linked list-এ insertion কি সবসময় O(1)?",
+              "answer": "না। শুধুমাত্র তখনই O(1) যখন insertion position বা node reference আগে থেকেই জানা থাকে। Position খুঁজে বের করতে হলে O(n) সময় লাগতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-ll-1",
+              "statement": "Linked List-এ insertion সবসময় O(1)।",
+              "explanation": "শুধুমাত্র insertion position আগে থেকে জানা থাকলেই এটি O(1) হয়।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-stack",
+          "title": "STACK",
+          "explanation": "-Stack: Stack হলো একটি linear data structure যা কঠোরভাবে Last In, First Out (LIFO) নীতি অনুসরণ করে—অর্থাৎ যে element সবার শেষে ঢোকে, সেটাই সবার আগে বের হয়।\n\nমূল Operations: Push (top-এ insert করা), Pop (top থেকে remove করা) এবং Top/Peek (top element দেখা)—এই সবগুলোই O(1) সময়ে চলে।\nসাধারণ ব্যবহার: Function call stack ও recursion, undo/redo সিস্টেম, balanced parentheses চেক করা, arithmetic expression evaluation, browser history navigation এবং Depth-First Search (DFS)।",
+          "tldr": "Stack-এ যেটা সবশেষে ঢোকে, সেটাই আগে বের হয়।",
+          "examples": [
+            "Input: hello\nStack: h e l l o\nOutput: olleh"
+          ],
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include \n#include \n#include \nusing namespace std;\nvoid reverseString(string& str) {\n    stack s;\n    for (char ch : str) {\n        s.push(ch);\n    }\n    for (int i = 0; i < str.length(); i++) {\n        str[i] = s.top();\n        s.pop();\n    }\n}",
+              "explanation": "Stack ব্যবহার করে একটি String reverse করার উদাহরণ।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "একটি খালি (empty) stack-এ pop() call করলে কী হয়?",
+              "answer": "এটি একটি invalid operation (underflow হতে পারে)। তাই element access বা remove করার আগে সবসময় stack খালি কিনা তা চেক করে নিতে হয়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-stack-1",
+              "statement": "খালি stack-এ pop() call করলে কী হয়?",
+              "explanation": "এটি invalid। Element access বা remove করার আগে সবসময় stack খালি কিনা তা পরীক্ষা করতে হবে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-queue",
+          "title": "QUEUE",
+          "explanation": "-Queue: Queue হলো একটি linear data structure যা First In, First Out (FIFO) নীতি অনুসরণ করে—অর্থাৎ যে element সবার আগে যোগ হয়, সেটাই সবার আগে process হয়।\n\nমূল Operations: Enqueue (rear-এ insert করা), Dequeue (front থেকে remove করা) এবং Front/Peek (front element দেখা)—সবগুলোই O(1) সময়ে কাজ করে।\nসাধারণ ব্যবহার: CPU task scheduling, print spooler, asynchronous message buffering, request handling pipeline, Breadth-First Search (BFS) এবং producer-consumer architecture।",
+          "tldr": "Queue-তে যেটা প্রথমে ঢোকে, সেটাই সবার আগে বের হয় (FIFO)।",
+          "examples": [
+            "Enqueue: 10 -> 20 -> 30\nQueue-এর অবস্থা: [Front: 10, 20, 30: Rear]\nDequeue: 10 (এখন Front সরে গিয়ে 20-এ আসবে)"
+          ],
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include <iostream>\n#include <queue>\nusing namespace std;\n\nint main() {\n    queue<int> q;\n    // Enqueue\n    q.push(10);\n    q.push(20);\n    q.push(30);\n\n    // Front element\n    cout << \"Front: \" << q.front() << endl; // 10\n\n    // Dequeue and Traversal\n    while (!q.empty()) {\n        cout << q.front() << \" \";\n        q.pop();\n    }\n    return 0;\n}",
+              "explanation": "C++ Queue-এর সাধারণ operations: push (enqueue), pop (dequeue) এবং front element দেখা।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-circular-queue",
+          "title": "CIRCULAR QUEUE",
+          "explanation": "-Circular Queue: Circular queue হলো এমন একটি linear data structure যেখানে শেষ position-টি আবার প্রথম position-এর সাথে যুক্ত হয়ে একটি ring বা বৃত্তাকার গঠন তৈরি করে।",
+          "tldr": "Queue-এর শেষ index থেকে আবার শুরুতে ফিরে আসলে সেটাই Circular Queue।",
+          "questions": [
+            {
+              "question": "Circular queue কেন ব্যবহার করা হয়?",
+              "answer": "Dequeue operation-এর পর সামনে যে ফাঁকা জায়গাগুলো তৈরি হয়, এটি সেগুলোকে efficiently পুনরায় ব্যবহার (reuse) করতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-cq-1",
+              "statement": "Circular queue কেন ব্যবহার করা হয়?",
+              "explanation": "Dequeue করার পর তৈরি হওয়া ফাঁকা জায়গাগুলো এটি খুব efficiently পুনরায় ব্যবহার করে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "top-stack-vs-queue",
+          "title": "STACK বনাম QUEUE",
+          "explanation": "Stack (LIFO) এবং Queue (FIFO) হলো দুটি মৌলিক linear data structure যাদের access করার ধরন একে অপরের বিপরীত।\nপার্থক্য: Stack-এ insertion এবং deletion একই প্রান্ত (Top) থেকে হয়, কিন্তু Queue-তে দুই প্রান্ত থেকে কাজ হয় (Rear-এ Enqueue এবং Front থেকে Dequeue)।",
+          "comparisons": [
+            {
+              "title": "Stack বনাম Queue",
+              "headers": [
+                "Stack",
+                "Queue"
+              ],
+              "rows": [
+                [
+                  "LIFO",
+                  "FIFO"
+                ],
+                [
+                  "Top-এ add এবং remove হয়",
+                  "Rear-এ add এবং Front থেকে remove হয়"
+                ],
+                [
+                  "Stack logic ব্যবহার করে",
+                  "Queue logic ব্যবহার করে"
+                ],
+                [
+                  "DFS",
+                  "BFS"
+                ],
+                [
+                  "Undo সিস্টেম",
+                  "Task Scheduling"
+                ]
+              ]
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-non-linear-ds",
+      "title": "PART 2: NON-LINEAR DATA STRUCTURES",
+      "description": "Hierarchical, priority এবং network-ভিত্তিক data structures।",
+      "topics": [
+        {
+          "id": "top-trees",
+          "title": "TREES",
+          "explanation": "Tree: Tree হলো একটি non-linear hierarchical data structure, যা directed বা undirected edges দিয়ে যুক্ত কিছু node নিয়ে গঠিত এবং এতে কোনো cycle থাকে না (acyclic structure)।\nমূল পরিভাষা (Key Terminology): এতে থাকে Root (সবার উপরের node), Parent/Child (hierarchical সম্পর্ক), Leaves (যে node-এর কোনো child নেই), Subtrees, Depth (root থেকে দূরত্ব) এবং Height (কোনো leaf পর্যন্ত দীর্ঘতম পথ)।",
+          "tldr": "Tree হলো parent-child relationship দিয়ে তৈরি hierarchical structure।",
+          "questions": [
+            {
+              "question": "একটি tree-তে কি cycle থাকতে পারে?",
+              "answer": "না, একটি standard tree-তে কোনো cycle থাকে না।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-tree-1",
+              "statement": "একটি tree-তে কি cycle থাকতে পারে?",
+              "explanation": "একটি standard tree-তে কোনো cycle থাকে না।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-binary-tree",
+          "title": "BINARY TREE",
+          "explanation": "-Binary Tree: Binary tree হলো এমন একটি hierarchical tree data structure, যেখানে প্রতিটি node-এর সর্বোচ্চ দুটি child থাকতে পারে—যাদেরকে left child এবং right child বলা হয়।",
+          "_star_rating": 5
+        },
+        {
+          "id": "top-bst",
+          "title": "12. BINARY SEARCH TREE (BST)",
+          "explanation": "-Binary Search Tree: Binary Search Tree (BST)-তে ছোট value-গুলো left subtree-তে এবং বড় value-গুলো right subtree-তে রাখা হয়। এর ফলে গড়ে O(log n) সময়ে দ্রুত search, insert এবং delete করা যায়।",
+          "tldr": "BST-তে ছোট value left, বড় value right। Balanced হলে fast, skewed হলে slow।",
+          "comparisons": [
+            {
+              "title": "BST Operations (Average Case)",
+              "headers": [
+                "Operation",
+                "Complexity"
+              ],
+              "rows": [
+                [
+                  "Search",
+                  "O(log n)"
+                ],
+                [
+                  "Insert",
+                  "O(log n)"
+                ],
+                [
+                  "Delete",
+                  "O(log n)"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "BST search কি সবসময় O(log n)?",
+              "answer": "না। Skewed BST হলে search-এর সময় খারাপ হয়ে O(n) হয়ে যেতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-bst-1",
+              "statement": "BST operations সবসময় O(log n)।",
+              "explanation": "একটি skewed BST-তে এটি খারাপ হয়ে O(n) হতে পারে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-tree-traversals",
+          "title": "TREE TRAVERSALS",
+          "explanation": "Tree traversal algorithms নিয়মতান্ত্রিকভাবে O(n) সময়ে tree-এর প্রতিটি node ভিজিট করে।\n\n- Depth-First Traversal (DFS): ফিরে আসার আগে একটি branch ধরে যতদূর সম্ভব গভীরে গিয়ে tree explore করে।\nএর তিনটি প্রধান ধরন হলো:\nInorder (Left → Root → Right): Valid BST-এর ক্ষেত্রে এটি ascending sorted order-এ value দেয়।\nPreorder (Root → Left → Right): সাধারণত tree copy করা, serialization এবং prefix expression tree-তে ব্যবহৃত হয়।\nPostorder (Left → Right → Root): Ancestor-এর আগে descendant-দের process করে, যা tree delete করা ও postfix expression evaluation-এর জন্য আদর্শ।\n\n- Breadth-First Traversal: একটি FIFO Queue ব্যবহার করে tree-কে level by level explore করে।",
+          "tldr": "Inorder BST sorted দেয়, Preorder root আগে, Postorder root শেষে, Level Order level ধরে চলে।",
+          "comparisons": [
+            {
+              "title": "Traversal তুলনা",
+              "headers": [
+                "Traversal",
+                "ক্রম (Order)",
+                "প্রধান ব্যবহার"
+              ],
+              "rows": [
+                [
+                  "Inorder",
+                  "Left → Root → Right",
+                  "BST-এর sorted output পাওয়া"
+                ],
+                [
+                  "Preorder",
+                  "Root → Left → Right",
+                  "Copy / serialize করা"
+                ],
+                [
+                  "Postorder",
+                  "Left → Right → Root",
+                  "আগে children process করা"
+                ],
+                [
+                  "Level Order",
+                  "Level by Level",
+                  "BFS traversal"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Inorder traversal কি সবসময় sorted output দেয়?",
+              "answer": "না। শুধুমাত্র যখন tree-টি একটি valid BST হয়, তখনই এটি sorted output দেয়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-trav-1",
+              "statement": "Inorder traversal সবসময় sorted values return করে।",
+              "explanation": "শুধুমাত্র একটি valid Binary Search Tree-এর ক্ষেত্রেই এটি সত্য।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-heaps",
+          "title": "HEAPS",
+          "explanation": "-Heap: Heap হলো একটি বিশেষ ধরনের complete binary tree যা heap property মেনে চলে।\nMax Heap: প্রতিটি parent node তার children-দের চেয়ে বড় বা সমান হয়, ফলে সবচেয়ে বড় element-টি root-এ থাকে।\nMin Heap: প্রতিটি parent node তার children-দের চেয়ে ছোট বা সমান হয়, ফলে সবচেয়ে ছোট element-টি root-এ থাকে।",
+          "_star_rating": 5
+        },
+        {
+          "id": "top-priority-queue",
+          "title": "15. PRIORITY QUEUE",
+          "explanation": "-Priority Queue: Priority queue হলো এমন একটি abstract data type যেখানে প্রতিটি element-এর একটি নির্দিষ্ট priority থাকে। এখানে কখন এসেছে তা না দেখে, বেশি priority-র element-গুলোকে কম priority-র element-এর আগে dequeue করা হয়।",
+          "tldr": "Heap সব data sort করে রাখে না—শুধু top priority element efficiently রাখে।",
+          "comparisons": [
+            {
+              "title": "Heap Operation Complexity",
+              "headers": [
+                "Operation",
+                "Complexity"
+              ],
+              "rows": [
+                [
+                  "Peek Top",
+                  "O(1)"
+                ],
+                [
+                  "Insert",
+                  "O(log n)"
+                ],
+                [
+                  "Remove Top",
+                  "O(log n)"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "একটি heap কি সম্পূর্ণ sorted থাকে?",
+              "answer": "না। এতে শুধুমাত্র parent-child heap property নিশ্চিত থাকে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-heap-1",
+              "statement": "একটি Heap সম্পূর্ণ sorted থাকে।",
+              "explanation": "Heap শুধুমাত্র parent-child ordering নিশ্চিত করে, পুরোটা sorted থাকে না।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-graphs-intro",
+          "title": "GRAPHS",
+          "explanation": "-Graph: Graph G = (V, E) হলো একটি non-linear data structure, যা কিছু vertices (nodes) এবং edges (vertex-গুলোর মধ্যে সংযোগ) নিয়ে গঠিত। Graph হতে পারে directed (edge-এর নির্দিষ্ট একমুখী দিক থাকে) বা undirected (দ্বিমুখী edge), আবার weighted (edge-এর নির্দিষ্ট numerical cost থাকে) বা unweighted।\nপার্থক্য: Tree-এর মতো নয়, বরং graph-এ cycle, self-loop এবং একাধিক বিচ্ছিন্ন (disconnected) component থাকতে পারে।",
+          "_star_rating": 4
+        },
+        {
+          "id": "top-adj-matrix",
+          "title": "17. ADJACENCY MATRIX",
+          "explanation": "-Adjacency Matrix: Adjacency matrix একটি V × V আকারের 2D array ব্যবহার করে graph প্রকাশ করে, যেখানে matrix[u][v] নির্দেশ করে vertex u এবং v-এর মধ্যে কোনো edge আছে কিনা (অথবা তার weight কত)।\nকখন সেরা: এটি dense graph-এর জন্য সবচেয়ে উপযোগী।",
+          "tldr": "Matrix edge আছে কিনা fast check করে, কিন্তু অনেক memory নেয়।",
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include \nusing namespace std;\nint main() {\n    int V = 4;\n    int matrix[4][4] = {0};\n    // Undirected edge: 0 -- 1\n    matrix[0][1] = 1;\n    matrix[1][0] = 1;\n    // Undirected edge: 1 -- 2\n    matrix[1][2] = 1;\n    matrix[2][1] = 1;\n    if (matrix[0][1] == 1) {\n        cout << \"Connected\";\n    }\n    return 0;\n}",
+              "explanation": "C++-এ Adjacency Matrix দিয়ে graph representation।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Adjacency Matrix Complexity",
+              "headers": [
+                "Operation",
+                "Complexity"
+              ],
+              "rows": [
+                [
+                  "Edge চেক করা",
+                  "O(1)"
+                ],
+                [
+                  "সব Neighbor খোঁজা",
+                  "O(V)"
+                ],
+                [
+                  "Space",
+                  "O(V²)"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Sparse graph-এর জন্য কি adjacency matrix ভালো?",
+              "answer": "সাধারণত না, কারণ edge কম থাকলেও এটি পুরো O(V²) memory দখল করে রাখে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-adjmat-1",
+              "statement": "Sparse graph-এর জন্য কি adjacency matrix ভালো?",
+              "explanation": "সাধারণত না, কারণ অল্প edge থাকলেও এটি O(V²) memory ব্যবহার করে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "top-adj-list",
+          "title": "ADJACENCY LIST",
+          "explanation": "-Adjacency List: Adjacency list একটি array বা vector of collections হিসেবে graph প্রকাশ করে, যেখানে index u-তে vertex u-এর সাথে সরাসরি যুক্ত সব neighbor-এর dynamic list রাখা হয়। যেহেতু শুধু বিদ্যমান edge-গুলোর জন্যই memory নেওয়া হয়, তাই এতে O(V + E) space লাগে।\nকখন সেরা: এটি sparse graph-এর জন্য আদর্শ।",
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include \n#include \nusing namespace std;\nint main() {\n    int V = 4;\n    vector adjList[V];\n    // Edge: 0 -- 1\n    adjList[0].push_back(1);\n    adjList[1].push_back(0);\n    // Edge: 1 -- 2\n    adjList[1].push_back(2);\n    adjList[2].push_back(1);\n    cout << \"Neighbors of 1: \";\n    for (int neighbor : adjList[1]) {\n        cout << neighbor << \" \";\n    }\n    return 0;\n}",
+              "explanation": "C++-এ Adjacency List দিয়ে graph representation।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Adjacency List Complexity",
+              "headers": [
+                "Operation",
+                "Complexity"
+              ],
+              "rows": [
+                [
+                  "Neighbor List Access",
+                  "O(1)"
+                ],
+                [
+                  "Edge চেক করা",
+                  "O(degree)"
+                ],
+                [
+                  "Neighbors Traverse করা",
+                  "O(degree)"
+                ],
+                [
+                  "Space",
+                  "O(V + E)"
+                ]
+              ]
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "top-adj-matrix-vs-list",
+          "title": "ADJACENCY MATRIX বনাম ADJACENCY LIST",
+          "explanation": "পার্থক্য: Adjacency Matrix O(1) সময়ে edge চেক করতে দেয় কিন্তু O(V²) জায়গা নেয়, তাই এটি dense graph-এর জন্য ভালো। অন্যদিকে Adjacency List মাত্র O(V + E) জায়গা নেয় এবং neighbor traverse দ্রুত করে, তবে edge খুঁজতে O(degree) লাগে—তাই এটি sparse graph-এর জন্য সেরা।",
+          "tldr": "Dense graph হলে Matrix, Sparse graph হলে List বেশি ভালো।",
+          "comparisons": [
+            {
+              "title": "Adjacency Matrix বনাম Adjacency List",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "Matrix",
+                "List"
+              ],
+              "rows": [
+                [
+                  "Space",
+                  "O(V²)",
+                  "O(V + E)"
+                ],
+                [
+                  "Edge Lookup",
+                  "O(1)",
+                  "O(degree)"
+                ],
+                [
+                  "Neighbor Traversal",
+                  "O(V)",
+                  "O(degree)"
+                ],
+                [
+                  "Dense Graph",
+                  "ভালো",
+                  "গ্রহণযোগ্য"
+                ],
+                [
+                  "Sparse Graph",
+                  "অপচয়জনক (Wasteful)",
+                  "সেরা পছন্দ"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Sparse graph-এর জন্য সাধারণত কোন representation পছন্দ করা হয়?",
+              "answer": "Adjacency List, কারণ এটি মাত্র O(V + E) space ব্যবহার করে।"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "top-graph-visited",
+          "title": "GRAPH VISITED ARRAY",
+          "explanation": "->Graph-এ cycle থাকতে পারে, তাই infinite loop এড়াতে এবং একই node বারবার process হওয়া আটকাতে একটি visited tracker (array বা set) দরকার হয়। Disconnected graph-এর ক্ষেত্রে প্রতিটি unvisited component থেকে traversal শুরু করতে সব vertex-এর ওপর দিয়ে loop চালাতে হয়।",
+          "tldr": "Graph-এ cycle থাকতে পারে, তাই একই node বারবার না যেতে visited লাগে।",
+          "questions": [
+            {
+              "question": "একটি node থেকে BFS চালালে কি সবসময় পুরো graph ভিজিট হয়?",
+              "answer": "না। এটি শুধুমাত্র ওই starting node-টি যে connected component-এ আছে, সেটিকেই ভিজিট করে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-vis-1",
+              "statement": "Cyclic graph-এ visited array ব্যবহার করা ঐচ্ছিক (optional)।",
+              "explanation": "Visited tracking ছাড়া traversal অনির্দিষ্টকাল ধরে একই node-গুলোতে ঘুরতে থাকবে (infinite loop)।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "top-bfs",
+          "title": "BREADTH-FIRST SEARCH (BFS)",
+          "explanation": "-Breadth First Search: BFS একটি FIFO Queue ব্যবহার করে graph-কে level-by-level traverse করে এবং unweighted graph-এ O(V + E) সময়ে shortest path নিশ্চিত করে। একটি গুরুত্বপূর্ণ নিয়ম হলো—node-কে dequeue করার সময় নয়, বরং enqueue করার সাথে সাথেই visited হিসেবে mark করতে হবে, নাহলে duplicate entry হয়ে memory overflow হতে পারে।",
+          "tldr": "BFS Queue ব্যবহার করে এবং level by level explore করে।",
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include \n#include \n#include \nusing namespace std;\nvoid BFS(\n    int startNode,\n    vector adjList[],\n    int V\n) {\n    vector visited(V, false);\n    queue q;\n    visited[startNode] = true;\n    q.push(startNode);\n    while (!q.empty()) {\n        int current = q.front();\n        q.pop();\n        cout << current << \" \";\n        for (int neighbor : adjList[current]) {\n            if (!visited[neighbor]) {\n                visited[neighbor] = true;\n                q.push(neighbor);\n            }\n        }\n    }\n}",
+              "explanation": "Queue ব্যবহার করে C++-এ BFS-এর implementation।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "BFS কি সবসময় shortest path খুঁজে বের করে?",
+              "answer": "BFS unweighted graph-এ edge সংখ্যার ভিত্তিতে shortest path বের করে। Weighted graph-এর ক্ষেত্রে প্রয়োজন অনুযায়ী Dijkstra-র মতো algorithm ব্যবহার করতে হয়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-bfs-1",
+              "statement": "BFS যেকোনো graph-এ shortest path খুঁজে দেয়।",
+              "explanation": "BFS শুধুমাত্র unweighted graph বা সব edge-এর cost সমান হলেই shortest path দেয়।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-dfs",
+          "title": "DEPTH-FIRST SEARCH (DFS)",
+          "explanation": "-Depth-First Search: DFS একটি LIFO Stack বা recursive call stack ব্যবহার করে backtrack করার আগে প্রতিটি branch ধরে যতদূর সম্ভব গভীরে explore করে। এটি O(V + E) সময়ে চলে এবং cycle detection, topological sorting, connected component খোঁজা ও maze-solving-এর মূল ভিত্তি হিসেবে কাজ করে।",
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include \n#include \n#include \nusing namespace std;\nvoid DFS(\n    int startNode,\n    vector adjList[],\n    int V\n) {\n    vector visited(V, false);\n    stack s;\n    s.push(startNode);\n    while (!s.empty()) {\n        int current = s.top();\n        s.pop();\n        if (visited[current]) {\n            continue;\n        }\n        visited[current] = true;\n        cout << current << \" \";\n        for (\n            int i = adjList[current].size() - 1;\n            i >= 0;\n            i--\n        ) {\n            int neighbor = adjList[current][i];\n            if (!visited[neighbor]) {\n                s.push(neighbor);\n            }\n        }\n    }\n}",
+              "explanation": "Explicit stack ব্যবহার করে C++-এ iterative DFS-এর implementation।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-dfs-1",
+              "statement": "DFS সবসময় একটি explicit stack ব্যবহার করে।",
+              "explanation": "DFS explicit stack অথবা recursion—যেকোনো একটি ব্যবহার করে করা যায়।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-bfs-vs-dfs",
+          "title": "BFS বনাম DFS",
+          "explanation": "পার্থক্য: BFS Queue ব্যবহার করে level-by-level neighbors explore করে, তাই unweighted graph-এ shortest path বের করার জন্য এটি আদর্শ। অন্যদিকে DFS Stack (বা recursion) ব্যবহার করে backtrack করার আগে একটি path ধরে গভীর পর্যন্ত যায়, যা connectivity, topological sorting এবং cycle বিশ্লেষণের জন্য সেরা।",
+          "tldr": "BFS আগে কাছের সব node দেখে, DFS আগে এক path যতদূর সম্ভব যায়।",
+          "comparisons": [
+            {
+              "title": "BFS বনাম DFS",
+              "headers": [
+                "BFS",
+                "DFS"
+              ],
+              "rows": [
+                [
+                  "Queue ব্যবহার করে",
+                  "Stack বা Recursion ব্যবহার করে"
+                ],
+                [
+                  "Level by Level চলে",
+                  "আগে গভীর পর্যন্ত যায়"
+                ],
+                [
+                  "FIFO",
+                  "LIFO"
+                ],
+                [
+                  "Unweighted graph-এ shortest path-এর জন্য ভালো",
+                  "গভীর exploration-এর জন্য ভালো"
+                ],
+                [
+                  "O(V + E)",
+                  "O(V + E)"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "BFS নাকি DFS—কোনটা বেশি ভালো?",
+              "answer": "কোনোটাই সবক্ষেত্রে সেরা নয়; এটি problem-এর ওপর নির্ভর করে। Level-based exploration এবং unweighted graph-এ shortest path-এর জন্য BFS ব্যবহার করো। আর গভীর exploration, cycle detection এবং topological problem-এর জন্য DFS ব্যবহার করো।"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-hashing",
+      "title": "PART 3: HASHING",
+      "description": "Hash tables, collision handling এবং container-গুলোর পার্থক্য।",
+      "topics": [
+        {
+          "id": "top-hashing-fundamentals",
+          "title": "HASHING-এর মৌলিক ধারণা",
+          "explanation": "-Hashing: Hashing একটি hash function ব্যবহার করে key-গুলোকে table index-এ map করে, ফলে গড়ে O(1) সময়ে insert, search এবং delete করা যায়।\nCollision: যদি একাধিক আলাদা key একই index-এ map হয়ে যায় (যাকে collision বলে), তবে তা Separate Chaining (bucket-এ linked list বা tree রাখা) অথবা Open Addressing (linear বা quadratic probing করে পরের খালি slot খোঁজা)-এর মাধ্যমে সমাধান করা হয়। অতিরিক্ত collision হয়ে bucket overload হয়ে গেলে performance খারাপ হয়ে O(n) হয়ে যায়।",
+          "tldr": "Hashing average-এ খুব fast, কিন্তু collision বেশি হলে O(n) পর্যন্ত slow হতে পারে।",
+          "comparisons": [
+            {
+              "title": "Hashing Complexity",
+              "headers": [
+                "Operation",
+                "Average Case",
+                "Worst Case"
+              ],
+              "rows": [
+                [
+                  "Insert",
+                  "O(1)",
+                  "O(n)"
+                ],
+                [
+                  "Search",
+                  "O(1)",
+                  "O(n)"
+                ],
+                [
+                  "Delete",
+                  "O(1)",
+                  "O(n)"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Hashing কি সবসময় O(1) lookup-এর নিশ্চয়তা দেয়?",
+              "answer": "না। O(1) হলো average-case performance। Worst case-এ এটি O(n) হতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-hash-1",
+              "statement": "Hash Tables সবসময় O(1) নিশ্চিত করে।",
+              "explanation": "O(1) হলো average-case। Worst-case performance O(n) পর্যন্ত হতে পারে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-hashmap-vs-hashset",
+          "title": "HASHMAP বনাম HASHSET",
+          "explanation": "-HashMap: HashMap আলাদা আলাদা Key-Value pair সংরক্ষণ করে, যা key-এর ভিত্তিতে দ্রুত lookup, update এবং indexing-এর সুবিধা দেয়।\n-Hashset: HashSet কোনো value ছাড়াই শুধুমাত্র একক unique element সংরক্ষণ করে, যা মূলত দ্রুত O(1) membership checking এবং duplicate বাদ দেওয়ার কাজে ব্যবহৃত হয়।",
+          "tldr": "Map key-value রাখে, Set শুধু unique value রাখে।",
+          "comparisons": [
+            {
+              "title": "HashMap বনাম HashSet",
+              "headers": [
+                "HashMap",
+                "HashSet"
+              ],
+              "rows": [
+                [
+                  "Key-value pairs রাখে",
+                  "শুধু values রাখে"
+                ],
+                [
+                  "Key দিয়ে lookup হয়",
+                  "Membership চেক করা হয়"
+                ],
+                [
+                  "Duplicate key অনুমোদিত নয়",
+                  "Duplicate value অনুমোদিত নয়"
+                ],
+                [
+                  "উদাহরণ: Map",
+                  "উদাহরণ: Set"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "HashMap-এর বদলে কখন HashSet ব্যবহার করবে?",
+              "answer": "যখন শুধু কোনো element আছে কিনা তা দ্রুত চেক করা (membership checking) বা duplicate শনাক্ত করার দরকার হয় এবং সাথে কোনো অতিরিক্ত value রাখার প্রয়োজন না থাকে, তখন HashSet ব্যবহার করবে।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-cpp-containers",
+          "title": "C++ HASHMAP ও HASHSET (unordered বনাম ordered)",
+          "explanation": "C++-এ unordered_map এবং unordered_set Hash Table দিয়ে তৈরি, যা গড়ে O(1) time complexity দেয় কিন্তু কোনো element ordering বজায় রাখে না।",
+          "codeSnippets": [
+            {
+              "language": "cpp",
+              "code": "#include \n#include <unordered_map>\nusing namespace std;\nint main() {\n    unordered_map<int, int> mp;\n    mp[1] = 10;\n    mp[2] = 20;\n    cout << mp[1];\n    return 0;\n}",
+              "explanation": "C++ unordered_map-এর উদাহরণ।"
+            },
+            {
+              "language": "cpp",
+              "code": "#include \n#include <unordered_set>\nusing namespace std;\nint main() {\n    unordered_set st;\n    st.insert(10);\n    st.insert(20);\n    if (st.find(10) != st.end()) {\n        cout << \"10 exists\";\n    }\n    return 0;\n}",
+              "explanation": "C++ unordered_set-এর উদাহরণ।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "C++ Container তুলনা",
+              "headers": [
+                "Container",
+                "সাধারণ Structure",
+                "Lookup"
+              ],
+              "rows": [
+                [
+                  "unordered_map",
+                  "Hash Table",
+                  "Average O(1)"
+                ],
+                [
+                  "unordered_set",
+                  "Hash Table",
+                  "Average O(1)"
+                ],
+                [
+                  "map",
+                  "Balanced Tree",
+                  "O(log n)"
+                ],
+                [
+                  "set",
+                  "Balanced Tree",
+                  "O(log n)"
+                ]
+              ]
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "sec-patterns-and-cheatsheets",
+      "title": "PART 4: সাধারণ HASHING INTERVIEW PROBLEMS ও CHEAT SHEETS",
+      "description": "Interview patterns, frequency counter এবং রিভিশন cheat sheets।",
+      "topics": [
+        {
+          "id": "top-pattern-frequency-counter",
+          "title": "PROBLEM 1 — FREQUENCY COUNTER",
+          "tldr": "Count করতে হলে বেশিরভাগ সময় HashMap/Frequency Counter useful।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "const arr = [1, 2, 2, 3, 3, 3];\nconst freq = new Map();\nfor (const num of arr) {\n    freq.set(\n        num,\n        (freq.get(num) || 0) + 1\n    );\n}\nconsole.log(freq);",
+              "explanation": "JavaScript-এ Frequency Counter-এর implementation।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Frequency গুনতে nested loop-এর চেয়ে hashing কেন ভালো?",
+              "answer": "একবার traverse করেই count সংরক্ষণ করার মাধ্যমে hashing সমাধানটির সময় O(n²) থেকে কমিয়ে গড়ে O(n)-এ নিয়ে আসে।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-pattern-two-sum",
+          "title": "PROBLEM 2 — TWO SUM",
+          "tldr": "Target থেকে current number বাদ দিয়ে complement Map-এ আছে কিনা check করো।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "function twoSum(nums, target) {\n    const map = new Map();\n    for (let i = 0; i < nums.length; i++) {\n        const complement =\n            target - nums[i];\n        if (map.has(complement)) {\n            return [\n                map.get(complement),\n                i\n            ];\n        }\n        map.set(nums[i], i);\n    }\n    return [];\n}\nconsole.log(\n    twoSum([2, 7, 11, 15], 9)\n);\n// [0, 1]",
+              "explanation": "Map ব্যবহার করে JavaScript-এ Two Sum সমস্যার সমাধান।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "বর্তমান element-টি Map-এ যোগ করার আগে কেন complement চেক করা হয়?",
+              "answer": "যখন দুটি আলাদা index দরকার হয়, তখন ভুল করে একই element দুবার ব্যবহার হয়ে যাওয়া এড়াতে আগেই complement চেক করা হয়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-twosum-1",
+              "statement": "বর্তমান element যোগ করার আগে কেন complement চেক করা হয়?",
+              "explanation": "দুটি আলাদা index প্রয়োজন হলে যাতে একই element ভুল করে দুবার ব্যবহৃত না হয়, সেজন্য আগেই চেক করা হয়।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-pattern-duplicate-detection",
+          "title": "PROBLEM 3 — DUPLICATE DETECTION",
+          "tldr": "আগে Set-এ আছে কিনা check করো, থাকলে duplicate পাওয়া গেছে।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "function hasDuplicate(arr) {\n    const set = new Set();\n    for (const num of arr) {\n        if (set.has(num)) {\n            return true;\n        }\n        set.add(num);\n    }\n    return false;\n}\n\n// Short Version\nconst hasDuplicate = (arr) => new Set(arr).size !== arr.length;",
+              "explanation": "Set ব্যবহার করে JavaScript-এ Duplicate Detection।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "এখানে nested loop কেন ব্যবহার করব না?",
+              "answer": "Nested loop নিলে O(n²) সময় লাগে, কিন্তু HashSet ব্যবহার করলে গড়ে মাত্র O(n) সময়ে সমাধান হয়ে যায়।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-pattern-char-frequency",
+          "title": "PROBLEM 4 — CHARACTER FREQUENCY",
+          "tldr": "String-এর character count দরকার হলে Map ব্যবহার করো।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "function charCount(str) {\n    const map = new Map();\n    for (const ch of str) {\n        map.set(\n            ch,\n            (map.get(ch) || 0) + 1\n        );\n    }\n    return map;\n}\nconsole.log(\n    charCount(\"hello\")\n);",
+              "explanation": "JavaScript-এ character frequency count করার উদাহরণ।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Frequency counting কীভাবে anagram সমস্যা সমাধানে সাহায্য করে?",
+              "answer": "দুটি string তখনই anagram হয় যখন তাদের মধ্যে একই characters হুবহু একই frequency-তে থাকে।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-hashing-cheatsheet",
+          "title": "HASHING PROBLEM-SOLVING CHEAT SHEET",
+          "explanation": "Technical interview-তে সঠিক hashing ও data structure কৌশল বেছে নেওয়ার একটি সহজ গাইড:\n- Frequency / Counting → HashMap\n- Duplicate Detection / Uniqueness → HashSet\n- দ্রুত Membership / Existence চেক → HashSet\n- Target Complement / Pair Search → HashMap\n- Subarray Sum / Prefix Sum → HashMap (Prefix Sum → Index/Count)\n- Unweighted Shortest Path → BFS\n- সব Path খোঁজা / Backtracking → DFS\n- সর্বোচ্চ/সর্বনিম্ন Priority ট্র্যাক করা (Min/Max) → Heap / Priority Queue\n- সরাসরি Contiguous Index Access → Array",
+          "_star_rating": 4
+        },
+        {
+          "id": "top-interview-qa",
+          "title": "ইন্টারভিউতে সবচেয়ে বেশি আসা প্রশ্নোত্তর (HIGH-FREQUENCY Q&A)",
+          "questions": [
+            {
+              "question": "কখন Adjacency Matrix আর কখন Adjacency List ব্যবহার করবে?",
+              "answer": "Graph যখন dense হয় বা O(1) সময়ে edge lookup জরুরি হয়, তখন Adjacency Matrix ব্যবহার করবে। আর graph sparse হলে Adjacency List ব্যবহার করবে, কারণ এটি মাত্র O(V + E) space নেয়।"
+            },
+            {
+              "question": "Graph traversal-এ visited array কেন ব্যবহার করা হয়?",
+              "answer": "Graph-এ cycle এবং একাধিক path থাকতে পারে। Visited array একই node বারবার process হওয়া আটকায় এবং infinite loop থেকে বাঁচায়।"
+            },
+            {
+              "question": "BFS এবং DFS-এর মধ্যে মূল পার্থক্য কী?",
+              "answer": "BFS একটি Queue ব্যবহার করে এবং level by level explore করে। অন্যদিকে DFS একটি Stack বা Recursion ব্যবহার করে এবং backtrack করার আগে একটি path ধরে গভীরে চলে যায়।"
+            },
+            {
+              "question": "Array বনাম Linked List?",
+              "answer": "Array contiguous memory ব্যবহার করে এবং O(1) সময়ে index access দেয়। Linked list pointer দিয়ে যুক্ত node ব্যবহার করে এবং position আগে জানা থাকলে দ্রুত insertion বা deletion-এর সুবিধা দেয়।"
+            },
+            {
+              "question": "Hash Collision কী?",
+              "answer": "যখন দুটি আলাদা key একই hash table index-এ map হয়ে যায়, তখন তাকে collision বলে। এর প্রচলিত সমাধানগুলো হলো Separate Chaining এবং Open Addressing।"
+            },
+            {
+              "question": "Hash Table কেন O(n) হয়ে যেতে পারে?",
+              "answer": "দুর্বল hash function অথবা অতিরিক্ত collision-এর কারণে অনেক key একই bucket বা probe sequence-এ জমা হয়ে গেলে lookup linear বা O(n) হয়ে যেতে পারে।"
+            },
+            {
+              "question": "Heap এবং BST-এর মধ্যে পার্থক্য কী?",
+              "answer": "Heap শুধুমাত্র parent-child priority সম্পর্ক নিশ্চিত করে। অন্যদিকে BST left subtree, node এবং right subtree-এর মধ্যে পূর্ণ ordering নিশ্চিত করে।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-flashcards-and-traps",
+          "title": "FINAL TRAPS",
+          "traps": [
+            {
+              "id": "trap-final-1",
+              "statement": "Array lookup আর array search দুটোই O(1)।",
+              "explanation": "Index দিয়ে access করা O(1)। কিন্তু কোনো value খুঁজে বের করা (search) সাধারণত O(n)।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-2",
+              "statement": "Linked List-এ insertion সবসময় O(1)।",
+              "explanation": "শুধুমাত্র insertion position আগে থেকে জানা থাকলেই এটি O(1) হয়।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-3",
+              "statement": "প্রতিটি vector push_back() সবসময় O(1)।",
+              "explanation": "এটি amortized O(1)। Resize হওয়ার সময় O(n) লাগতে পারে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-4",
+              "statement": "BST operations সবসময় O(log n)।",
+              "explanation": "একটি skewed BST-তে এটি খারাপ হয়ে O(n) হতে পারে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-5",
+              "statement": "Inorder traversal সবসময় sorted values return করে।",
+              "explanation": "শুধুমাত্র একটি valid Binary Search Tree-এর ক্ষেত্রেই এটি সত্য।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-6",
+              "statement": "একটি Heap সম্পূর্ণ sorted থাকে।",
+              "explanation": "Heap শুধুমাত্র parent-child ordering নিশ্চিত করে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-7",
+              "statement": "BFS যেকোনো graph-এ shortest path খুঁজে দেয়।",
+              "explanation": "BFS শুধুমাত্র unweighted graph বা সব edge-এর cost সমান হলেই shortest path দেয়।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-8",
+              "statement": "DFS সবসময় একটি explicit stack ব্যবহার করে।",
+              "explanation": "DFS explicit stack অথবা recursion—যেকোনো একটি ব্যবহার করে করা যায়।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-9",
+              "statement": "Cyclic graph-এ visited array ব্যবহার করা ঐচ্ছিক (optional)।",
+              "explanation": "Visited tracking ছাড়া traversal অনির্দিষ্টকাল ধরে একই node-গুলোতে ঘুরতে থাকতে পারে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-10",
+              "statement": "Hash Tables সবসময় O(1) নিশ্চিত করে।",
+              "explanation": "O(1) হলো average-case। Worst-case performance O(n) পর্যন্ত হতে পারে।",
+              "category": "common-mistake"
+            }
+          ],
+          "memoryMap": {
+            "nodes": [
+              {
+                "id": "ds",
+                "label": "DATA STRUCTURES"
+              },
+              {
+                "id": "linear",
+                "label": "Linear"
+              },
+              {
+                "id": "arr",
+                "label": "Array",
+                "description": "Index Access: O(1), Search: O(n)"
+              },
+              {
+                "id": "vec",
+                "label": "Vector",
+                "description": "Dynamic Array, push_back(): Amortized O(1)"
+              },
+              {
+                "id": "ll",
+                "label": "Linked List",
+                "description": "Non-contiguous Nodes, জানা Node-এ Insert: O(1)"
+              },
+              {
+                "id": "stk",
+                "label": "Stack",
+                "description": "LIFO (শেষেরটা আগে)"
+              },
+              {
+                "id": "que",
+                "label": "Queue",
+                "description": "FIFO (প্রথমটা আগে)"
+              },
+              {
+                "id": "non-linear",
+                "label": "Non-Linear"
+              },
+              {
+                "id": "tree",
+                "label": "Tree",
+                "description": "Binary Tree, BST"
+              },
+              {
+                "id": "heap",
+                "label": "Heap",
+                "description": "Max Heap, Min Heap"
+              },
+              {
+                "id": "graph",
+                "label": "Graph",
+                "description": "Matrix, List, BFS → Queue, DFS → Stack"
+              },
+              {
+                "id": "hashing",
+                "label": "Hashing",
+                "description": "Hash Function, Hash Table, Collision, HashMap, HashSet"
+              }
+            ],
+            "connections": [
+              {
+                "from": "ds",
+                "to": "linear"
+              },
+              {
+                "from": "linear",
+                "to": "arr"
+              },
+              {
+                "from": "linear",
+                "to": "vec"
+              },
+              {
+                "from": "linear",
+                "to": "ll"
+              },
+              {
+                "from": "linear",
+                "to": "stk"
+              },
+              {
+                "from": "linear",
+                "to": "que"
+              },
+              {
+                "from": "ds",
+                "to": "non-linear"
+              },
+              {
+                "from": "non-linear",
+                "to": "tree"
+              },
+              {
+                "from": "non-linear",
+                "to": "heap"
+              },
+              {
+                "from": "non-linear",
+                "to": "graph"
+              },
+              {
+                "from": "ds",
+                "to": "hashing"
+              }
+            ]
+          },
+          "_star_rating": 5
+        }
+      ]
+    }
+  ],
+  "_source_file": "Chapter-2.json"
+}

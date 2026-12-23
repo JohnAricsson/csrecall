@@ -1,0 +1,549 @@
+{
+  "id": "chapter-9",
+  "chapterNumber": 9,
+  "title": "Operating Systems & Core Architecture",
+  "description": "Interactive Interview Revision Cheat Sheet",
+  "estimatedMinutes": 50,
+  "sections": [
+    {
+      "id": "sec-os-process-threads",
+      "title": "OS Foundations, Processes & Multithreading",
+      "topics": [
+        {
+          "id": "topic-os-kernel-modes",
+          "title": "Operating System Roles & Dual-Mode Operations",
+          "explanation": "• Operating System (OS): Acts as an intermediary bridge between computer hardware and user software programs. Kernal is the core of the operating system.\n• Dual-Mode Operation: Uses a hardware mode bit to separate execution into User Mode (mode bit = 1) and Kernel Mode (mode bit = 0) to protect system resources.\n• System Calls: Software interrupts/traps triggered when user programs request OS services like file access or process creation.\n• Storage Hierarchy & DMA: Fast volatile storage (registers, cache, RAM) vs slower non-volatile storage (SSD, HDD). Direct Memory Access (DMA) transfers high-speed I/O blocks straight to RAM without constant CPU intervention.",
+          "tldr": "OS হলো Hardware এবং Software-এর bridge। Safe execution-এর জন্য CPU দুইটা mode ব্যবহার করে: User Mode (restricted) এবং Kernel Mode (privileged)।",
+          "keyPoints": [
+            "Hardware interrupts come from devices; software traps come from errors or system call requests.",
+            "Base and limit registers ensure a user process cannot access memory outside its own boundary.",
+            "DMA generates only one interrupt per block of transferred data instead of one per byte."
+          ],
+          "examples": [
+            "User Mode to Kernel Mode: Calling printf() in C internally triggers a write() system call to print to screen.",
+            "Privileged Instructions: Changing timer counters, managing page tables, and disabling interrupts."
+          ],
+          "comparisons": [
+            {
+              "title": "User Mode vs Kernel Mode",
+              "headers": [
+                "Feature",
+                "User Mode",
+                "Kernel Mode"
+              ],
+              "rows": [
+                [
+                  "Mode Bit",
+                  "1",
+                  "0"
+                ],
+                [
+                  "Hardware Access",
+                  "Restricted via APIs",
+                  "Direct privileged access"
+                ],
+                [
+                  "Crash Impact",
+                  "Only the process crashes",
+                  "Can cause system kernel panic"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-mode-switch",
+              "statement": "Can user programs run privileged hardware instructions directly?",
+              "explanation": "No. User programs must make a system call to switch the CPU to Kernel Mode (mode bit 0) first.",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "topic-process-structure-lifecycle",
+          "title": "Process Memory Structure & Lifecycle",
+          "explanation": "• Process: A program in active execution with its own dedicated memory space.\n• Memory Layout: Composed of Text (code instructions), Data (global/static variables), Heap (dynamically allocated memory at runtime), and Stack (function arguments, local variables, return addresses).\n• Process Control Block (PCB): The kernel data structure storing process state, program counter (PC), CPU registers, memory limits, and open file lists.\n• States: New (creation) → Ready (waiting for CPU) → Running (executing) → Waiting/Blocked (waiting for I/O) → Terminated (finished).",
+          "tldr": "Program হলো passive file, আর Process হলো active execution। Process-এর memory-তে ৪টি part থাকে: Text, Data, Heap (dynamic) এবং Stack (local)।",
+          "keyPoints": [
+            "Ready state means process is purely waiting for CPU allocation.",
+            "Waiting/Blocked state means process is waiting for external I/O or an event.",
+            "Context Switch: Pure overhead where CPU saves current PCB and restores another PCB."
+          ],
+          "examples": [
+            "fork() creates a duplicate child process with pid = 0 returned to child and child PID returned to parent.",
+            "exec() replaces the process memory space with a completely new executable binary."
+          ],
+          "traps": [
+            {
+              "id": "trap-ready-vs-waiting",
+              "statement": "Are Ready and Waiting states the same?",
+              "explanation": "No. A ready process has all resources and only needs the CPU. A waiting process is stuck waiting for an I/O event.",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-threads-concurrency",
+          "title": "Threads, Multithreading Models & Amdahl's Law",
+          "explanation": "• Thread: The smallest unit of execution inside a process; often called a lightweight process.\n• Thread Resources: Threads in the same process share Code, Data, Heap, and open files, but maintain their own private Stack, Registers, and Program Counter.\n• Multithreading Models: Many-to-One (user threads mapped to 1 kernel thread; blocking blocks all), One-to-One (each user thread gets 1 kernel thread; used in Linux/Windows), Many-to-Many.\n• Amdahl's Law: Calculates the theoretical speedup limit of adding processor cores based on the serial portion of the program.",
+          "tldr": "Process আলাদা memory নেয়, কিন্তু একই process-এর Thread-রা Heap ও Code share করে শুধু নিজস্ব Stack ও Registers রাখে।",
+          "keyPoints": [
+            "Thread creation and context switching are much faster and cheaper than process creation.",
+            "Concurrency means multiple tasks make progress; Parallelism means multiple tasks run simultaneously on multi-cores.",
+            "Amdahl's formula: Speedup <= 1 / (S + (1 - S) / N), where S is serial fraction and N is core count."
+          ],
+          "comparisons": [
+            {
+              "title": "Process vs Thread",
+              "headers": [
+                "Feature",
+                "Process",
+                "Thread"
+              ],
+              "rows": [
+                [
+                  "Memory",
+                  "Isolated address space",
+                  "Shared process address space"
+                ],
+                [
+                  "Creation Overhead",
+                  "Heavy and slow",
+                  "Lightweight and fast"
+                ],
+                [
+                  "Communication",
+                  "IPC (Pipes, Sockets, Shared Mem)",
+                  "Direct shared variables"
+                ],
+                [
+                  "Crash Isolation",
+                  "One crash does not affect others",
+                  "One thread crash can kill whole process"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-multithread-parallel",
+              "statement": "Does multithreading always mean true parallel execution?",
+              "explanation": "No. On a single-core CPU, multithreading is concurrent time-slicing, not true hardware parallelism.",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-scheduling-synchronization",
+      "title": "CPU Scheduling, Synchronization & Deadlocks",
+      "topics": [
+        {
+          "id": "topic-cpu-scheduling-algorithms",
+          "title": "CPU Scheduling Algorithms & Criteria",
+          "explanation": "• Optimization Goals: Keep the CPU busy, complete tasks quickly, and reduce waiting, turnaround, and response time.\n• FCFS(First-Come,First-Serve): First process runs first; short jobs may wait behind long jobs (Convoy Effect).\n• SJF(Shortest-Job-First): Shortest job runs first; SJF is non-preemptive, SRTF is preemptive.\n• Round Robin: Each process gets a fixed time quantum; too large acts like FCFS, too small causes overhead.\n• Priority Scheduling: Highest priority runs first; Starvation is solved using Aging.",
+          "tldr": "SJF সবচেয়ে কম average waiting time দেয়। Round Robin সবাইকে fair time slice (quantum) দেয়। Starvation ঠেকাতে Aging ব্যবহার হয়।",
+          "keyPoints": [
+            "Turnaround Time = Completion Time - Arrival Time.",
+            "Waiting Time = Turnaround Time - Burst Time.",
+            "Multilevel Feedback Queue: Allows processes to move between queues based on CPU burst history."
+          ],
+          "comparisons": [
+            {
+              "title": "Scheduling Algorithms Comparison",
+              "headers": [
+                "Algorithm",
+                "Preemptive?",
+                "Main Advantage",
+                "Main Risk"
+              ],
+              "rows": [
+                [
+                  "FCFS",
+                  "No",
+                  "Simple to implement",
+                  "Convoy effect"
+                ],
+                [
+                  "SJF / SRTF",
+                  "Both forms",
+                  "Optimal average wait time",
+                  "Starvation of long jobs"
+                ],
+                [
+                  "Round Robin",
+                  "Yes",
+                  "Fair response time",
+                  "High context switch overhead if q is small"
+                ],
+                [
+                  "Priority",
+                  "Both forms",
+                  "Important jobs run first",
+                  "Indefinite starvation"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-rr-quantum",
+              "statement": "Should the Round Robin time quantum be extremely small?",
+              "explanation": "No. If too small, the CPU spends more time switching contexts than running actual instructions.",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-synchronization-mutex-semaphore",
+          "title": "Race Conditions, Critical Section & Semaphores",
+          "explanation": "• Race Condition: Happens when multiple threads access shared data at the same time, causing different results based on execution order.\n• Critical Section: A part of code that accesses shared data. It must ensure Mutual Exclusion, Progress, and Bounded Waiting.\n• Mutex Lock: Allows only one thread at a time to enter the critical section.\n• Semaphore: A variable used to control access to shared resources using wait() and signal(). Counting semaphores manage multiple resources, while binary semaphores work like mutexes.",
+          "tldr": "একই data একসাথে edit করলে Race Condition হয়। এটা থামাতে Mutex (1 জন access) বা Semaphore (N জন access) ব্যবহার করা হয়।",
+          "keyPoints": [
+            "Peterson's algorithm is an algorithmic solution for 2 processes but fails on modern hardware due to instruction reordering.",
+            "Hardware instructions like Test-and-Set and Compare-and-Swap execute atomically to build robust locks.",
+            "Blocking semaphores put waiting processes onto a sleep queue to eliminate busy waiting."
+          ],
+          "traps": [
+            {
+              "id": "trap-mutex-vs-semaphore",
+              "statement": "Can any thread release a Mutex lock?",
+              "explanation": "No. A mutex must be unlocked by the exact thread that acquired it. A semaphore can be signaled by different threads.",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-deadlocks-coffman",
+          "title": "Deadlock Characterization, Prevention & Banker's Algorithm",
+          "explanation": "• Deadlock: A state where two or more processes are permanently stuck because each holds a resource the other needs.\n• 4 Coffman Conditions: Deadlock happens only if all 4 hold simultaneously. \n->1. Mutual Exclusion, \n->2. Hold and Wait, \n->3. No Preemption, \n->4. Circular Wait.\n• Deadlock Prevention: Break at least one Coffman condition (e.g., impose strict global resource ordering to eliminate Circular Wait).\n• Deadlock Avoidance (Banker's Algorithm): The OS grants resource requests only if the resulting state remains in a Safe State where at least one valid execution sequence exists without deadlock.",
+          "tldr": "Deadlock হতে হলে Coffman-এর ৪টি শর্ত একসাথে মিলতে হবে। যেকোনো ১টি শর্ত ভেঙে দিলে Deadlock কোনোদিন সম্ভব না।",
+          "keyPoints": [
+            "Resource Allocation Graph (RAG): A cycle with single-instance resources confirms a deadlock; with multi-instances it only indicates possible deadlock.",
+            "Banker's Algorithm formula: Need matrix = Max claim - Current Allocation.",
+            "Deadlock Recovery strategies: Process termination (aborting cycles) or resource preemption with rollback."
+          ],
+          "comparisons": [
+            {
+              "title": "Deadlock Strategies",
+              "headers": [
+                "Strategy",
+                "Mechanism",
+                "Tradeoff"
+              ],
+              "rows": [
+                [
+                  "Prevention",
+                  "Restricts resource requests to break 1 of 4 rules",
+                  "Low device utilization"
+                ],
+                [
+                  "Avoidance",
+                  "Dynamically evaluates safe states (Banker's)",
+                  "Requires declaring max needs in advance"
+                ],
+                [
+                  "Detection & Recovery",
+                  "Allows deadlocks to happen, detects cycle, aborts",
+                  "High rollback and recovery cost"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-cycle-deadlock",
+              "statement": "Does a cycle in a Resource Allocation Graph always mean a deadlock?",
+              "explanation": "Only if every resource has a single instance. If resources have multiple instances, a cycle does not guarantee deadlock.",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-memory-system-design",
+      "title": "Memory Management & System Design Fundamentals",
+      "topics": [
+        {
+          "id": "topic-memory-paging-virtual",
+          "title": "Virtual Memory, Paging, Page Faults & Thrashing",
+          "explanation": "• Address: Think of it as a house address for data. The CPU uses a virtual address, and the MMU(Memory Management Unit) finds the real location in RAM.\n• Paging: Memory is divided into small equal-sized blocks called Pages and Frames, making memory easier to manage.\n• Page Table: Like a map that tells the system where each Page is located in RAM.\n• Page Fault: Happens when the data is not currently in RAM, so the system must bring it from the disk.\n• Thrashing: Happens when the computer spends too much time moving data between RAM and disk, making it very slow.",
+          "tldr": "Virtual Memory বড় program-কে ছোট RAM-এ চালায়। Page RAM-এ না থাকলে Page Fault হয়। RAM একদম কমে গেলে Thrashing হয়।",
+          "keyPoints": [
+            "Internal fragmentation still occurs inside the final allocated page of a process.",
+            "Page faults are normal virtual memory events handled by the OS, not software bugs.",
+            "Thrashing is resolved by reducing the degree of multiprogramming or adding more physical RAM."
+          ],
+          "comparisons": [
+            {
+              "title": "Page vs Frame",
+              "headers": [
+                "Concept",
+                "Location",
+                "Fixed Size?"
+              ],
+              "rows": [
+                [
+                  "Page",
+                  "Virtual Address Space (Logical)",
+                  "Yes (e.g., 4 KB)"
+                ],
+                [
+                  "Frame",
+                  "Physical RAM",
+                  "Yes (identical to Page size)"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-page-fault-bug",
+              "statement": "Is a Page Fault an application crash error?",
+              "explanation": "No. It is a standard hardware-OS mechanism to fetch missing pages on demand from disk into RAM.",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-system-design-scaling",
+          "title": "Scalability, Load Balancing & High Availability",
+          "explanation": "• System Design: Planning system architecture, components, data flows, and infrastructure to meet traffic and business goals.\n• Vertical Scaling (Scale Up): Adding more CPU, RAM, or storage to a single server; simple but hits hardware limits and single point of failure (SPOF).\n• Horizontal Scaling (Scale Out): Adding more independent server instances; highly resilient, requires a load balancer.\n• Load Balancer: Distributes network traffic across servers using algorithms like Round Robin, Least Connections, or IP Hash.\n• Reliability vs Availability: Reliability measures correct continuous operation without bugs; Availability measures the percentage of time system remains reachable (e.g., 99.9% uptime).",
+          "tldr": "Scale Up মানে ১টা server বড় করা, Scale Out মানে অনেকগুলো server যোগ করা। Load Balancer সবার মধ্যে request ভাগ করে দেয়।",
+          "keyPoints": [
+            "Single Point of Failure (SPOF): Any single component whose failure takes down the entire system.",
+            "High availability relies on redundancy, health checks, data replication, and automatic failovers."
+          ],
+          "comparisons": [
+            {
+              "title": "Vertical vs Horizontal Scaling",
+              "headers": [
+                "Feature",
+                "Vertical Scaling (Scale Up)",
+                "Horizontal Scaling (Scale Out)"
+              ],
+              "rows": [
+                [
+                  "Method",
+                  "Upgrade 1 server hardware",
+                  "Add multiple standard servers"
+                ],
+                [
+                  "Complexity",
+                  "Low initial architectural changes",
+                  "Higher distributed complexity"
+                ],
+                [
+                  "Limit",
+                  "Strict hardware boundaries",
+                  "Virtually unlimited scalability"
+                ],
+                [
+                  "Fault Tolerance",
+                  "Single point of failure",
+                  "High redundancy and availability"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-lb-bottlenecks",
+              "statement": "Does putting a Load Balancer in front solve every scalability bottleneck?",
+              "explanation": "No. Unoptimized databases, slow disk I/O, and un-cached backend bottlenecks can still bring the system down.",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 4
+        }
+      ]
+    },
+    {
+      "id": "sec-os-interview-review",
+      "title": "Interview Guide & Memory Map",
+      "topics": [
+        {
+          "id": "topic-interview-qa-os",
+          "title": "Common Technical Interview Questions",
+          "explanation": "High-yield interview questions focusing on operating systems and fundamental distributed architecture.",
+          "questions": [
+            {
+              "question": "What is the key difference between a Process and a Thread?",
+              "answer": "A process is an isolated executing program with its own memory space. A thread is a lightweight unit of execution within a process that shares the process heap and code space."
+            },
+            {
+              "question": "Why is Context Switching pure system overhead?",
+              "answer": "Because while saving registers, updating the PCB, and flushing CPU caches, no user application instructions are being computed."
+            },
+            {
+              "question": "What are the four Coffman conditions necessary for a Deadlock?",
+              "answer": "Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. All four must exist simultaneously."
+            },
+            {
+              "question": "How does Paging avoid External Fragmentation?",
+              "answer": "By breaking memory into fixed-sized blocks (pages and frames). Any free physical frame can be allocated to any process, eliminating unusable variable-sized gaps."
+            },
+            {
+              "question": "What causes Thrashing and how do you fix it?",
+              "answer": "Thrashing is caused by lack of physical RAM where the OS spends all time servicing page faults. It is fixed by reducing running processes or installing more RAM."
+            },
+            {
+              "question": "What is the primary difference between a Mutex and a Semaphore?",
+              "answer": "A mutex is an ownership lock (only the locker can unlock). A semaphore is a signaling mechanism with a counter that can be incremented by any thread."
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-flashcards-and-summary-os",
+          "title": "Final Traps",
+          "explanation": "Memory cards, interview gotcha rules, and structural architecture map for operating systems.",
+          "keyPoints": [
+            "Golden Interview Rules: Process != Thread; Ready != Waiting; Page Fault != Program Crash; Mutex is ownership, Semaphore is signaling."
+          ],
+          "comparisons": [
+            {
+              "title": "Final OS & Architecture Cheat Sheet",
+              "headers": [
+                "Concept",
+                "Core Meaning"
+              ],
+              "rows": [
+                [
+                  "PCB",
+                  "Process Control Block holding registers, state, and PC"
+                ],
+                [
+                  "Context Switch",
+                  "Saving and restoring CPU process states"
+                ],
+                [
+                  "Convoy Effect",
+                  "Short processes stuck behind long CPU jobs in FCFS"
+                ],
+                [
+                  "Aging",
+                  "Gradually boosting priority to eliminate starvation"
+                ],
+                [
+                  "Spinlock",
+                  "Busy-waiting mutex lock utilizing CPU cycles"
+                ],
+                [
+                  "Banker's Algorithm",
+                  "Deadlock avoidance checking safe execution sequences"
+                ],
+                [
+                  "TLB",
+                  "Translation Lookaside Buffer caching page-to-frame maps"
+                ],
+                [
+                  "Thrashing",
+                  "System collapsed by continuous page fault disk swaps"
+                ],
+                [
+                  "SPOF",
+                  "Single point of failure endangering entire cluster"
+                ],
+                [
+                  "API Gateway",
+                  "Entry router handling auth, rate-limiting, and microservices"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-final-1",
+              "statement": "Threads share all memory segments including the stack.",
+              "explanation": "False. Threads share the code, data, and heap segments, but each thread strictly keeps its own private stack and registers.",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-2",
+              "statement": "A cycle in a resource allocation graph always guarantees a deadlock.",
+              "explanation": "False. It guarantees deadlock only for single-instance resources. If resources have multiple instances, a cycle might not be deadlocked.",
+              "category": "interview-gotcha"
+            }
+          ],
+          "memoryMap": {
+            "nodes": [
+              {
+                "id": "mm-kernel",
+                "label": "Kernel & Dual Mode",
+                "description": "User mode (1), Kernel mode (0), System calls"
+              },
+              {
+                "id": "mm-process",
+                "label": "Process & PCB",
+                "description": "Text, Data, Heap, Stack & Context switching"
+              },
+              {
+                "id": "mm-threads",
+                "label": "Threads & Concurrency",
+                "description": "Shared heap, private stack, race conditions"
+              },
+              {
+                "id": "mm-sync",
+                "label": "Synchronization",
+                "description": "Mutex locks, Semaphores, Critical sections"
+              },
+              {
+                "id": "mm-deadlock",
+                "label": "Deadlock Handling",
+                "description": "4 Coffman rules, Banker's algorithm, RAG"
+              },
+              {
+                "id": "mm-paging",
+                "label": "Virtual Memory",
+                "description": "Paging, Frames, TLB, Page faults"
+              },
+              {
+                "id": "mm-scaling",
+                "label": "System Scalability",
+                "description": "Scale Up vs Scale Out, Load balancers"
+              }
+            ],
+            "connections": [
+              {
+                "from": "mm-kernel",
+                "to": "mm-process"
+              },
+              {
+                "from": "mm-process",
+                "to": "mm-threads"
+              },
+              {
+                "from": "mm-threads",
+                "to": "mm-sync"
+              },
+              {
+                "from": "mm-sync",
+                "to": "mm-deadlock"
+              },
+              {
+                "from": "mm-kernel",
+                "to": "mm-paging"
+              },
+              {
+                "from": "mm-scaling",
+                "to": "mm-arch"
+              }
+            ]
+          },
+          "_star_rating": 5
+        }
+      ]
+    }
+  ],
+  "_source_file": "Chapter-9.json"
+}

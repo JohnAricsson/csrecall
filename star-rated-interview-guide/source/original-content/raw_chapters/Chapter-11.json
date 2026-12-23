@@ -1,0 +1,1247 @@
+{
+  "id": "chapter-11",
+  "chapterNumber": 11,
+  "title": "Software Engineering Practices & Core Concepts",
+  "description": "Quick Interview Revision Cheat Sheet",
+  "estimatedMinutes": 120,
+  "sections": [
+    {
+      "id": "sec-fundamentals-sdlc",
+      "title": "PART 1: SOFTWARE ENGINEERING ESSENTIALS & SDLC MODELS",
+      "topics": [
+        {
+          "id": "topic-software-engineering-crisis",
+          "title": "Software Engineering & The Software Crisis",
+          "explanation": "-Software Engineering: Software engineering is a disciplined approach to building reliable software on time and within budget.\n-Software Crisis: The software crisis refers to common problems where projects run late, exceed budgets, and carry bugs.",
+          "tldr": "Software Engineering মানে সময় ও বাজেটের মধ্যে ভালো সফটওয়্যার বানানো। সফটওয়্যার কখনো ঘুণ ধরে নষ্ট হয় না, বারবার ভুলভাল চেঞ্জ করলে নষ্ট হয়।",
+          "keyPoints": [
+            "Software engineering focuses on practical, cost-effective methods to deliver working systems.",
+            "Software deteriorates rather than wearing out mechanically.",
+            "Fixing bugs early during requirements is much cheaper than fixing them during maintenance.",
+            "Maintenance takes up most of the total software lifecycle cost.",
+            "Adding more people to a late project usually delays it further."
+          ],
+          "comparisons": [
+            {
+              "title": "Computer Science vs Software Engineering",
+              "headers": ["Aspect", "Computer Science", "Software Engineering"],
+              "rows": [
+                [
+                  "Core Focus",
+                  "Theoretical algorithms and code",
+                  "Practical and cost-effective delivery"
+                ],
+                [
+                  "Primary Goal",
+                  "Finding theoretical solutions",
+                  "Building working software within budget"
+                ],
+                [
+                  "Defect View",
+                  "Algorithm correctness",
+                  "Cost of finding and fixing defects"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-software-wear-out",
+              "statement": "Does software wear out over time like hardware?",
+              "explanation": "No. Hardware wears out physically. Software deteriorates when new changes introduce bugs.",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-add-programmers",
+              "statement": "Can you speed up a delayed project by adding more developers?",
+              "explanation": "No. New people need training and increase communication overhead, slowing things down.",
+              "category": "interview-gotcha"
+            }
+          ]
+        },
+        {
+          "id": "topic-sdlc-lifecycle",
+          "title": "Software Development Life Cycle (SDLC)",
+          "explanation": "-Software Development Life Cycle : SDLC is the step-by-step workflow used to plan, create, test, and maintain software. It ensures software is built systematically from start to finish.",
+          "tldr": "SDLC steps: Requirements → Design → Coding → Testing → Deployment → Maintenance.",
+          "keyPoints": [
+            "Requirements: Understand what the user needs and what constraints exist.",
+            "Design: Plan the system structure, database models, and interfaces.",
+            "Implementation: Write code and combine modules.",
+            "Testing: Check that features work and find bugs.",
+            "Deployment: Release the working software to users.",
+            "Maintenance: Fix bugs, handle environment changes, and add small enhancements."
+          ],
+          "traps": [
+            {
+              "id": "trap-sdlc-after-deployment",
+              "statement": "Does SDLC end right after deployment?",
+              "explanation": "No. Maintenance is the longest phase and lasts as long as the software is in use.",
+              "category": "common-mistake"
+            }
+          ]
+        },
+        {
+          "id": "topic-process-models-comparison",
+          "title": "SDLC Process Models: Waterfall, V-Model & Prototyping",
+          "explanation": "Different SDLC models organize work in different ways.",
+          "tldr": "Waterfall ধাপে ধাপে সোজা চলে, V-Model প্রতিটা ধাপে টেস্টিং করায়, আর Prototyping দিয়ে কনফিউজিং আইডিয়া ক্লিয়ার করা হয়।",
+          "keyPoints": [
+            "Waterfall: Linear and strict; hard to go back once a phase finishes.",
+            "V-Model: Every development step has a matching testing step.",
+            "Prototyping: Best when the client is not sure what they want."
+          ],
+          "comparisons": [
+            {
+              "title": "Waterfall vs V-Model",
+              "headers": [
+                "Model",
+                "Approach",
+                "Testing Link",
+                "Best Used When"
+              ],
+              "rows": [
+                [
+                  "Waterfall",
+                  "Linear sequential",
+                  "Tested at the end",
+                  "Requirements are clear and stable"
+                ],
+                [
+                  "V-Model",
+                  "V-shaped sequential",
+                  "Tested at every phase",
+                  "High reliability is critical"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-waterfall-change",
+              "statement": "Can Waterfall easily handle changing customer requirements?",
+              "explanation": "No. Waterfall assumes stable requirements; changes require restarting or costly rework.",
+              "category": "common-mistake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-agile-frameworks",
+      "title": "PART 2: AGILE DEVELOPMENT & FRAMEWORKS",
+      "topics": [
+        {
+          "id": "topic-waterfall-vs-agile",
+          "title": "Agile Principles",
+          "explanation": "-Agile: Agile is an iterative way of building software in short cycles called iterations or sprints.",
+          "tldr": "Agile-এ time আর budget ফিক্সড, কিন্তু requirement flex করা যায়; কাজ চলে ১-৪ সপ্তাহের sprint-এ।",
+          "keyPoints": [
+            "Agile works best when requirements change frequently.",
+            "Delivers working software in short cycles (1 to 4 weeks).",
+            "Values working code and customer collaboration over rigid plans and paperwork.",
+            "Teams are cross-functional and self-organizing."
+          ],
+          "comparisons": [
+            {
+              "title": "Waterfall vs Agile",
+              "headers": ["Factor", "Waterfall", "Agile"],
+              "rows": [
+                [
+                  "Primary Focus",
+                  "Following plans and processes",
+                  "Delivering working software"
+                ],
+                [
+                  "Scope & Time",
+                  "Fixed scope, flexible time",
+                  "Fixed time, flexible scope"
+                ],
+                [
+                  "Handling Change",
+                  "Resistant to change",
+                  "Welcomes change anytime"
+                ],
+                ["Team Style", "Top-down hierarchy", "Self-organizing teams"]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-agile-no-documentation",
+              "statement": "Does Agile mean you should never write documentation?",
+              "explanation": "No. Agile simply avoids useless paperwork, keeping documentation light and useful.",
+              "category": "conceptual"
+            }
+          ]
+        },
+        {
+          "id": "topic-scrum-framework",
+          "title": "Scrum",
+          "explanation": "-Scrum: Scrum is a popular Agile framework. Work is split into fixed time periods called Sprints (1 to 4 weeks). It defines three roles, four main meetings, and three core artifacts.",
+          "tldr": "Scrum চলে ছোট ছোট sprint-এ; Product Owner কাজ ঠিক করে, Scrum Master blocker সরায়, আর Dev Team কোড বানায়।",
+          "keyPoints": [
+            "Product Owner: Decides feature priorities and owns the Product Backlog.",
+            "Scrum Master: Ensures the team follows Scrum.",
+            "Development Team: Cross-functional group that builds the software.",
+            "Artifacts: Product Backlog (all items), Sprint Backlog (current items), and Working Increment.",
+            "Ceremonies: Sprint Planning, Daily Standup, Sprint Review, and Sprint Retrospective."
+          ],
+          "comparisons": [
+            {
+              "title": "Product Owner vs Scrum Master",
+              "headers": ["Attribute", "Product Owner", "Scrum Master"],
+              "rows": [
+                [
+                  "Focus",
+                  "Business value and product scope",
+                  "Process flow and team support"
+                ],
+                [
+                  "Backlog Role",
+                  "Creates and prioritizes items",
+                  "Protects team from scope creep"
+                ],
+                [
+                  "Daily Goal",
+                  "Delivers right features",
+                  "Removes blockers and friction"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-changing-sprint-backlog",
+              "statement": "Can the Product Owner add new items mid-sprint?",
+              "explanation": "No. The sprint backlog is locked during the sprint. New ideas wait for the next sprint.",
+              "category": "interview-gotcha"
+            }
+          ]
+        },
+        {
+          "id": "topic-extreme-programming-xp",
+          "title": "Extreme Programming (XP)",
+          "explanation": "-Extreme Programming: XP is an agile framework focused on clean engineering practices. It emphasizes pair programming, test-first coding, refactoring, and regular customer feedback.",
+          "tldr": "XP হলো engineering practice-focused agile method; সবচেয়ে পপুলার হাইব্রিড হলো Scrum + XP।",
+          "keyPoints": [
+            "Pair Programming: Two developers share one computer; one types (Driver), one reviews (Navigator).",
+            "Test-Driven Development (TDD): Write failing automated tests first, then write code to pass them.",
+            "Refactoring: Clean up internal code design without changing what it does outside.",
+            "Collective Ownership: Any developer on the team can edit any piece of code.",
+            "Continuous Integration: Code is integrated and tested multiple times a day."
+          ],
+          "traps": [
+            {
+              "id": "trap-xp-pair-programming",
+              "statement": "In Pair Programming, do both developers write code separately?",
+              "explanation": "No. Both work on one machine; one types while the other reviews logic and plans ahead.",
+              "category": "conceptual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-requirements-engineering",
+      "title": "PART 3: SOFTWARE REQUIREMENTS ENGINEERING",
+      "topics": [
+        {
+          "id": "topic-requirements-engineering-overview",
+          "title": "Software Requirements Engineering",
+          "explanation": "-Software Requirements Engineering: SRE is the process of discovering, analyzing, documenting, validating, and managing what a software system needs to do.",
+          "tldr": "Requirements Engineering = বুঝে নেওয়া, analyze করা, document করা এবং validate করা যে software-এ কী কী দরকার।",
+          "keyPoints": [
+            "Requirements describe what the system must provide and the constraints it must follow.",
+            "Good requirements should be clear, consistent, testable, and understandable.",
+            "Requirements Engineering helps reduce expensive misunderstandings later in development.",
+            "Requirements can change as business needs and user expectations change."
+          ],
+          "comparisons": [
+            {
+              "title": "Requirement vs Design",
+              "headers": ["Aspect", "Requirement", "Design"],
+              "rows": [
+                [
+                  "Focus",
+                  "What the system should do",
+                  "How the system will do it"
+                ],
+                [
+                  "Example",
+                  "Users can reset their password",
+                  "Use email token-based password reset"
+                ],
+                ["Main Concern", "User/business need", "Technical solution"]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-requirement-vs-design",
+              "statement": "Is a specific technical implementation always a requirement?",
+              "explanation": "No. A requirement describes the needed behavior or constraint; implementation details belong to design unless explicitly required.",
+              "category": "conceptual"
+            }
+          ]
+        },
+        {
+          "id": "topic-requirement-elicitation",
+          "title": "Requirement Elicitation",
+          "explanation": "-Elicitation: Requirement elicitation is the process of collecting requirements from stakeholders and understanding their actual needs.",
+          "tldr": "Elicitation মানে stakeholder-এর কাছ থেকে আসল requirements বের করে আনা।",
+          "keyPoints": [
+            "Common techniques include interviews, questionnaires, observation, workshops, brainstorming, and prototyping.",
+            "Stakeholders can include customers, users, managers, domain experts, and development teams.",
+            "The goal is to discover both stated requirements and hidden needs.",
+            "Prototypes can help clarify unclear or difficult requirements."
+          ],
+          "comparisons": [
+            {
+              "title": "Common Elicitation Techniques",
+              "headers": ["Technique", "Best Use"],
+              "rows": [
+                ["Interview", "Detailed individual requirements"],
+                ["Questionnaire", "Collecting input from many users"],
+                ["Observation", "Understanding real-world workflows"],
+                ["Workshop", "Collaborative discussion between stakeholders"],
+                ["Prototype", "Clarifying unclear UI or feature expectations"]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-elicitation-one-source",
+              "statement": "Should requirements always come only from the client?",
+              "explanation": "No. Different stakeholders and actual users can reveal different requirements and constraints.",
+              "category": "common-mistake"
+            }
+          ]
+        },
+        {
+          "id": "topic-functional-vs-non-functional",
+          "title": "Functional vs Non-Functional Requirements",
+          "explanation": "-Functional requirements:It define what the system should do.\n-Non-functional requirements: It define how well the system should do it, covering quality traits like speed, security, and availability.",
+          "tldr": "Functional = system features; Non-functional = quality and performance.",
+          "keyPoints": [
+            "Functional: Specific features, user actions, and system responses (e.g., login, payment).",
+            "Non-Functional: Performance, availability, maintainability, response time, and security.",
+            "Non-functional requirements heavily influence system architecture and hardware choices.",
+            "Baseline: An agreed set of requirements that can only change through formal approval."
+          ],
+          "comparisons": [
+            {
+              "title": "Functional vs Non-Functional",
+              "headers": ["Aspect", "Functional", "Non-Functional"],
+              "rows": [
+                ["Question", "What does it do?", "How well does it perform?"],
+                [
+                  "Example",
+                  "Allow user to reset password",
+                  "Page loads in under 1 second"
+                ],
+                [
+                  "Verification",
+                  "Pass/Fail test case",
+                  "Performance metrics and benchmarks"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-security-classification",
+              "statement": "Is security purely a functional requirement?",
+              "explanation": "No. Security is a non-functional quality trait that leads to functional features like login pages.",
+              "category": "interview-gotcha"
+            }
+          ]
+        },
+        {
+          "id": "topic-user-stories",
+          "title": "User Stories & Acceptance Criteria",
+          "explanation": "-User Story: A user story describes a feature from the user's perspective. \n-Acceptance criteria: It defines the conditions that must be satisfied for the story to be considered complete.",
+          "tldr": "User Story বলে user কী চায়; Acceptance Criteria বলে কখন feature-টাকে complete বলা যাবে।",
+          "keyPoints": [
+            "A common user story format is: As a [user], I want [goal], so that [benefit].",
+            "Acceptance criteria should be specific, testable, and understandable.",
+            "Acceptance criteria help developers and testers agree on expected behavior.",
+            "A story is not complete just because the code has been written."
+          ],
+          "comparisons": [
+            {
+              "title": "User Story vs Acceptance Criteria",
+              "headers": ["Aspect", "User Story", "Acceptance Criteria"],
+              "rows": [
+                [
+                  "Purpose",
+                  "Describes user need",
+                  "Defines completion conditions"
+                ],
+                [
+                  "Perspective",
+                  "User/business perspective",
+                  "Testable expected behavior"
+                ],
+                [
+                  "Example",
+                  "User wants to reset password",
+                  "Valid reset link allows password change"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-story-equals-implementation",
+              "statement": "Does a user story describe exactly how developers must implement a feature?",
+              "explanation": "No. It describes the user need and expected value; implementation details are usually left to the development team.",
+              "category": "conceptual"
+            }
+          ]
+        },
+        {
+          "id": "topic-requirement-analysis-prioritization",
+          "title": "Requirement Analysis, Prioritization & Validation",
+          "explanation": "Simple flow: Collect Requirements → Analyze → Check Feasibility & Conflicts → Set Priority → Validate Requirements → Final Requirements",
+          "tldr": "Requirements analyze করে conflict/feasibility দেখা হয়, priority দেওয়া হয় এবং শেষে validate করা হয়।",
+          "keyPoints": [
+            "Analysis identifies ambiguity, conflicts, dependencies, feasibility issues, and missing requirements.",
+            "Prioritization helps teams decide what should be delivered first.",
+            "Business value, risk, urgency, dependencies, and technical feasibility can influence priority.",
+            "Requirement validation checks correctness, completeness, consistency, feasibility, and testability.",
+            "Changing requirements should be tracked and communicated rather than handled informally."
+          ],
+          "comparisons": [
+            {
+              "title": "Analysis vs Validation",
+              "headers": ["Aspect", "Analysis", "Validation"],
+              "rows": [
+                [
+                  "Focus",
+                  "Understand and organize requirements",
+                  "Check whether requirements are correct"
+                ],
+                [
+                  "Main Question",
+                  "What do these requirements mean and how do they fit together?",
+                  "Are these requirements clear, complete, feasible, and testable?"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-requirement-validation-code-testing",
+              "statement": "Is requirement validation the same as testing the finished application?",
+              "explanation": "No. Requirement validation happens before implementation to ensure the requirements themselves are correct and usable.",
+              "category": "common-mistake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-design-scm",
+      "title": "PART 4: SOFTWARE DESIGN & CONFIGURATION MANAGEMENT",
+      "topics": [
+        {
+          "id": "topic-software-design-principles",
+          "title": "Software Design",
+          "explanation": "Good software design keeps parts independent and easy to understand.\n-Cohesion: Cohesion refers to how focused a single module is on doing one job well.\n-Coupling: Coupling refers to how much different modules depend on each other.",
+          "tldr": "Software design-এর গোল একটাই: High Cohesion (একটা module একটাই কাজ করবে) আর Low Coupling (একে অন্যের ওপর কম depend করবে)।",
+          "keyPoints": [
+            "High Cohesion: A module has one clear responsibility and does it well.",
+            "Low Coupling: Modules stay independent and connect only through clean interfaces.",
+            "High coupling makes code fragile; changing one module breaks others.",
+            "Good UI design keeps interfaces consistent and gives users clear control."
+          ],
+          "comparisons": [
+            {
+              "title": "Cohesion vs Coupling",
+              "headers": ["Dimension", "Cohesion", "Coupling"],
+              "rows": [
+                [
+                  "Meaning",
+                  "Focus inside a single module",
+                  "Connections between separate modules"
+                ],
+                ["Goal", "High (Focused)", "Low (Independent)"],
+                [
+                  "Benefit",
+                  "Easy to maintain and understand",
+                  "Changes don't break other parts"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-high-coupling",
+              "statement": "Is high coupling good for software design?",
+              "explanation": "No. High coupling causes domino-effect bugs whenever you make a change.",
+              "category": "common-mistake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-testing-verification",
+      "title": "PART 5: SOFTWARE QUALITY & TESTING",
+      "topics": [
+        {
+          "id": "topic-software-quality",
+          "title": "Software Quality Assurance VS Quality Control",
+          "explanation": "-Software Quality Assurance: QA focuses on improving processes to prevent defects before they happen. \n-Software Quality Control: QC focuses on checking the software to find defects after or during development. In simple terms, QA prevents problems, while QC finds problems.",
+          "tldr": "QA = Process improve করে defect prevent করা। QC = Software check করে defect খুঁজে বের করা।",
+          "keyPoints": [
+            "Quality Assurance (QA) is process-oriented and focuses on preventing defects.",
+            "Quality Control (QC) is product-oriented and focuses on finding defects.",
+            "QA can define coding standards, create development guidelines, review processes, and ensure developers follow proper requirements before defects occur.",
+            "QC checks whether the software meets quality requirements.",
+            "Testing is one of the main activities used in Quality Control."
+          ],
+          "comparisons": [
+            {
+              "title": "Quality Assurance vs Quality Control",
+              "headers": [
+                "Aspect",
+                "Quality Assurance (QA)",
+                "Quality Control (QC)"
+              ],
+              "rows": [
+                ["Focus", "Prevent defects", "Find defects"],
+                ["Nature", "Process-oriented", "Product-oriented"],
+                [
+                  "Goal",
+                  "Improve the development process",
+                  "Check the quality of the software"
+                ],
+                ["Approach", "Proactive", "Reactive"],
+                [
+                  "Activities",
+                  "Process reviews, standards, audits",
+                  "Testing, inspections, defect detection"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-qa-qc-same",
+              "statement": "Are Quality Assurance and Quality Control the same?",
+              "explanation": "No. QA focuses on preventing defects by improving processes, while QC focuses on finding defects by checking and testing the software.",
+              "category": "interview-gotcha"
+            }
+          ]
+        },
+        {
+          "id": "topic-verification-vs-validation",
+          "title": "Testing Fundamentals: Verification vs Validation",
+          "explanation": "-Software Testing: Testing is running a system to catch defects before delivery. \n-Verification: Verification checks if the software meets its technical specs. \n-Validation: Validation checks if it actually meets user needs.",
+          "tldr": "Verification কোড চেক করে, Validation ইউজারের আসল দরকার মেলায়",
+          "keyPoints": [
+            "Verification: Checking code, designs, and specs during development.",
+            "Validation: Checking the final working software against client needs.",
+            "Testing reveals bugs; it cannot prove that zero bugs exist.",
+            "Regression Testing: Re-running tests to make sure new code didn't break old features.",
+            "Smoke Testing: Quick run to check if the basic build runs before detailed testing."
+          ],
+          "comparisons": [
+            {
+              "title": "Verification vs Validation",
+              "headers": ["Aspect", "Verification", "Validation"],
+              "rows": [
+                [
+                  "Key Question",
+                  "Are we building the product right?",
+                  "Are we building the right product?"
+                ],
+                [
+                  "Target",
+                  "Specifications and design plans",
+                  "Actual user requirements"
+                ],
+                [
+                  "Activity",
+                  "Reviews, walkthroughs, code checks",
+                  "Executing the application with real scenarios"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-developer-testing",
+              "statement": "Should only the original developer test their own code?",
+              "explanation": "No. Developers have blind spots; independent testers test aggressively to find hidden bugs.",
+              "category": "interview-gotcha"
+            }
+          ]
+        },
+        {
+          "id": "topic-testing-strategies-levels",
+          "title": "Testing Strategies",
+          "explanation": "Simple Flow: Unit Testing → Integration Testing → System Testing → Acceptance Testing.",
+          "tldr": "Testing শুরু হয় Unit দিয়ে, এরপর Integration, System এবং শেষে UAT; টেস্টের প্রয়োজনে সাহায্য নেওয়া হয় Driver (caller) আর Stub (callee) দিয়ে।",
+          "keyPoints": [
+            "Unit Testing: Tests individual functions or classes in isolation to catch bugs early.",
+            "Integration Testing: Tests how different modules work and communicate together.",
+            "System Testing: Tests the entire assembled application in a realistic environment.",
+            "UAT (User Acceptance Testing): Final check by actual users to confirm it solves business needs.",
+            "Driver: A temporary dummy program that calls and sends test data to a module.",
+            "Stub: A temporary dummy program that simulates an unbuilt child module."
+          ],
+          "traps": [
+            {
+              "id": "trap-driver-vs-stub",
+              "statement": "What is the difference between a Driver and a Stub?",
+              "explanation": "A Driver acts as the caller module. A Stub acts as the called module being simulated.",
+              "category": "interview-gotcha"
+            }
+          ]
+        },
+        {
+          "id": "topic-black-box-techniques",
+          "title": "Common Black-Box Testing Techniques",
+          "explanation": "-Black-Box Testing:Black-box techniques design test cases from requirements and expected behavior without examining the internal implementation.",
+          "tldr": "Black-box testing-এ code না দেখে input-এর important groups আর boundary ধরে test case বানানো হয়।",
+          "keyPoints": [
+            "Equivalence Partitioning: Divide inputs into groups expected to behave similarly and test representative values.",
+            "Boundary Value Analysis: Test values at, just below, and just above important boundaries.",
+            "Decision Table Testing: Test combinations of conditions and resulting actions.",
+            "Use-case Testing: Test realistic user workflows from start to finish."
+          ],
+          "comparisons": [
+            {
+              "title": "Equivalence Partitioning vs Boundary Value Analysis",
+              "headers": ["Technique", "Main Idea", "Example"],
+              "rows": [
+                [
+                  "Equivalence Partitioning",
+                  "Divide input into valid and invalid classes",
+                  "Age 18-60 → test one value from valid and invalid ranges"
+                ],
+                [
+                  "Boundary Value Analysis",
+                  "Focus on edges of valid ranges",
+                  "Age 18-60 → test 17, 18, 19, 59, 60, 61"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-boundary-middle-values",
+              "statement": "Does Boundary Value Analysis mainly focus on random middle values?",
+              "explanation": "No. It focuses on values at and around the boundaries where defects commonly occur.",
+              "category": "conceptual"
+            }
+          ]
+        },
+        {
+          "id": "topic-test-case-bug-basics",
+          "title": "Test Cases, Bugs, Severity & Priority",
+          "explanation": "-Test-case: A test case defines inputs, conditions, actions, and expected results for checking a requirement. -Bugs: Bugs are defects where actual behavior differs from expected behavior.",
+          "tldr": "Test Case বলে কীভাবে feature check করবে; Severity বলে bug কতটা damaging, Priority বলে কত দ্রুত fix করা দরকার।",
+          "keyPoints": [
+            "A test case commonly includes preconditions, test steps, input data, expected result, and actual result.",
+            "A defect is identified when actual behavior does not match the expected behavior.",
+            "Severity measures the technical or business impact of a defect.",
+            "Priority measures how urgently the defect should be fixed.",
+            "A low-severity defect can still have high priority when it affects an important visible feature."
+          ],
+          "comparisons": [
+            {
+              "title": "Severity vs Priority",
+              "headers": ["Aspect", "Severity", "Priority"],
+              "rows": [
+                [
+                  "Meaning",
+                  "How serious the defect impact is",
+                  "How urgently it should be fixed"
+                ],
+                [
+                  "Main Question",
+                  "How badly does it affect the system?",
+                  "How soon should we fix it?"
+                ],
+                [
+                  "Decided By",
+                  "Usually QA/technical assessment",
+                  "Often product/business priorities"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-severity-priority-same",
+              "statement": "Are Severity and Priority the same thing?",
+              "explanation": "No. Severity measures impact; Priority determines urgency.",
+              "category": "interview-gotcha"
+            }
+          ]
+        },
+        {
+          "id": "topic-test-types-smoke-regression",
+          "title": "Smoke, Sanity & Regression Testing",
+          "explanation": "-Smoke Testing: Smoke testing checks whether a build is stable enough for deeper testing. \n-Sanity Testing: Sanity testing checks a focused change. \n-Regression Testing: Regression testing checks that existing functionality still works after changes.",
+          "tldr": "Smoke = build ঠিক আছে কিনা; Sanity = specific change ঠিক আছে কিনা; Regression = পুরোনো feature ভাঙেনি কিনা।",
+          "keyPoints": [
+            "Smoke Testing: Broad and shallow testing of critical functionality on a new build.",
+            "Sanity Testing: Narrow testing focused on a particular change or fix.",
+            "Regression Testing: Re-running existing tests after changes to detect unintended breakage.",
+            "Regression testing can be automated to provide faster feedback."
+          ],
+          "comparisons": [
+            {
+              "title": "Smoke vs Sanity vs Regression",
+              "headers": ["Type", "Focus", "Typical Scope"],
+              "rows": [
+                ["Smoke", "Build stability", "Broad but shallow"],
+                ["Sanity", "Specific change or fix", "Narrow and focused"],
+                [
+                  "Regression",
+                  "Existing functionality after changes",
+                  "Can be broad and repeated"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-smoke-equals-regression",
+              "statement": "Is Smoke Testing the same as Regression Testing?",
+              "explanation": "No. Smoke testing checks whether a build is stable enough for further testing, while regression checks whether existing functionality was broken by changes.",
+              "category": "common-mistake"
+            }
+          ]
+        },
+        {
+          "id": "topic-white-vs-black-box",
+          "title": "White-Box Testing",
+          "explanation": "-White-Box Testing:White-Box testing looks directly inside the code to check internal paths and logic.",
+          "tldr": "White-box টেস্ট করে ভেতরের কোড; Black-box ভেতরের কোড না দেখেই শুধু ইনপুট-আউটপুট মিলিয়ে দেখে।",
+          "keyPoints": [
+            "White-Box Testing: Tests internal code paths, branches, conditions, and loops."
+          ],
+          "comparisons": [
+            {
+              "title": "White-Box vs Black-Box Testing",
+              "headers": ["Factor", "White-Box", "Black-Box"],
+              "rows": [
+                [
+                  "Code Visibility",
+                  "Full view of internal source code",
+                  "No view of internal source code"
+                ],
+                [
+                  "Focus",
+                  "Execution paths, loops, logic branches",
+                  "Features, inputs, and expected outputs"
+                ],
+                [
+                  "Conducted By",
+                  "Developers and technical QA",
+                  "Testers and end users"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-independent-path",
+              "statement": "Does re-running an old code path count as a new independent path?",
+              "explanation": "No. An independent path must cover at least one brand new code condition or edge.",
+              "category": "conceptual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-engineering-practices",
+      "title": "PART 6: MODERN PRACTICES, CI/CD & ARCHITECTURE",
+      "topics": [
+        {
+          "id": "topic-git-basics-concepts",
+          "title": "Git & Version Control in Practice",
+          "explanation": "-Git: Git is a distributed version control system where each developer keeps a full copy of the project history locally. Common actions include staging changes, committing snapshots, branching, and syncing with a remote server.\n-GitHub: GitHub is a cloud-based hosting service for Git repositories that lets developers store, track, and collaborate on software projects.",
+          "tldr": "Git লোকালি কোডের চেঞ্জ ট্র্যাক করে আর GitHub ক্লাউডে টিমের সাথে শেয়ার করে; মেইন ফ্লো: Working Tree → add → commit → push।",
+          "keyPoints": [
+            "Working Directory: The local folder where you actively edit files.",
+            "Staging Area (git add): Picks and prepares specific changes for the next commit.",
+            "Local Repository (git commit): Saves a permanent snapshot of changes on your machine.",
+            "Remote Repository (git push): Backs up and shares local commits to cloud hosts like GitHub.",
+            "Branches (git branch): Safe, isolated spaces to build features without touching main code.",
+            "Merging (git merge): Combines code and commits from one branch into another.",
+            "Fetch vs Pull: git fetch only downloads remote history; git pull downloads and merges it instantly.",
+            "Merge Conflicts: Happen when two branches edit the same lines, requiring manual fixes."
+          ],
+          "codeSnippets": [
+            {
+              "language": "bash",
+              "code": "git status\ngit add .\ngit commit -m \"Fix login validation\"\ngit push origin feature/login",
+              "explanation": "Basic Git workflow for committing and pushing changes."
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Git vs GitHub",
+              "headers": ["Git", "GitHub"],
+              "rows": [
+                ["Local command-line tool", "Online cloud hosting service"],
+                [
+                  "Tracks file history offline",
+                  "Provides Pull Requests and team tools"
+                ],
+                ["Installed on your computer", "Runs in the cloud"]
+              ]
+            },
+            {
+              "title": "Essential Git Commands",
+              "headers": ["Command", "Workflow Stage", "What It Does"],
+              "rows": [
+                [
+                  "git status",
+                  "Working Directory",
+                  "Shows modified, untracked, and staged files"
+                ],
+                [
+                  "git add <file>",
+                  "Staging Area",
+                  "Stages specific changes for the next commit"
+                ],
+                [
+                  "git commit -m \"msg\"",
+                  "Local Repository",
+                  "Saves staged changes as a local snapshot"
+                ],
+                [
+                  "git branch <name>",
+                  "Branching",
+                  "Creates a new isolated branch for a feature"
+                ],
+                [
+                  "git checkout -b <name>",
+                  "Branching",
+                  "Creates and immediately switches to a new branch"
+                ],
+                [
+                  "git merge <branch>",
+                  "Integration",
+                  "Combines history from another branch into current branch"
+                ],
+                [
+                  "git fetch",
+                  "Remote Sync",
+                  "Downloads remote updates without merging into working files"
+                ],
+                [
+                  "git pull",
+                  "Remote Sync",
+                  "Downloads and immediately merges remote changes into current branch"
+                ],
+                [
+                  "git push origin <branch>",
+                  "Remote Sync",
+                  "Uploads local commits to remote repository on GitHub"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-git-without-github",
+              "statement": "Does Git need GitHub to work?",
+              "explanation": "No. Git works completely offline on your local computer.",
+              "category": "conceptual"
+            }
+          ]
+        },
+        {
+          "id": "topic-cicd-fundamentals",
+          "title": "CI/CD & DevOps Automation",
+          "explanation": "-CI: Continuous Integration automatically tests and builds code as soon as developers commit it. \n-CD:Continuous Delivery keeps the software ready to release at any time. Continuous Deployment automatically ships every passing update directly to users.",
+          "tldr": "CI automates testing; Continuous Delivery prepares releases; Continuous Deployment releases automatically.",
+          "keyPoints": [
+            "CI catches bugs early by building and testing code on every commit.",
+            "Continuous Delivery requires a human click to deploy to production.",
+            "Continuous Deployment releases to production automatically without manual approval.",
+            "DevOps unites development and IT operations through automated pipelines."
+          ],
+          "traps": [
+            {
+              "id": "trap-delivery-vs-deployment",
+              "statement": "Are Continuous Delivery and Continuous Deployment the exact same thing?",
+              "explanation": "No. Continuous Delivery needs manual sign-off; Continuous Deployment ships automatically.",
+              "category": "interview-gotcha"
+            }
+          ]
+        },
+        {
+          "id": "topic-architecture-debt-practices",
+          "title": "Technical Debt, Code Review & Scalability",
+          "explanation": "-Technical Debt: A quick or messy solution that creates more work later. \n-Scalability: A system's ability to handle more users or data as it grows.",
+          "tldr": "Technical debt is tomorrow's rework for today's shortcuts. Scale vertically (bigger machine) or horizontally (more machines).",
+          "keyPoints": [
+            "Technical Debt: Caused by rushed deadlines, skipping tests, or postponing refactoring.",
+            "Code Reviews: Team members review pull requests to catch bugs and keep code clean.",
+            "Vertical Scaling: Upgrading CPU or RAM on an existing server.",
+            "Horizontal Scaling: Adding more server instances behind a load balancer.",
+            "Monolith vs Microservices: Monoliths are simpler to start with; Microservices split domains into separate services."
+          ],
+          "comparisons": [
+            {
+              "title": "Monolith vs Microservices",
+              "headers": ["Dimension", "Monolith", "Microservices"],
+              "rows": [
+                [
+                  "Architecture",
+                  "Single unified codebase",
+                  "Independent distributed services"
+                ],
+                [
+                  "Scaling",
+                  "Scale the entire application",
+                  "Scale only high-traffic services"
+                ],
+                [
+                  "Complexity",
+                  "Low operational overhead",
+                  "High network and monitoring complexity"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-microservices-by-default",
+              "statement": "Should every new application start as microservices?",
+              "explanation": "No. Microservices add distributed network complexity. Most apps should start as a modular monolith.",
+              "category": "common-mistake"
+            }
+          ]
+        },
+        {
+          "id": "topic-software-principles",
+          "title": "Core Design Principles: DRY, KISS, YAGNI & SOLID",
+          "explanation": "Basic coding principles keep code clean, simple, and easy to change. DRY avoids duplication, KISS keeps logic simple, YAGNI prevents building unused features, and SOLID provides five core object-oriented rules.",
+          "tldr": "DRY (Don't Repeat Yourself), KISS (Keep It Simple), YAGNI (Build Only What You Need Now), and SOLID guide clean OOP.",
+          "keyPoints": [
+            "DRY: Avoid repeating the same logic in multiple places.",
+            "KISS: Keep code simple; avoid unnecessary layers.",
+            "YAGNI: Do not write code for features you might only need in the future.",
+            "Single Responsibility (SRP): A class should have only one reason to change.",
+            "Open/Closed (OCP): Open for extension, closed for modification.",
+            "Liskov Substitution (LSP): Subclasses must be swappable for their parent class without issues.",
+            "Interface Segregation (ISP): Keep interfaces small and specific.",
+            "Dependency Inversion (DIP): Depend on abstractions, not concrete implementations."
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "// Bad: Class does two jobs (saving data + sending emails)\nclass Order {\n  saveToDatabase() { /* ... */ }\n  sendConfirmationEmail() { /* ... */ }\n}\n\n// Good: Separate responsibilities\nclass OrderRepository {\n  save(order) { /* ... */ }\n}\nclass EmailService {\n  sendConfirmation(order) { /* ... */ }\n}",
+              "explanation": "Applying the Single Responsibility Principle by splitting database tasks from email tasks."
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-dry-over-abstraction",
+              "statement": "Does DRY mean combining any two code blocks that look similar?",
+              "explanation": "No. Only combine them if they represent the exact same business rule, not just accidental similarity.",
+              "category": "common-mistake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-qa-flashcards-summary",
+      "title": "PART 7: INTERVIEW Q&A & FLASHCARDS",
+      "topics": [
+        {
+          "id": "topic-interview-qa",
+          "title": "High-Yield Interview Questions",
+          "explanation": "Common conceptual questions asked in technical software engineering interviews.",
+          "questions": [
+            {
+              "question": "Q1: Why is fixing a bug in maintenance much more expensive than in requirements?",
+              "answer": "Because a late bug requires redesigning, rewriting code, re-testing multiple components, and pushing patches to production."
+            },
+            {
+              "question": "Q2: What is the key difference between Verification and Validation?",
+              "answer": "Verification checks if the product matches technical specs ('Are we building the product right?'). Validation checks if it solves user needs ('Are we building the right product?')."
+            },
+            {
+              "question": "Q3: What are High Cohesion and Low Coupling?",
+              "answer": "High Cohesion means a class has one clear, focused job. Low Coupling means modules stay independent with minimal shared connections."
+            },
+            {
+              "question": "Q4: What are the three roles in Scrum?",
+              "answer": "Product Owner (manages backlog priorities), Scrum Master (removes blockers and guards the process), and the Development Team (builds the increments)."
+            },
+            {
+              "question": "Q5: What is a software baseline in SCM?",
+              "answer": "A formally reviewed and approved version of a document or codebase that requires formal approval to modify."
+            },
+            {
+              "question": "Q6: What is the difference between White-Box and Black-Box testing?",
+              "answer": "White-Box tests internal paths and code structure directly. Black-Box tests inputs and outputs from the outside without checking code."
+            },
+            {
+              "question": "Q7: What is Continuous Delivery vs Continuous Deployment?",
+              "answer": "Continuous Delivery keeps code ready to release with a manual release trigger. Continuous Deployment automatically ships every passing commit to production."
+            },
+            {
+              "question": "Q8: What is the difference between Severity and Priority?",
+              "answer": "Severity measures how much a defect impacts the system or business. Priority measures how urgently the defect should be fixed."
+            },
+            {
+              "question": "Q9: What is the difference between a User Story and Acceptance Criteria?",
+              "answer": "A User Story describes a user's need and goal. Acceptance Criteria define the specific conditions that must be satisfied for the story to be considered complete."
+            },
+            {
+              "question": "Q10: What is the difference between QA and Testing?",
+              "answer": "QA focuses on improving processes to prevent defects, while Testing focuses on executing software to discover defects."
+            }
+          ]
+        },
+        {
+          "id": "topic-revision-flashcards",
+          "title": "Quick Flashcards",
+          "explanation": "Fast recall flashcards for technical review.",
+          "tldr": "Quick-fire review cards covering SDLC, Agile, Requirements, Testing, and Architecture.",
+          "flashcards": [
+            {
+              "id": "fc-1",
+              "question": "What is Software Engineering?",
+              "answer": "A systematic and disciplined approach to developing, operating, and maintaining software.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-2",
+              "question": "What is the Software Crisis?",
+              "answer": "Problems where software projects become late, expensive, difficult to maintain, or full of defects.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-3",
+              "question": "What are the main phases of SDLC?",
+              "answer": "Requirements, Design, Implementation, Testing, Deployment, and Maintenance.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-4",
+              "question": "What is the difference between Waterfall and Agile?",
+              "answer": "Waterfall follows sequential phases with stable requirements, while Agile develops software iteratively and adapts to changing requirements.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-5",
+              "question": "What is a Sprint in Scrum?",
+              "answer": "A fixed time period, usually one to four weeks, during which a team creates a working product increment.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-6",
+              "question": "What are the three main Scrum roles?",
+              "answer": "Product Owner, Scrum Master, and Developers or Development Team.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-7",
+              "question": "What is the Product Backlog?",
+              "answer": "A prioritized list of all features, improvements, fixes, and work needed for the product.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-8",
+              "question": "What is the difference between Functional and Non-Functional Requirements?",
+              "answer": "Functional requirements define what the system does, while non-functional requirements define how well the system performs.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-9",
+              "question": "What is a Non-Functional Requirement example?",
+              "answer": "The system must respond to user requests within two seconds.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-10",
+              "question": "What is High Cohesion?",
+              "answer": "A module or class has one clear and focused responsibility.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-11",
+              "question": "What is Low Coupling?",
+              "answer": "Modules have minimal dependency on each other, making changes easier and safer.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-12",
+              "question": "What is the difference between Verification and Validation?",
+              "answer": "Verification asks whether we are building the product right, while Validation asks whether we are building the right product.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-13",
+              "question": "What is Unit Testing?",
+              "answer": "Testing individual functions, methods, classes, or components in isolation.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-14",
+              "question": "What is Integration Testing?",
+              "answer": "Testing whether different modules or components communicate and work correctly together.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-15",
+              "question": "What is System Testing?",
+              "answer": "Testing the complete integrated software system as a whole.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-16",
+              "question": "What is UAT?",
+              "answer": "User Acceptance Testing is testing performed by users or clients to confirm that the software meets business requirements.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-17",
+              "question": "What is the difference between a Driver and a Stub?",
+              "answer": "A Driver simulates a calling parent module, while a Stub simulates a called child module.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-18",
+              "question": "What is White-Box Testing?",
+              "answer": "Testing internal code structure, execution paths, branches, conditions, and logic.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-19",
+              "question": "What is Black-Box Testing?",
+              "answer": "Testing software functionality through inputs and outputs without examining internal source code.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-20",
+              "question": "What is Regression Testing?",
+              "answer": "Re-running tests to ensure new changes have not broken previously working features.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-21",
+              "question": "What is Smoke Testing?",
+              "answer": "A quick initial test to verify that the most important features of a software build are working.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-22",
+              "question": "Does testing prove software has zero bugs?",
+              "answer": "No. Testing can reveal the presence of defects but cannot prove that software is completely bug-free.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-23",
+              "question": "What is Git?",
+              "answer": "A distributed version control system used to track changes and manage source code history.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-24",
+              "question": "What is the difference between Git and GitHub?",
+              "answer": "Git is a version control system, while GitHub is a cloud platform for hosting and collaborating on Git repositories.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-25",
+              "question": "What is a Git Commit?",
+              "answer": "A saved snapshot of staged changes in the local repository.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-26",
+              "question": "What is a Git Branch?",
+              "answer": "An independent line of development used to work on features without directly changing the main branch.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-27",
+              "question": "What is Continuous Integration?",
+              "answer": "Automatically building and testing code changes frequently to detect integration problems early.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-28",
+              "question": "What is the difference between Continuous Delivery and Continuous Deployment?",
+              "answer": "Continuous Delivery keeps software ready for release with manual approval, while Continuous Deployment automatically releases passing changes to production.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-29",
+              "question": "What is Technical Debt?",
+              "answer": "The future cost of additional work caused by choosing a quick or messy solution instead of a better solution today.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-30",
+              "question": "What does DRY mean?",
+              "answer": "Don't Repeat Yourself. Avoid duplicating the same knowledge or business logic in multiple places.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-31",
+              "question": "What does KISS mean?",
+              "answer": "Keep It Simple. Prefer simple solutions over unnecessary complexity.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-32",
+              "question": "What does YAGNI mean?",
+              "answer": "You Aren't Gonna Need It. Do not build features until they are actually needed.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-33",
+              "question": "What is SRP in SOLID?",
+              "answer": "Single Responsibility Principle means a class should have one responsibility and one main reason to change.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-34",
+              "question": "What is the difference between Vertical and Horizontal Scaling?",
+              "answer": "Vertical scaling increases resources on one server, while horizontal scaling adds more servers or instances.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-35",
+              "question": "What is the difference between a Monolith and Microservices?",
+              "answer": "A monolith is one unified application, while microservices divide functionality into independent services.",
+              "difficulty": "medium"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-gt-testing-proves-no-bugs",
+              "statement": "Running all tests guarantees there are zero bugs left in the code.",
+              "explanation": "Testing only shows that bugs exist, never that software is 100% bug-free.",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-gt-more-people",
+              "statement": "Adding more developers to a late project helps finish it on time.",
+              "explanation": "Adding people adds communication delays and training time, slowing work down further.",
+              "category": "common-mistake"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

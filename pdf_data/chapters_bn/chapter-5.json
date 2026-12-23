@@ -1,0 +1,784 @@
+{
+  "id": "chapter-5",
+  "chapterNumber": 5,
+  "title": "Core JavaScript এবং Runtime Fundamentals",
+  "description": "লক্ষ্য: Core JavaScript concepts, syntax-এর পার্থক্য, common interview traps এবং বাস্তব use cases দ্রুত revise করা।",
+  "estimatedMinutes": 50,
+  "sections": [
+    {
+      "id": "sec-functions-objects-es6",
+      "title": "Functions, Objects এবং ES6",
+      "topics": [
+        {
+          "id": "topic-functions-syntax",
+          "title": "JavaScript Functions এবং Syntax-এর ধরন",
+          "explanation": "-Functions: JavaScript-এ function define করার একাধিক উপায় আছে: Function Declarations, Function Expressions এবং Arrow Functions।",
+          "tldr": "Normal function declaration আগে call করা যায় কারণ function definition hoist হয়। Function variable-এর ভিতরে রাখা হলে initialize হওয়ার আগে ব্যবহার করা যায় না। Arrow function নিজের this বানায় না, বাইরের scope-এর this ব্যবহার করে।",
+          "keyPoints": [
+            "Function declarations পুরোপুরি hoisted হয়, তাই define করার আগেই এগুলো call করা যায়।",
+            "Function expressions initialize হওয়ার আগে call করা যায় না, কারণ এগুলো variable-এর মধ্যে store করা থাকে।",
+            "Arrow functions-এর syntax ছোট, এরা বাইরের scope থেকে 'this' inherit করে এবং constructor হিসেবে ব্যবহার করা যায় না।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "add(5, 5); // 10\nfunction add(a, b) {\n    return a + b;\n}",
+              "explanation": "Function declarations তাদের definition-সহ hoisted হয় এবং declare করার আগেই call করা যায়।"
+            },
+            {
+              "language": "javascript",
+              "code": "console.log(add); // Error\nconst add = function(a, b) {\n    return a + b;\n};",
+              "explanation": "const বা let-এ assign করা function expression initialize হওয়ার আগে access করা যায় না।"
+            },
+            {
+              "language": "javascript",
+              "code": "const add = (a, b) => a + b;\n\nconst user = {\n    name: \"John\",\n    greet: function() {\n        setTimeout(() => {\n            console.log(this.name);\n        }, 1000);\n    }\n};",
+              "explanation": "Single expression-এর ক্ষেত্রে arrow function-এ implicit return থাকে এবং এটি বাইরের lexical scope থেকে this inherit করে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-func-hoisting",
+              "statement": "সব function কি একইভাবে hoist হয়?",
+              "explanation": "না। Function declarations পুরোপুরি hoisted হয়। আর function expressions এবং arrow functions কীভাবে hoist হবে তা নির্ভর করে তাদের variable কীভাবে declare করা হয়েছে তার ওপর।",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-var-func-expression",
+              "statement": "var দিয়ে লেখা function expression কি hoist হয়?",
+              "explanation": "শুধু variable declaration-টা hoist হয় এবং undefined দিয়ে initialize হয়, কিন্তু ওই লাইনে execution পৌঁছানোর আগে function assignment পাওয়া যায় না (যেমন, console.log(add); // undefined)।",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-arrow-method",
+              "statement": "Object-এর dynamic this দরকার হলে object method হিসেবে arrow function ব্যবহার করা এড়িয়ে চলুন।",
+              "explanation": "Arrow functions যে object method-টা call করছে তার this নয়, বরং বাইরের lexical scope থেকে this inherit করে।",
+              "category": "common-mistake"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Normal function এবং arrow function-এর মধ্যে সবচেয়ে বড় পার্থক্য কী?",
+              "answer": "সবচেয়ে গুরুত্বপূর্ণ পার্থক্য হলো arrow function-এর নিজের কোনো this নেই; এটি বাইরের lexical scope থেকে this inherit করে।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-objects-methods",
+          "title": "JavaScript Objects এবং Methods",
+          "explanation": "-Object: Object key-value pairs ব্যবহার করে সম্পর্কিত data এবং behavior একসাথে store করে।\n-Method: Method হলো এমন function যা traditional function syntax বা ES6 method shorthand দিয়ে define করা যায়।",
+          "tldr": "Object-এর ভিতরে data এবং function একসাথে রাখা যায়।",
+          "keyPoints": [
+            "Dot notation অথবা bracket notation ব্যবহার করে properties access করা যায়।",
+            "Traditional syntax-এ key: function() {} লেখা হয়, আর ES6 shorthand syntax-এ সরাসরি greet() {} লেখা যায়।",
+            "দুটোই object method তৈরি করে; তবে ES6 shorthand syntax বেশি পরিষ্কার এবং modern JavaScript-এ বেশি ব্যবহৃত হয়।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "const user = {\n    name: \"John\",\n    age: 22,\n    // Traditional Syntax\n    greetTraditional: function() {\n        console.log(\"Hello \" + this.name);\n    },\n    // ES6 Shorthand\n    greet() {\n        console.log(\"Hello \" + this.name);\n    }\n};\n\nconsole.log(user.name);\nconsole.log(user[\"age\"]);\nuser.greet();",
+              "explanation": "Object define করা, property access করা এবং method লেখার দুই ধরনের syntax।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Object method-এর ভেতরে this কাকে নির্দেশ করে?",
+              "answer": "user.greet()-এর মতো normal method call-এ this সাধারণত dot-এর আগের object-কে নির্দেশ করে, অর্থাৎ এখানে user-কে।"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-es6",
+          "title": "ES6 কী?",
+          "explanation": "ES6-এর পূর্ণরূপ হলো ECMAScript 2015। এটি JavaScript-এ অনেক modern feature নিয়ে এসেছে, যাতে কোড আরও expressive এবং maintainable হয়।",
+          "tldr": "ES6 হলো JavaScript-এর modern features নিয়ে আসা বড় update।",
+          "keyPoints": [
+            "গুরুত্বপূর্ণ ES6 Features: let, const, Arrow functions, Classes, Template literals, Destructuring, Spread operator, Rest parameters, Promises, Modules, Default parameters।"
+          ],
+          "traps": [
+            {
+              "id": "trap-es6-identity",
+              "statement": "ES6 কি আলাদা কোনো programming language?",
+              "explanation": "না। ES6 হলো ECMAScript standard-এর ওপর ভিত্তি করে তৈরি JavaScript-এর একটি version বা specification।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 4
+        }
+      ]
+    },
+    {
+      "id": "sec-closures-prototypes-async",
+      "title": "Closures, Prototypes এবং Asynchronous JavaScript",
+      "topics": [
+        {
+          "id": "topic-closures",
+          "title": "Closures",
+          "explanation": "-Closure: Closure হলো এমন একটি function, যা তার বাইরের (outer) function-এর execution শেষ হয়ে যাওয়ার পরেও সেই outer lexical scope-এর variables মনে রাখতে এবং access করতে পারে।",
+          "tldr": "বাইরের function শেষ হলেও inner function বাইরের variable মনে রাখতে পারে।",
+          "keyPoints": [
+            "এটি variable-এর copy তৈরি না করে সরাসরি তার lexical environment-এর access ধরে রাখে।",
+            "Closures-এর সাধারণ ব্যবহার: Data privacy, Counters, Event handlers, Callbacks, Memoization, Function factories।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "function createCounter(n) {\n    return function() {\n        return n++;\n    };\n}\nconst counter = createCounter(10);\nconsole.log(counter()); // 10\nconsole.log(counter()); // 11\nconsole.log(counter()); // 12",
+              "explanation": "Closure ব্যবহার করে counter তৈরি করার উদাহরণ।"
+            },
+            {
+              "language": "javascript",
+              "code": "function createAccount(balance) {\n    return function deposit(amount) {\n        balance += amount;\n        return balance;\n    };\n}\nconst account = createAccount(100);\nconsole.log(account(50)); // 150\nconsole.log(account(20)); // 170\n// console.log(balance); // Error",
+              "explanation": "Closure দিয়ে private state তৈরি করার উদাহরণ।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Closure কি outer variable-এর একটা copy তৈরি করে?",
+              "answer": "না। Closure ওই variable-এর lexical environment-এর সরাসরি access ধরে রাখে। তাই সেই variable-এ কোনো পরিবর্তন হলে একই closure শেয়ার করা সব function সেটি দেখতে পায়।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-prototypes",
+          "title": "Prototypes এবং Prototype Inheritance",
+          "explanation": "-Prototype: Prototype হলো এমন একটি object যা অন্য object-কে properties এবং methods সরবরাহ করে। JavaScript prototype ব্যবহার করে যাতে প্রতিটি object-এর জন্য আলাদা করে তৈরি না করে common features শেয়ার করা যায়।",
+          "tldr": "JavaScript object অন্য object থেকে property এবং method inherit করতে পারে prototype-এর মাধ্যমে।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "Array.prototype.printLength = function() {\n    console.log(\n        \"This array contains \" +\n        this.length +\n        \" elements.\"\n    );\n};\nconst frameworkList = [\n    \"React\",\n    \"Vue\",\n    \"Angular\"\n];\nframeworkList.printLength(); // Output: This array contains 3 elements.",
+              "explanation": "Array.prototype-এ একটি custom method যোগ করার উদাহরণ।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-prototype-pollution",
+              "statement": "খুব নির্দিষ্ট কোনো কারণ না থাকলে production-এ built-in prototypes modify করা এড়িয়ে চলুন।",
+              "explanation": "Built-in prototypes modify করলে naming conflict হতে পারে, third-party libraries ভেঙে যেতে পারে এবং অপ্রত্যাশিত আচরণ তৈরি হতে পারে।",
+              "category": "common-mistake"
+            }
+          ],
+          "questions": [
+            {
+              "question": "একটি array-এর map() method কোথা থেকে আসে?",
+              "answer": "Array.prototype থেকে।"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-sync-async",
+          "title": "Synchronous বনাম Asynchronous JavaScript",
+          "explanation": "-Synchronous: Synchronous code এক সময়ে একটি operation execute করে এবং প্রতিটি ধাপ শেষ না হওয়া পর্যন্ত অপেক্ষা করে।\n-Asynchronous: Asynchronous code JavaScript-কে একটি operation শুরু করে তার result-এর জন্য অপেক্ষা করার সময় অন্য কাজ চালিয়ে যেতে দেয়।",
+          "tldr": "Sync একটার পর একটা wait করে, Async কাজ শুরু করে অন্য কাজ চালিয়ে যেতে পারে।",
+          "keyPoints": [
+            "Synchronous-এর উদাহরণ: সরাসরি variable assignment, loops, সাধারণ arithmetic।",
+            "Asynchronous-এর উদাহরণ: API requests, Timers, File operations, Database operations।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "console.log(\"Start\");\nsetTimeout(() => {\n    console.log(\"Async Task\");\n}, 1000);\nconsole.log(\"End\");\n// Output: Start -> End -> Async Task",
+              "explanation": "setTimeout দিয়ে non-blocking asynchronous execution-এর উদাহরণ।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-js-threading",
+              "statement": "JavaScript নিজেই কি multi-threaded?",
+              "explanation": "JavaScript execution সাধারণত single-threaded, তবে runtime environment, event loop, browser APIs, Node.js APIs এবং task queues-এর মাধ্যমে asynchronous behavior কাজ করে।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-promises",
+          "title": "Promises",
+          "explanation": "-Promise: Promise একটি asynchronous operation-এর ভবিষ্যতের (eventual) result-কে represent করে। একটি Promise তিনটি state-এর যেকোনো একটিতে থাকতে পারে:\n-> Pending (চলমান)\n-> Fulfilled (সফলভাবে সম্পন্ন)\n-> Rejected (ব্যর্থ)।\nনোট: একবার fulfilled বা rejected হয়ে গেলে Promise-কে settled বলা হয়।",
+          "tldr": "Promise হলো future-এ পাওয়া যাবে এমন async কাজের result-এর প্রতিনিধি।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "function getData() {\n    return new Promise((resolve, reject) => {\n        const success = true;\n        if (success) {\n            resolve(\"Success\");\n        } else {\n            reject(\"Something went wrong\");\n        }\n    });\n}\n\ngetData()\n    .then((data) => {\n        console.log(data);\n    })\n    .catch((error) => {\n        console.error(error);\n    });",
+              "explanation": "Rejection এবং error handling-সহ Promise তৈরি এবং ব্যবহার করার উদাহরণ।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "একটি Promise কি fulfilled থেকে rejected-এ পরিবর্তন হতে পারে?",
+              "answer": "না। একবার Promise settled হয়ে গেলে তার state আর পরিবর্তন করা যায় না।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-async-await",
+          "title": "Async / Await",
+          "explanation": "-Async: একটি async function সবসময় একটি Promise return করে।\n-Await: await keyword-টি async function-এর ভেতরের execution থামিয়ে রাখে যতক্ষণ না Promise-টি settle হয়।",
+          "tldr": "Async/Await Promise handle করার cleaner এবং readable syntax।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "async function getUser() {\n    try {\n        const response = await fetch(\n            \"https://jsonplaceholder.typicode.com/users/1\"\n        );\n        const data = await response.json();\n        return data;\n    }\n    catch (error) {\n        console.error(error);\n    }\n}",
+              "explanation": "async/await এবং try...catch ব্যবহার করে Promise handle করা।"
+            },
+            {
+              "language": "javascript",
+              "code": "// Sequential execution\nconst a = await promise1;\nconst b = await promise2;\n\n// Concurrent execution\nconst [a, b] = await Promise.all([\n    promise1,\n    promise2\n]);",
+              "explanation": "Promise.all ব্যবহার করে স্বাধীন (independent) promises একসাথে concurrently চালানো।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-await-blocking",
+              "statement": "await কি পুরো JavaScript application-কে block করে দেয়?",
+              "explanation": "না। এটি শুধু বর্তমান async function-এর ভেতরের execution থামায়, আর runtime এবং event loop অন্য কাজগুলো স্বাভাবিকভাবে চালিয়ে যেতে পারে।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-fetch-api",
+          "title": "Fetch API",
+          "explanation": "-Fetch: fetch() সাধারণত HTTP requests পাঠানোর জন্য ব্যবহৃত হয় এবং এটি একটি Promise return করে।",
+          "tldr": "Fetch API HTTP request করে এবং Promise return করে।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "async function getUser() {\n    try {\n        const response = await fetch(\"/api/user\");\n        if (!response.ok) {\n            throw new Error(\"Request failed\");\n        }\n        const data = await response.json();\n        return data;\n    }\n    catch (error) {\n        console.error(error);\n    }\n}",
+              "explanation": "response.ok চেক করে সঠিকভাবে fetch handle করার নিয়ম।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-fetch-status",
+              "statement": "fetch() প্রতিটি HTTP error status-এ নিজে থেকে reject করে না।",
+              "explanation": "404 বা 500-এর মতো HTTP status code এলেও fetch promise নিজে থেকে reject হয় না; আপনাকে manually response.ok চেক করতে হবে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "questions": [
+            {
+              "question": "404 response এলে কি fetch() নিজে থেকে reject হয়?",
+              "answer": "না। সাধারণত আপনাকে manually response.ok চেক করতে হয়।"
+            }
+          ],
+          "_star_rating": 4
+        }
+      ]
+    },
+    {
+      "id": "sec-data-structures-dom",
+      "title": "Operators, Array Methods, Generators এবং DOM",
+      "topics": [
+        {
+          "id": "topic-spread-operator",
+          "title": "Spread Operator (...)",
+          "explanation": "-The Spread Operator (...): কোনো iterable-এর elements অথবা কোনো object-এর properties expand করে। এটি array expand করা, copy করা, merge করা এবং object properties update করার কাজে ব্যবহৃত হয়।",
+          "tldr": "Spread দিয়ে array/object-এর contents expand বা shallow copy করা যায়।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "const arr1 = [1, 2, 3];\nconst arr2 = [...arr1];\n\nconst a = [1, 2];\nconst b = [3, 4];\nconst merged = [...a, ...b]; // [1, 2, 3, 4]\n\nconst user = { name: \"John\", age: 22 };\nconst updatedUser = { ...user, city: \"Dhaka\" };",
+              "explanation": "Spread ব্যবহার করে array merge, array clone এবং object extend করার উদাহরণ।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-spread-shallow",
+              "statement": "Spread একটি shallow copy তৈরি করে।",
+              "explanation": "কোনো object-এর ভেতরে nested objects বা arrays থাকলে সেগুলোর reference-ই কপি হয়, ফলে nested object পরিবর্তন করলে দুটো copy-তেই প্রভাব পড়ে।",
+              "category": "common-mistake"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Spread operator কি deep copy তৈরি করে?",
+              "answer": "না। এটি shallow copy তৈরি করে।"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-array-map",
+          "title": "Array .map()",
+          "explanation": "-Map: .map() মূল array পরিবর্তন না করেই প্রতিটি element-কে transform করে একটি নতুন array তৈরি করে।",
+          "tldr": "Map প্রতিটি element transform করে নতুন array দেয়।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "const numbers = [1, 2, 3, 4];\nconst doubled = numbers.map(num => num * 2);\nconsole.log(doubled); // [2, 4, 6, 8]\nconsole.log(numbers); // [1, 2, 3, 4]",
+              "explanation": ".map() ব্যবহার করে মূল array পরিবর্তন না করেই elements transform করা।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": ".map() বনাম .forEach()",
+              "headers": [
+                "বৈশিষ্ট্য",
+                ".map()",
+                ".forEach()"
+              ],
+              "rows": [
+                [
+                  "Array return করে",
+                  "✅ হ্যাঁ",
+                  "❌ না"
+                ],
+                [
+                  "Transformation",
+                  "চমৎকার",
+                  "সম্ভব কিন্তু এর জন্য তৈরি নয়"
+                ],
+                [
+                  "মূল Array",
+                  "Default-এ পরিবর্তন করে না",
+                  "Default-এ পরিবর্তন করে না"
+                ],
+                [
+                  "Chainable",
+                  "✅ হ্যাঁ",
+                  "❌ undefined return করে"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "কখন map() ব্যবহার করা উচিত?",
+              "answer": "যখন প্রতিটি element transform করে একটি নতুন array তৈরি করতে হবে।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-dom-manipulation",
+          "title": "Document Object Model (DOM) এবং Manipulation",
+          "explanation": "-DOCUMENT OBJECT MODEL: DOM হলো browser-এর তৈরি করা HTML document-এর একটি tree-like representation, যা ব্যবহার করে JavaScript content, structure, attributes, styles এবং classes পরিবর্তন করে। এর মাধ্যমে elements select, create, update এবং browser events-এর জন্য listen করা যায়।",
+          "tldr": "textContent plain text দেয়, innerHTML HTML parse করে render করে। JavaScript দিয়ে style লিখার চেয়ে CSS class add/remove করা cleaner।",
+          "keyPoints": [
+            "Selection: getElementById() ID দিয়ে select করে; querySelector() প্রথম matching element return করে; querySelectorAll() সব matches একটি NodeList হিসেবে return করে।",
+            "Content: textContent input-কে plain text হিসেবে নেয় (নিরাপদ); innerHTML HTML tags parse ও render করে (XSS attack-এর ঝুঁকি থাকে)।",
+            "Styling: element.style inline style যোগ করে; classList (.add, .remove, .toggle) logic ও style আলাদা রাখে এবং reusable CSS উৎসাহিত করে।",
+            "Events: addEventListener user-এর action-এ respond করতে সাহায্য করে; event.target হলো যেখানে event-টি শুরু হয়েছে, আর event.currentTarget হলো যে element event-টি handle করছে।",
+            "Creation: createElement(), appendChild(), append(), remove(), এবং replaceChild() ব্যবহার করে dynamically DOM structure পরিবর্তন করা যায়।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "const item = document.createElement(\"li\");\nitem.textContent = \"New Item\";\ndocument.querySelector(\"ul\").appendChild(item);",
+              "explanation": "Dynamically নতুন DOM element তৈরি করে append করা।"
+            },
+            {
+              "language": "javascript",
+              "code": "button.addEventListener(\"click\", (event) => {\n    console.log(\"Target:\", event.target);\n    console.log(\"CurrentTarget:\", event.currentTarget);\n});",
+              "explanation": "Event listener-এ target এবং currentTarget-এর পার্থক্য দেখানো হয়েছে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-xss-innerhtml",
+              "statement": "Untrusted user input-এর সাথে innerHTML ব্যবহার করার সময় সতর্ক থাকুন।",
+              "explanation": "এটি Cross-Site Scripting (XSS)-এর মতো security vulnerability তৈরি করতে পারে। Plain text বসাতে হলে textContent ব্যবহার করা ভালো।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-event-targets",
+              "statement": "target এবং currentTarget-এর মধ্যে পার্থক্য কী?",
+              "explanation": "target হলো সেই element যেখানে event-টি আসলে ঘটেছে। আর currentTarget হলো সেই element যার event listener-টি এখন চলছে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "questions": [
+            {
+              "question": "User-generated text দেখানোর জন্য কোনটি বেশি নিরাপদ?",
+              "answer": "textContent, কারণ এটি input-কে HTML হিসেবে parse করে না।"
+            },
+            {
+              "question": "element.style-এর চেয়ে classList কেন সাধারণত বেশি পছন্দ করা হয়?",
+              "answer": "এটি styling logic-কে CSS-এ এবং behavior logic-কে JavaScript-এ আলাদা রাখে।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-nodelist-array",
+          "title": "NodeList বনাম Array",
+          "explanation": "পার্থক্য: NodeList হলো querySelectorAll()-এর মতো method থেকে পাওয়া DOM nodes-এর একটি collection। এতে index access, length এবং forEach() থাকলেও এটি আসল Array নয়, তাই এতে map(), filter() বা reduce()-এর মতো methods নেই।",
+          "tldr": "NodeList হলো DOM elements-এর collection, কিন্তু পুরোপুরি normal Array না।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "const buttons = document.querySelectorAll(\".btn\");\n\n// Converting to Array\nconst buttonArray1 = Array.from(buttons);\nconst buttonArray2 = [...buttons];",
+              "explanation": "Array.from অথবা spread syntax ব্যবহার করে NodeList-কে আসল Array-তে রূপান্তর করা।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "কীভাবে একটি NodeList-কে Array-তে রূপান্তর করবেন?",
+              "answer": "Array.from(nodeList) অথবা spread operator [...nodeList] ব্যবহার করে।"
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "sec-scoping-equality-interview",
+      "title": "Scoping, Equality এবং Interview Reference",
+      "topics": [
+        {
+          "id": "topic-equality",
+          "title": "== বনাম ===",
+          "explanation": "নোট: Loose equality (==) শুধু value compare করে (প্রয়োজনে type convert করে)। Strict equality (===) কোনো type conversion ছাড়াই value এবং type দুটোই compare করে।",
+          "tldr": "== type convert করতে পারে, === value এবং type দুটোই check করে।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "5 == \"5\";  // true (type coercion applied)\n5 === \"5\"; // false (different types)",
+              "explanation": "Loose equality এবং strict equality-র তুলনা।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-loose-equality",
+              "statement": "== কি সবসময়ই খারাপ?",
+              "explanation": "সবসময় না, তবে === সাধারণত বেশি পছন্দ করা হয় কারণ এর আচরণ বেশি predictable এবং অনাকাঙ্ক্ষিত type coercion bug এড়ানো যায়।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-variables-hoisting-tdz",
+          "title": "var বনাম let বনাম const",
+          "explanation": "• var: Function-scoped এবং undefined মান নিয়ে hoisted হয়।\n• let & const: Block-scoped, initialization ছাড়াই hoisted হয় এবং declaration-এর আগে Temporal Dead Zone (TDZ)-এ থাকার কারণে access করা যায় না।",
+          "tldr": "var পুরনো function scope, let block scope ও reassign করা যায়, const block scope কিন্তু variable reference reassign করা যায় না। let এবং const variable declare হওয়ার scope-এ থাকলেও initialize হওয়ার আগে access করা যায় না।",
+          "keyPoints": [
+            "Hoisting: কোড execute শুরু হওয়ার আগেই JavaScript variable এবং function-এর নামগুলো memory-তে সেটআপ করে নেয়।",
+            "var বনাম let/const: Declare করার আগে var ব্যবহার করলে undefined দেয়, কিন্তু let এবং const define না হওয়া পর্যন্ত error throw করে।",
+            "const: আপনি variable-এ নতুন মান reassign করতে পারবেন না, তবে এটি যদি object হয় তবে এর ভেতরের properties update করতে পারবেন।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "if (true) {\n    let a = 1;\n    const b = 2;\n    var c = 3;\n}\nconsole.log(c); // 3\n// console.log(a); // Error\n// console.log(b); // Error",
+              "explanation": "let ও const-এর block scope বনাম var-এর function scope।"
+            },
+            {
+              "language": "javascript",
+              "code": "const user = {\n    name: \"John\"\n};\nuser.name = \"David\"; // Allowed\n// user = {}; // Error: Assignment to constant variable",
+              "explanation": "const variable reassign করা আটকায়, ভেতরের property পরিবর্তন করা নয়।"
+            },
+            {
+              "language": "javascript",
+              "code": "{\n    // TDZ starts for x\n    // console.log(x); // ReferenceError\n    let x = 10; // TDZ ends\n}",
+              "explanation": "Temporal Dead Zone (TDZ)-এর উদাহরণ।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "var বনাম let বনাম const",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "var",
+                "let",
+                "const"
+              ],
+              "rows": [
+                [
+                  "Scope",
+                  "Function",
+                  "Block",
+                  "Block"
+                ],
+                [
+                  "Reassign",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ",
+                  "❌ না"
+                ],
+                [
+                  "Redeclare",
+                  "✅ হ্যাঁ",
+                  "❌ না",
+                  "❌ না"
+                ],
+                [
+                  "TDZ",
+                  "❌ না",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ"
+                ],
+                [
+                  "Hoisted",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "const দিয়ে তৈরি object কি পুরোপুরি immutable?",
+              "answer": "না। এর reference reassign করা যায় না, কিন্তু আলাদাভাবে freeze না করা পর্যন্ত object-এর ভেতরের properties পরিবর্তন করা যায়।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-master-comparisons",
+          "title": "JavaScript Interview মাস্টার তুলনা",
+          "explanation": "Functions, asynchronous mechanisms এবং DOM text handling দ্রুত revise করার জন্য সম্পূর্ণ তুলনামূলক টেবিল।",
+          "comparisons": [
+            {
+              "title": "Function-এর ধরন",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Function Declaration",
+                "Function Expression",
+                "Arrow Function"
+              ],
+              "rows": [
+                [
+                  "Hoisted",
+                  "সম্পূর্ণ function",
+                  "Variable-এর ওপর নির্ভরশীল",
+                  "Variable-এর ওপর নির্ভরশীল"
+                ],
+                [
+                  "নিজস্ব this",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ",
+                  "❌ না"
+                ],
+                [
+                  "Constructor",
+                  "✅ হ্যাঁ",
+                  "সাধারণত হ্যাঁ",
+                  "❌ না"
+                ],
+                [
+                  "Implicit Return",
+                  "❌ না",
+                  "❌ না",
+                  "✅ হ্যাঁ"
+                ],
+                [
+                  "arguments",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ",
+                  "❌ না"
+                ]
+              ]
+            },
+            {
+              "title": "Promise বনাম Async/Await",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Promise",
+                "Async/Await"
+              ],
+              "rows": [
+                [
+                  "Syntax",
+                  ".then()",
+                  "await"
+                ],
+                [
+                  "Readability",
+                  "ভালো",
+                  "প্রায়ই বেশি পরিষ্কার"
+                ],
+                [
+                  "Error Handling",
+                  ".catch()",
+                  "try...catch"
+                ],
+                [
+                  "Return Type",
+                  "Promise",
+                  "সবসময় Promise"
+                ]
+              ]
+            },
+            {
+              "title": "textContent বনাম innerHTML",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "textContent",
+                "innerHTML"
+              ],
+              "rows": [
+                [
+                  "Input-কে যেভাবে নেয়",
+                  "Plain text",
+                  "HTML"
+                ],
+                [
+                  "HTML Parse করে",
+                  "❌ না",
+                  "✅ হ্যাঁ"
+                ],
+                [
+                  "User Input-এর জন্য নিরাপদ",
+                  "✅ হ্যাঁ",
+                  "⚠️ না"
+                ],
+                [
+                  "Tags Render করতে পারে",
+                  "❌ না",
+                  "✅ হ্যাঁ"
+                ]
+              ]
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-interview-qa",
+          "title": "বারবার আসা Interview প্রশ্নোত্তর",
+          "questions": [
+            {
+              "question": "Arrow function কি object method হিসেবে ব্যবহার করা যায়?",
+              "answer": "না। Arrow function-এর নিজের কোনো this নেই; এটি বাইরের lexical scope থেকে this inherit করে। Object-এর dynamic this দরকার হলে normal function বা method ব্যবহার করুন।"
+            },
+            {
+              "question": "const দিয়ে variable declare করলে কি তার মান immutable হয়ে যায়?",
+              "answer": "না। const শুধু variable identifier-এ নতুন মান reassign করা আটকায়, কিন্তু এর ভেতরের object বা array-এর properties freeze করে না।"
+            },
+            {
+              "question": "await কি পুরো JavaScript runtime-কে block করে?",
+              "answer": "না। await শুধু যে async function-এর ভেতরে call করা হয়েছে তার execution থামায়; এটি single thread বা event loop-এর অন্য কাজ চালানো বন্ধ করে না।"
+            },
+            {
+              "question": "404 বা 500-এর মতো HTTP error-এ fetch API কি promise reject করে?",
+              "answer": "না। 404 এবং 500-এর মতো HTTP error response-এও fetch সফলভাবে resolve হয়; এগুলো handle করতে হলে আলাদাভাবে response.ok চেক করতে হয়।"
+            },
+            {
+              "question": "Spread operator কি object বা array-এর deep copy তৈরি করে?",
+              "answer": "না। Spread operator shallow copy তৈরি করে—top-level properties value হিসেবে copy হয়, কিন্তু nested objects বা arrays reference হিসেবে copy হয়।"
+            },
+            {
+              "question": "NodeList কি আসল JavaScript Array?",
+              "answer": "না। NodeList হলো array-like একটি DOM collection, যাতে map() ও filter()-এর মতো native array methods থাকে না যতক্ষণ না Array.from() বা spread operator দিয়ে Array-তে রূপান্তর করা হয়।"
+            },
+            {
+              "question": "Loose equality (==) এবং strict equality (===)-এর মধ্যে পার্থক্য কী?",
+              "answer": "Loose equality (==) তুলনা করার আগে type coercion করে, আর strict equality (===) কোনো type conversion ছাড়াই value এবং type দুটোই তুলনা করে।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-flashcards-and-traps",
+          "title": "চূড়ান্ত Traps",
+          "explanation": "সাধারণ runtime traps, interview-এ উত্তর দেওয়ার ফর্মুলা এবং সম্পূর্ণ visual memory map।",
+          "keyPoints": [
+            "সেরা Interview ফর্মুলা: Definition → কীভাবে কাজ করে → উদাহরণ → Use Case → Common Trap।"
+          ],
+          "traps": [
+            {
+              "id": "trap-hf-1",
+              "statement": "Arrow Functions সবসময় Object Methods হিসেবে কাজ করে",
+              "explanation": "ভুল। Arrow functions-এর নিজের কোনো this নেই। Object-এর dynamic this দরকার হলে normal methods ব্যবহার করুন।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-hf-2",
+              "statement": "const মানেই Immutable",
+              "explanation": "ভুল। const user = { name: \"John\" }; user.name = \"David\"; ঠিকই কাজ করে, কারণ const শুধু reference reassign করা আটকায়, ভেতরের property update করা নয়।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-hf-3",
+              "statement": "await পুরো JavaScript-কে Block করে দেয়",
+              "explanation": "ভুল। await শুধু async function-এর ভেতরের execution থামায়, পুরো runtime বা event loop-কে নয়।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-hf-4",
+              "statement": "প্রতিটি HTTP Error-এ Fetch Reject করে",
+              "explanation": "ভুল। 404 বা 500 response-এও promise resolve হয়; সাধারণত response.ok দিয়ে manually চেক করতে হয়।",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-hf-5",
+              "statement": "Spread একটি Deep Copy তৈরি করে",
+              "explanation": "ভুল। Spread shallow copy তৈরি করে এবং nested objects বা arrays-এর reference ধরে রাখে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-hf-6",
+              "statement": "NodeList একটি সাধারণ Array",
+              "explanation": "ভুল। map()-এর মতো Array-specific methods ব্যবহার করতে চাইলে আগে Array.from(nodeList) বা [...nodeList] দিয়ে convert করে নিন।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-hf-7",
+              "statement": "== এবং === মূলত একই জিনিস",
+              "explanation": "ভুল। == type coercion করতে দেয়, আর === কোনো coercion ছাড়াই value এবং type দুটোই compare করে।",
+              "category": "conceptual"
+            }
+          ],
+          "memoryMap": {
+            "nodes": [
+              {
+                "id": "node-root",
+                "label": "JavaScript Runtime",
+                "description": "Functions, Scope, Async এবং DOM"
+              },
+              {
+                "id": "node-functions",
+                "label": "Functions এবং Scope",
+                "description": "Declarations, Expressions, Arrows এবং Closures"
+              },
+              {
+                "id": "node-async",
+                "label": "Asynchronous JS",
+                "description": "Promises, Async/Await এবং Fetch"
+              },
+              {
+                "id": "node-dom",
+                "label": "DOM এবং Browser APIs",
+                "description": "NodeList, textContent এবং innerHTML"
+              },
+              {
+                "id": "node-variables",
+                "label": "Variables এবং Types",
+                "description": "var, let, const এবং Equality (== বনাম ===)"
+              }
+            ],
+            "connections": [
+              {
+                "from": "node-root",
+                "to": "node-functions"
+              },
+              {
+                "from": "node-root",
+                "to": "node-async"
+              },
+              {
+                "from": "node-root",
+                "to": "node-dom"
+              },
+              {
+                "from": "node-root",
+                "to": "node-variables"
+              }
+            ]
+          },
+          "_star_rating": 5
+        }
+      ]
+    }
+  ],
+  "_source_file": "Chapter-5.json"
+}

@@ -1,0 +1,549 @@
+{
+  "id": "chapter-9",
+  "chapterNumber": 9,
+  "title": "Operating Systems ও Core Architecture",
+  "description": "Interactive Interview Revision Cheat Sheet — OS ও System Architecture-এর জরুরি ধারণাগুলো সহজে রিভিশন করার গাইড।",
+  "estimatedMinutes": 50,
+  "sections": [
+    {
+      "id": "sec-os-process-threads",
+      "title": "OS Foundations, Processes এবং Multithreading",
+      "topics": [
+        {
+          "id": "topic-os-kernel-modes",
+          "title": "Operating System-এর ভূমিকা ও Dual-Mode Operation",
+          "explanation": "• Operating System (OS): এটি computer hardware এবং user software programs-এর মাঝে একটি intermediary bridge হিসেবে কাজ করে। Kernel হলো operating system-এর মূল অংশ (core)।\n• Dual-Mode Operation: System resources সুরক্ষিত রাখতে এটি একটি hardware mode bit ব্যবহার করে execution-কে User Mode (mode bit = 1) এবং Kernel Mode (mode bit = 0)-এ আলাদা করে।\n• System Calls: যখন user programs OS-এর কোনো service (যেমন file access বা process creation) চায়, তখন software interrupts/traps trigger হয়—এগুলোকেই System Calls বলে।\n• Storage Hierarchy & DMA: দ্রুত volatile storage (registers, cache, RAM) বনাম তুলনামূলক ধীর non-volatile storage (SSD, HDD)। Direct Memory Access (DMA) প্রতিবার CPU-এর হস্তক্ষেপ ছাড়াই হাই-স্পিড I/O data blocks সরাসরি RAM-এ transfer করে।",
+          "tldr": "OS হলো Hardware এবং Software-এর bridge। Safe execution-এর জন্য CPU দুইটা mode ব্যবহার করে: User Mode (restricted) এবং Kernel Mode (privileged)।",
+          "keyPoints": [
+            "Hardware interrupts আসে devices থেকে; আর software traps আসে errors বা system call requests থেকে।",
+            "Base এবং limit registers নিশ্চিত করে যে কোনো user process তার নিজের memory boundary-এর বাইরে access করতে না পারে।",
+            "DMA প্রতি byte-এর জন্য আলাদা interrupt না দিয়ে পুরো একটি data block transfer-এর জন্য মাত্র একটি interrupt তৈরি করে।"
+          ],
+          "examples": [
+            "User Mode থেকে Kernel Mode: C-তে printf() call করলে ভেতরে ভেতরে একটি write() system call trigger হয় screen-এ print করার জন্য।",
+            "Privileged Instructions: Timer counters পরিবর্তন করা, page tables manage করা এবং interrupts disable করা।"
+          ],
+          "comparisons": [
+            {
+              "title": "User Mode বনাম Kernel Mode",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "User Mode",
+                "Kernel Mode"
+              ],
+              "rows": [
+                [
+                  "Mode Bit",
+                  "1",
+                  "0"
+                ],
+                [
+                  "Hardware Access",
+                  "API-এর মাধ্যমে সীমিত (Restricted)",
+                  "সরাসরি privileged access"
+                ],
+                [
+                  "Crash-এর প্রভাব",
+                  "শুধু ওই process-টাই crash করে",
+                  "পুরো system-এ kernel panic হতে পারে"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-mode-switch",
+              "statement": "User programs কি সরাসরি privileged hardware instructions চালাতে পারে?",
+              "explanation": "না। User programs-কে প্রথমে একটি system call করতে হয়, যাতে CPU Kernel Mode (mode bit 0)-এ switch করতে পারে।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "topic-process-structure-lifecycle",
+          "title": "Process Memory Structure ও Lifecycle",
+          "explanation": "• Process: এটি হলো active execution-এ থাকা একটি program, যার নিজস্ব আলাদা memory space থাকে।\n• Memory Layout: এতে থাকে Text (code instructions), Data (global/static variables), Heap (runtime-এ dynamically allocated memory) এবং Stack (function arguments, local variables, return addresses)।\n• Process Control Block (PCB): এটি একটি kernel data structure, যেখানে process state, program counter (PC), CPU registers, memory limits এবং open file lists সংরক্ষিত থাকে।\n• States: New (তৈরি হওয়া) → Ready (CPU-এর জন্য অপেক্ষা) → Running (execute হওয়া) → Waiting/Blocked (I/O-এর জন্য অপেক্ষা) → Terminated (শেষ হওয়া)।",
+          "tldr": "Program হলো passive file, আর Process হলো active execution। Process-এর memory-তে ৪টি part থাকে: Text, Data, Heap (dynamic) এবং Stack (local)।",
+          "keyPoints": [
+            "Ready state মানে process-টি শুধু CPU allocation-এর জন্য অপেক্ষা করছে।",
+            "Waiting/Blocked state মানে process-টি কোনো external I/O বা event-এর জন্য অপেক্ষা করছে।",
+            "Context Switch: এটি পুরোপুরি overhead, যেখানে CPU বর্তমান PCB save করে এবং অন্য একটি PCB restore করে।"
+          ],
+          "examples": [
+            "fork() একটি duplicate child process তৈরি করে, যেখানে child-এ pid = 0 return হয় এবং parent-এ child-এর PID return হয়।",
+            "exec() বর্তমান process-এর memory space-কে সম্পূর্ণ নতুন একটি executable binary দিয়ে replace করে দেয়।"
+          ],
+          "traps": [
+            {
+              "id": "trap-ready-vs-waiting",
+              "statement": "Ready আর Waiting state কি একই জিনিস?",
+              "explanation": "না। Ready process-এর কাছে সব resource আছে, শুধু CPU পেলেই চলবে। কিন্তু Waiting process কোনো I/O event শেষ হওয়ার জন্য আটকে থাকে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-threads-concurrency",
+          "title": "Threads, Multithreading Models এবং Amdahl's Law",
+          "explanation": "• Thread: একটি process-এর ভেতরের সবচেয়ে ছোট execution unit; একে অনেক সময় lightweight process বলা হয়।\n• Thread Resources: একই process-এর threads নিজেদের মধ্যে Code, Data, Heap এবং open files share করে, কিন্তু প্রত্যেকের নিজস্ব private Stack, Registers এবং Program Counter থাকে।\n• Multithreading Models: Many-to-One (অনেক user threads একটি kernel thread-এ mapped; একটি block হলে সব block হয়), One-to-One (প্রতিটি user thread-এর জন্য ১টি kernel thread; Linux/Windows-এ ব্যবহৃত হয়), Many-to-Many।\n• Amdahl's Law: Program-এর serial অংশের ওপর ভিত্তি করে processor core বাড়ালে সর্বোচ্চ কতটা speedup পাওয়া সম্ভব তা হিসাব করে।",
+          "tldr": "Process আলাদা memory নেয়, কিন্তু একই process-এর Thread-রা Heap ও Code share করে শুধু নিজস্ব Stack ও Registers রাখে।",
+          "keyPoints": [
+            "Process তৈরি করার চেয়ে thread তৈরি করা এবং context switching অনেক বেশি দ্রুত ও কম খরচের।",
+            "Concurrency মানে একাধিক task পর্যায়ক্রমে এগিয়ে যাওয়া; আর Parallelism মানে multi-core-এ একাধিক task একদম একই সময়ে চলা।",
+            "Amdahl-এর সূত্র: Speedup <= 1 / (S + (1 - S) / N), যেখানে S হলো serial অংশ এবং N হলো core সংখ্যা।"
+          ],
+          "comparisons": [
+            {
+              "title": "Process বনাম Thread",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "Process",
+                "Thread"
+              ],
+              "rows": [
+                [
+                  "Memory",
+                  "আলাদা (Isolated) address space",
+                  "Shared process address space"
+                ],
+                [
+                  "Creation Overhead",
+                  "ভারী এবং ধীর (Heavy & slow)",
+                  "হালকা এবং দ্রুত (Lightweight & fast)"
+                ],
+                [
+                  "Communication",
+                  "IPC (Pipes, Sockets, Shared Memory)",
+                  "সরাসরি shared variables-এর মাধ্যমে"
+                ],
+                [
+                  "Crash Isolation",
+                  "একটি crash করলে অন্যগুলোতে প্রভাব পড়ে না",
+                  "একটি thread crash করলে পুরো process বন্ধ হতে পারে"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-multithread-parallel",
+              "statement": "Multithreading মানেই কি সবসময় সত্যিকারের parallel execution?",
+              "explanation": "না। Single-core CPU-তে multithreading আসলে concurrent time-slicing করে চলে, এটি সত্যিকারের hardware parallelism নয়।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-scheduling-synchronization",
+      "title": "CPU Scheduling, Synchronization এবং Deadlocks",
+      "topics": [
+        {
+          "id": "topic-cpu-scheduling-algorithms",
+          "title": "CPU Scheduling Algorithms ও মানদণ্ড (Criteria)",
+          "explanation": "• Optimization Goals: CPU-কে ব্যস্ত রাখা, দ্রুত কাজ শেষ করা এবং waiting, turnaround ও response time কমানো।\n• FCFS (First-Come, First-Serve): যে process আগে আসে, সে আগে চলে; বড় job-এর পেছনে ছোট jobs আটকে থাকতে পারে (Convoy Effect)।\n• SJF (Shortest-Job-First): সবচেয়ে ছোট job আগে চলে; SJF হলো non-preemptive, আর SRTF হলো preemptive।\n• Round Robin: প্রতিটি process একটি নির্দিষ্ট time quantum পায়; quantum খুব বড় হলে FCFS-এর মতো আচরণ করে, আর খুব ছোট হলে context switch overhead বেড়ে যায়।\n• Priority Scheduling: সর্বোচ্চ priority-র process আগে চলে; এখানে Starvation সমস্যা Aging দিয়ে সমাধান করা হয়।",
+          "tldr": "SJF সবচেয়ে কম average waiting time দেয়। Round Robin সবাইকে fair time slice (quantum) দেয়। Starvation ঠেকাতে Aging ব্যবহার হয়।",
+          "keyPoints": [
+            "Turnaround Time = Completion Time - Arrival Time।",
+            "Waiting Time = Turnaround Time - Burst Time।",
+            "Multilevel Feedback Queue: CPU burst history অনুযায়ী processes-কে এক queue থেকে অন্য queue-তে সরানো যায়।"
+          ],
+          "comparisons": [
+            {
+              "title": "Scheduling Algorithms তুলনা",
+              "headers": [
+                "Algorithm",
+                "Preemptive?",
+                "প্রধান সুবিধা",
+                "প্রধান ঝুঁকি"
+              ],
+              "rows": [
+                [
+                  "FCFS",
+                  "না",
+                  "Implement করা সহজ",
+                  "Convoy effect"
+                ],
+                [
+                  "SJF / SRTF",
+                  "দুই ধরনেরই আছে",
+                  "সর্বোত্তম (Optimal) average wait time",
+                  "বড় jobs-এর Starvation হতে পারে"
+                ],
+                [
+                  "Round Robin",
+                  "হ্যাঁ",
+                  "ন্যায্য (Fair) response time",
+                  "Time quantum (q) ছোট হলে বেশি context switch overhead"
+                ],
+                [
+                  "Priority",
+                  "দুই ধরনেরই আছে",
+                  "গুরুত্বপূর্ণ jobs আগে চলে",
+                  "অনির্দিষ্টকালের Starvation হতে পারে"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-rr-quantum",
+              "statement": "Round Robin-এ time quantum কি একদম খুব ছোট হওয়া উচিত?",
+              "explanation": "না। Quantum খুব ছোট হলে CPU আসল instructions চালানোর চেয়ে context switch করতেই বেশি সময় নষ্ট করবে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-synchronization-mutex-semaphore",
+          "title": "Race Conditions, Critical Section এবং Semaphores",
+          "explanation": "• Race Condition: যখন একাধিক thread একই সময়ে shared data access ও modify করে, তখন execution order অনুযায়ী ফলাফল বদলে যায়—একেই Race Condition বলে।\n• Critical Section: Code-এর যে অংশ shared data access করে। এতে অবশ্যই Mutual Exclusion, Progress এবং Bounded Waiting নিশ্চিত করতে হয়।\n• Mutex Lock: এক সময়ে মাত্র একটি thread-কে critical section-এ ঢুকতে দেয়।\n• Semaphore: একটি variable যা wait() এবং signal() ব্যবহার করে shared resources-এর access নিয়ন্ত্রণ করে। Counting semaphore একাধিক resource manage করে, আর binary semaphore অনেকটা mutex-এর মতো কাজ করে।",
+          "tldr": "একই data একসাথে edit করলে Race Condition হয়। এটা থামাতে Mutex (1 জন access) বা Semaphore (N জন access) ব্যবহার করা হয়।",
+          "keyPoints": [
+            "Peterson's algorithm হলো ২টি process-এর জন্য একটি algorithmic solution, তবে instruction reordering-এর কারণে modern hardware-এ এটি কাজ করে না।",
+            "Test-and-Set এবং Compare-and-Swap-এর মতো hardware instructions atomically execute হয় এবং শক্তিশালী lock তৈরি করতে ব্যবহৃত হয়।",
+            "Blocking semaphores অপেক্ষমাণ processes-কে sleep queue-তে পাঠিয়ে দেয়, ফলে busy waiting দূর হয়।"
+          ],
+          "traps": [
+            {
+              "id": "trap-mutex-vs-semaphore",
+              "statement": "যেকোনো thread কি একটি Mutex lock release করতে পারে?",
+              "explanation": "না। যে thread Mutex lock acquire করেছে, একমাত্র সেই thread-ই তা unlock করতে পারে। তবে Semaphore যেকোনো অন্য thread থেকে signal করা যায়।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-deadlocks-coffman",
+          "title": "Deadlock-এর বৈশিষ্ট্য, Prevention ও Banker's Algorithm",
+          "explanation": "• Deadlock: এমন একটি অবস্থা যেখানে দুই বা ততোধিক process চিরস্থায়ীভাবে আটকে থাকে, কারণ প্রত্যেকেই এমন একটি resource ধরে রেখেছে যা অন্যজনের দরকার।\n• ৪টি Coffman Conditions: এই ৪টি শর্ত একসাথে পূরণ হলেই কেবল Deadlock ঘটে।\n->1. Mutual Exclusion,\n->2. Hold and Wait,\n->3. No Preemption,\n->4. Circular Wait।\n• Deadlock Prevention: Coffman-এর অন্তত একটি শর্ত ভেঙে দেওয়া (যেমন Circular Wait বন্ধ করতে strict global resource ordering চালু করা)।\n• Deadlock Avoidance (Banker's Algorithm): OS কেবল তখনই resource request অনুমোদন করে, যখন নতুন অবস্থাটি Safe State-এ থাকে—অর্থাৎ deadlock ছাড়া কাজ শেষ করার অন্তত একটি valid execution sequence বিদ্যমান থাকে।",
+          "tldr": "Deadlock হতে হলে Coffman-এর ৪টি শর্ত একসাথে মিলতে হবে। যেকোনো ১টি শর্ত ভেঙে দিলে Deadlock কোনোদিন সম্ভব না।",
+          "keyPoints": [
+            "Resource Allocation Graph (RAG): Single-instance resource-এ cycle থাকা মানেই নিশ্চিত deadlock; তবে multi-instance resource-এ cycle শুধু deadlock-এর সম্ভাবনা নির্দেশ করে।",
+            "Banker's Algorithm-এর সূত্র: Need matrix = Max claim - Current Allocation।",
+            "Deadlock Recovery কৌশল: Process termination (cycle-এর process abort করা) অথবা rollback-সহ resource preemption।"
+          ],
+          "comparisons": [
+            {
+              "title": "Deadlock মোকাবিলার কৌশলসমূহ",
+              "headers": [
+                "কৌশল (Strategy)",
+                "কাজের ধরন (Mechanism)",
+                "সীমাবদ্ধতা (Tradeoff)"
+              ],
+              "rows": [
+                [
+                  "Prevention",
+                  "৪টি শর্তের ১টি ভাঙতে resource request-এ সীমাবদ্ধতা আরোপ করে",
+                  "Device utilization কমে যায়"
+                ],
+                [
+                  "Avoidance",
+                  "Dynamically safe state যাচাই করে (Banker's Algorithm)",
+                  "আগেই সর্বোচ্চ resource চাহিদা (max needs) জানাতে হয়"
+                ],
+                [
+                  "Detection & Recovery",
+                  "Deadlock ঘটতে দেয়, পরে cycle শনাক্ত করে process abort করে",
+                  "Rollback এবং recovery-র খরচ অনেক বেশি"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-cycle-deadlock",
+              "statement": "Resource Allocation Graph-এ cycle থাকলেই কি সবসময় deadlock হয়?",
+              "explanation": "শুধুমাত্র তখনই যদি প্রতিটি resource-এর single instance থাকে। যদি resource-এর multiple instances থাকে, তবে cycle থাকলেও deadlock নাও হতে পারে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-memory-system-design",
+      "title": "Memory Management এবং System Design-এর মৌলিক বিষয়",
+      "topics": [
+        {
+          "id": "topic-memory-paging-virtual",
+          "title": "Virtual Memory, Paging, Page Faults ও Thrashing",
+          "explanation": "• Address: একে data-র বাড়ির ঠিকানা হিসেবে ভাবতে পারো। CPU একটি virtual address ব্যবহার করে, আর MMU (Memory Management Unit) RAM-এ তার আসল location খুঁজে বের করে।\n• Paging: Memory-কে সমান আকারের ছোট ছোট block-এ ভাগ করা হয়, যাদের Pages এবং Frames বলে—এতে memory manage করা অনেক সহজ হয়।\n• Page Table: এটি একটি map-এর মতো, যা system-কে বলে দেয় প্রতিটি Page RAM-এর কোন জায়গায় আছে।\n• Page Fault: যখন প্রয়োজনীয় data বর্তমানে RAM-এ না থাকে, তখন system-কে সেটি disk থেকে নিয়ে আসতে হয়—একেই Page Fault বলে।\n• Thrashing: যখন computer আসল কাজের চেয়ে RAM এবং disk-এর মধ্যে data আনা-নেওয়াতেই বেশি সময় নষ্ট করে, তখন পুরো system ভীষণ ধীর হয়ে যায়—একেই Thrashing বলে।",
+          "tldr": "Virtual Memory বড় program-কে ছোট RAM-এ চালায়। Page RAM-এ না থাকলে Page Fault হয়। RAM একদম কমে গেলে Thrashing হয়।",
+          "keyPoints": [
+            "একটি process-এর শেষ allocated page-এর ভেতরে এখনো Internal fragmentation হতে পারে।",
+            "Page faults হলো OS-এর স্বাভাবিক virtual memory event, কোনো software bug নয়।",
+            "Multiprogramming-এর মাত্রা কমিয়ে বা আরও physical RAM যোগ করে Thrashing সমাধান করা হয়।"
+          ],
+          "comparisons": [
+            {
+              "title": "Page বনাম Frame",
+              "headers": [
+                "ধারণা (Concept)",
+                "অবস্থান (Location)",
+                "নির্দিষ্ট আকার (Fixed Size)?"
+              ],
+              "rows": [
+                [
+                  "Page",
+                  "Virtual Address Space (Logical)",
+                  "হ্যাঁ (যেমন 4 KB)"
+                ],
+                [
+                  "Frame",
+                  "Physical RAM",
+                  "হ্যাঁ (Page-এর সমান আকার)"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-page-fault-bug",
+              "statement": "Page Fault কি কোনো application crash error?",
+              "explanation": "না। এটি একটি স্বাভাবিক hardware-OS mechanism, যা প্রয়োজন অনুযায়ী disk থেকে missing pages RAM-এ নিয়ে আসে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-system-design-scaling",
+          "title": "Scalability, Load Balancing এবং High Availability",
+          "explanation": "• System Design: Traffic এবং business চাহিদা মেটাতে system architecture, components, data flow এবং infrastructure পরিকল্পনা করা।\n• Vertical Scaling (Scale Up): একটি মাত্র server-এ আরও CPU, RAM বা storage যোগ করা; এটি সহজ কিন্তু hardware সীমাবদ্ধতা ও Single Point of Failure (SPOF)-এর ঝুঁকি থাকে।\n• Horizontal Scaling (Scale Out): আরও স্বাধীন server instances যোগ করা; এটি অনেক বেশি নির্ভরযোগ্য, তবে এর জন্য Load Balancer প্রয়োজন হয়।\n• Load Balancer: Round Robin, Least Connections বা IP Hash-এর মতো algorithm ব্যবহার করে network traffic-কে বিভিন্ন server-এ ভাগ করে দেয়।\n• Reliability vs Availability: Reliability বোঝায় bug ছাড়া সঠিকভাবে ক্রমাগত কাজ করার ক্ষমতা; আর Availability বোঝায় system-টি কত শতাংশ সময় reachable থাকে (যেমন 99.9% uptime)।",
+          "tldr": "Scale Up মানে ১টা server বড় করা, Scale Out মানে অনেকগুলো server যোগ করা। Load Balancer সবার মধ্যে request ভাগ করে দেয়।",
+          "keyPoints": [
+            "Single Point of Failure (SPOF): এমন যেকোনো একটি component, যেটি fail করলে পুরো system বন্ধ হয়ে যায়।",
+            "High availability নির্ভর করে redundancy, health checks, data replication এবং automatic failovers-এর ওপর।"
+          ],
+          "comparisons": [
+            {
+              "title": "Vertical বনাম Horizontal Scaling",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "Vertical Scaling (Scale Up)",
+                "Horizontal Scaling (Scale Out)"
+              ],
+              "rows": [
+                [
+                  "পদ্ধতি (Method)",
+                  "১টি server-এর hardware upgrade করা",
+                  "একাধিক standard server যোগ করা"
+                ],
+                [
+                  "জটিলতা (Complexity)",
+                  "প্রাথমিক architecture পরিবর্তন কম",
+                  "Distributed system-এর জটিলতা বেশি"
+                ],
+                [
+                  "সীমা (Limit)",
+                  "কঠোর hardware সীমাবদ্ধতা আছে",
+                  "প্রায় সীমাহীন scalability"
+                ],
+                [
+                  "Fault Tolerance",
+                  "Single point of failure থাকে",
+                  "উচ্চ redundancy এবং availability"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-lb-bottlenecks",
+              "statement": "সামনে একটি Load Balancer বসালেই কি সব scalability bottleneck সমাধান হয়ে যায়?",
+              "explanation": "না। Unoptimized database, ধীর disk I/O এবং cache না করা backend bottlenecks তখনও পুরো system-কে down করে দিতে পারে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 4
+        }
+      ]
+    },
+    {
+      "id": "sec-os-interview-review",
+      "title": "Interview Guide এবং Memory Map",
+      "topics": [
+        {
+          "id": "topic-interview-qa-os",
+          "title": "সাধারণ Technical Interview প্রশ্নোত্তর",
+          "explanation": "Operating systems এবং মৌলিক distributed architecture নিয়ে ইন্টারভিউতে সবচেয়ে বেশি আসা গুরুত্বপূর্ণ প্রশ্নোত্তর।",
+          "questions": [
+            {
+              "question": "Process এবং Thread-এর মধ্যে মূল পার্থক্য কী?",
+              "answer": "Process হলো একটি isolated executing program, যার নিজস্ব আলাদা memory space থাকে। অন্যদিকে Thread হলো একটি process-এর ভেতরের lightweight execution unit, যা ওই process-এর heap এবং code space share করে।"
+            },
+            {
+              "question": "Context Switching-কে কেন পুরোপুরি system overhead বলা হয়?",
+              "answer": "কারণ registers save করা, PCB update করা এবং CPU cache flush করার সময় কোনো user application-এর আসল instruction execute হয় না।"
+            },
+            {
+              "question": "Deadlock হওয়ার জন্য প্রয়োজনীয় ৪টি Coffman condition কী কী?",
+              "answer": "Mutual Exclusion, Hold and Wait, No Preemption এবং Circular Wait। এই চারটি শর্ত একসাথে উপস্থিত থাকলেই deadlock হয়।"
+            },
+            {
+              "question": "Paging কীভাবে External Fragmentation দূর করে?",
+              "answer": "Memory-কে সমান আকারের fixed-sized blocks (pages এবং frames)-এ ভাগ করার মাধ্যমে। যেকোনো ফাঁকা physical frame যেকোনো process-কে দেওয়া যায়, ফলে অব্যবহৃত variable-sized ফাঁকা জায়গা আর তৈরি হয় না।"
+            },
+            {
+              "question": "Thrashing কেন হয় এবং এটি কীভাবে সমাধান করা যায়?",
+              "answer": "Physical RAM-এর অভাবে যখন OS সব সময় page fault সামলাতেই ব্যস্ত থাকে, তখন Thrashing হয়। চলমান process কমিয়ে অথবা আরও RAM লাগিয়ে এটি সমাধান করা যায়।"
+            },
+            {
+              "question": "Mutex এবং Semaphore-এর মধ্যে প্রধান পার্থক্য কী?",
+              "answer": "Mutex হলো একটি ownership lock (যে thread lock করে, শুধু সেই unlock করতে পারে)। আর Semaphore হলো counter-সহ একটি signaling mechanism, যা যেকোনো thread থেকে increment/signal করা যায়।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-flashcards-and-summary-os",
+          "title": "শেষ মুহূর্তের Traps ও সারসংক্ষেপ",
+          "explanation": "Operating systems-এর জন্য মেমরি কার্ড, interview gotcha নিয়মাবলি এবং structural architecture map।",
+          "keyPoints": [
+            "ইন্টারভিউয়ের সোনালী নিয়ম: Process != Thread; Ready != Waiting; Page Fault != Program Crash; Mutex হলো ownership, আর Semaphore হলো signaling।"
+          ],
+          "comparisons": [
+            {
+              "title": "চূড়ান্ত OS ও Architecture Cheat Sheet",
+              "headers": [
+                "ধারণা (Concept)",
+                "মূল অর্থ (Core Meaning)"
+              ],
+              "rows": [
+                [
+                  "PCB",
+                  "Process Control Block যা registers, state এবং PC ধরে রাখে"
+                ],
+                [
+                  "Context Switch",
+                  "CPU-তে process-এর state save ও restore করা"
+                ],
+                [
+                  "Convoy Effect",
+                  "FCFS-এ বড় CPU job-এর পেছনে ছোট process-গুলোর আটকে থাকা"
+                ],
+                [
+                  "Aging",
+                  "Starvation দূর করতে ধীরে ধীরে priority বাড়ানো"
+                ],
+                [
+                  "Spinlock",
+                  "Busy-waiting mutex lock যা CPU cycle ব্যবহার করে অপেক্ষা করে"
+                ],
+                [
+                  "Banker's Algorithm",
+                  "Safe execution sequence যাচাই করে deadlock avoidance করা"
+                ],
+                [
+                  "TLB",
+                  "Translation Lookaside Buffer যা page-to-frame map cache করে"
+                ],
+                [
+                  "Thrashing",
+                  "অবিরাম page fault ও disk swap-এর কারণে system ধসে পড়া"
+                ],
+                [
+                  "SPOF",
+                  "Single point of failure যা পুরো cluster-কে ঝুঁকিতে ফেলে"
+                ],
+                [
+                  "API Gateway",
+                  "Entry router যা auth, rate-limiting এবং microservices পরিচালনা করে"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-final-1",
+              "statement": "Threads stack-সহ সব memory segment share করে।",
+              "explanation": "ভুল। Threads শুধু code, data এবং heap segment share করে, কিন্তু প্রতিটি thread-এর নিজস্ব আলাদা private stack ও registers থাকে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-2",
+              "statement": "Resource Allocation Graph-এ cycle থাকলেই সবসময় deadlock নিশ্চিত হয়।",
+              "explanation": "ভুল। শুধুমাত্র single-instance resources-এর ক্ষেত্রেই এটি deadlock নিশ্চিত করে। Multiple-instance resources থাকলে cycle সত্ত্বেও deadlock নাও হতে পারে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "memoryMap": {
+            "nodes": [
+              {
+                "id": "mm-kernel",
+                "label": "Kernel ও Dual Mode",
+                "description": "User mode (1), Kernel mode (0), System calls"
+              },
+              {
+                "id": "mm-process",
+                "label": "Process ও PCB",
+                "description": "Text, Data, Heap, Stack এবং Context switching"
+              },
+              {
+                "id": "mm-threads",
+                "label": "Threads ও Concurrency",
+                "description": "Shared heap, private stack, race conditions"
+              },
+              {
+                "id": "mm-sync",
+                "label": "Synchronization",
+                "description": "Mutex locks, Semaphores, Critical sections"
+              },
+              {
+                "id": "mm-deadlock",
+                "label": "Deadlock Handling",
+                "description": "৪টি Coffman শর্ত, Banker's algorithm, RAG"
+              },
+              {
+                "id": "mm-paging",
+                "label": "Virtual Memory",
+                "description": "Paging, Frames, TLB, Page faults"
+              },
+              {
+                "id": "mm-scaling",
+                "label": "System Scalability",
+                "description": "Scale Up বনাম Scale Out, Load balancers"
+              }
+            ],
+            "connections": [
+              {
+                "from": "mm-kernel",
+                "to": "mm-process"
+              },
+              {
+                "from": "mm-process",
+                "to": "mm-threads"
+              },
+              {
+                "from": "mm-threads",
+                "to": "mm-sync"
+              },
+              {
+                "from": "mm-sync",
+                "to": "mm-deadlock"
+              },
+              {
+                "from": "mm-kernel",
+                "to": "mm-paging"
+              },
+              {
+                "from": "mm-scaling",
+                "to": "mm-arch"
+              }
+            ]
+          },
+          "_star_rating": 5
+        }
+      ]
+    }
+  ],
+  "_source_file": "Chapter-9.json"
+}

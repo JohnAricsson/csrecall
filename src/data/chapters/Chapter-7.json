@@ -2,17 +2,17 @@
   "id": "chapter-7",
   "chapterNumber": 7,
   "title": "Computer Networks",
-  "description": "Interactive Interview Revision Cheat Sheet covering the URL navigation flow, conceptual network models, transport protocols, core internet concepts, HTTP status codes, addressing, browser storage, and web authentication.",
+  "description": "URL navigation flow, conceptual network models, transport protocols, মূল internet concepts, HTTP status codes, addressing, browser storage এবং web authentication নিয়ে Interactive Interview Revision Cheat Sheet।",
   "estimatedMinutes": 60,
   "sections": [
     {
       "id": "section-1",
-      "title": "Core Networking Concepts",
+      "title": "Networking-এর মূল ধারণা",
       "topics": [
         {
           "id": "topic-1-1",
-          "title": "What Happens When You Type a URL Into a Browser?",
-          "explanation": "• Step 1: Read the URL — The browser breaks down the web address to identify the protocol (like HTTPS), the site name, and the specific page you want.\n• Step 2: Find the IP Address (DNS) — The browser looks up the website's phone number (IP address) using saved memory or a domain directory.\n• Step 3: Connect to the Server — Your computer and the website's server say hello and agree to talk securely (TCP Handshake).\n• Step 4: Send the Request — The browser asks the server for the page content (e.g., \"Please send me the home page\").\n• Step 5: Server Works — The server checks its database, finds the right data, and packs it into a response.\n• Step 6: Download Files — The browser downloads the website's code, styles, scripts, and pictures.\n• Step 7: Draw the Page — The browser reads the HTML and CSS, calculates where everything goes, and paints the final page on your screen.",
+          "title": "Browser-এ URL টাইপ করলে কী ঘটে?",
+          "explanation": "• ধাপ ১: URL পড়া (Read the URL) — Browser ওয়েব ঠিকানাটি বিশ্লেষণ করে protocol (যেমন HTTPS), ওয়েবসাইটের নাম এবং আপনি কোন নির্দিষ্ট page চাইছেন তা শনাক্ত করে।\n• ধাপ ২: IP Address খুঁজে বের করা (DNS) — Browser saved memory (cache) অথবা domain directory ব্যবহার করে ওয়েবসাইটের IP address খুঁজে বের করে।\n• ধাপ ৩: Server-এর সাথে সংযোগ (Connect to the Server) — আপনার কম্পিউটার এবং ওয়েবসাইটের server নিরাপদ যোগাযোগের জন্য একে অপরের সাথে সংযোগ স্থাপন করে (TCP Handshake)।\n• ধাপ ৪: Request পাঠানো (Send the Request) — Browser server-এর কাছে page-এর content চায় (যেমন, \"আমাকে home page দিন\")।\n• ধাপ ৫: Server-এর কাজ (Server Works) — Server তার database চেক করে, সঠিক data খুঁজে বের করে এবং একটি response হিসেবে সাজায়।\n• ধাপ ৬: File ডাউনলোড (Download Files) — Browser ওয়েবসাইটের code, style, script এবং ছবিগুলো ডাউনলোড করে।\n• ধাপ ৭: Page আঁকা (Draw the Page) — Browser HTML এবং CSS পড়ে, কোনটা কোথায় বসবে তা হিসাব করে এবং চূড়ান্ত page-টি আপনার screen-এ দেখায়।",
           "tldr": "Browser প্রথমে URL দেখে বুঝে কোন protocol, domain এবং resource request করা হয়েছে। DNS domain name-কে IP address-এ convert করে। TCP connection শুরু করতে Client এবং Server তিনটি message exchange করে: SYN → SYN-ACK → ACK। Browser server-কে HTTP request পাঠিয়ে বলে কোন resource দরকার। Server request process করে, দরকার হলে database থেকে data এনে response পাঠায়। Browser HTML থেকে DOM বানায়, CSS apply করে, JavaScript চালায় এবং শেষে page screen-এ দেখায়।",
           "keyPoints": [],
           "codeSnippets": [],
@@ -20,48 +20,111 @@
           "traps": [
             {
               "id": "trap-1-1",
-              "statement": "The browser always contacts a DNS server.",
-              "explanation": "No. The browser may already have the IP address cached. It only performs a network DNS lookup if the required DNS information is not available in cache.",
+              "statement": "Browser সবসময় DNS server-এর সাথে যোগাযোগ করে।",
+              "explanation": "না। Browser-এর cache-এ আগে থেকেই IP address সংরক্ষিত থাকতে পারে। Cache-এ প্রয়োজনীয় DNS তথ্য না থাকলেই কেবল এটি network DNS lookup করে।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-1-2",
-              "statement": "For HTTPS, establishing a TCP connection is the complete connection process.",
-              "explanation": "For HTTPS, establishing a TCP connection is not the complete process. After TCP connection establishment, the client and server also perform a TLS Handshake to establish encryption, certificate verification, and secure session keys.",
+              "statement": "HTTPS-এর ক্ষেত্রে TCP connection তৈরি হওয়াই সম্পূর্ণ connection প্রক্রিয়া।",
+              "explanation": "HTTPS-এর ক্ষেত্রে শুধু TCP connection তৈরি হওয়াই সম্পূর্ণ প্রক্রিয়া নয়। TCP connection তৈরি হওয়ার পর client এবং server একটি TLS Handshake-ও সম্পন্ন করে, যার মাধ্যমে encryption, certificate verification এবং নিরাপদ session key নির্ধারিত হয়।",
               "category": "conceptual"
             }
           ],
           "questions": [
             {
               "question": "What happens when you type a URL into a browser?",
-              "answer": "When a user enters a URL, the browser first parses it and performs a DNS lookup to find the server's IP address. It then establishes a connection, typically using TCP, and for HTTPS performs a TLS handshake. The browser sends an HTTP request, the server processes it and returns a response. Finally, the browser processes HTML, CSS, and JavaScript and renders the webpage."
+              "answer": "User যখন একটি URL দেয়, browser প্রথমে সেটি parse করে এবং server-এর IP address খুঁজতে DNS lookup চালায়। এরপর এটি সাধারণত TCP ব্যবহার করে connection তৈরি করে এবং HTTPS হলে TLS handshake সম্পন্ন করে। তারপর browser HTTP request পাঠায়, server সেটি process করে response ফেরত দেয়। শেষে browser HTML, CSS এবং JavaScript process করে webpage-টি render করে।"
             }
           ],
           "memoryMap": {
             "nodes": [
-              { "id": "1", "label": "User Enters URL" },
-              { "id": "2", "label": "Browser Parses URL" },
-              { "id": "3", "label": "DNS Resolves Domain to IP" },
-              { "id": "4", "label": "TCP Connection Established" },
-              { "id": "5", "label": "TLS Handshake (HTTPS)" },
-              { "id": "6", "label": "Browser Sends HTTP Request" },
-              { "id": "7", "label": "Server Processes Request" },
-              { "id": "8", "label": "Server Sends HTTP Response" },
-              { "id": "9", "label": "Browser Builds DOM & CSSOM" },
-              { "id": "10", "label": "Browser Runs JavaScript" },
-              { "id": "11", "label": "Page is Rendered" }
+              {
+                "id": "1",
+                "label": "User URL এন্টার করে"
+              },
+              {
+                "id": "2",
+                "label": "Browser URL Parse করে"
+              },
+              {
+                "id": "3",
+                "label": "DNS Domain-কে IP-তে রূপান্তর করে"
+              },
+              {
+                "id": "4",
+                "label": "TCP Connection তৈরি হয়"
+              },
+              {
+                "id": "5",
+                "label": "TLS Handshake (HTTPS)"
+              },
+              {
+                "id": "6",
+                "label": "Browser HTTP Request পাঠায়"
+              },
+              {
+                "id": "7",
+                "label": "Server Request Process করে"
+              },
+              {
+                "id": "8",
+                "label": "Server HTTP Response পাঠায়"
+              },
+              {
+                "id": "9",
+                "label": "Browser DOM ও CSSOM তৈরি করে"
+              },
+              {
+                "id": "10",
+                "label": "Browser JavaScript চালায়"
+              },
+              {
+                "id": "11",
+                "label": "Page Render হয়"
+              }
             ],
             "connections": [
-              { "from": "1", "to": "2" },
-              { "from": "2", "to": "3" },
-              { "from": "3", "to": "4" },
-              { "from": "4", "to": "5" },
-              { "from": "5", "to": "6" },
-              { "from": "6", "to": "7" },
-              { "from": "7", "to": "8" },
-              { "from": "8", "to": "9" },
-              { "from": "9", "to": "10" },
-              { "from": "10", "to": "11" }
+              {
+                "from": "1",
+                "to": "2"
+              },
+              {
+                "from": "2",
+                "to": "3"
+              },
+              {
+                "from": "3",
+                "to": "4"
+              },
+              {
+                "from": "4",
+                "to": "5"
+              },
+              {
+                "from": "5",
+                "to": "6"
+              },
+              {
+                "from": "6",
+                "to": "7"
+              },
+              {
+                "from": "7",
+                "to": "8"
+              },
+              {
+                "from": "8",
+                "to": "9"
+              },
+              {
+                "from": "9",
+                "to": "10"
+              },
+              {
+                "from": "10",
+                "to": "11"
+              }
             ]
           }
         },
@@ -79,135 +142,219 @@
         },
         {
           "id": "topic-2-2",
-          "title": "OSI Model — 7 Layers",
-          "explanation": "The OSI Model is a conceptual networking model with 7 layers.\n\n-Application Layer: Provides network services to applications. Common protocols: HTTP, HTTPS, FTP, SMTP, DNS, SSH.\n\n-Presentation Layer: Handles: Data formatting, Encryption, Decryption, Compression.\n\n-Session Layer: Manages communication sessions between devices. It can: Start sessions, Maintain sessions, End sessions.\n\n-Transport Layer: Handles communication between applications. Common protocols: TCP, UDP. Responsibilities include: Reliability, Flow control, Error handling, Segmentation, Port numbers. Important Note: TCP does not simply 'break data into packets.' At the transport layer, TCP handles segments. Lower layers encapsulate the data into packets and frames.\n\n- Network Layer: Handles: IP addressing, Routing, Communication between networks. Example protocol: IP. Routers mainly operate at this layer.\n\n-Data Link Layer: Handles communication within a local network. Uses: MAC addresses, Frames. Common technologies: Ethernet, Wi-Fi. Switches commonly operate at this layer.\n\n-Physical Layer: Transmits raw bits using physical signals. Examples: Ethernet cables, Fiber optics, Radio signals, Network hardware.",
+          "title": "OSI Model — ৭টি Layer",
+          "explanation": "OSI Model হলো ৭টি layer বিশিষ্ট একটি conceptual networking model।\n\n-Application Layer: Application-গুলোকে network service প্রদান করে। প্রচলিত protocol: HTTP, HTTPS, FTP, SMTP, DNS, SSH।\n\n-Presentation Layer: Data formatting, Encryption, Decryption এবং Compression handle করে।\n\n-Session Layer: দুই device-এর মধ্যে communication session পরিচালনা করে। এটি session শুরু (Start), বজায় রাখা (Maintain) এবং শেষ (End) করতে পারে।\n\n-Transport Layer: Application-গুলোর মধ্যে যোগাযোগ handle করে। প্রচলিত protocol: TCP, UDP। দায়িত্বসমূহ: Reliability, Flow control, Error handling, Segmentation, Port numbers। গুরুত্বপূর্ণ নোট: TCP শুধু 'data-কে packet-এ ভাঙে' বলা ঠিক নয়। Transport layer-এ TCP segment নিয়ে কাজ করে। নিচের layer-গুলো data-কে packet এবং frame-এ encapsulate করে।\n\n- Network Layer: IP addressing, Routing এবং বিভিন্ন network-এর মধ্যে যোগাযোগ handle করে। উদাহরণ protocol: IP। Router মূলত এই layer-এ কাজ করে।\n\n-Data Link Layer: একটি local network-এর ভেতরের যোগাযোগ handle করে। ব্যবহৃত হয়: MAC address, Frame। প্রচলিত প্রযুক্তি: Ethernet, Wi-Fi। Switch সাধারণত এই layer-এ কাজ করে।\n\n-Physical Layer: Physical signal ব্যবহার করে raw bits transmit করে। উদাহরণ: Ethernet cable, Fiber optics, Radio signal, Network hardware।",
           "tldr": "Application Layer application-কে network service ব্যবহার করতে দেয়। Data কীভাবে format, encrypt বা compress হবে তা Presentation Layer handle করে। Session Layer দুই device-এর communication session manage করে। Transport Layer data delivery এবং TCP/UDP communication handle করে। IP address ব্যবহার করে data কোন network path দিয়ে যাবে তা Network Layer handle করে। একই local network-এর device-এর মধ্যে MAC address ব্যবহার করে Data Link Layer-এ communication হয়। Physical Layer আসল signal বা raw bits transmit করে।",
           "keyPoints": [
-            "Keypoints: ",
-            "Layer 7: Application (HTTP, HTTPS, DNS)",
-            "Layer 6: Presentation (Formatting, Encryption, Compression)",
-            "Layer 5: Session (Manage sessions)",
-            "Layer 4: Transport (TCP/UDP segments, Port numbers)",
-            "Layer 3: Network (IP, Routers, Packets)",
-            "Layer 2: Data Link (MAC, Switches, Frames)",
-            "Layer 1: Physical (Bits, Signals, Cables)"
+            "মূল পয়েন্টসমূহ (Keypoints):",
+            "Layer 7: Application (HTTP, HTTPS, DNS প্রোটোকল)",
+            "Layer 6: Presentation (Formatting, Encryption, Compression-এর কাজ)",
+            "Layer 5: Session (Session পরিচালনা করে)",
+            "Layer 4: Transport (TCP/UDP segment ও Port number)",
+            "Layer 3: Network (IP, Router ও Packet)",
+            "Layer 2: Data Link (MAC, Switch ও Frame)",
+            "Layer 1: Physical (Bits, Signal ও Cable)"
           ]
         },
         {
           "id": "topic-2-3",
-          "title": "TCP/IP Model — 4 Layers & Model Comparison",
-          "explanation": "The TCP/IP model is a more practical model used to describe Internet networking:\n- Application (HTTP, HTTPS, DNS, SMTP, FTP):\n-Transport (TCP, UDP - Handles communication between applications):\n-Internet (IP - Handles routing between networks):\n-Network Access (Ethernet, Wi-Fi - Handles network communication technologies):",
+          "title": "TCP/IP Model — ৪টি Layer এবং Model তুলনা",
+          "explanation": "TCP/IP model হলো Internet networking বোঝানোর জন্য আরও বাস্তবসম্মত (practical) একটি model:\n- Application (HTTP, HTTPS, DNS, SMTP, FTP):\n-Transport (TCP, UDP - Application-গুলোর মধ্যে যোগাযোগ handle করে):\n-Internet (IP - বিভিন্ন network-এর মধ্যে routing handle করে):\n-Network Access (Ethernet, Wi-Fi - Network communication প্রযুক্তি handle করে):",
           "tldr": "OSI শেখা ও troubleshooting-এর জন্য useful, TCP/IP বাস্তব Internet communication-এর জন্য বেশি practical।",
           "comparisons": [
             {
-              "title": "OSI vs TCP/IP",
-              "headers": ["Feature", "OSI Model", "TCP/IP Model"],
+              "title": "OSI বনাম TCP/IP",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "OSI Model",
+                "TCP/IP Model"
+              ],
               "rows": [
-                ["Layers", "7", "4"],
                 [
-                  "Type",
+                  "Layers",
+                  "৭টি",
+                  "৪টি"
+                ],
+                [
+                  "ধরন (Type)",
                   "Conceptual / Reference Model",
-                  "Practical Internet Model"
-                ],
-                ["Detail", "More detailed", "Simpler"],
-                [
-                  "Usage",
-                  "Learning & troubleshooting",
-                  "Real-world networking"
+                  "বাস্তব (Practical) Internet Model"
                 ],
                 [
-                  "Implementation",
-                  "Rarely implemented exactly",
-                  "Closely reflects Internet protocols"
+                  "বিস্তারিত",
+                  "বেশি বিস্তারিত",
+                  "বেশি সহজ"
+                ],
+                [
+                  "ব্যবহার",
+                  "শেখা ও troubleshooting",
+                  "বাস্তব networking"
+                ],
+                [
+                  "বাস্তবায়ন",
+                  "হুবহু খুব কমই implement হয়",
+                  "Internet protocol-এর সাথে ঘনিষ্ঠভাবে মিলে যায়"
                 ]
               ]
             },
             {
-              "title": "OSI to TCP/IP Mapping",
-              "headers": ["OSI", "TCP/IP"],
+              "title": "OSI থেকে TCP/IP Mapping",
+              "headers": [
+                "OSI",
+                "TCP/IP"
+              ],
               "rows": [
-                ["Application", "Application"],
-                ["Presentation", "Application"],
-                ["Session", "Application"],
-                ["Transport", "Transport"],
-                ["Network", "Internet"],
-                ["Data Link", "Network Access"],
-                ["Physical", "Network Access"]
+                [
+                  "Application",
+                  "Application"
+                ],
+                [
+                  "Presentation",
+                  "Application"
+                ],
+                [
+                  "Session",
+                  "Application"
+                ],
+                [
+                  "Transport",
+                  "Transport"
+                ],
+                [
+                  "Network",
+                  "Internet"
+                ],
+                [
+                  "Data Link",
+                  "Network Access"
+                ],
+                [
+                  "Physical",
+                  "Network Access"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-2-1",
-              "statement": "The OSI model is what is directly implemented on the modern Internet.",
-              "explanation": "Real-world Internet protocols are generally described using the TCP/IP model, while the OSI model is mainly used as a conceptual reference for learning and troubleshooting.",
+              "statement": "আধুনিক Internet-এ সরাসরি OSI model implement করা হয়।",
+              "explanation": "বাস্তব Internet protocol-গুলো সাধারণত TCP/IP model দিয়ে ব্যাখ্যা করা হয়, আর OSI model মূলত শেখা এবং troubleshooting-এর জন্য conceptual reference হিসেবে ব্যবহৃত হয়।",
               "category": "conceptual"
             }
           ]
         },
         {
           "id": "topic-3-1",
-          "title": "TCP vs UDP",
-          "explanation": "-Transmission Control Protocol: TCP is a reliable, connection-oriented transport protocol. It provides connection establishment, ordered delivery, error detection, retransmission, flow control, and congestion control.\nFlow: Application Data → Split into Segments → Send to Receiver → Receiver Confirms Delivery → Lost Data? → Retransmit if Necessary. Common uses: Web browsing, HTTPS, Email, File transfer, Database communication.\n\n- User Datagram Protocol: UDP is a connectionless transport protocol designed for low-overhead communication. It generally does not provide connection establishment, guaranteed delivery, ordered delivery, or automatic retransmission. This reduces overhead and can reduce latency. Common uses: Online gaming, Voice calls, Video calls, Live streaming, DNS queries. Applications using UDP can implement their own reliability mechanisms if required.",
+          "title": "TCP বনাম UDP",
+          "explanation": "-Transmission Control Protocol: TCP একটি reliable এবং connection-oriented transport protocol। এটি connection establishment, ordered delivery, error detection, retransmission, flow control এবং congestion control প্রদান করে।\nধাপসমূহ (Flow): Application Data → Segment-এ ভাগ করা → Receiver-এ পাঠানো → Receiver Delivery নিশ্চিত করে → Data হারিয়েছে? → প্রয়োজনে Retransmit করে। প্রচলিত ব্যবহার: Web browsing, HTTPS, Email, File transfer, Database communication।\n\n- User Datagram Protocol: UDP একটি connectionless transport protocol যা কম overhead-এ দ্রুত যোগাযোগের জন্য তৈরি। এটি সাধারণত connection establishment, নিশ্চিত delivery, ordered delivery বা স্বয়ংক্রিয় retransmission দেয় না। এর ফলে overhead কমে এবং latency কম হতে পারে। প্রচলিত ব্যবহার: Online gaming, Voice call, Video call, Live streaming, DNS query। প্রয়োজন হলে UDP ব্যবহারকারী application নিজেরাই reliability mechanism তৈরি করে নিতে পারে।",
           "tldr": "TCP reliable এবং ordered data delivery নিশ্চিত করে। UDP speed এবং low latency-এর জন্য ভালো, কিন্তু TCP-এর মতো delivery guarantee দেয় না।",
           "keyPoints": [
-            "TCP is connection-oriented, reliable, maintains order, and retransmits lost packets.",
-            "UDP is connectionless, lightweight, has lower latency, but offers no delivery or ordering guarantees.",
-            "TCP segments data at the transport layer.",
-            "UDP is preferred for real-time applications where packet loss is acceptable over latency."
+            "TCP connection-oriented ও reliable, সঠিক ক্রম (order) বজায় রাখে এবং হারানো packet retransmit করে।",
+            "UDP connectionless ও হালকা (lightweight), এতে latency কম কিন্তু delivery বা ordering-এর কোনো নিশ্চয়তা নেই।",
+            "TCP transport layer-এ data-কে segment-এ ভাগ করে।",
+            "Real-time application-এ যেখানে সামান্য packet loss মেনে নেওয়া যায় কিন্তু কম latency জরুরি, সেখানে UDP বেশি পছন্দ করা হয়।"
           ],
           "comparisons": [
             {
-              "title": "TCP vs UDP",
-              "headers": ["Feature", "TCP", "UDP"],
+              "title": "TCP বনাম UDP",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "TCP",
+                "UDP"
+              ],
               "rows": [
-                ["Connection", "Connection-oriented", "Connectionless"],
-                ["Reliability", "Reliable delivery", "No delivery guarantee"],
-                ["Order", "Maintains order", "Order not guaranteed"],
-                ["Retransmission", "Yes", "No built-in guarantee"],
-                ["Overhead", "Higher", "Lower"],
+                [
+                  "Connection",
+                  "Connection-oriented",
+                  "Connectionless"
+                ],
+                [
+                  "Reliability",
+                  "নির্ভরযোগ্য (Reliable) delivery",
+                  "Delivery-র নিশ্চয়তা নেই"
+                ],
+                [
+                  "ক্রম (Order)",
+                  "Order বজায় রাখে",
+                  "Order নিশ্চিত নয়"
+                ],
+                [
+                  "Retransmission",
+                  "হ্যাঁ",
+                  "Built-in কোনো নিশ্চয়তা নেই"
+                ],
+                [
+                  "Overhead",
+                  "বেশি",
+                  "কম"
+                ],
                 [
                   "Speed / Latency",
-                  "Usually higher overhead",
-                  "Lower overhead"
+                  "সাধারণত বেশি overhead",
+                  "কম overhead"
                 ],
-                ["Common Use", "Web, email, files", "Games, VoIP, streaming"]
+                [
+                  "প্রচলিত ব্যবহার",
+                  "Web, email, files",
+                  "Games, VoIP, streaming"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is the difference between TCP and UDP?",
-              "answer": "TCP is connection-oriented and provides reliable, ordered delivery using mechanisms such as acknowledgments and retransmissions. UDP is connectionless and has lower overhead but does not guarantee delivery or ordering. TCP is commonly used when accuracy matters, while UDP is often preferred for real-time applications where low latency is more important."
+              "answer": "TCP হলো connection-oriented এবং acknowledgment ও retransmission-এর মাধ্যমে reliable ও ordered delivery নিশ্চিত করে। অন্যদিকে, UDP connectionless এবং এর overhead কম, কিন্তু এটি delivery বা ordering-এর নিশ্চয়তা দেয় না। যেখানে data-র নির্ভুলতা জরুরি সেখানে TCP, আর যেখানে কম latency বেশি গুরুত্বপূর্ণ (যেমন real-time application) সেখানে UDP ব্যবহার করা হয়।"
             }
           ],
           "traps": [
             {
               "id": "trap-3-1",
-              "statement": "UDP is always faster than TCP.",
-              "explanation": "UDP has less protocol overhead and does not require TCP-style reliability mechanisms, which can reduce latency. However, real-world performance depends on the application and network conditions.",
+              "statement": "UDP সবসময় TCP-এর চেয়ে দ্রুত (faster) হয়।",
+              "explanation": "UDP-তে protocol overhead কম থাকে এবং TCP-এর মতো reliability mechanism লাগে না, যা latency কমাতে পারে। তবে বাস্তব performance নির্ভর করে application এবং network অবস্থার ওপর।",
               "category": "interview-gotcha"
             }
           ]
         },
         {
           "id": "topic-4-1",
-          "title": "IP Address (IPv4 vs IPv6)",
-          "explanation": "An IP Address is a logical address used to identify devices and route data across networks.\n\n-IPv4: Uses 32-bit addresses (e.g., 192.168.1.1). Structure: 8 bits . 8 bits . 8 bits . 8 bits. Total theoretical address space: 2³² ≈ 4.3 billion addresses.\n\n-IPv6: Uses 128-bit addresses (e.g., 2001:0db8:85a3:0000:0000:8a2e:0370:7334). Total theoretical address space: 2¹²⁸ addresses, providing an extremely large address space.",
+          "title": "IP Address (IPv4 বনাম IPv6)",
+          "explanation": "IP Address হলো একটি logical address যা network-এ device শনাক্ত করতে এবং data route করতে ব্যবহৃত হয়।\n\n-IPv4: 32-bit address ব্যবহার করে (যেমন, 192.168.1.1)। গঠন: 8 bits . 8 bits . 8 bits . 8 bits। মোট তাত্ত্বিক address space: 2³² ≈ ৪.৩ বিলিয়ন address।\n\n-IPv6: 128-bit address ব্যবহার করে (যেমন, 2001:0db8:85a3:0000:0000:8a2e:0370:7334)। মোট তাত্ত্বিক address space: 2¹²⁸ টি address, যা বিশাল বড় address space প্রদান করে।",
           "tldr": "IPv4-এর address কম, তাই ভবিষ্যতের জন্য IPv6 অনেক বড় address space দেয়।",
           "comparisons": [
             {
-              "title": "IPv4 vs IPv6",
-              "headers": ["Feature", "IPv4", "IPv6"],
+              "title": "IPv4 বনাম IPv6",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "IPv4",
+                "IPv6"
+              ],
               "rows": [
-                ["Address Size", "32-bit", "128-bit"],
-                ["Format", "Decimal", "Hexadecimal"],
-                ["Example", "192.168.1.1", "2001:db8::1"],
-                ["Address Space", "2³²", "2¹²⁸"],
                 [
-                  "Main Goal",
-                  "Original Internet addressing",
-                  "Larger address space"
+                  "Address Size",
+                  "32-bit",
+                  "128-bit"
+                ],
+                [
+                  "Format",
+                  "Decimal",
+                  "Hexadecimal"
+                ],
+                [
+                  "উদাহরণ",
+                  "192.168.1.1",
+                  "2001:db8::1"
+                ],
+                [
+                  "Address Space",
+                  "2³²",
+                  "2¹²⁸"
+                ],
+                [
+                  "মূল লক্ষ্য",
+                  "প্রাথমিক Internet addressing",
+                  "বৃহত্তর address space"
                 ]
               ]
             }
@@ -215,8 +362,8 @@
           "traps": [
             {
               "id": "trap-4-1",
-              "statement": "IPv4 and IPv6 can communicate directly with each other natively.",
-              "explanation": "They are different protocols, so transition mechanisms such as dual-stack, tunneling, or translation may be used depending on the network architecture.",
+              "statement": "IPv4 এবং IPv6 সরাসরি (natively) একে অপরের সাথে যোগাযোগ করতে পারে।",
+              "explanation": "এগুলো দুটি আলাদা protocol, তাই network architecture অনুযায়ী যোগাযোগের জন্য dual-stack, tunneling বা translation-এর মতো transition mechanism ব্যবহার করতে হয়।",
               "category": "conceptual"
             }
           ]
@@ -224,90 +371,138 @@
         {
           "id": "topic-4-2",
           "title": "DNS — Domain Name System",
-          "explanation": "-Domain Name System: DNS translates human-readable domain names into IP addresses (e.g., google.com → DNS → IP Address). Humans remember names like google.com, whereas computers route traffic using IP addresses.\nAnalogy: DNS is the Internet's phonebook (Name → Phone Number corresponds to Domain → IP Address).",
+          "explanation": "-Domain Name System: DNS মানুষের পড়ার উপযোগী domain name-কে IP address-এ রূপান্তর করে (যেমন, google.com → DNS → IP Address)। মানুষ google.com-এর মতো নাম মনে রাখে, আর কম্পিউটার IP address ব্যবহার করে traffic route করে।\nউপমা (Analogy): DNS হলো Internet-এর phonebook (নাম → ফোন নম্বর যেমন, তেমনি Domain → IP Address)।",
           "tldr": "DNS website-এর নামকে IP address-এ convert করে।",
           "traps": [
             {
               "id": "trap-4-2",
-              "statement": "If DNS is completely down, communication to a remote server is entirely impossible.",
-              "explanation": "Users may be unable to resolve domain names to IP addresses. However, if the IP address is already known or cached, direct communication may still be technically possible depending on the service configuration.",
+              "statement": "DNS পুরোপুরি down হয়ে গেলে remote server-এর সাথে কোনোভাবেই যোগাযোগ করা সম্ভব নয়।",
+              "explanation": "User-রা domain name থেকে IP address resolve করতে পারবে না। তবে IP address যদি আগে থেকেই জানা থাকে বা cache-এ থাকে, তবে service configuration অনুযায়ী সরাসরি যোগাযোগ করা প্রযুক্তিগতভাবে এখনো সম্ভব হতে পারে।",
               "category": "interview-gotcha"
             }
           ]
         },
         {
           "id": "topic-4-3",
-          "title": "HTTP vs HTTPS",
-          "explanation": "-HTTP: HyperText Transfer Protocol transfers data without TLS encryption. Potential risks include data interception, data modification by attackers, and lack of server identity verification.\n\n-HTTPS (HTTP Secure): Uses HTTP + TLS. It provides Encryption, Integrity, and Server authentication.\n\nImportant Interview Note: People often say 'HTTPS uses SSL.' Modern HTTPS primarily uses TLS. SSL is the older protocol family and is deprecated.",
+          "title": "HTTP বনাম HTTPS",
+          "explanation": "-HTTP: HyperText Transfer Protocol কোনো TLS encryption ছাড়াই data পাঠায়। এতে ঝুঁকি হলো data interception, attacker দ্বারা data পরিবর্তন হয়ে যাওয়া এবং server-এর পরিচয় যাচাই না থাকা।\n\n-HTTPS (HTTP Secure): এটি HTTP + TLS ব্যবহার করে। এটি Encryption, Integrity এবং Server authentication নিশ্চিত করে।\n\nগুরুত্বপূর্ণ Interview নোট: অনেকেই বলেন 'HTTPS SSL ব্যবহার করে।' আধুনিক HTTPS মূলত TLS ব্যবহার করে। SSL হলো পুরোনো protocol এবং এটি এখন deprecated।",
           "tldr": "HTTPS TLS ব্যবহার করে data encrypt এবং secure communication নিশ্চিত করে।",
           "traps": [
             {
               "id": "trap-4-3",
-              "statement": "HTTPS means a website is automatically trustworthy or malware-free.",
-              "explanation": "No. HTTPS secures communication between the client and server. It does not guarantee that the website itself is safe or trustworthy.",
+              "statement": "HTTPS থাকলেই কোনো ওয়েবসাইট স্বয়ংক্রিয়ভাবে বিশ্বস্ত বা malware-মুক্ত।",
+              "explanation": "না। HTTPS শুধু client এবং server-এর মধ্যকার যোগাযোগকে নিরাপদ করে। এটি ওয়েবসাইটটি নিজে নিরাপদ বা বিশ্বস্ত কিনা তার নিশ্চয়তা দেয় না।",
               "category": "common-mistake"
             }
           ]
         },
         {
           "id": "topic-5-1",
-          "title": "HTTP Status Code Categories & Critical Codes",
-          "explanation": "-> 1xx Informational: Request received and processing continues.\n-> 2xx Success: Request was successfully received, understood, and accepted.\n-> 3xx Redirection: Further action is needed to complete the request.\n-> 4xx Client Error: The request contains bad syntax or cannot be fulfilled.\n-> 5xx Server Error: The server failed to fulfill a valid request.",
+          "title": "HTTP Status Code-এর ধরন এবং গুরুত্বপূর্ণ Code-সমূহ",
+          "explanation": "-> 1xx Informational: Request গ্রহণ করা হয়েছে এবং processing চলছে।\n-> 2xx Success: Request সফলভাবে গৃহীত, বোধগম্য এবং অনুমোদিত হয়েছে।\n-> 3xx Redirection: Request সম্পূর্ণ করতে আরও পদক্ষেপ (যেমন অন্য URL-এ যাওয়া) প্রয়োজন।\n-> 4xx Client Error: Request-এ ভুল syntax আছে বা এটি পূরণ করা সম্ভব নয়।\n-> 5xx Server Error: একটি সঠিক request পূরণ করতে server ব্যর্থ হয়েছে।",
           "tldr": "2xx → Success, 3xx → Redirect, 4xx → Client Problem, 5xx → Server Problem.",
           "comparisons": [
             {
-              "title": "Status Code Quick Table",
-              "headers": ["Code", "Meaning"],
+              "title": "Status Code কুইক টেবিল",
+              "headers": [
+                "Code",
+                "অর্থ (Meaning)"
+              ],
               "rows": [
-                ["200", "OK"],
-                ["201", "Created"],
-                ["204", "No Content"],
-                ["301", "Moved Permanently"],
-                ["400", "Bad Request"],
-                ["401", "Authentication problem"],
-                ["403", "Permission denied"],
-                ["404", "Not Found"],
-                ["500", "Internal Server Error"],
-                ["502", "Bad Gateway"],
-                ["503", "Service Unavailable"]
+                [
+                  "200",
+                  "OK (সফল)"
+                ],
+                [
+                  "201",
+                  "Created (তৈরি হয়েছে)"
+                ],
+                [
+                  "204",
+                  "No Content (কোনো content নেই)"
+                ],
+                [
+                  "301",
+                  "Moved Permanently (স্থায়ীভাবে সরানো হয়েছে)"
+                ],
+                [
+                  "400",
+                  "Bad Request (ভুল request)"
+                ],
+                [
+                  "401",
+                  "Authentication সমস্যা"
+                ],
+                [
+                  "403",
+                  "Permission denied (অনুমতি নেই)"
+                ],
+                [
+                  "404",
+                  "Not Found (পাওয়া যায়নি)"
+                ],
+                [
+                  "500",
+                  "Internal Server Error (Server-এর অভ্যন্তরীণ ত্রুটি)"
+                ],
+                [
+                  "502",
+                  "Bad Gateway"
+                ],
+                [
+                  "503",
+                  "Service Unavailable (সার্ভিস পাওয়া যাচ্ছে না)"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-5-1",
-              "statement": "HTTP 401 means you are not permitted to view the resource.",
-              "explanation": "Despite the name 'Unauthorized', HTTP 401 generally means authentication is required or invalid ('Who are you?'). 403 Forbidden means the server knows who you are, but you do not have permission ('Permission denied').",
+              "statement": "HTTP 401 মানে হলো আপনার resource দেখার permission নেই।",
+              "explanation": "'Unauthorized' নাম হওয়া সত্ত্বেও HTTP 401 সাধারণত বোঝায় authentication প্রয়োজন বা ভুল ('আপনি কে?')। আর 403 Forbidden মানে server জানে আপনি কে, কিন্তু আপনার অনুমতি নেই ('Permission denied')।",
               "category": "interview-gotcha"
             }
           ]
         },
         {
           "id": "topic-6-1",
-          "title": "MAC Address vs IP Address",
-          "explanation": "-MAC Address: A MAC Address is a hardware-level address associated with a network interface (e.g., 00:1A:2B:3C:4D:5E). MAC addresses are primarily used for communication on local networks at the data link layer.\n\n-IP Address: An IP Address is a logical network address used for routing data across networks at the network layer (e.g., 192.168.1.10). IP addresses may change depending on network configuration.",
+          "title": "MAC Address বনাম IP Address",
+          "explanation": "-MAC Address: MAC Address হলো network interface-এর সাথে যুক্ত একটি hardware-level address (যেমন, 00:1A:2B:3C:4D:5E)। এটি মূলত data link layer-এ local network-এর ভেতরে যোগাযোগের জন্য ব্যবহৃত হয়।\n\n-IP Address: IP Address হলো একটি logical network address যা network layer-এ বিভিন্ন network-এর মধ্যে data route করতে ব্যবহৃত হয় (যেমন, 192.168.1.10)। Network configuration অনুযায়ী IP address পরিবর্তিত হতে পারে।",
           "tldr": "MAC local network-এ device/interface identify করে, আর IP different network-এর মধ্যে routing-এর জন্য ব্যবহার হয়।",
           "comparisons": [
             {
-              "title": "MAC vs IP",
-              "headers": ["Feature", "MAC Address", "IP Address"],
+              "title": "MAC বনাম IP",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "MAC Address",
+                "IP Address"
+              ],
               "rows": [
-                ["Type", "Link-layer address", "Network-layer address"],
                 [
-                  "Used For",
-                  "Local network delivery",
-                  "Routing across networks"
+                  "ধরন (Type)",
+                  "Link-layer address",
+                  "Network-layer address"
                 ],
-                ["Scope", "Local network", "Across networks"],
                 [
-                  "Assigned To",
+                  "ব্যবহার",
+                  "Local network delivery",
+                  "বিভিন্ন network-এ routing"
+                ],
+                [
+                  "পরিধি (Scope)",
+                  "Local network",
+                  "একাধিক network জুড়ে"
+                ],
+                [
+                  "বরাদ্দ হয় (Assigned To)",
                   "Network interface",
                   "Device/interface configuration"
                 ],
                 [
-                  "Can Change",
-                  "Usually stable, but can be changed/spoofed",
-                  "Can be static or dynamic"
+                  "পরিবর্তনযোগ্য",
+                  "সাধারণত স্থায়ী, তবে change/spoof করা যায়",
+                  "Static বা dynamic হতে পারে"
                 ]
               ]
             }
@@ -315,62 +510,81 @@
           "questions": [
             {
               "question": "What is the difference between a MAC address and an IP address?",
-              "answer": "A MAC address is mainly used for local network communication at the data link layer, while an IP address is a logical address used for routing data across different networks."
+              "answer": "MAC address মূলত data link layer-এ local network যোগাযোগের জন্য ব্যবহৃত হয়, আর IP address হলো একটি logical address যা বিভিন্ন network-এর মধ্যে data route করার জন্য ব্যবহৃত হয়।"
             }
           ],
           "traps": [
             {
               "id": "trap-6-1",
-              "statement": "A MAC address is always permanently assigned and can never change.",
-              "explanation": "Modern systems can use MAC randomization, software-configured MAC addresses, and virtual network interfaces.",
+              "statement": "MAC address সবসময় স্থায়ীভাবে নির্ধারিত থাকে এবং কখনো পরিবর্তন করা যায় না।",
+              "explanation": "আধুনিক সিস্টেমে MAC randomization, software-configured MAC address এবং virtual network interface ব্যবহার করা যায়।",
               "category": "common-mistake"
             }
           ]
         },
         {
           "id": "topic-7-1",
-          "title": "Cookies, LocalStorage, and Sessions",
-          "explanation": "-Cookies: Small pieces of data stored by the browser. Cookies can be automatically included with HTTP requests when applicable based on their attributes and request context. Common uses: Authentication, Session identifiers, Preferences, Tracking.\nImportant security flags:\n- HttpOnly: JavaScript cannot directly access the cookie. Useful for reducing token exposure to many XSS attacks.\n- Secure: Cookie should only be sent over HTTPS.\n- SameSite: Helps control when cookies are sent in cross-site requests. Useful for reducing CSRF risks.\n\n-LocalStorage: Browser storage accessible through JavaScript (e.g., localStorage.setItem('theme', 'dark')). Common uses: Theme preference, UI settings, Non-sensitive cached application data. LocalStorage is not automatically sent with HTTP requests.\n\n-Session: A session-based authentication system usually stores user session data on the server. The browser stores a Session ID (usually as a cookie). The server receives the ID and looks up the actual user session data.",
+          "title": "Cookies, LocalStorage এবং Sessions",
+          "explanation": "-Cookies: Browser-এ সংরক্ষিত ছোট আকারের data। Cookie-র attribute এবং request context অনুযায়ী প্রযোজ্য ক্ষেত্রে এগুলো স্বয়ংক্রিয়ভাবে HTTP request-এর সাথে server-এ চলে যায়। প্রচলিত ব্যবহার: Authentication, Session identifier, Preferences, Tracking।\nগুরুত্বপূর্ণ security flag:\n- HttpOnly: JavaScript সরাসরি cookie access করতে পারে না। অনেক XSS attack থেকে token রক্ষা করতে এটি কার্যকর।\n- Secure: Cookie শুধুমাত্র HTTPS-এর মাধ্যমে পাঠানো হবে।\n- SameSite: Cross-site request-এ কখন cookie পাঠানো হবে তা নিয়ন্ত্রণ করে। CSRF ঝুঁকি কমাতে সাহায্য করে।\n\n-LocalStorage: JavaScript দিয়ে access করা যায় এমন browser storage (যেমন, localStorage.setItem('theme', 'dark'))। প্রচলিত ব্যবহার: Theme preference, UI settings, অসংবেদনশীল (non-sensitive) cached application data। LocalStorage স্বয়ংক্রিয়ভাবে HTTP request-এর সাথে যায় না।\n\n-Session: Session-based authentication সিস্টেমে সাধারণত user-এর session data server-এ সংরক্ষিত থাকে। Browser শুধু একটি Session ID (সাধারণত cookie হিসেবে) জমা রাখে। Server সেই ID পেয়ে আসল user session data খুঁজে বের করে।",
           "tldr": "LocalStorage JavaScript দিয়ে access করা যায়, কিন্তু HttpOnly cookie JavaScript দিয়ে পড়া যায় না। Session auth-এ browser শুধু session ID রাখে, আসল session data server-side থাকে।",
           "comparisons": [
             {
-              "title": "Cookies vs LocalStorage",
-              "headers": ["Feature", "Cookies", "LocalStorage"],
+              "title": "Cookies বনাম LocalStorage",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Cookies",
+                "LocalStorage"
+              ],
               "rows": [
                 [
-                  "Automatically sent with HTTP requests",
-                  "Yes, when applicable",
-                  "No"
+                  "HTTP request-এর সাথে স্বয়ংক্রিয়ভাবে যায়",
+                  "হ্যাঁ, প্রযোজ্য ক্ষেত্রে",
+                  "না"
                 ],
-                ["JavaScript Access", "Depends on HttpOnly", "Yes"],
                 [
-                  "Common Use",
+                  "JavaScript Access",
+                  "HttpOnly-এর ওপর নির্ভরশীল",
+                  "হ্যাঁ"
+                ],
+                [
+                  "প্রচলিত ব্যবহার",
                   "Authentication/session ID",
                   "Preferences/app data"
                 ],
-                ["Server Access", "Sent in HTTP request", "Not automatically"],
-                ["Storage Scope", "Browser-managed", "Browser-managed"]
+                [
+                  "Server Access",
+                  "HTTP request-এ পাঠানো হয়",
+                  "স্বয়ংক্রিয়ভাবে যায় না"
+                ],
+                [
+                  "Storage Scope",
+                  "Browser-managed",
+                  "Browser-managed"
+                ]
               ]
             },
             {
-              "title": "Cookies vs Session",
-              "headers": ["Cookies", "Session"],
+              "title": "Cookies বনাম Session",
+              "headers": [
+                "Cookies",
+                "Session"
+              ],
               "rows": [
                 [
-                  "Stored in browser",
-                  "Session data typically stored server-side"
+                  "Browser-এ সংরক্ষিত থাকে",
+                  "Session data সাধারণত server-side-এ থাকে"
                 ],
                 [
-                  "Small client-side identifier/data",
-                  "Can store larger server-side state"
+                  "ছোট client-side identifier/data",
+                  "বড় server-side state সংরক্ষণ করতে পারে"
                 ],
                 [
-                  "Sent with requests when applicable",
-                  "Server uses session ID to locate data"
+                  "প্রযোজ্য ক্ষেত্রে request-এর সাথে যায়",
+                  "Server session ID দিয়ে data খুঁজে নেয়"
                 ],
                 [
-                  "Can persist based on expiry settings",
-                  "Ends based on expiry/logout/server policy"
+                  "Expiry setting অনুযায়ী টিকে থাকে",
+                  "Expiry/logout/server policy অনুযায়ী শেষ হয়"
                 ]
               ]
             }
@@ -379,66 +593,106 @@
             {
               "language": "javascript",
               "code": "localStorage.setItem(\"theme\", \"dark\");",
-              "explanation": "Storing data in LocalStorage"
+              "explanation": "LocalStorage-এ data সংরক্ষণ করা"
             }
           ],
           "traps": [
             {
               "id": "trap-7-1",
-              "statement": "LocalStorage is completely safe for storing JWT authentication tokens.",
-              "explanation": "LocalStorage is easy to use but JavaScript can access it, so an XSS vulnerability may expose tokens. HTTP-only cookies prevent JavaScript from directly reading the token, but cookie-based authentication requires careful CSRF protection and cookie configuration.",
+              "statement": "JWT authentication token রাখার জন্য LocalStorage সম্পূর্ণ নিরাপদ।",
+              "explanation": "LocalStorage ব্যবহার করা সহজ, কিন্তু JavaScript এটি access করতে পারে; তাই XSS vulnerability থাকলে token চুরি হতে পারে। HttpOnly cookie JavaScript-কে সরাসরি token পড়তে বাধা দেয়, তবে cookie-based auth-এর ক্ষেত্রে সতর্ক CSRF protection এবং সঠিক cookie configuration দরকার।",
               "category": "interview-gotcha"
             }
           ]
         },
         {
           "id": "topic-8-1",
-          "title": "Browser Cache vs LocalStorage",
-          "explanation": "-Browser Cache: Browser cache stores resources to improve performance. Examples: Images, CSS, JavaScript, Fonts.\n\n-LocalStorage: Stores key-value application data managed directly via JavaScript.",
+          "title": "Browser Cache বনাম LocalStorage",
+          "explanation": "-Browser Cache: Performance বাড়ানোর জন্য browser cache বিভিন্ন resource জমা রাখে। উদাহরণ: Images, CSS, JavaScript, Fonts।\n\n-LocalStorage: সরাসরি JavaScript দিয়ে পরিচালিত key-value application data সংরক্ষণ করে।",
           "tldr": "Cache speed বাড়ায়, LocalStorage application-এর data store করে।",
           "comparisons": [
             {
-              "title": "Cache vs LocalStorage",
-              "headers": ["Feature", "Cache", "LocalStorage"],
+              "title": "Cache বনাম LocalStorage",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Cache",
+                "LocalStorage"
+              ],
               "rows": [
-                ["Purpose", "Improve performance", "Store application data"],
-                ["Stores", "Website resources/responses", "Key-value data"],
-                ["Managed By", "Browser + HTTP caching rules", "JavaScript"],
-                ["Example", "CSS, images", "Theme preference"]
+                [
+                  "উদ্দেশ্য",
+                  "Performance উন্নত করা",
+                  "Application data সংরক্ষণ করা"
+                ],
+                [
+                  "কী জমা রাখে",
+                  "ওয়েবসাইটের resource/response",
+                  "Key-value data"
+                ],
+                [
+                  "পরিচালনা করে",
+                  "Browser + HTTP caching rules",
+                  "JavaScript"
+                ],
+                [
+                  "উদাহরণ",
+                  "CSS, images",
+                  "Theme preference"
+                ]
               ]
             }
           ]
         },
         {
           "id": "topic-9-1",
-          "title": "GET vs POST",
-          "explanation": "-GET: Primarily used to retrieve data (e.g., GET /users). Query parameters can be included in the URL (e.g., /users?page=1).\n\n-POST: Commonly used to create or submit data (e.g., POST /users) sending data in the request body.\n\nSecurity & Limits:\n Note: POST data is not automatically encrypted without HTTPS. Also, there is no universal HTTP specification limit for URL length in GET; practical limits depend on browsers, servers, proxies, and infrastructure.",
+          "title": "GET বনাম POST",
+          "explanation": "-GET: মূলত data retrieve (আহরণ) করতে ব্যবহৃত হয় (যেমন, GET /users)। URL-এ query parameter যুক্ত করা যায় (যেমন, /users?page=1)।\n\n-POST: সাধারণত নতুন data তৈরি বা submit করতে ব্যবহৃত হয় (যেমন, POST /users), যেখানে data পাঠানো হয় request body-তে।\n\nনিরাপত্তা ও সীমাবদ্ধতা (Security & Limits):\n নোট: HTTPS ছাড়া POST data স্বয়ংক্রিয়ভাবে encrypt হয় না। এছাড়া, GET-এর URL দৈর্ঘ্যের জন্য কোনো সর্বজনীন HTTP specification limit নেই; বাস্তব সীমা নির্ভর করে browser, server, proxy এবং infrastructure-এর ওপর।",
           "tldr": "GET data retrieve করার জন্য, POST data submit বা create করার জন্য ব্যবহার হয়। Security-এর জন্য HTTPS দরকার।",
           "codeSnippets": [
             {
               "language": "http",
               "code": "POST /users\n\n{\n  \"name\": \"John\",\n  \"email\": \"john@example.com\"\n}",
-              "explanation": "POST request with payload"
+              "explanation": "Payload-সহ POST request"
             }
           ],
           "comparisons": [
             {
-              "title": "GET vs POST",
-              "headers": ["Feature", "GET", "POST"],
+              "title": "GET বনাম POST",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "GET",
+                "POST"
+              ],
               "rows": [
-                ["Main Purpose", "Retrieve data", "Submit/create data"],
-                ["Request Body", "Typically not used", "Commonly used"],
-                ["Data Location", "URL/query parameters", "Request body"],
-                ["URL Visible", "Yes", "Body not visible in URL"],
+                [
+                  "মূল উদ্দেশ্য",
+                  "Data retrieve করা",
+                  "Data submit/create করা"
+                ],
+                [
+                  "Request Body",
+                  "সাধারণত ব্যবহৃত হয় না",
+                  "সাধারণত ব্যবহৃত হয়"
+                ],
+                [
+                  "Data-র অবস্থান",
+                  "URL/query parameters",
+                  "Request body"
+                ],
+                [
+                  "URL-এ দৃশ্যমান",
+                  "হ্যাঁ",
+                  "Body URL-এ দেখা যায় না"
+                ],
                 [
                   "Cache Behavior",
-                  "Can be cacheable",
-                  "Depends on configuration"
+                  "Cache করা সম্ভব",
+                  "Configuration-এর ওপর নির্ভরশীল"
                 ],
                 [
                   "Idempotency",
-                  "Intended to be safe/read-only",
-                  "Not necessarily idempotent"
+                  "নিরাপদ/read-only হিসেবে ব্যবহৃত",
+                  "অবশ্যই idempotent নয়"
                 ]
               ]
             }
@@ -446,51 +700,63 @@
           "traps": [
             {
               "id": "trap-9-1",
-              "statement": "POST is automatically secure because data is hidden in the request body.",
-              "explanation": "No. POST data is not automatically encrypted. HTTPS is required to encrypt data during transmission.",
+              "statement": "Request body-তে data লুকানো থাকে বলে POST স্বয়ংক্রিয়ভাবে নিরাপদ।",
+              "explanation": "না। POST data স্বয়ংক্রিয়ভাবে encrypt হয় না। Data পাঠানোর সময় encrypt করার জন্য HTTPS প্রয়োজন।",
               "category": "common-mistake"
             },
             {
               "id": "trap-9-2",
-              "statement": "The HTTP specification defines a strict fixed size limit for GET URLs.",
-              "explanation": "There is no universal HTTP specification limit for URL length. Practical limits depend on browsers, servers, proxies, and infrastructure.",
+              "statement": "HTTP specification GET URL-এর জন্য একটি নির্দিষ্ট fixed size limit নির্ধারণ করে।",
+              "explanation": "URL দৈর্ঘ্যের জন্য কোনো সর্বজনীন HTTP specification limit নেই। বাস্তব সীমা নির্ভর করে browser, server, proxy এবং infrastructure-এর ওপর।",
               "category": "interview-gotcha"
             }
           ]
         },
         {
           "id": "topic-10-1",
-          "title": "Session-Based vs JWT-Based Authentication",
-          "explanation": "Session-Based Authentication Flow: 1. User Logs In → 2. Server Verifies Credentials → 3. Server Creates Session → 4. Browser Stores Session ID → 5. Browser Sends Session ID → 6. Server Finds Session.\nBoth browser cookie and server session store work together to maintain login state.\n\nJWT-Based Authentication Flow: 1. User Logs In → 2. Server Verifies Credentials → 3. Server Creates JWT → 4. Browser Stores JWT → 5. Browser Sends JWT → 6. Server Verifies JWT.\nThe JWT itself represents authentication information. As long as the token is valid, the user remains authenticated.\n\nWhere Should JWT Be Stored?\n- LocalStorage: Easy to use → Accessible to JavaScript → Potential XSS exposure.\n- HttpOnly Cookie: Not directly accessible to JavaScript → Can reduce token theft via XSS → Requires proper CSRF and cookie configuration.",
+          "title": "Session-Based বনাম JWT-Based Authentication",
+          "explanation": "Session-Based Authentication ধাপসমূহ: ১. User Login করে → ২. Server Credentials যাচাই করে → ৩. Server Session তৈরি করে → ৪. Browser Session ID জমা রাখে → ৫. Browser Session ID পাঠায় → ৬. Server Session খুঁজে বের করে।\nLogin state বজায় রাখতে browser cookie এবং server session store একসাথে কাজ করে।\n\nJWT-Based Authentication ধাপসমূহ: ১. User Login করে → ২. Server Credentials যাচাই করে → ৩. Server JWT তৈরি করে → ৪. Browser JWT জমা রাখে → ৫. Browser JWT পাঠায় → ৬. Server JWT যাচাই করে।\nJWT নিজেই authentication তথ্য বহন করে। Token যতক্ষণ valid থাকে, user ততক্ষণ authenticated থাকে।\n\nJWT কোথায় সংরক্ষণ করা উচিত?\n- LocalStorage: ব্যবহার করা সহজ → JavaScript access করতে পারে → XSS-এর মাধ্যমে ফাঁস হওয়ার ঝুঁকি থাকে।\n- HttpOnly Cookie: JavaScript সরাসরি access করতে পারে না → XSS-এর মাধ্যমে token চুরি কমাতে সাহায্য করে → সঠিক CSRF এবং cookie configuration প্রয়োজন।",
           "tldr": "JWT auth-এ server token verify করে। Session auth-এ server session ID দিয়ে session data খুঁজে বের করে।",
           "codeSnippets": [
             {
               "language": "json",
               "code": "{\n  \"userId\": \"123\",\n  \"role\": \"user\"\n}",
-              "explanation": "Example JWT payload claims"
+              "explanation": "JWT payload claims-এর উদাহরণ"
             }
           ],
           "comparisons": [
             {
-              "title": "Session vs JWT",
-              "headers": ["Feature", "Session", "JWT"],
+              "title": "Session বনাম JWT",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Session",
+                "JWT"
+              ],
               "rows": [
                 [
                   "Server State",
-                  "Usually stateful",
-                  "Often stateless verification"
+                  "সাধারণত stateful",
+                  "প্রায়ই stateless verification"
                 ],
-                ["Browser Stores", "Session ID", "Token"],
-                ["Server Checks", "Session store", "Token signature/claims"],
+                [
+                  "Browser জমা রাখে",
+                  "Session ID",
+                  "Token"
+                ],
+                [
+                  "Server যাচাই করে",
+                  "Session store",
+                  "Token signature/claims"
+                ],
                 [
                   "Scaling",
-                  "Requires session strategy",
-                  "Easier stateless verification in many cases"
+                  "Session strategy প্রয়োজন",
+                  "অনেক ক্ষেত্রে stateless verification সহজতর"
                 ],
                 [
-                  "Revocation",
-                  "Often straightforward server-side",
-                  "Requires additional strategy for immediate revocation"
+                  "Revocation (বাতিল করা)",
+                  "Server-side-এ সাধারণত সহজ",
+                  "তাৎক্ষণিক বাতিলের জন্য বাড়তি কৌশল লাগে"
                 ]
               ]
             }
@@ -498,8 +764,8 @@
           "traps": [
             {
               "id": "trap-10-1",
-              "statement": "JWT automatically makes an application more secure than sessions.",
-              "explanation": "No. Security depends on the implementation. JWT and sessions have different trade-offs involving token storage, expiration, revocation, CSRF, XSS, and server-side state.",
+              "statement": "JWT স্বয়ংক্রিয়ভাবে একটি application-কে session-এর চেয়ে বেশি নিরাপদ করে।",
+              "explanation": "না। নিরাপত্তা নির্ভর করে implementation-এর ওপর। Token storage, expiration, revocation, CSRF, XSS এবং server-side state—এসব ক্ষেত্রে JWT ও session-এর নিজস্ব সুবিধা-অসুবিধা আছে।",
               "category": "conceptual"
             }
           ]
@@ -508,43 +774,43 @@
     },
     {
       "id": "section-2",
-      "title": "Interview Guide & Flashcards",
+      "title": "Interview গাইড",
       "topics": [
         {
           "id": "topic-14",
-          "title": "COMMON INTERVIEW QUESTIONS",
+          "title": "সাধারণ Interview প্রশ্নোত্তর",
           "questions": [
             {
               "question": "What happens when you type a URL into a browser?",
-              "answer": "The browser parses the URL and performs a DNS lookup to resolve the domain name to an IP address. It establishes a network connection, and for HTTPS performs a TLS handshake. The browser sends an HTTP request, the server processes it and returns a response. Finally, the browser processes HTML, CSS, and JavaScript and renders the page."
+              "answer": "Browser URL-টি parse করে এবং domain name-কে IP address-এ রূপান্তর করতে DNS lookup চালায়। এরপর এটি network connection স্থাপন করে এবং HTTPS হলে TLS handshake সম্পন্ন করে। Browser HTTP request পাঠায়, server সেটি process করে response ফেরত দেয়। শেষে browser HTML, CSS এবং JavaScript process করে page-টি render করে।"
             },
             {
               "question": "What is the difference between TCP and UDP?",
-              "answer": "TCP is connection-oriented and provides reliable, ordered delivery using mechanisms such as acknowledgments and retransmissions. UDP is connectionless and has lower overhead but does not guarantee delivery or ordering. TCP is commonly used when reliability matters, while UDP is often used for real-time applications."
+              "answer": "TCP হলো connection-oriented এবং acknowledgment ও retransmission-এর মাধ্যমে reliable ও ordered delivery নিশ্চিত করে। UDP হলো connectionless এবং এর overhead কম, তবে এটি delivery বা ordering-এর নিশ্চয়তা দেয় না। যেখানে reliability জরুরি সেখানে TCP, আর real-time application-এ সাধারণত UDP ব্যবহৃত হয়।"
             },
             {
               "question": "What is DNS?",
-              "answer": "DNS translates human-readable domain names into IP addresses so clients can locate servers on a network."
+              "answer": "DNS মানুষের পড়ার উপযোগী domain name-কে IP address-এ রূপান্তর করে, যাতে client-রা network-এ server-এর অবস্থান খুঁজে পেতে পারে।"
             },
             {
               "question": "What is the difference between HTTP and HTTPS?",
-              "answer": "HTTP transfers application data without TLS encryption. HTTPS uses HTTP over TLS to provide encryption, integrity, and server authentication."
+              "answer": "HTTP কোনো TLS encryption ছাড়াই application data পাঠায়। আর HTTPS হলো TLS-এর ওপর HTTP, যা encryption, integrity এবং server authentication প্রদান করে।"
             },
             {
               "question": "What is the difference between a MAC address and an IP address?",
-              "answer": "A MAC address is mainly used for local network communication at the data link layer, while an IP address is a logical address used to route traffic across networks."
+              "answer": "MAC address মূলত data link layer-এ local network যোগাযোগের জন্য ব্যবহৃত হয়, আর IP address হলো একটি logical address যা বিভিন্ন network-এর মধ্যে traffic route করতে ব্যবহৃত হয়।"
             },
             {
               "question": "What is the difference between Cookies and LocalStorage?",
-              "answer": "Cookies can be automatically sent with HTTP requests depending on their configuration, while LocalStorage is accessed through JavaScript and is not automatically sent to the server. Cookies are commonly used for authentication and session identifiers, while LocalStorage is often used for application preferences."
+              "answer": "Configuration অনুযায়ী Cookies স্বয়ংক্রিয়ভাবে HTTP request-এর সাথে server-এ যেতে পারে, অন্যদিকে LocalStorage JavaScript দিয়ে access করা হয় এবং এটি স্বয়ংক্রিয়ভাবে server-এ যায় না। Cookie সাধারণত authentication ও session identifier-এর জন্য, আর LocalStorage application preference-এর জন্য ব্যবহৃত হয়।"
             },
             {
               "question": "What is the difference between Session and JWT authentication?",
-              "answer": "Session authentication usually stores session state on the server and the browser keeps a session identifier. JWT authentication uses a signed token that the server verifies on each request, often without requiring server-side session state."
+              "answer": "Session authentication সাধারণত server-এ session state জমা রাখে এবং browser একটি session identifier রাখে। আর JWT authentication একটি signed token ব্যবহার করে, যা server প্রতিটি request-এ verify করে—অনেক ক্ষেত্রে server-side session state ছাড়াই।"
             },
             {
               "question": "What is the difference between GET and POST?",
-              "answer": "GET is primarily used to retrieve data and commonly uses query parameters. POST is commonly used to submit or create data using the request body. Neither method automatically provides encryption; HTTPS is responsible for encrypting data in transit."
+              "answer": "GET মূলত data retrieve করতে ব্যবহৃত হয় এবং সাধারণত query parameter ব্যবহার করে। POST সাধারণত request body ব্যবহার করে data submit বা create করতে ব্যবহৃত হয়। কোনো method-ই স্বয়ংক্রিয়ভাবে encryption দেয় না; data পাঠানোর সময় encryption নিশ্চিত করে HTTPS।"
             }
           ]
         },
@@ -617,43 +883,43 @@
         },
         {
           "id": "topic-16",
-          "title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
-          "explanation": "A checklist of common interview traps and an answering strategy using a One-Line Memory Map.",
+          "title": "চূড়ান্ত Interview Trap Checklist এবং কৌশল",
+          "explanation": "প্রচলিত interview trap-গুলোর একটি checklist এবং One-Line Memory Map ব্যবহার করে উত্তর দেওয়ার কৌশল।",
           "keyPoints": [
-            "URL: Browser parses protocol + domain + path",
-            "DNS: Domain → IP Address",
-            "TCP: Reliable connection (SYN → SYN-ACK → ACK)",
-            "TLS: Secure HTTPS communication",
-            "HTTP: Browser sends request",
-            "Server: Processes request",
-            "Response: HTML / CSS / JS / JSON",
-            "Browser: DOM + CSSOM → Render → Display",
-            "OSI: 7 Layers",
-            "TCP/IP: 4 Layers",
+            "URL: Browser protocol + domain + path parse করে",
+            "DNS: Domain → IP Address-এ রূপান্তর করে",
+            "TCP: নির্ভরযোগ্য connection (SYN → SYN-ACK → ACK)",
+            "TLS: নিরাপদ HTTPS যোগাযোগ নিশ্চিত করে",
+            "HTTP: Browser request পাঠায়",
+            "Server: Request process করে",
+            "Response: HTML / CSS / JS / JSON ফেরত আসে",
+            "Browser: DOM + CSSOM → Render → Screen-এ দেখায়",
+            "OSI: ৭টি Layer",
+            "TCP/IP: ৪টি Layer",
             "TCP: Reliable + Ordered",
-            "UDP: Low Overhead + No Delivery Guarantee",
+            "UDP: কম Overhead + Delivery-র নিশ্চয়তা নেই",
             "IPv4: 32-bit",
             "IPv6: 128-bit",
-            "401: Authentication Problem",
-            "403: Permission Problem",
-            "404: Not Found",
-            "500: Server Error",
-            "Cookie: Can be sent with HTTP requests",
-            "LocalStorage: JavaScript-managed browser storage",
+            "401: Authentication সমস্যা",
+            "403: Permission সমস্যা",
+            "404: পাওয়া যায়নি (Not Found)",
+            "500: Server Error (সার্ভার ত্রুটি)",
+            "Cookie: HTTP request-এর সাথে পাঠানো যায়",
+            "LocalStorage: JavaScript দিয়ে পরিচালিত browser storage",
             "Session: Server-side state + Session ID",
-            "JWT: Signed token verified by server"
+            "JWT: Server দ্বারা যাচাইকৃত signed token"
           ],
           "traps": [
             {
               "id": "trap-401-vs-403",
-              "statement": "401 and 403 status codes mean the exact same thing.",
-              "explanation": "401 means authentication is missing or invalid, whereas 403 means the user is authenticated but lacks permission.",
+              "statement": "401 এবং 403 status code-এর অর্থ পুরোপুরি একই।",
+              "explanation": "401 মানে authentication অনুপস্থিত বা ভুল, আর 403 মানে user authenticated কিন্তু তার permission নেই।",
               "category": "common-mistake"
             },
             {
               "id": "trap-post-secure-by-default",
-              "statement": "POST requests are inherently secure and encrypted by default compared to GET.",
-              "explanation": "Neither GET nor POST automatically provides encryption. HTTPS is strictly responsible for encrypting request and response data in transit.",
+              "statement": "GET-এর তুলনায় POST request স্বভাবতই নিরাপদ এবং default-ভাবে encrypted।",
+              "explanation": "GET বা POST কোনোটিই স্বয়ংক্রিয়ভাবে encryption দেয় না। Data পাঠানোর সময় request ও response encrypt করার দায়িত্ব সম্পূর্ণভাবে HTTPS-এর।",
               "category": "interview-gotcha"
             }
           ],
@@ -661,77 +927,110 @@
             "nodes": [
               {
                 "id": "mm-1",
-                "label": "USER TYPES URL",
-                "description": "Browser parses protocol + domain + path"
+                "label": "USER URL টাইপ করে",
+                "description": "Browser protocol + domain + path parse করে"
               },
               {
                 "id": "mm-2",
                 "label": "DNS",
-                "description": "Domain to IP Address"
+                "description": "Domain থেকে IP Address"
               },
               {
                 "id": "mm-3",
-                "label": "GET IP ADDRESS",
-                "description": "Resolve target destination address"
+                "label": "IP ADDRESS পাওয়া",
+                "description": "গন্তব্যের ঠিকানা নির্ধারণ করা"
               },
               {
                 "id": "mm-4",
                 "label": "TCP CONNECTION",
-                "description": "3-way handshake established"
+                "description": "3-way handshake সম্পন্ন হয়"
               },
               {
                 "id": "mm-5",
                 "label": "TLS (HTTPS)",
-                "description": "Handshake for secure encryption"
+                "description": "নিরাপদ encryption-এর জন্য handshake"
               },
               {
                 "id": "mm-6",
                 "label": "HTTP REQUEST",
-                "description": "Browser sends request"
+                "description": "Browser request পাঠায়"
               },
               {
                 "id": "mm-7",
                 "label": "SERVER PROCESSING",
-                "description": "Server processes request"
+                "description": "Server request process করে"
               },
               {
                 "id": "mm-8",
                 "label": "DATABASE / SERVICES",
-                "description": "Backend services data retrieval"
+                "description": "Backend service থেকে data আনা হয়"
               },
               {
                 "id": "mm-9",
                 "label": "HTTP RESPONSE",
-                "description": "Server returns response"
+                "description": "Server response ফেরত দেয়"
               },
               {
                 "id": "mm-10",
                 "label": "HTML + CSS + JS",
-                "description": "Response resources downloaded"
+                "description": "Response-এর resource ডাউনলোড হয়"
               },
               {
                 "id": "mm-11",
                 "label": "BROWSER RENDERING",
-                "description": "DOM + CSSOM build and paint"
+                "description": "DOM + CSSOM তৈরি ও paint হয়"
               },
               {
                 "id": "mm-12",
                 "label": "WEBPAGE 🎉",
-                "description": "Page is fully displayed"
+                "description": "Page পুরোপুরি প্রদর্শিত হয়"
               }
             ],
             "connections": [
-              { "from": "mm-1", "to": "mm-2" },
-              { "from": "mm-2", "to": "mm-3" },
-              { "from": "mm-3", "to": "mm-4" },
-              { "from": "mm-4", "to": "mm-5" },
-              { "from": "mm-5", "to": "mm-6" },
-              { "from": "mm-6", "to": "mm-7" },
-              { "from": "mm-7", "to": "mm-8" },
-              { "from": "mm-8", "to": "mm-9" },
-              { "from": "mm-9", "to": "mm-10" },
-              { "from": "mm-10", "to": "mm-11" },
-              { "from": "mm-11", "to": "mm-12" }
+              {
+                "from": "mm-1",
+                "to": "mm-2"
+              },
+              {
+                "from": "mm-2",
+                "to": "mm-3"
+              },
+              {
+                "from": "mm-3",
+                "to": "mm-4"
+              },
+              {
+                "from": "mm-4",
+                "to": "mm-5"
+              },
+              {
+                "from": "mm-5",
+                "to": "mm-6"
+              },
+              {
+                "from": "mm-6",
+                "to": "mm-7"
+              },
+              {
+                "from": "mm-7",
+                "to": "mm-8"
+              },
+              {
+                "from": "mm-8",
+                "to": "mm-9"
+              },
+              {
+                "from": "mm-9",
+                "to": "mm-10"
+              },
+              {
+                "from": "mm-10",
+                "to": "mm-11"
+              },
+              {
+                "from": "mm-11",
+                "to": "mm-12"
+              }
             ]
           }
         }

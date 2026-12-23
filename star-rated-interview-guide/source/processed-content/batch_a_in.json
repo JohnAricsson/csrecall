@@ -1,0 +1,1486 @@
+[
+  {
+    "orig_id": "ch1:topic-1:trap-1-1",
+    "orig_ch": 1,
+    "orig_topic": "topic-1",
+    "orig_topic_title": "VARIABLES, REFERENCES & POINTERS",
+    "kind": "trap",
+    "q_en": "Does every variable directly store the actual data?",
+    "a_en": "No. Value types typically store the value directly, while reference types store or use a reference to access an object.",
+    "q_bn": "প্রতিটি variable কি সরাসরি আসল data store করে?",
+    "a_bn": "না। Value types সাধারণত সরাসরি value store করে, আর reference types কোনো object access করার জন্য তার reference store বা ব্যবহার করে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch1:topic-1:trap-1-1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-1:trap-1-2",
+    "orig_ch": 1,
+    "orig_topic": "topic-1",
+    "orig_topic_title": "VARIABLES, REFERENCES & POINTERS",
+    "kind": "trap",
+    "q_en": "What happens if you dereference a null or invalid pointer?",
+    "a_en": "It results in undefined behavior and may crash the program. Never dereference an uninitialized pointer or nullptr.",
+    "q_bn": "Null বা invalid pointer dereference করলে কী হয়?",
+    "a_bn": "এতে undefined behavior তৈরি হয় এবং program crash করতে পারে। কখনোই uninitialized pointer বা nullptr dereference করবে না।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch1:topic-1:trap-1-2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-2:trap-2-1",
+    "orig_ch": 1,
+    "orig_topic": "topic-2",
+    "orig_topic_title": "VALUE VS REFERENCE",
+    "kind": "trap",
+    "q_en": "const prevents object mutation",
+    "a_en": "const prevents reassignment of the variable. It does not automatically make the object immutable. `user.name = \"Alice\";` is valid, but `user = {};` throws an error.",
+    "q_bn": "const কি object-এর mutation আটকায়?",
+    "a_bn": "const শুধু variable-এর reassignment আটকায়। এটি স্বয়ংক্রিয়ভাবে object-কে immutable করে না। `user.name = \"Alice\";` বৈধ, কিন্তু `user = {};` error দেয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch1:topic-2:trap-2-1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-2:trap-2-2",
+    "orig_ch": 1,
+    "orig_topic": "topic-2",
+    "orig_topic_title": "VALUE VS REFERENCE",
+    "kind": "trap",
+    "q_en": "How can you create a shallow copy of an object?",
+    "a_en": "Use the spread syntax: `const userCopy = { ...user };` or `const copy = [...array];`. Important: Spread syntax creates a shallow copy. Nested objects may still share references.",
+    "q_bn": "একটি object-এর shallow copy কীভাবে তৈরি করবে?",
+    "a_bn": "Spread syntax ব্যবহার করো: `const userCopy = { ...user };` অথবা `const copy = [...array];`। মনে রাখবে: Spread syntax shallow copy তৈরি করে। Nested object-গুলো এখনো reference share করতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch1:topic-2:trap-2-2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-18:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-18",
+    "orig_topic_title": "PASS BY VALUE VS PASS BY REFERENCE",
+    "kind": "question",
+    "q_en": "What is the difference between pass by value and pass by reference?",
+    "a_en": "Pass by value passes a copy, while pass by reference allows the function to operate on the original variable through a reference.",
+    "q_bn": "Pass by value এবং pass by reference-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Pass by value একটি copy পাঠায়, আর pass by reference function-কে reference-এর মাধ্যমে আসল variable-এর ওপর কাজ করার সুযোগ দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-18:q1",
+      "ch1:topic-14:q9"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-3:trap-3-1",
+    "orig_ch": 1,
+    "orig_topic": "topic-3",
+    "orig_topic_title": "DIRECT MEMORY MANAGEMENT",
+    "kind": "trap",
+    "q_en": "Is pointer arithmetic safe everywhere?",
+    "a_en": "No. Pointer arithmetic should remain within the bounds of the same array or valid memory region.",
+    "q_bn": "Pointer arithmetic কি সব জায়গায় নিরাপদ?",
+    "a_bn": "না। Pointer arithmetic অবশ্যই একই array বা valid memory region-এর সীমার (bounds) মধ্যে থাকতে হবে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch1:topic-3:trap-3-1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-17:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-17",
+    "orig_topic_title": "STACK VS HEAP MEMORY",
+    "kind": "question",
+    "q_en": "What is the difference between stack and heap memory?",
+    "a_en": "Stack memory is primarily associated with function calls and local data, while heap memory is commonly used for dynamically allocated data and objects.",
+    "q_bn": "Stack এবং heap memory-র মধ্যে পার্থক্য কী?",
+    "a_bn": "Stack memory মূলত function calls এবং local data-র সাথে সম্পর্কিত, আর heap memory সাধারণত dynamically allocated data এবং objects-এর জন্য ব্যবহৃত হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-17:q1",
+      "ch1:topic-14:q8"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-17:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-17",
+    "orig_topic_title": "STACK VS HEAP MEMORY",
+    "kind": "question",
+    "q_en": "Why can stack overflow happen?",
+    "a_en": "It can happen when the call stack grows beyond its available limit, commonly because of excessive recursion or deeply nested function calls.",
+    "q_bn": "Stack overflow কেন হতে পারে?",
+    "a_bn": "যখন call stack তার নির্ধারিত সীমা ছাড়িয়ে যায়, তখন stack overflow হয়—সাধারণত অতিরিক্ত recursion বা গভীরভাবে nested function calls-এর কারণে এটি ঘটে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-17:q2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-17:trap-17-1",
+    "orig_ch": 1,
+    "orig_topic": "topic-17",
+    "orig_topic_title": "STACK VS HEAP MEMORY",
+    "kind": "trap",
+    "q_en": "All objects are always stored entirely on the heap.",
+    "a_en": "This is language- and implementation-dependent. Avoid treating simplified memory models as universal rules.",
+    "q_bn": "সব object সবসময় সম্পূর্ণভাবে heap-এ store হয়।",
+    "a_bn": "এটি language এবং implementation-এর ওপর নির্ভর করে। সহজ memory model-গুলোকে চিরন্তন নিয়ম হিসেবে ধরা ঠিক নয়।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch1:topic-17:trap-17-1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-19:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-19",
+    "orig_topic_title": "MUTABLE VS IMMUTABLE",
+    "kind": "question",
+    "q_en": "Why is immutability useful?",
+    "a_en": "Immutable values are easier to reason about and can reduce unexpected side effects when data is shared.",
+    "q_bn": "Immutability কেন উপকারী?",
+    "a_bn": "Immutable values বোঝা সহজ হয় এবং data share করা হলে অপ্রত্যাশিত side effects কমাতে সাহায্য করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-19:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-19:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-19",
+    "orig_topic_title": "MUTABLE VS IMMUTABLE",
+    "kind": "question",
+    "q_en": "Is const the same as immutable in JavaScript?",
+    "a_en": "No. const prevents reassignment of the variable, but an object referenced by const can still be mutated.",
+    "q_bn": "JavaScript-এ const এবং immutable কি একই জিনিস?",
+    "a_bn": "না। const শুধু variable-এর reassignment আটকায়, কিন্তু const দিয়ে reference করা object-কে এখনো mutate করা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-19:q2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-20:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-20",
+    "orig_topic_title": "SHALLOW COPY VS DEEP COPY",
+    "kind": "question",
+    "q_en": "What is the difference between shallow copy and deep copy?",
+    "a_en": "A shallow copy may share nested references, while a deep copy creates independent copies of nested data.",
+    "q_bn": "Shallow copy এবং deep copy-র মধ্যে পার্থক্য কী?",
+    "a_bn": "Shallow copy-তে nested references share হতে পারে, আর deep copy nested data-র স্বাধীন copy তৈরি করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-20:q1",
+      "ch1:topic-14:q10"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-9:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-9",
+    "orig_topic_title": "PRE-INCREMENT VS POST-INCREMENT",
+    "kind": "question",
+    "q_en": "Are x++ and ++x always interchangeable?",
+    "a_en": "No. They produce different results when the expression's value is used.",
+    "q_bn": "x++ এবং ++x কি সবসময় একে অপরের বদলে ব্যবহার করা যায়?",
+    "a_bn": "না। যখন expression-এর value ব্যবহার করা হয়, তখন এগুলো আলাদা ফলাফল দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-9:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-21:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-21",
+    "orig_topic_title": "FUNCTIONS, PARAMETERS & ARGUMENTS",
+    "kind": "question",
+    "q_en": "What is a function?",
+    "a_en": "A reusable block of code designed to perform a specific task.",
+    "q_bn": "Function কী?",
+    "a_bn": "একটি নির্দিষ্ট কাজ করার জন্য তৈরি code-এর reusable block।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-21:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-21:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-21",
+    "orig_topic_title": "FUNCTIONS, PARAMETERS & ARGUMENTS",
+    "kind": "question",
+    "q_en": "What is the difference between a parameter and an argument?",
+    "a_en": "A parameter is defined in a function declaration, while an argument is the actual value passed during a function call.",
+    "q_bn": "Parameter এবং argument-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Parameter function declaration-এ define করা হয়, আর argument হলো function call-এর সময় pass করা আসল value।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-21:q2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-5:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-5",
+    "orig_topic_title": "CONTROL FLOW & LOOPS",
+    "kind": "question",
+    "q_en": "Which loop guarantees at least one execution?",
+    "a_en": "do...while.",
+    "q_bn": "কোন loop অন্তত একবার execute হওয়ার নিশ্চয়তা দেয়?",
+    "a_bn": "do...while loop অন্তত একবার execute হওয়ার নিশ্চয়তা দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-5:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-4:trap-4-1",
+    "orig_ch": 1,
+    "orig_topic": "topic-4",
+    "orig_topic_title": "COMMON STRING & ARRAY OPERATIONS",
+    "kind": "trap",
+    "q_en": "Is every built-in operation O(1)?",
+    "a_en": "No. Searching, copying, replacing, sorting, and creating substrings may require O(n) or more operations.",
+    "q_bn": "প্রতিটি built-in operation কি O(1)?",
+    "a_bn": "না। Searching, copying, replacing, sorting এবং substring তৈরি করতে O(n) বা তার বেশি operation লাগতে পারে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch1:topic-4:trap-4-1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-12:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-12",
+    "orig_topic_title": "COMMON COLLECTION DATA STRUCTURES",
+    "kind": "question",
+    "q_en": "Why are sets useful in algorithms?",
+    "a_en": "Sets provide efficient average-case membership checking in many languages and are useful for duplicate detection and lookup problems.",
+    "q_bn": "Algorithm-এ sets কেন উপকারী?",
+    "a_bn": "অনেক language-এ sets গড়ে (average-case) দ্রুত membership checking দেয় এবং duplicate খোঁজা ও lookup সমস্যার জন্য খুবই কাজের।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-12:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-6:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-6",
+    "orig_topic_title": "CALLBACK FUNCTIONS & forEach()",
+    "kind": "question",
+    "q_en": "What is the difference between forEach() and map()?",
+    "a_en": "forEach() is mainly used for side effects. map() transforms elements and returns a new array.",
+    "q_bn": "forEach() এবং map()-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "forEach() মূলত side effects-এর জন্য ব্যবহৃত হয়। আর map() element-গুলো transform করে একটি নতুন array return করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-6:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-6:trap-6-1",
+    "orig_ch": 1,
+    "orig_topic": "topic-6",
+    "orig_topic_title": "CALLBACK FUNCTIONS & forEach()",
+    "kind": "trap",
+    "q_en": "You can use break or continue inside forEach().",
+    "a_en": "You generally cannot use break or continue inside a normal forEach() callback. If you need early termination, consider: for, for...of, .some(), .every(), .find().",
+    "q_bn": "forEach()-এর ভেতরে break বা continue ব্যবহার করা যায়।",
+    "a_bn": "সাধারণ forEach() callback-এর ভেতরে break বা continue ব্যবহার করা যায় না। মাঝপথে থামাতে হলে for, for...of, .some(), .every() বা .find() ব্যবহার করো।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch1:topic-6:trap-6-1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-22:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-22",
+    "orig_topic_title": "HIGHER-ORDER FUNCTIONS & ARRAY METHODS",
+    "kind": "question",
+    "q_en": "What is a higher-order function?",
+    "a_en": "A function that accepts another function as an argument, returns a function, or both.",
+    "q_bn": "Higher-order function কী?",
+    "a_bn": "এমন একটি function যা অন্য function-কে argument হিসেবে গ্রহণ করে, অথবা একটি function return করে, কিংবা দুটোই করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-22:q1",
+      "ch1:topic-14:q12"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-22:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-22",
+    "orig_topic_title": "HIGHER-ORDER FUNCTIONS & ARRAY METHODS",
+    "kind": "question",
+    "q_en": "What is the difference between map() and filter()?",
+    "a_en": "map() transforms every element and returns a new array, while filter() returns a new array containing only elements that satisfy a condition.",
+    "q_bn": "map() এবং filter()-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "map() প্রতিটি element-এর ওপর operation চালিয়ে নতুন array return করে। অন্যদিকে, filter() নির্দিষ্ট condition অনুযায়ী element নির্বাচন করে নতুন array return করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-22:q2",
+      "ch1:topic-14:q11"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-22:q3",
+    "orig_ch": 1,
+    "orig_topic": "topic-22",
+    "orig_topic_title": "HIGHER-ORDER FUNCTIONS & ARRAY METHODS",
+    "kind": "question",
+    "q_en": "What is the difference between find() and filter()?",
+    "a_en": "find() returns the first matching element, while filter() returns all matching elements in a new array.",
+    "q_bn": "find() এবং filter()-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "find() প্রথম যে element-টি মেলে শুধু সেটিই return করে, আর filter() শর্ত মেলে এমন সব element নিয়ে একটি নতুন array return করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-22:q3"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-13:trap-13-1",
+    "orig_ch": 1,
+    "orig_topic": "topic-13",
+    "orig_topic_title": "RECURSION",
+    "kind": "trap",
+    "q_en": "What happens if recursion has no base case?",
+    "a_en": "The function may continue calling itself until the call stack limit is exceeded, causing a stack overflow or recursion error.",
+    "q_bn": "Recursion-এ base case না থাকলে কী হয়?",
+    "a_bn": "Function-টি call stack-এর সীমা ছাড়িয়ে যাওয়া পর্যন্ত নিজেকে call করতেই থাকে, ফলে stack overflow বা recursion error ঘটে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch1:topic-13:trap-13-1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-7:trap-7-1",
+    "orig_ch": 1,
+    "orig_topic": "topic-7",
+    "orig_topic_title": "TIME COMPLEXITY",
+    "kind": "trap",
+    "q_en": "Do two loops always mean O(n²)?",
+    "a_en": "No. Consecutive loops result in O(n) + O(n) = O(2n) = O(n). Nested loops may produce O(n²).",
+    "q_bn": "দুটি loop থাকলেই কি সবসময় O(n²) হয়?",
+    "a_bn": "না। পরপর (consecutive) দুটি loop থাকলে O(n) + O(n) = O(2n) = O(n) হয়। Nested loop থাকলে O(n²) হতে পারে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch1:topic-7:trap-7-1",
+      "ch1:topic-16:trap-16-1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-8:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-8",
+    "orig_topic_title": "SPACE COMPLEXITY",
+    "kind": "question",
+    "q_en": "Does input memory always count as extra space?",
+    "a_en": "Usually, interviewers distinguish between input space and auxiliary space. Always clarify whether you are discussing total space or extra space used by the algorithm.",
+    "q_bn": "Input memory কি সবসময় extra space হিসেবে ধরা হয়?",
+    "a_bn": "সাধারণত interviewer-রা input space এবং auxiliary space-এর মধ্যে পার্থক্য করেন। তুমি total space নাকি algorithm-এর extra space নিয়ে কথা বলছ, তা সবসময় পরিষ্কার করে বলবে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-8:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-10:trap-10-1",
+    "orig_ch": 1,
+    "orig_topic": "topic-10",
+    "orig_topic_title": "OBJECT-ORIENTED PROGRAMMING CONCEPTS",
+    "kind": "trap",
+    "q_en": "Does a class always consume no memory?",
+    "a_en": "That statement is oversimplified. Objects consume memory for instance data. Static members and implementation details may also require memory.",
+    "q_bn": "একটি class কি কখনোই কোনো memory নেয় না?",
+    "a_bn": "এই কথাটি অতি সরলীকরণ। Object-গুলো instance data-র জন্য memory নেয়। এছাড়া static members এবং implementation details-এর জন্যও memory লাগতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch1:topic-10:trap-10-1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-10:trap-10-2",
+    "orig_ch": 1,
+    "orig_topic": "topic-10",
+    "orig_topic_title": "OBJECT-ORIENTED PROGRAMMING CONCEPTS",
+    "kind": "trap",
+    "q_en": "Can a constructor have a return type?",
+    "a_en": "No. A constructor does not have a return type, including void.",
+    "q_bn": "Constructor-এর কি কোনো return type থাকতে পারে?",
+    "a_bn": "না। Constructor-এর কোনো return type থাকে না, এমনকি void-ও না।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch1:topic-10:trap-10-2",
+      "ch1:topic-23:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-10:trap-10-3",
+    "orig_ch": 1,
+    "orig_topic": "topic-10",
+    "orig_topic_title": "OBJECT-ORIENTED PROGRAMMING CONCEPTS",
+    "kind": "trap",
+    "q_en": "Is encapsulation simply making every variable private?",
+    "a_en": "No. The main goal is to control access and protect the object's valid state. Getters and setters should provide meaningful control when necessary.",
+    "q_bn": "Encapsulation মানে কি শুধু সব variable-কে private করে দেওয়া?",
+    "a_bn": "না। এর মূল লক্ষ্য হলো access নিয়ন্ত্রণ করা এবং object-এর valid state রক্ষা করা। প্রয়োজন অনুযায়ী getters ও setters অর্থবহ নিয়ন্ত্রণ দেবে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch1:topic-10:trap-10-3"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-10:trap-10-4",
+    "orig_ch": 1,
+    "orig_topic": "topic-10",
+    "orig_topic_title": "OBJECT-ORIENTED PROGRAMMING CONCEPTS",
+    "kind": "trap",
+    "q_en": "What problem can multiple inheritance cause?",
+    "a_en": "It can cause ambiguity, including the Diamond Problem. C++ can handle this using techniques such as virtual inheritance.",
+    "q_bn": "Multiple inheritance কী সমস্যা তৈরি করতে পারে?",
+    "a_bn": "এটি ambiguity তৈরি করতে পারে, যার মধ্যে Diamond Problem অন্যতম। C++-এ virtual inheritance-এর মতো কৌশল দিয়ে এটি সমাধান করা যায়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch1:topic-10:trap-10-4"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-23:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-23",
+    "orig_topic_title": "CONSTRUCTOR & DESTRUCTOR",
+    "kind": "question",
+    "q_en": "Can a destructor be overloaded?",
+    "a_en": "No. A class can have only one destructor.",
+    "q_bn": "Destructor কি overload করা যায়?",
+    "a_bn": "না। একটি class-এ মাত্র একটিই destructor থাকতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-23:q2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-23:q3",
+    "orig_ch": 1,
+    "orig_topic": "topic-23",
+    "orig_topic_title": "CONSTRUCTOR & DESTRUCTOR",
+    "kind": "question",
+    "q_en": "What is a copy constructor?",
+    "a_en": "A constructor that creates an object from another object of the same class, commonly used to copy its state.",
+    "q_bn": "Copy constructor কী?",
+    "a_bn": "এমন একটি constructor যা একই class-এর আরেকটি object থেকে নতুন object তৈরি করে—সাধারণত তার state copy করার জন্য ব্যবহৃত হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-23:q3"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-24:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-24",
+    "orig_topic_title": "ACCESS MODIFIERS",
+    "kind": "question",
+    "q_en": "What is the purpose of access modifiers?",
+    "a_en": "They control access to class members and help enforce encapsulation.",
+    "q_bn": "Access modifiers-এর উদ্দেশ্য কী?",
+    "a_bn": "এগুলো class member-গুলোর access নিয়ন্ত্রণ করে এবং encapsulation নিশ্চিত করতে সাহায্য করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-24:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-25:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-25",
+    "orig_topic_title": "VIRTUAL FUNCTIONS & DYNAMIC BINDING",
+    "kind": "question",
+    "q_en": "Why is the virtual keyword used in C++?",
+    "a_en": "It enables dynamic dispatch so an overridden derived-class method can be selected at runtime through a base-class pointer or reference.",
+    "q_bn": "C++-এ virtual keyword কেন ব্যবহার করা হয়?",
+    "a_bn": "এটি dynamic dispatch চালু করে, যাতে base-class pointer বা reference-এর মাধ্যমে runtime-এ overridden derived-class method নির্বাচন করা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-25:q1",
+      "ch1:topic-14:q13"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-25:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-25",
+    "orig_topic_title": "VIRTUAL FUNCTIONS & DYNAMIC BINDING",
+    "kind": "question",
+    "q_en": "What is dynamic binding?",
+    "a_en": "Dynamic binding means the method implementation to execute is determined at runtime based on the actual object type.",
+    "q_bn": "Dynamic binding কী?",
+    "a_bn": "Dynamic binding মানে হলো কোন method implementation execute হবে তা runtime-এ আসল object type-এর ওপর ভিত্তি করে ঠিক করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-25:q2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-26:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-26",
+    "orig_topic_title": "ABSTRACT CLASS VS INTERFACE",
+    "kind": "question",
+    "q_en": "What is an abstract class?",
+    "a_en": "A class intended to serve as a base abstraction and generally cannot be instantiated directly when it contains abstract operations.",
+    "q_bn": "Abstract class কী?",
+    "a_bn": "এমন একটি class যা base abstraction হিসেবে কাজ করার জন্য তৈরি এবং এতে abstract operation থাকলে সাধারণত সরাসরি instantiate করা যায় না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-26:q1",
+      "ch1:topic-14:q14"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-26:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-26",
+    "orig_topic_title": "ABSTRACT CLASS VS INTERFACE",
+    "kind": "question",
+    "q_en": "What is an interface?",
+    "a_en": "An interface defines a contract of behavior that implementing classes must provide; exact syntax and capabilities depend on the language.",
+    "q_bn": "Interface কী?",
+    "a_bn": "Interface হলো behavior-এর একটি contract যা implement করা class-গুলোকে প্রদান করতে হয়; এর সঠিক syntax ও সুবিধা language অনুযায়ী ভিন্ন হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-26:q2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-27:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-27",
+    "orig_topic_title": "ERROR & EXCEPTION HANDLING",
+    "kind": "question",
+    "q_en": "Why is exception handling important?",
+    "a_en": "Exception handling is a mechanism for detecting and handling abnormal situations without allowing the program to fail unexpectedly.",
+    "q_bn": "Exception handling কেন গুরুত্বপূর্ণ?",
+    "a_bn": "Exception handling হলো এমন একটি ব্যবস্থা যার মাধ্যমে program-কে অপ্রত্যাশিতভাবে crash হতে না দিয়ে অস্বাভাবিক পরিস্থিতি শনাক্ত ও handle করা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-27:q1",
+      "ch1:topic-14:q15"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-27:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-27",
+    "orig_topic_title": "ERROR & EXCEPTION HANDLING",
+    "kind": "question",
+    "q_en": "What is the purpose of try-catch?",
+    "a_en": "try contains potentially failing code, while catch handles an exception raised from that code.",
+    "q_bn": "try-catch-এর উদ্দেশ্য কী?",
+    "a_bn": "try-এর ভেতরে সম্ভাব্য error তৈরি হতে পারে এমন code থাকে, আর catch সেই code থেকে আসা exception handle করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-27:q2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-11:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-11",
+    "orig_topic_title": "LIBRARY VS NAMESPACE",
+    "kind": "question",
+    "q_en": "Does a namespace itself provide functionality?",
+    "a_en": "No. A namespace organizes identifiers. The functions and classes inside it provide the actual functionality.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-11:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-28:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-28",
+    "orig_topic_title": "COMMON PROGRAMMING PITFALLS",
+    "kind": "question",
+    "q_en": "What is an off-by-one error?",
+    "a_en": "An off-by-one error occurs when a loop or index boundary is one position too high or too low.",
+    "q_bn": "Off-by-one error কী?",
+    "a_bn": "যখন কোনো loop বা index boundary এক ঘর বেশি বা এক ঘর কম হয়ে যায়, তখন off-by-one error ঘটে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-28:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-28:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-28",
+    "orig_topic_title": "COMMON PROGRAMMING PITFALLS",
+    "kind": "question",
+    "q_en": "What is an infinite loop?",
+    "a_en": "A loop that never reaches its termination condition and continues executing indefinitely.",
+    "q_bn": "Infinite loop কী?",
+    "a_bn": "এমন একটি loop যা কখনোই তার থামার শর্তে (termination condition) পৌঁছায় না এবং অনির্দিষ্টকাল ধরে চলতেই থাকে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-28:q2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-14:q1",
+    "orig_ch": 1,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Q1. What is the difference between a Class and an Object?",
+    "a_en": "A class is a blueprint that defines properties and behavior. An object is an instance created from that class and contains actual runtime state.",
+    "q_bn": "Q1. Class এবং Object-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Class হলো একটি blueprint যা properties এবং behavior define করে। আর Object হলো সেই class থেকে তৈরি একটি instance, যাতে আসল runtime state থাকে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-14:q1"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-14:q2",
+    "orig_ch": 1,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Q2. What is a Constructor?",
+    "a_en": "A constructor is a special member function that automatically executes when an object is created. It initializes the object's state and performs setup.",
+    "q_bn": "Q2. Constructor কী?",
+    "a_bn": "Constructor হলো একটি বিশেষ member function যা object তৈরি হওয়ার সাথে সাথে স্বয়ংক্রিয়ভাবে execute হয়। এটি object-এর state initialize করে এবং প্রয়োজনীয় setup সম্পন্ন করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-14:q2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-14:q3",
+    "orig_ch": 1,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Q3. What is the difference between Overloading and Overriding?",
+    "a_en": "Overloading uses the same function name with different parameter lists and is generally resolved at compile time. Overriding occurs when a derived class provides its own implementation of an inherited method and supports runtime polymorphism.",
+    "q_bn": "Q3. Overloading এবং Overriding-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Overloading-এ একই function নাম কিন্তু ভিন্ন parameter list থাকে এবং এটি সাধারণত compile time-এ ঠিক হয়। আর Overriding ঘটে যখন derived class কোনো inherited method-এর নিজের implementation দেয় এবং এটি runtime polymorphism সমর্থন করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-14:q3"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-14:q4",
+    "orig_ch": 1,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Q4. Why do we use Getters and Setters?",
+    "a_en": "Getters and setters provide controlled access to object data. They allow: Validation, Data protection, Controlled modification, Better maintainability.",
+    "q_bn": "Q4. আমরা Getters এবং Setters কেন ব্যবহার করি?",
+    "a_bn": "Getters এবং setters object data-তে নিয়ন্ত্রিত access দেয়। এর মাধ্যমে Validation, Data protection, নিয়ন্ত্রিত modification এবং আরও ভালো maintainability পাওয়া যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-14:q4"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-14:q5",
+    "orig_ch": 1,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Q5. What are the Four Pillars of OOP?",
+    "a_en": "Encapsulation, Inheritance, Abstraction, Polymorphism.",
+    "q_bn": "Q5. OOP-এর চারটি স্তম্ভ (Four Pillars) কী কী?",
+    "a_bn": "OOP-এর চারটি স্তম্ভ হলো: Encapsulation, Inheritance, Abstraction এবং Polymorphism।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-14:q5"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-14:q6",
+    "orig_ch": 1,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Q6. What is the difference between Abstraction and Encapsulation?",
+    "a_en": "Abstraction hides unnecessary implementation details and exposes essential functionality. Encapsulation controls access to data and groups data with related methods.",
+    "q_bn": "Q6. Abstraction এবং Encapsulation-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Abstraction অপ্রয়োজনীয় implementation details লুকিয়ে রেখে শুধু প্রয়োজনীয় functionality দেখায়। আর Encapsulation data-র access নিয়ন্ত্রণ করে এবং data-কে সংশ্লিষ্ট method-গুলোর সাথে একসাথে রাখে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-14:q6"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-14:q7",
+    "orig_ch": 1,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Q7. What is Runtime Polymorphism?",
+    "a_en": "Runtime polymorphism occurs when the method to execute is determined during program execution based on the object's actual runtime type. In C++, it is commonly achieved using: virtual, Method overriding, Base class pointers or references.",
+    "q_bn": "Q7. Runtime Polymorphism কী?",
+    "a_bn": "যখন program চলাকালীন object-এর আসল runtime type-এর ওপর ভিত্তি করে কোন method execute হবে তা ঠিক হয়, তখন তাকে runtime polymorphism বলে। C++-এ এটি সাধারণত virtual, method overriding এবং base class pointers বা references ব্যবহার করে অর্জন করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch1:topic-14:q7"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-2",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"const makes JavaScript objects immutable.\"",
+    "a_en": "const prevents reassignment but object properties may still change.",
+    "q_bn": "\"const JavaScript object-কে immutable করে দেয়।\"",
+    "a_bn": "const শুধু reassignment আটকায়, কিন্তু object-এর properties এখনো পরিবর্তন করা যায়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-2"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-3",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"A class never uses memory.\"",
+    "a_en": "This statement is oversimplified. Objects clearly occupy memory, and static members or implementation details may also require memory.",
+    "q_bn": "\"একটি class কখনোই memory ব্যবহার করে না।\"",
+    "a_bn": "এই কথাটি অতি সরলীকরণ। Object-গুলো অবশ্যই memory নেয়, এছাড়া static members বা implementation details-এর জন্যও memory লাগতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-3"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-4",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"Primitive types always have the same size.\"",
+    "a_en": "Memory size can depend on language, compiler, architecture, and platform.",
+    "q_bn": "\"Primitive types-এর size সবসময় একই থাকে।\"",
+    "a_bn": "Memory size language, compiler, architecture এবং platform-এর ওপর নির্ভর করতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-4"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-5",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"forEach() supports break.\"",
+    "a_en": "Use for, for...of, .some(), or .find() when early termination is needed.",
+    "q_bn": "\"forEach() break সমর্থন করে।\"",
+    "a_bn": "মাঝপথে থামাতে হলে for, for...of, .some() বা .find() ব্যবহার করো।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-5"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-6",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"Recursion only needs a recursive call.\"",
+    "a_en": "Recursion must have a proper base case.",
+    "q_bn": "\"Recursion-এ শুধু recursive call থাকলেই হয়।\"",
+    "a_bn": "Recursion-এ অবশ্যই একটি সঠিক base case থাকতে হবে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-6"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-7",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"Overloading and Overriding are the same.\"",
+    "a_en": "Overloading is based on different parameters. Overriding replaces inherited behavior in a derived class.",
+    "q_bn": "\"Overloading এবং Overriding একই জিনিস।\"",
+    "a_bn": "Overloading ভিন্ন parameter-এর ওপর ভিত্তি করে হয়। আর Overriding derived class-এ inherited behavior প্রতিস্থাপন করে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-7"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-8",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"Making all variables private automatically means good encapsulation.\"",
+    "a_en": "Good encapsulation means meaningful control over access and object state.",
+    "q_bn": "\"সব variable private করে দিলেই ভালো encapsulation হয়ে যায়।\"",
+    "a_bn": "ভালো encapsulation মানে হলো access এবং object state-এর ওপর অর্থবহ নিয়ন্ত্রণ রাখা।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-8"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-9",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"Pass by value always means the original object can never be affected.\"",
+    "a_en": "The exact behavior depends on the language and the value being passed. In JavaScript, an object reference itself is passed by value, so object mutation can affect the original object.",
+    "q_bn": "\"Pass by value মানেই আসল object কখনোই প্রভাবিত হবে না।\"",
+    "a_bn": "সঠিক আচরণ language এবং কী value pass করা হচ্ছে তার ওপর নির্ভর করে। JavaScript-এ object reference নিজেই by value pass হয়, তাই object mutate করলে আসল object-ও বদলে যেতে পারে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-9"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-10",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"Shallow copy always creates a completely independent object.\"",
+    "a_en": "No. Nested objects can still share references after a shallow copy.",
+    "q_bn": "\"Shallow copy সবসময় সম্পূর্ণ স্বাধীন একটি object তৈরি করে।\"",
+    "a_bn": "না। Shallow copy-র পরেও nested object-গুলো reference share করতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-10"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-11",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"Stack and heap behavior is identical in every programming language.\"",
+    "a_en": "No. Memory management and object placement are language- and implementation-dependent.",
+    "q_bn": "\"প্রতিটি programming language-এ stack এবং heap-এর আচরণ হুবহু এক।\"",
+    "a_bn": "না। Memory management এবং object কোথায় থাকবে তা language এবং implementation-এর ওপর নির্ভর করে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-11"
+    ]
+  },
+  {
+    "orig_id": "ch1:topic-16:trap-16-12",
+    "orig_ch": 1,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
+    "kind": "trap",
+    "q_en": "\"A higher-order function is the same thing as a callback.\"",
+    "a_en": "A callback is a function passed to another function, while a higher-order function is a function that accepts or returns functions. A callback is often used with a higher-order function.",
+    "q_bn": "\"Higher-order function এবং callback একই জিনিস।\"",
+    "a_bn": "Callback হলো অন্য function-এ pass করা function, আর higher-order function হলো যে function অন্য function গ্রহণ করে বা return করে। Callback প্রায়ই higher-order function-এর সাথে ব্যবহৃত হয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch1:topic-16:trap-16-12"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-ds-overview:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-ds-overview",
+    "orig_topic_title": "DATA STRUCTURES OVERVIEW",
+    "kind": "question",
+    "q_en": "Is a Hash Table linear or non-linear?",
+    "a_en": "It is usually categorized separately as a hash-based data structure. Unlike arrays or linked lists, it uses a hash function to determine where data is stored.",
+    "q_bn": "Hash Table কি linear নাকি non-linear data structure?",
+    "a_bn": "এটিকে সাধারণত আলাদাভাবে hash-based data structure হিসেবে শ্রেণিবদ্ধ করা হয়। Array বা linked list-এর মতো নয়, বরং এটি একটি hash function ব্যবহার করে নির্ধারণ করে যে data কোথায় store হবে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-ds-overview:q1",
+      "ch2:top-ds-overview:trap-ds-overview-1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-arrays:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-arrays",
+    "orig_topic_title": "ARRAYS",
+    "kind": "question",
+    "q_en": "Is array searching always O(1)?",
+    "a_en": "No. Accessing by index is O(1), but searching for a value using linear search is O(n).",
+    "q_bn": "Array-তে searching কি সবসময় O(1)?",
+    "a_bn": "না। Index দিয়ে access করা O(1), কিন্তু linear search দিয়ে কোনো নির্দিষ্ট value খুঁজতে O(n) সময় লাগে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-arrays:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-arrays:trap-array-1",
+    "orig_ch": 2,
+    "orig_topic": "top-arrays",
+    "orig_topic_title": "ARRAYS",
+    "kind": "trap",
+    "q_en": "Array lookup and array search are both O(1).",
+    "a_en": "Access by index is O(1). Searching for a value is usually O(n).",
+    "q_bn": "Array lookup আর array search দুটোই O(1)।",
+    "a_bn": "Index দিয়ে access করা O(1)। কিন্তু কোনো value খুঁজে বের করা (search) সাধারণত O(n)।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch2:top-arrays:trap-array-1",
+      "ch2:top-flashcards-and-traps:trap-final-1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-strings:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-strings",
+    "orig_topic_title": "STRINGS",
+    "kind": "question",
+    "q_en": "Does immutability mean a variable cannot be reassigned?",
+    "a_en": "No. The string value is immutable, but a variable can be reassigned to a new string.",
+    "q_bn": "Immutability মানে কি variable-এ নতুন মান reassign করা যাবে না?",
+    "a_bn": "না। String value-টা নিজে immutable, তবে variable-এ নতুন একটি string reassign করা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-strings:q1",
+      "ch2:top-strings:trap-string-1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-vector:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-vector",
+    "orig_topic_title": "DYNAMIC ARRAYS — C++ VECTOR",
+    "kind": "question",
+    "q_en": "Is every push_back() operation strictly O(1)?",
+    "a_en": "No. It is amortized O(1). A resize operation may require moving O(n) elements.",
+    "q_bn": "প্রতিটি push_back() operation কি সবসময় strictly O(1)?",
+    "a_bn": "না। এটি আসলে amortized O(1)। যখন resize করতে হয়, তখন O(n) সংখ্যক element move করতে হতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-vector:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-vector:trap-vec-1",
+    "orig_ch": 2,
+    "orig_topic": "top-vector",
+    "orig_topic_title": "DYNAMIC ARRAYS — C++ VECTOR",
+    "kind": "trap",
+    "q_en": "Every vector push_back() is O(1).",
+    "a_en": "It is amortized O(1). Resizing can take O(n).",
+    "q_bn": "প্রতিটি vector push_back() সবসময় O(1)।",
+    "a_bn": "এটি amortized O(1)। Resize হওয়ার সময় O(n) লাগতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch2:top-vector:trap-vec-1",
+      "ch2:top-flashcards-and-traps:trap-final-3"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-linked-lists:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-linked-lists",
+    "orig_topic_title": "LINKED LISTS",
+    "kind": "question",
+    "q_en": "Is insertion in a linked list always O(1)?",
+    "a_en": "No. It is O(1) only when the insertion position or node reference is already known. Finding the position may take O(n).",
+    "q_bn": "Linked list-এ insertion কি সবসময় O(1)?",
+    "a_bn": "না। শুধুমাত্র তখনই O(1) যখন insertion position বা node reference আগে থেকেই জানা থাকে। Position খুঁজে বের করতে হলে O(n) সময় লাগতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-linked-lists:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-linked-lists:trap-ll-1",
+    "orig_ch": 2,
+    "orig_topic": "top-linked-lists",
+    "orig_topic_title": "LINKED LISTS",
+    "kind": "trap",
+    "q_en": "Linked List insertion is always O(1).",
+    "a_en": "It is O(1) only when the insertion position is already known.",
+    "q_bn": "Linked List-এ insertion সবসময় O(1)।",
+    "a_bn": "শুধুমাত্র insertion position আগে থেকে জানা থাকলেই এটি O(1) হয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch2:top-linked-lists:trap-ll-1",
+      "ch2:top-flashcards-and-traps:trap-final-2"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-stack:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-stack",
+    "orig_topic_title": "STACK",
+    "kind": "question",
+    "q_en": "What happens if you call pop() on an empty stack?",
+    "a_en": "It is invalid. Always check whether the stack is empty before accessing or removing elements.",
+    "q_bn": "একটি খালি (empty) stack-এ pop() call করলে কী হয়?",
+    "a_bn": "এটি একটি invalid operation (underflow হতে পারে)। তাই element access বা remove করার আগে সবসময় stack খালি কিনা তা চেক করে নিতে হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-stack:q1",
+      "ch2:top-stack:trap-stack-1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-circular-queue:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-circular-queue",
+    "orig_topic_title": "CIRCULAR QUEUE",
+    "kind": "question",
+    "q_en": "Why use a circular queue?",
+    "a_en": "It efficiently reuses empty spaces created after dequeue operations.",
+    "q_bn": "Circular queue কেন ব্যবহার করা হয়?",
+    "a_bn": "Dequeue operation-এর পর সামনে যে ফাঁকা জায়গাগুলো তৈরি হয়, এটি সেগুলোকে efficiently পুনরায় ব্যবহার (reuse) করতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-circular-queue:q1",
+      "ch2:top-circular-queue:trap-cq-1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-trees:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-trees",
+    "orig_topic_title": "TREES",
+    "kind": "question",
+    "q_en": "Can a tree contain cycles?",
+    "a_en": "A standard tree does not contain cycles.",
+    "q_bn": "একটি tree-তে কি cycle থাকতে পারে?",
+    "a_bn": "না, একটি standard tree-তে কোনো cycle থাকে না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-trees:q1",
+      "ch2:top-trees:trap-tree-1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-bst:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-bst",
+    "orig_topic_title": "12. BINARY SEARCH TREE (BST)",
+    "kind": "question",
+    "q_en": "Is BST search always O(log n)?",
+    "a_en": "No. In a skewed BST, search can degrade to O(n).",
+    "q_bn": "BST search কি সবসময় O(log n)?",
+    "a_bn": "না। Skewed BST হলে search-এর সময় খারাপ হয়ে O(n) হয়ে যেতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-bst:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-bst:trap-bst-1",
+    "orig_ch": 2,
+    "orig_topic": "top-bst",
+    "orig_topic_title": "12. BINARY SEARCH TREE (BST)",
+    "kind": "trap",
+    "q_en": "BST operations are always O(log n).",
+    "a_en": "A skewed BST can degrade to O(n).",
+    "q_bn": "BST operations সবসময় O(log n)।",
+    "a_bn": "একটি skewed BST-তে এটি খারাপ হয়ে O(n) হতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch2:top-bst:trap-bst-1",
+      "ch2:top-flashcards-and-traps:trap-final-4"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-tree-traversals:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-tree-traversals",
+    "orig_topic_title": "TREE TRAVERSALS",
+    "kind": "question",
+    "q_en": "Does inorder traversal always produce sorted output?",
+    "a_en": "No. It produces sorted output only when the tree is a valid BST.",
+    "q_bn": "Inorder traversal কি সবসময় sorted output দেয়?",
+    "a_bn": "না। শুধুমাত্র যখন tree-টি একটি valid BST হয়, তখনই এটি sorted output দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-tree-traversals:q1",
+      "ch2:top-tree-traversals:trap-trav-1",
+      "ch2:top-flashcards-and-traps:trap-final-5"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-priority-queue:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-priority-queue",
+    "orig_topic_title": "15. PRIORITY QUEUE",
+    "kind": "question",
+    "q_en": "Is a heap fully sorted?",
+    "a_en": "No. Only the parent-child heap property is guaranteed.",
+    "q_bn": "একটি heap কি সম্পূর্ণ sorted থাকে?",
+    "a_bn": "না। এতে শুধুমাত্র parent-child heap property নিশ্চিত থাকে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-priority-queue:q1",
+      "ch2:top-priority-queue:trap-heap-1",
+      "ch2:top-flashcards-and-traps:trap-final-6"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-adj-matrix:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-adj-matrix",
+    "orig_topic_title": "17. ADJACENCY MATRIX",
+    "kind": "question",
+    "q_en": "Is an adjacency matrix good for sparse graphs?",
+    "a_en": "Usually no, because it still uses O(V²) memory even when there are few edges.",
+    "q_bn": "Sparse graph-এর জন্য কি adjacency matrix ভালো?",
+    "a_bn": "সাধারণত না, কারণ edge কম থাকলেও এটি পুরো O(V²) memory দখল করে রাখে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-adj-matrix:q1",
+      "ch2:top-adj-matrix:trap-adjmat-1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-adj-matrix-vs-list:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-adj-matrix-vs-list",
+    "orig_topic_title": "ADJACENCY MATRIX VS ADJACENCY LIST",
+    "kind": "question",
+    "q_en": "Which representation is generally preferred for sparse graphs?",
+    "a_en": "Adjacency List because it uses O(V + E) space.",
+    "q_bn": "Sparse graph-এর জন্য সাধারণত কোন representation পছন্দ করা হয়?",
+    "a_bn": "Adjacency List, কারণ এটি মাত্র O(V + E) space ব্যবহার করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-adj-matrix-vs-list:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-graph-visited:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-graph-visited",
+    "orig_topic_title": "GRAPH VISITED ARRAY",
+    "kind": "question",
+    "q_en": "Does BFS from one node always visit the entire graph?",
+    "a_en": "No. It only visits the connected component containing the starting node.",
+    "q_bn": "একটি node থেকে BFS চালালে কি সবসময় পুরো graph ভিজিট হয়?",
+    "a_bn": "না। এটি শুধুমাত্র ওই starting node-টি যে connected component-এ আছে, সেটিকেই ভিজিট করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-graph-visited:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-graph-visited:trap-vis-1",
+    "orig_ch": 2,
+    "orig_topic": "top-graph-visited",
+    "orig_topic_title": "GRAPH VISITED ARRAY",
+    "kind": "trap",
+    "q_en": "A visited array is optional in cyclic graphs.",
+    "a_en": "Without visited tracking, traversal may repeat nodes indefinitely.",
+    "q_bn": "Cyclic graph-এ visited array ব্যবহার করা ঐচ্ছিক (optional)।",
+    "a_bn": "Visited tracking ছাড়া traversal অনির্দিষ্টকাল ধরে একই node-গুলোতে ঘুরতে থাকবে (infinite loop)।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch2:top-graph-visited:trap-vis-1",
+      "ch2:top-flashcards-and-traps:trap-final-9"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-bfs:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-bfs",
+    "orig_topic_title": "BREADTH-FIRST SEARCH (BFS)",
+    "kind": "question",
+    "q_en": "Does BFS always find the shortest path?",
+    "a_en": "BFS finds the shortest path in terms of number of edges in an unweighted graph. For weighted graphs, use algorithms such as Dijkstra when appropriate.",
+    "q_bn": "BFS কি সবসময় shortest path খুঁজে বের করে?",
+    "a_bn": "BFS unweighted graph-এ edge সংখ্যার ভিত্তিতে shortest path বের করে। Weighted graph-এর ক্ষেত্রে প্রয়োজন অনুযায়ী Dijkstra-র মতো algorithm ব্যবহার করতে হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-bfs:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-bfs:trap-bfs-1",
+    "orig_ch": 2,
+    "orig_topic": "top-bfs",
+    "orig_topic_title": "BREADTH-FIRST SEARCH (BFS)",
+    "kind": "trap",
+    "q_en": "BFS finds the shortest path in every graph.",
+    "a_en": "BFS finds the shortest path in unweighted graphs or when all edges have equal cost.",
+    "q_bn": "BFS যেকোনো graph-এ shortest path খুঁজে দেয়।",
+    "a_bn": "BFS শুধুমাত্র unweighted graph বা সব edge-এর cost সমান হলেই shortest path দেয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch2:top-bfs:trap-bfs-1",
+      "ch2:top-flashcards-and-traps:trap-final-7"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-dfs:trap-dfs-1",
+    "orig_ch": 2,
+    "orig_topic": "top-dfs",
+    "orig_topic_title": "DEPTH-FIRST SEARCH (DFS)",
+    "kind": "trap",
+    "q_en": "DFS always uses an explicit stack.",
+    "a_en": "DFS can use either an explicit stack or recursion.",
+    "q_bn": "DFS সবসময় একটি explicit stack ব্যবহার করে।",
+    "a_bn": "DFS explicit stack অথবা recursion—যেকোনো একটি ব্যবহার করে করা যায়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch2:top-dfs:trap-dfs-1",
+      "ch2:top-flashcards-and-traps:trap-final-8"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-bfs-vs-dfs:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-bfs-vs-dfs",
+    "orig_topic_title": "BFS VS DFS",
+    "kind": "question",
+    "q_en": "Which is better, BFS or DFS?",
+    "a_en": "Neither is always better. The choice depends on the problem. Use BFS for level-based exploration and shortest paths in unweighted graphs. Use DFS for deep exploration, cycle detection, and topological problems.",
+    "q_bn": "BFS নাকি DFS—কোনটা বেশি ভালো?",
+    "a_bn": "কোনোটাই সবক্ষেত্রে সেরা নয়; এটি problem-এর ওপর নির্ভর করে। Level-based exploration এবং unweighted graph-এ shortest path-এর জন্য BFS ব্যবহার করো। আর গভীর exploration, cycle detection এবং topological problem-এর জন্য DFS ব্যবহার করো।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-bfs-vs-dfs:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-hashing-fundamentals:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-hashing-fundamentals",
+    "orig_topic_title": "HASHING FUNDAMENTALS",
+    "kind": "question",
+    "q_en": "Does hashing guarantee O(1) lookup?",
+    "a_en": "No. O(1) is average-case performance. The worst case can be O(n).",
+    "q_bn": "Hashing কি সবসময় O(1) lookup-এর নিশ্চয়তা দেয়?",
+    "a_bn": "না। O(1) হলো average-case performance। Worst case-এ এটি O(n) হতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-hashing-fundamentals:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-hashing-fundamentals:trap-hash-1",
+    "orig_ch": 2,
+    "orig_topic": "top-hashing-fundamentals",
+    "orig_topic_title": "HASHING FUNDAMENTALS",
+    "kind": "trap",
+    "q_en": "Hash Tables always guarantee O(1).",
+    "a_en": "O(1) is average-case. Worst-case performance can be O(n).",
+    "q_bn": "Hash Tables সবসময় O(1) নিশ্চিত করে।",
+    "a_bn": "O(1) হলো average-case। Worst-case performance O(n) পর্যন্ত হতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch2:top-hashing-fundamentals:trap-hash-1",
+      "ch2:top-flashcards-and-traps:trap-final-10"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-hashmap-vs-hashset:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-hashmap-vs-hashset",
+    "orig_topic_title": "HASHMAP VS HASHSET",
+    "kind": "question",
+    "q_en": "When should you use a HashSet instead of a HashMap?",
+    "a_en": "Use a HashSet when you only need fast membership checking or duplicate detection and do not need associated values.",
+    "q_bn": "HashMap-এর বদলে কখন HashSet ব্যবহার করবে?",
+    "a_bn": "যখন শুধু কোনো element আছে কিনা তা দ্রুত চেক করা (membership checking) বা duplicate শনাক্ত করার দরকার হয় এবং সাথে কোনো অতিরিক্ত value রাখার প্রয়োজন না থাকে, তখন HashSet ব্যবহার করবে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-hashmap-vs-hashset:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-pattern-frequency-counter:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-pattern-frequency-counter",
+    "orig_topic_title": "PROBLEM 1 — FREQUENCY COUNTER",
+    "kind": "question",
+    "q_en": "Why is hashing better than nested loops for frequency counting?",
+    "a_en": "Hashing can reduce the solution from O(n²) to O(n) average time by storing counts during a single traversal.",
+    "q_bn": "Frequency গুনতে nested loop-এর চেয়ে hashing কেন ভালো?",
+    "a_bn": "একবার traverse করেই count সংরক্ষণ করার মাধ্যমে hashing সমাধানটির সময় O(n²) থেকে কমিয়ে গড়ে O(n)-এ নিয়ে আসে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-pattern-frequency-counter:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-pattern-two-sum:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-pattern-two-sum",
+    "orig_topic_title": "PROBLEM 2 — TWO SUM",
+    "kind": "question",
+    "q_en": "Why check the complement before adding the current element?",
+    "a_en": "This avoids incorrectly using the same element twice when the problem requires two different indices.",
+    "q_bn": "বর্তমান element-টি Map-এ যোগ করার আগে কেন complement চেক করা হয়?",
+    "a_bn": "যখন দুটি আলাদা index দরকার হয়, তখন ভুল করে একই element দুবার ব্যবহার হয়ে যাওয়া এড়াতে আগেই complement চেক করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-pattern-two-sum:q1",
+      "ch2:top-pattern-two-sum:trap-twosum-1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-pattern-duplicate-detection:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-pattern-duplicate-detection",
+    "orig_topic_title": "PROBLEM 3 — DUPLICATE DETECTION",
+    "kind": "question",
+    "q_en": "Why not use nested loops?",
+    "a_en": "Nested loops take O(n²), while a HashSet solution takes O(n) average time.",
+    "q_bn": "এখানে nested loop কেন ব্যবহার করব না?",
+    "a_bn": "Nested loop নিলে O(n²) সময় লাগে, কিন্তু HashSet ব্যবহার করলে গড়ে মাত্র O(n) সময়ে সমাধান হয়ে যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-pattern-duplicate-detection:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-pattern-char-frequency:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-pattern-char-frequency",
+    "orig_topic_title": "PROBLEM 4 — CHARACTER FREQUENCY",
+    "kind": "question",
+    "q_en": "How can frequency counting help solve anagrams?",
+    "a_en": "Two strings are anagrams if they contain the same characters with the same frequencies.",
+    "q_bn": "Frequency counting কীভাবে anagram সমস্যা সমাধানে সাহায্য করে?",
+    "a_bn": "দুটি string তখনই anagram হয় যখন তাদের মধ্যে একই characters হুবহু একই frequency-তে থাকে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-pattern-char-frequency:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-interview-qa:q1",
+    "orig_ch": 2,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "When should you use an Adjacency Matrix vs Adjacency List?",
+    "a_en": "Use an Adjacency Matrix when the graph is dense or when O(1) edge lookup is important. Use an Adjacency List when the graph is sparse because it uses O(V + E) space.",
+    "q_bn": "কখন Adjacency Matrix আর কখন Adjacency List ব্যবহার করবে?",
+    "a_bn": "Graph যখন dense হয় বা O(1) সময়ে edge lookup জরুরি হয়, তখন Adjacency Matrix ব্যবহার করবে। আর graph sparse হলে Adjacency List ব্যবহার করবে, কারণ এটি মাত্র O(V + E) space নেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-interview-qa:q1"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-interview-qa:q2",
+    "orig_ch": 2,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Why do graph traversals use a visited array?",
+    "a_en": "Graphs can contain cycles and multiple paths. A visited array prevents nodes from being processed repeatedly and avoids infinite loops.",
+    "q_bn": "Graph traversal-এ visited array কেন ব্যবহার করা হয়?",
+    "a_bn": "Graph-এ cycle এবং একাধিক path থাকতে পারে। Visited array একই node বারবার process হওয়া আটকায় এবং infinite loop থেকে বাঁচায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-interview-qa:q2"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-interview-qa:q3",
+    "orig_ch": 2,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is the main difference between BFS and DFS?",
+    "a_en": "BFS uses a Queue and explores level by level. DFS uses a Stack or Recursion and explores one path deeply before backtracking.",
+    "q_bn": "BFS এবং DFS-এর মধ্যে মূল পার্থক্য কী?",
+    "a_bn": "BFS একটি Queue ব্যবহার করে এবং level by level explore করে। অন্যদিকে DFS একটি Stack বা Recursion ব্যবহার করে এবং backtrack করার আগে একটি path ধরে গভীরে চলে যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-interview-qa:q3"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-interview-qa:q4",
+    "orig_ch": 2,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Array vs Linked List?",
+    "a_en": "Arrays use contiguous memory and provide O(1) index access. Linked lists use nodes connected by pointers and provide efficient insertion or deletion when the position is already known.",
+    "q_bn": "Array বনাম Linked List?",
+    "a_bn": "Array contiguous memory ব্যবহার করে এবং O(1) সময়ে index access দেয়। Linked list pointer দিয়ে যুক্ত node ব্যবহার করে এবং position আগে জানা থাকলে দ্রুত insertion বা deletion-এর সুবিধা দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-interview-qa:q4"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-interview-qa:q5",
+    "orig_ch": 2,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is a Hash Collision?",
+    "a_en": "A collision occurs when two different keys are mapped to the same hash table index. Common solutions include Separate Chaining and Open Addressing.",
+    "q_bn": "Hash Collision কী?",
+    "a_bn": "যখন দুটি আলাদা key একই hash table index-এ map হয়ে যায়, তখন তাকে collision বলে। এর প্রচলিত সমাধানগুলো হলো Separate Chaining এবং Open Addressing।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-interview-qa:q5"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-interview-qa:q6",
+    "orig_ch": 2,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Why can a Hash Table become O(n)?",
+    "a_en": "A poor hash function or too many collisions can place many keys in the same bucket or probe sequence, making lookup linear.",
+    "q_bn": "Hash Table কেন O(n) হয়ে যেতে পারে?",
+    "a_bn": "দুর্বল hash function অথবা অতিরিক্ত collision-এর কারণে অনেক key একই bucket বা probe sequence-এ জমা হয়ে গেলে lookup linear বা O(n) হয়ে যেতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-interview-qa:q6"
+    ]
+  },
+  {
+    "orig_id": "ch2:top-interview-qa:q7",
+    "orig_ch": 2,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is the difference between a Heap and a BST?",
+    "a_en": "A Heap only guarantees the parent-child priority relationship. A BST guarantees ordering between the left subtree, node, and right subtree.",
+    "q_bn": "Heap এবং BST-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Heap শুধুমাত্র parent-child priority সম্পর্ক নিশ্চিত করে। অন্যদিকে BST left subtree, node এবং right subtree-এর মধ্যে পূর্ণ ordering নিশ্চিত করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch2:top-interview-qa:q7"
+    ]
+  }
+]

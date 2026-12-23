@@ -1,0 +1,815 @@
+{
+  "id": "chapter-11",
+  "chapterNumber": 11,
+  "title": "Software Engineering Practices এবং Core Concepts",
+  "description": "দ্রুত Interview Revision Cheat Sheet",
+  "estimatedMinutes": 120,
+  "sections": [
+    {
+      "id": "sec-fundamentals-sdlc",
+      "title": "অংশ ১: Software Engineering Essentials এবং SDLC Models",
+      "topics": [
+        {
+          "id": "topic-sdlc-lifecycle",
+          "title": "Software Development Life Cycle (SDLC)",
+          "explanation": "-Software Development Life Cycle : SDLC হলো সফটওয়্যার পরিকল্পনা, তৈরি, টেস্ট এবং maintain করার ধাপে ধাপে workflow। এটি নিশ্চিত করে যে সফটওয়্যার শুরু থেকে শেষ পর্যন্ত একটি systematic উপায়ে তৈরি হচ্ছে।",
+          "tldr": "SDLC ধাপগুলো: Requirements → Design → Coding → Testing → Deployment → Maintenance।",
+          "keyPoints": [
+            "Requirements: User কী চায় এবং কী কী constraint আছে তা বোঝা।",
+            "Design: System structure, database models এবং interfaces পরিকল্পনা করা।",
+            "Implementation: কোড লেখা এবং আলাদা modules একত্র করা।",
+            "Testing: Features ঠিকমতো কাজ করছে কিনা যাচাই করা এবং bugs খুঁজে বের করা।",
+            "Deployment: কার্যকর সফটওয়্যারটি user-দের জন্য release করা।",
+            "Maintenance: Bugs fix করা, environment পরিবর্তনের সাথে মানিয়ে নেওয়া এবং ছোটখাটো উন্নতি যোগ করা।"
+          ],
+          "traps": [
+            {
+              "id": "trap-sdlc-after-deployment",
+              "statement": "Deployment-এর পরপরই কি SDLC শেষ হয়ে যায়?",
+              "explanation": "না। Maintenance হলো সবচেয়ে দীর্ঘ ধাপ এবং সফটওয়্যার যতদিন ব্যবহৃত হয় ততদিন এটি চলতে থাকে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-process-models-comparison",
+          "title": "SDLC Process Models: Waterfall, V-Model এবং Prototyping",
+          "explanation": "বিভিন্ন SDLC model আলাদা আলাদা উপায়ে কাজ সাজিয়ে নেয়।",
+          "tldr": "Waterfall ধাপে ধাপে সোজা চলে, V-Model প্রতিটা ধাপে টেস্টিং করায়, আর Prototyping দিয়ে কনফিউজিং আইডিয়া ক্লিয়ার করা হয়।",
+          "keyPoints": [
+            "Waterfall: সোজা ও কঠোর ক্রমানুসারে চলে; একটি ধাপ শেষ হলে পেছনে ফেরা কঠিন।",
+            "V-Model: প্রতিটি development ধাপের সাথে একটি করে matching testing ধাপ থাকে।",
+            "Prototyping: Client নিজেই যখন নিশ্চিত নয় তারা কী চায়, তখন এটি সবচেয়ে ভালো কাজ করে।"
+          ],
+          "comparisons": [
+            {
+              "title": "Waterfall বনাম V-Model",
+              "headers": [
+                "Model",
+                "পদ্ধতি",
+                "Testing-এর সম্পর্ক",
+                "কখন সবচেয়ে ভালো"
+              ],
+              "rows": [
+                [
+                  "Waterfall",
+                  "Linear sequential",
+                  "একদম শেষে টেস্ট করা হয়",
+                  "Requirements পরিষ্কার ও স্থির থাকলে"
+                ],
+                [
+                  "V-Model",
+                  "V-shaped sequential",
+                  "প্রতিটি ধাপে টেস্ট করা হয়",
+                  "উচ্চ reliability অত্যন্ত জরুরি হলে"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-waterfall-change",
+              "statement": "Waterfall কি সহজে পরিবর্তনশীল customer requirements handle করতে পারে?",
+              "explanation": "না। Waterfall ধরে নেয় requirements স্থির থাকবে; কোনো পরিবর্তন হলে নতুন করে শুরু করতে হয় বা ব্যয়বহুল rework করতে হয়।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "sec-agile-frameworks",
+      "title": "অংশ ২: Agile Development এবং Frameworks",
+      "topics": [
+        {
+          "id": "topic-waterfall-vs-agile",
+          "title": "Agile Principles",
+          "explanation": "-Agile: Agile হলো ছোট ছোট cycle-এ সফটওয়্যার তৈরির একটি iterative পদ্ধতি, যেগুলোকে iterations বা sprints বলা হয়।",
+          "tldr": "Agile-এ time আর budget ফিক্সড, কিন্তু requirement flex করা যায়; কাজ চলে ১-৪ সপ্তাহের sprint-এ।",
+          "keyPoints": [
+            "Requirements ঘন ঘন পরিবর্তন হলে Agile সবচেয়ে ভালো কাজ করে।",
+            "ছোট ছোট cycle-এ (১ থেকে ৪ সপ্তাহ) কার্যকর সফটওয়্যার ডেলিভার করে।",
+            "কঠোর plan ও কাগজপত্রের চেয়ে working code এবং customer collaboration-কে বেশি গুরুত্ব দেয়।",
+            "টিমগুলো cross-functional এবং self-organizing হয়।"
+          ],
+          "comparisons": [
+            {
+              "title": "Waterfall বনাম Agile",
+              "headers": [
+                "বিষয়",
+                "Waterfall",
+                "Agile"
+              ],
+              "rows": [
+                [
+                  "মূল লক্ষ্য",
+                  "Plan এবং process অনুসরণ করা",
+                  "Working software ডেলিভার করা"
+                ],
+                [
+                  "Scope ও Time",
+                  "Fixed scope, flexible time",
+                  "Fixed time, flexible scope"
+                ],
+                [
+                  "পরিবর্তন গ্রহণ",
+                  "পরিবর্তনে অনীহা",
+                  "যেকোনো সময় পরিবর্তন স্বাগত জানায়"
+                ],
+                [
+                  "টিমের ধরন",
+                  "Top-down hierarchy",
+                  "Self-organizing teams"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-agile-no-documentation",
+              "statement": "Agile মানে কি কখনোই documentation লেখা যাবে না?",
+              "explanation": "না। Agile শুধু অপ্রয়োজনীয় কাগজপত্র এড়িয়ে চলে এবং documentation-কে হালকা ও কার্যকর রাখে।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-scrum-framework",
+          "title": "Scrum",
+          "explanation": "-Scrum: Scrum একটি জনপ্রিয় Agile framework। এখানে কাজগুলো নির্দিষ্ট সময়সীমায় ভাগ করা হয়, যাকে Sprints (১ থেকে ৪ সপ্তাহ) বলে। এতে তিনটি role, চারটি মূল meeting এবং তিনটি core artifact থাকে।",
+          "tldr": "Scrum চলে ছোট ছোট sprint-এ; Product Owner কাজ ঠিক করে, Scrum Master blocker সরায়, আর Dev Team কোড বানায়।",
+          "keyPoints": [
+            "Product Owner: Feature-এর priority ঠিক করেন এবং Product Backlog-এর মালিকানা রাখেন।",
+            "Scrum Master: টিম যাতে সঠিকভাবে Scrum অনুসরণ করে তা নিশ্চিত করেন।",
+            "Development Team: Cross-functional দল যারা সফটওয়্যারটি তৈরি করে।",
+            "Artifacts: Product Backlog (সব কাজ), Sprint Backlog (বর্তমান sprint-এর কাজ) এবং Working Increment।",
+            "Ceremonies: Sprint Planning, Daily Standup, Sprint Review এবং Sprint Retrospective।"
+          ],
+          "comparisons": [
+            {
+              "title": "Product Owner বনাম Scrum Master",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Product Owner",
+                "Scrum Master"
+              ],
+              "rows": [
+                [
+                  "Focus",
+                  "Business value এবং product scope",
+                  "Process flow এবং টিম সাপোর্ট"
+                ],
+                [
+                  "Backlog-এ ভূমিকা",
+                  "Items তৈরি ও prioritize করেন",
+                  "টিমকে scope creep থেকে রক্ষা করেন"
+                ],
+                [
+                  "দৈনন্দিন লক্ষ্য",
+                  "সঠিক features ডেলিভার করা",
+                  "Blockers এবং বাধা দূর করা"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-changing-sprint-backlog",
+              "statement": "Product Owner কি sprint চলাকালীন মাঝপথে নতুন item যোগ করতে পারেন?",
+              "explanation": "না। Sprint চলাকালীন sprint backlog লক থাকে। নতুন আইডিয়াগুলো পরের sprint-এর জন্য অপেক্ষা করে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-requirements-engineering",
+      "title": "অংশ ৩: Software Requirements Engineering",
+      "topics": [
+        {
+          "id": "topic-functional-vs-non-functional",
+          "title": "Functional বনাম Non-Functional Requirements",
+          "explanation": "-Functional requirements: সিস্টেম কী কাজ করবে তা নির্ধারণ করে।\n-Non-functional requirements: সিস্টেম কতটা ভালোভাবে কাজ করবে তা নির্ধারণ করে—যেমন speed, security এবং availability-র মতো quality বৈশিষ্ট্য।",
+          "tldr": "Functional = সিস্টেমের features; Non-functional = quality এবং performance।",
+          "keyPoints": [
+            "Functional: নির্দিষ্ট features, user actions এবং system responses (যেমন login, payment)।",
+            "Non-Functional: Performance, availability, maintainability, response time এবং security।",
+            "Non-functional requirements সিস্টেমের architecture এবং hardware নির্বাচনে বড় প্রভাব ফেলে।",
+            "Baseline: সম্মত হওয়া requirements-এর একটি নির্দিষ্ট সংস্করণ, যা শুধু formal approval ছাড়া পরিবর্তন করা যায় না।"
+          ],
+          "comparisons": [
+            {
+              "title": "Functional বনাম Non-Functional",
+              "headers": [
+                "দিক",
+                "Functional",
+                "Non-Functional"
+              ],
+              "rows": [
+                [
+                  "মূল প্রশ্ন",
+                  "এটি কী কাজ করে?",
+                  "এটি কতটা ভালোভাবে perform করে?"
+                ],
+                [
+                  "উদাহরণ",
+                  "User-কে password reset করার সুযোগ দেওয়া",
+                  "পেজ ১ সেকেন্ডের কম সময়ে লোড হওয়া"
+                ],
+                [
+                  "যাচাই পদ্ধতি",
+                  "Pass/Fail test case",
+                  "Performance metrics এবং benchmarks"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-security-classification",
+              "statement": "Security কি পুরোপুরি একটি functional requirement?",
+              "explanation": "না। Security একটি non-functional quality বৈশিষ্ট্য, যা থেকে login page-এর মতো functional features তৈরি হয়।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-user-stories",
+          "title": "User Stories এবং Acceptance Criteria",
+          "explanation": "-User Story: User story কোনো feature-কে user-এর দৃষ্টিকোণ থেকে বর্ণনা করে।\n-Acceptance criteria: কোনো story-কে সম্পূর্ণ (complete) বলার জন্য যে শর্তগুলো পূরণ হতে হবে তা নির্ধারণ করে।",
+          "tldr": "User Story বলে user কী চায়; Acceptance Criteria বলে কখন feature-টাকে complete বলা যাবে।",
+          "keyPoints": [
+            "সাধারণ user story ফরম্যাট হলো: As a [user], I want [goal], so that [benefit]।",
+            "Acceptance criteria নির্দিষ্ট, testable এবং সহজে বোধগম্য হওয়া উচিত।",
+            "Acceptance criteria developer এবং tester-দের প্রত্যাশিত behavior নিয়ে একমত হতে সাহায্য করে।",
+            "শুধু কোড লেখা শেষ হলেই একটি story complete হয়ে যায় না।"
+          ],
+          "comparisons": [
+            {
+              "title": "User Story বনাম Acceptance Criteria",
+              "headers": [
+                "দিক",
+                "User Story",
+                "Acceptance Criteria"
+              ],
+              "rows": [
+                [
+                  "উদ্দেশ্য",
+                  "User-এর চাহিদা বর্ণনা করে",
+                  "সম্পূর্ণ হওয়ার শর্ত নির্ধারণ করে"
+                ],
+                [
+                  "দৃষ্টিকোণ",
+                  "User/business দৃষ্টিকোণ",
+                  "Testable প্রত্যাশিত আচরণ"
+                ],
+                [
+                  "উদাহরণ",
+                  "User password reset করতে চায়",
+                  "বৈধ reset link দিয়ে password পরিবর্তন করা যাবে"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-story-equals-implementation",
+              "statement": "একটি user story কি ঠিক কীভাবে developer-দের feature-টি implement করতে হবে তা বলে দেয়?",
+              "explanation": "না। এটি user-এর চাহিদা এবং প্রত্যাশিত value বর্ণনা করে; implementation details সাধারণত development team-এর ওপর ছেড়ে দেওয়া হয়।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "sec-design-scm",
+      "title": "অংশ ৪: Software Design এবং Configuration Management",
+      "topics": [
+        {
+          "id": "topic-software-design-principles",
+          "title": "Software Design",
+          "explanation": "ভালো software design অংশগুলোকে স্বাধীন এবং সহজে বোধগম্য রাখে।\n-Cohesion: একটি module একটাই কাজ কতটা মনোযোগ দিয়ে ভালোভাবে করছে তা বোঝায়।\n-Coupling: আলাদা আলাদা modules একে অপরের ওপর কতটা নির্ভরশীল তা বোঝায়।",
+          "tldr": "Software design-এর গোল একটাই: High Cohesion (একটা module একটাই কাজ করবে) আর Low Coupling (একে অন্যের ওপর কম depend করবে)।",
+          "keyPoints": [
+            "High Cohesion: একটি module-এর একটিই পরিষ্কার দায়িত্ব থাকে এবং সেটি তা ভালোভাবে করে।",
+            "Low Coupling: Modules স্বাধীন থাকে এবং শুধু পরিষ্কার interfaces-এর মাধ্যমে যুক্ত হয়।",
+            "High coupling কোডকে ভঙ্গুর করে তোলে; একটি module বদলালে অন্যগুলো ভেঙে যায়।",
+            "ভালো UI design interface-কে consistent রাখে এবং user-কে পরিষ্কার নিয়ন্ত্রণ দেয়।"
+          ],
+          "comparisons": [
+            {
+              "title": "Cohesion বনাম Coupling",
+              "headers": [
+                "বিষয়",
+                "Cohesion",
+                "Coupling"
+              ],
+              "rows": [
+                [
+                  "অর্থ",
+                  "একটি module-এর ভেতরের ফোকাস",
+                  "আলাদা modules-এর মধ্যে নির্ভরতা"
+                ],
+                [
+                  "লক্ষ্য",
+                  "High (Focused)",
+                  "Low (Independent)"
+                ],
+                [
+                  "সুবিধা",
+                  "Maintain এবং বুঝতে সহজ",
+                  "পরিবর্তন করলে অন্য অংশ ভাঙে না"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-high-coupling",
+              "statement": "High coupling কি software design-এর জন্য ভালো?",
+              "explanation": "না। High coupling থাকলে যেকোনো পরিবর্তন করলেই domino-effect-এর মতো একের পর এক bug তৈরি হয়।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "sec-testing-verification",
+      "title": "অংশ ৫: Software Quality এবং Testing",
+      "topics": [
+        {
+          "id": "topic-verification-vs-validation",
+          "title": "Testing-এর মূল কথা: Verification বনাম Validation",
+          "explanation": "-Software Testing: ডেলিভারির আগে defect ধরার জন্য সিস্টেম চালিয়ে পরীক্ষা করাকে Testing বলে।\n-Verification: সফটওয়্যার তার technical specifications অনুযায়ী তৈরি হয়েছে কিনা তা যাচাই করে।\n-Validation: সফটওয়্যার আসলেই user-এর চাহিদা পূরণ করছে কিনা তা যাচাই করে।",
+          "tldr": "Verification কোড চেক করে, Validation ইউজারের আসল দরকার মেলায়।",
+          "keyPoints": [
+            "Verification: Development চলাকালীন কোড, ডিজাইন এবং specs চেক করা।",
+            "Validation: চূড়ান্ত কার্যকর সফটওয়্যারটি client-এর চাহিদার সাথে মিলিয়ে দেখা।",
+            "Testing bug খুঁজে বের করে; কিন্তু এটি কখনো প্রমাণ করতে পারে না যে শূন্য bug আছে।",
+            "Regression Testing: নতুন কোড পুরোনো কোনো feature ভেঙে দিয়েছে কিনা তা দেখতে আগের টেস্টগুলো আবার চালানো।",
+            "Smoke Testing: বিস্তারিত টেস্টিংয়ের আগে basic build-টি ঠিকমতো চলছে কিনা তা দ্রুত পরীক্ষা করা।"
+          ],
+          "comparisons": [
+            {
+              "title": "Verification বনাম Validation",
+              "headers": [
+                "দিক",
+                "Verification",
+                "Validation"
+              ],
+              "rows": [
+                [
+                  "মূল প্রশ্ন",
+                  "আমরা কি প্রোডাক্টটি সঠিকভাবে বানাচ্ছি? (Are we building the product right?)",
+                  "আমরা কি সঠিক প্রোডাক্টটি বানাচ্ছি? (Are we building the right product?)"
+                ],
+                [
+                  "লক্ষ্যবস্তু",
+                  "Specifications এবং design plans",
+                  "আসল user requirements"
+                ],
+                [
+                  "কার্যক্রম",
+                  "Reviews, walkthroughs, code checks",
+                  "বাস্তব scenario দিয়ে application চালিয়ে দেখা"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-developer-testing",
+              "statement": "শুধু মূল developer-এরই কি নিজের কোড টেস্ট করা উচিত?",
+              "explanation": "না। Developer-দের নিজস্ব blind spots থাকতে পারে; লুকানো bug ধরার জন্য independent tester-রা আরও গভীরভাবে টেস্ট করেন।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "topic-testing-strategies-levels",
+          "title": "Testing Strategies",
+          "explanation": "সহজ ধাপ: Unit Testing → Integration Testing → System Testing → Acceptance Testing।",
+          "tldr": "Testing শুরু হয় Unit দিয়ে, এরপর Integration, System এবং শেষে UAT; টেস্টের প্রয়োজনে সাহায্য নেওয়া হয় Driver (caller) আর Stub (callee) দিয়ে।",
+          "keyPoints": [
+            "Unit Testing: শুরুতেই bug ধরার জন্য আলাদা আলাদা function বা class-কে বিচ্ছিন্নভাবে টেস্ট করা।",
+            "Integration Testing: বিভিন্ন modules একসাথে কীভাবে কাজ ও যোগাযোগ করে তা টেস্ট করা।",
+            "System Testing: পুরো একত্রিত application-টিকে বাস্তবসম্মত environment-এ টেস্ট করা।",
+            "UAT (User Acceptance Testing): আসল user-দের দ্বারা চূড়ান্ত যাচাই, যাতে নিশ্চিত হওয়া যায় এটি business-এর চাহিদা পূরণ করছে।",
+            "Driver: একটি অস্থায়ী dummy প্রোগ্রাম যা কোনো module-কে call করে এবং test data পাঠায়।",
+            "Stub: একটি অস্থায়ী dummy প্রোগ্রাম যা এখনো তৈরি হয়নি এমন child module-এর অনুকরণ করে।"
+          ],
+          "traps": [
+            {
+              "id": "trap-driver-vs-stub",
+              "statement": "Driver এবং Stub-এর মধ্যে পার্থক্য কী?",
+              "explanation": "Driver হলো caller module হিসেবে কাজ করে। আর Stub হলো called module হিসেবে কাজ করে, যেটিকে simulate করা হচ্ছে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-test-case-bug-basics",
+          "title": "Test Cases, Bugs, Severity এবং Priority",
+          "explanation": "-Test-case: একটি requirement যাচাই করার জন্য প্রয়োজনীয় inputs, conditions, actions এবং expected results নির্দিষ্ট করে। -Bugs: যখন প্রকৃত আচরণ (actual behavior) প্রত্যাশিত আচরণ (expected behavior)-এর সাথে মেলে না, তখন তাকে bug বা defect বলে।",
+          "tldr": "Test Case বলে কীভাবে feature check করবে; Severity বলে bug কতটা damaging, Priority বলে কত দ্রুত fix করা দরকার।",
+          "keyPoints": [
+            "একটি test case-এ সাধারণত preconditions, test steps, input data, expected result এবং actual result থাকে।",
+            "Actual behavior যখন expected behavior-এর সাথে না মেলে তখনই একটি defect চিহ্নিত হয়।",
+            "Severity একটি defect-এর technical বা business প্রভাব কতটা তা পরিমাপ করে।",
+            "Priority নির্ধারণ করে defect-টি কত দ্রুত fix করা উচিত।",
+            "একটি low-severity defect-ও high priority হতে পারে যদি তা কোনো গুরুত্বপূর্ণ দৃশ্যমান feature-এ প্রভাব ফেলে।"
+          ],
+          "comparisons": [
+            {
+              "title": "Severity বনাম Priority",
+              "headers": [
+                "দিক",
+                "Severity",
+                "Priority"
+              ],
+              "rows": [
+                [
+                  "অর্থ",
+                  "Defect-টির প্রভাব কতটা গুরুতর",
+                  "এটি কত দ্রুত fix করা দরকার"
+                ],
+                [
+                  "মূল প্রশ্ন",
+                  "এটি সিস্টেমকে কতটা খারাপভাবে প্রভাবিত করছে?",
+                  "কত তাড়াতাড়ি এটি ঠিক করতে হবে?"
+                ],
+                [
+                  "সিদ্ধান্ত নেয়",
+                  "সাধারণত QA/technical মূল্যায়ন",
+                  "প্রায়ই product/business অগ্রাধিকার"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-severity-priority-same",
+              "statement": "Severity এবং Priority কি একই জিনিস?",
+              "explanation": "না। Severity প্রভাব (impact) মাপে; আর Priority জরুরি অবস্থা (urgency) নির্ধারণ করে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-test-types-smoke-regression",
+          "title": "Smoke, Sanity এবং Regression Testing",
+          "explanation": "-Smoke Testing: একটি build আরও গভীর টেস্টিংয়ের জন্য যথেষ্ট স্থিতিশীল (stable) কিনা তা যাচাই করে।\n-Sanity Testing: কোনো নির্দিষ্ট পরিবর্তন বা bug fix ঠিকমতো কাজ করছে কিনা তা যাচাই করে।\n-Regression Testing: পরিবর্তনের পরেও আগের বিদ্যমান functionality ঠিকমতো কাজ করছে কিনা তা যাচাই করে।",
+          "tldr": "Smoke = build ঠিক আছে কিনা; Sanity = specific change ঠিক আছে কিনা; Regression = পুরোনো feature ভাঙেনি কিনা।",
+          "keyPoints": [
+            "Smoke Testing: নতুন build-এর গুরুত্বপূর্ণ functionality-র ওপর বিস্তৃত কিন্তু হালকা পরীক্ষা।",
+            "Sanity Testing: নির্দিষ্ট কোনো পরিবর্তন বা fix-এর ওপর কেন্দ্রিত সংকীর্ণ পরীক্ষা।",
+            "Regression Testing: পরিবর্তনের পর অনাকাঙ্ক্ষিত কোনো কিছু ভেঙেছে কিনা দেখতে আগের টেস্টগুলো আবার চালানো।",
+            "দ্রুত feedback পাওয়ার জন্য regression testing automate করা যায়।"
+          ],
+          "comparisons": [
+            {
+              "title": "Smoke বনাম Sanity বনাম Regression",
+              "headers": [
+                "ধরন",
+                "Focus",
+                "সাধারণ Scope"
+              ],
+              "rows": [
+                [
+                  "Smoke",
+                  "Build-এর স্থিতিশীলতা",
+                  "বিস্তৃত কিন্তু হালকা"
+                ],
+                [
+                  "Sanity",
+                  "নির্দিষ্ট পরিবর্তন বা fix",
+                  "সংকীর্ণ এবং নির্দিষ্ট"
+                ],
+                [
+                  "Regression",
+                  "পরিবর্তনের পর আগের functionality",
+                  "বিস্তৃত এবং বারবার চালানো হয়"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-smoke-equals-regression",
+              "statement": "Smoke Testing কি Regression Testing-এর মতোই?",
+              "explanation": "না। Smoke testing দেখে build-টি আরও টেস্ট করার মতো stable কিনা, আর regression দেখে পরিবর্তনের কারণে আগের কোনো functionality ভেঙে গেছে কিনা।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 4
+        }
+      ]
+    },
+    {
+      "id": "sec-engineering-practices",
+      "title": "অংশ ৬: Modern Practices, CI/CD এবং Architecture",
+      "topics": [
+        {
+          "id": "topic-git-basics-concepts",
+          "title": "বাস্তবে Git এবং Version Control",
+          "explanation": "-Git: Git হলো একটি distributed version control system যেখানে প্রতিটি developer নিজের কম্পিউটারে প্রজেক্টের সম্পূর্ণ history-র কপি রাখেন। এর সাধারণ কাজগুলোর মধ্যে আছে changes stage করা, snapshot commit করা, branching এবং remote server-এর সাথে sync করা।\n-GitHub: GitHub হলো Git repositories-এর জন্য একটি cloud-based hosting service, যেখানে developer-রা প্রজেক্ট store, track এবং টিমের সাথে collaborate করতে পারেন।",
+          "tldr": "Git লোকালি কোডের চেঞ্জ ট্র্যাক করে আর GitHub ক্লাউডে টিমের সাথে শেয়ার করে; মেইন ফ্লো: Working Tree → add → commit → push।",
+          "keyPoints": [
+            "Working Directory: আপনার কম্পিউটারের স্থানীয় ফোল্ডার যেখানে আপনি সরাসরি ফাইল এডিট করেন।",
+            "Staging Area (git add): পরবর্তী commit-এর জন্য নির্দিষ্ট পরিবর্তনগুলো বেছে নিয়ে প্রস্তুত করে।",
+            "Local Repository (git commit): আপনার মেশিনে পরিবর্তনগুলোর একটি স্থায়ী snapshot সেভ করে।",
+            "Remote Repository (git push): স্থানীয় commit-গুলো GitHub-এর মতো cloud host-এ ব্যাকআপ ও শেয়ার করে।",
+            "Branches (git branch): মূল কোডে হাত না দিয়ে নিরাপদে ও আলাদাভাবে নতুন feature বানানোর জায়গা।",
+            "Merging (git merge): এক branch-এর কোড ও commit অন্য branch-এ একত্র করে।",
+            "Fetch বনাম Pull: git fetch শুধু remote history ডাউনলোড করে; আর git pull ডাউনলোড করে সাথে সাথে merge-ও করে ফেলে।",
+            "Merge Conflicts: দুটি branch একই লাইনে পরিবর্তন করলে এটি ঘটে এবং তখন manually ঠিক করতে হয়।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "bash",
+              "code": "git status\ngit add .\ngit commit -m \"Fix login validation\"\ngit push origin feature/login",
+              "explanation": "পরিবর্তনগুলো commit এবং push করার সাধারণ Git workflow।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Git বনাম GitHub",
+              "headers": [
+                "Git",
+                "GitHub"
+              ],
+              "rows": [
+                [
+                  "Local command-line টুল",
+                  "অনলাইন cloud hosting সার্ভিস"
+                ],
+                [
+                  "অফলাইনে ফাইলের history ট্র্যাক করে",
+                  "Pull Requests এবং টিম টুলস দেয়"
+                ],
+                [
+                  "আপনার কম্পিউটারে ইনস্টল থাকে",
+                  "Cloud-এ চলে"
+                ]
+              ]
+            },
+            {
+              "title": "প্রয়োজনীয় Git Commands",
+              "headers": [
+                "Command",
+                "Workflow ধাপ",
+                "এটি কী করে"
+              ],
+              "rows": [
+                [
+                  "git status",
+                  "Working Directory",
+                  "Modified, untracked এবং staged ফাইলগুলো দেখায়"
+                ],
+                [
+                  "git add <file>",
+                  "Staging Area",
+                  "পরবর্তী commit-এর জন্য নির্দিষ্ট পরিবর্তন stage করে"
+                ],
+                [
+                  "git commit -m \"msg\"",
+                  "Local Repository",
+                  "Staged পরিবর্তনগুলো local snapshot হিসেবে সেভ করে"
+                ],
+                [
+                  "git branch <name>",
+                  "Branching",
+                  "একটি feature-এর জন্য নতুন আলাদা branch তৈরি করে"
+                ],
+                [
+                  "git checkout -b <name>",
+                  "Branching",
+                  "নতুন branch তৈরি করে এবং সাথে সাথে তাতে switch করে"
+                ],
+                [
+                  "git merge <branch>",
+                  "Integration",
+                  "অন্য branch-এর history বর্তমান branch-এ একত্র করে"
+                ],
+                [
+                  "git fetch",
+                  "Remote Sync",
+                  "Working files-এ merge না করেই remote updates ডাউনলোড করে"
+                ],
+                [
+                  "git pull",
+                  "Remote Sync",
+                  "Remote changes ডাউনলোড করে এবং সাথে সাথে বর্তমান branch-এ merge করে"
+                ],
+                [
+                  "git push origin <branch>",
+                  "Remote Sync",
+                  "স্থানীয় commit-গুলো GitHub-এর remote repository-তে আপলোড করে"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-git-without-github",
+              "statement": "Git কাজ করার জন্য কি GitHub দরকার হয়?",
+              "explanation": "না। Git আপনার কম্পিউটারে সম্পূর্ণ অফলাইনে কাজ করতে পারে।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-cicd-fundamentals",
+          "title": "CI/CD এবং DevOps Automation",
+          "explanation": "-CI: Continuous Integration developer-রা কোড commit করার সাথে সাথেই স্বয়ংক্রিয়ভাবে তা build এবং test করে।\n-CD: Continuous Delivery সফটওয়্যারটিকে যেকোনো সময় release করার জন্য প্রস্তুত রাখে। আর Continuous Deployment প্রতিটি passing update স্বয়ংক্রিয়ভাবে সরাসরি user-দের কাছে পৌঁছে দেয়।",
+          "tldr": "CI testing automate করে; Continuous Delivery release প্রস্তুত রাখে; আর Continuous Deployment নিজে থেকেই release করে দেয়।",
+          "keyPoints": [
+            "প্রতিটি commit-এ কোড build ও test করে CI শুরুতেই bug ধরে ফেলে।",
+            "Continuous Delivery-তে production-এ deploy করতে একজন মানুষের ক্লিক বা অনুমোদন লাগে।",
+            "Continuous Deployment কোনো manual approval ছাড়াই স্বয়ংক্রিয়ভাবে production-এ release করে।",
+            "DevOps automated pipelines-এর মাধ্যমে development এবং IT operations-কে একসাথে যুক্ত করে।"
+          ],
+          "traps": [
+            {
+              "id": "trap-delivery-vs-deployment",
+              "statement": "Continuous Delivery এবং Continuous Deployment কি হুবহু একই জিনিস?",
+              "explanation": "না। Continuous Delivery-তে manual sign-off লাগে; কিন্তু Continuous Deployment স্বয়ংক্রিয়ভাবে ship করে দেয়।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-architecture-debt-practices",
+          "title": "Technical Debt, Code Review এবং Scalability",
+          "explanation": "-Technical Debt: তাড়াহুড়ো করে বা অগোছালোভাবে বানানো সমাধান, যা ভবিষ্যতে বাড়তি কাজ তৈরি করে।\n-Scalability: ইউজার বা ডেটা বাড়ার সাথে সাথে তা সামলানোর সিস্টেমের সক্ষমতা।",
+          "tldr": "আজকের শর্টকাটের কারণে ভবিষ্যতে যে বাড়তি কাজ করতে হয়, তাই Technical Debt। Scale করা যায় vertically (বড় মেশিন) অথবা horizontally (বেশি মেশিন)।",
+          "keyPoints": [
+            "Technical Debt: তাড়াহুড়োর deadline, test বাদ দেওয়া বা refactoring পিছিয়ে দেওয়ার কারণে তৈরি হয়।",
+            "Code Reviews: Bug ধরতে এবং কোড পরিষ্কার রাখতে টিমের সদস্যরা pull requests রিভিউ করেন।",
+            "Vertical Scaling: বর্তমান server-এর CPU বা RAM আপগ্রেড করা।",
+            "Horizontal Scaling: Load balancer-এর পেছনে আরও server instances যোগ করা।",
+            "Monolith বনাম Microservices: Monolith দিয়ে শুরু করা সহজ; আর Microservices আলাদা আলাদা domain-কে পৃথক service-এ ভাগ করে।"
+          ],
+          "comparisons": [
+            {
+              "title": "Monolith বনাম Microservices",
+              "headers": [
+                "বিষয়",
+                "Monolith",
+                "Microservices"
+              ],
+              "rows": [
+                [
+                  "Architecture",
+                  "একটি সমন্বিত codebase",
+                  "স্বাধীন distributed services"
+                ],
+                [
+                  "Scaling",
+                  "পুরো application একসাথে scale করতে হয়",
+                  "শুধু বেশি traffic-ওয়ালা service scale করা যায়"
+                ],
+                [
+                  "জটিলতা",
+                  "Operational ঝামেলা কম",
+                  "Network এবং monitoring-এর জটিলতা বেশি"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-microservices-by-default",
+              "statement": "প্রতিটি নতুন application কি microservices দিয়ে শুরু করা উচিত?",
+              "explanation": "না। Microservices distributed network-এর জটিলতা বাড়ায়। বেশিরভাগ অ্যাপ একটি modular monolith হিসেবে শুরু করা উচিত।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-software-principles",
+          "title": "মূল Design Principles: DRY, KISS, YAGNI এবং SOLID",
+          "explanation": "সাধারণ coding principles কোডকে পরিষ্কার, সহজ এবং পরিবর্তনযোগ্য রাখে। DRY ডুপ্লিকেশন এড়ায়, KISS লজিক সহজ রাখে, YAGNI অপ্রয়োজনীয় feature বানানো আটকায় এবং SOLID পাঁচটি মূল object-oriented নিয়ম দেয়।",
+          "tldr": "DRY (একই কোড বারবার না লেখা), KISS (সহজ রাখা), YAGNI (এখন যা দরকার শুধু তাই বানানো) এবং SOLID পরিষ্কার OOP-এর দিকনির্দেশনা দেয়।",
+          "keyPoints": [
+            "DRY: একই logic একাধিক জায়গায় বারবার লেখা এড়িয়ে চলুন।",
+            "KISS: কোড সহজ রাখুন; অপ্রয়োজনীয় layers এড়িয়ে চলুন।",
+            "YAGNI: ভবিষ্যতে লাগতে পারে এমন অনুমানে এখনই কোনো feature-এর কোড লিখবেন না।",
+            "Single Responsibility (SRP): একটি class পরিবর্তন করার শুধু একটিই কারণ থাকা উচিত।",
+            "Open/Closed (OCP): Extension-এর জন্য খোলা (open), কিন্তু modification-এর জন্য বন্ধ (closed)।",
+            "Liskov Substitution (LSP): কোনো সমস্যা ছাড়াই parent class-এর জায়গায় তার subclass ব্যবহার করা যেতে হবে।",
+            "Interface Segregation (ISP): Interfaces ছোট এবং নির্দিষ্ট রাখুন।",
+            "Dependency Inversion (DIP): Concrete implementation-এর ওপর নয়, abstraction-এর ওপর নির্ভর করুন।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "// Bad: Class does two jobs (saving data + sending emails)\nclass Order {\n  saveToDatabase() { /* ... */ }\n  sendConfirmationEmail() { /* ... */ }\n}\n\n// Good: Separate responsibilities\nclass OrderRepository {\n  save(order) { /* ... */ }\n}\nclass EmailService {\n  sendConfirmation(order) { /* ... */ }\n}",
+              "explanation": "Database-এর কাজ এবং email-এর কাজ আলাদা করে Single Responsibility Principle প্রয়োগ করা।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-dry-over-abstraction",
+              "statement": "DRY মানে কি দেখতে একরকম যেকোনো দুটি code block একত্র করে ফেলা?",
+              "explanation": "না। শুধু তখনই একত্র করুন যখন তারা হুবহু একই business rule represent করে, নিছক কাকতালীয় মিলের কারণে নয়।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-qa-flashcards-summary",
+      "title": "অংশ ৭: Interview প্রশ্নোত্তর",
+      "topics": [
+        {
+          "id": "topic-interview-qa",
+          "title": "গুরুত্বপূর্ণ Interview প্রশ্নসমূহ",
+          "explanation": "Technical software engineering interview-এ সাধারণত যে conceptual প্রশ্নগুলো করা হয়।",
+          "questions": [
+            {
+              "question": "Q1: Requirements ধাপের তুলনায় maintenance ধাপে bug fix করা এত বেশি ব্যয়বহুল কেন?",
+              "answer": "কারণ দেরিতে bug ধরা পড়লে নতুন করে ডিজাইন করা, কোড আবার লেখা, একাধিক component পুনরায় টেস্ট করা এবং production-এ patch পাঠানো লাগে।"
+            },
+            {
+              "question": "Q2: Verification এবং Validation-এর মধ্যে মূল পার্থক্য কী?",
+              "answer": "Verification যাচাই করে প্রোডাক্টটি technical specs অনুযায়ী হয়েছে কিনা ('Are we building the product right?')। আর Validation যাচাই করে এটি user-এর আসল চাহিদা মেটাচ্ছে কিনা ('Are we building the right product?')।"
+            },
+            {
+              "question": "Q3: High Cohesion এবং Low Coupling বলতে কী বোঝায়?",
+              "answer": "High Cohesion মানে একটি class-এর একটিই পরিষ্কার ও নির্দিষ্ট কাজ থাকবে। আর Low Coupling মানে modules একে অপরের সাথে খুব কম নির্ভরতা নিয়ে স্বাধীনভাবে কাজ করবে।"
+            },
+            {
+              "question": "Q4: Scrum-এর তিনটি role কী কী?",
+              "answer": "Product Owner (backlog-এর priority সামলান), Scrum Master (blockers দূর করেন ও process রক্ষা করেন) এবং Development Team (increments তৈরি করে)।"
+            },
+            {
+              "question": "Q5: SCM-এ software baseline কী?",
+              "answer": "কোনো document বা codebase-এর আনুষ্ঠানিকভাবে review ও অনুমোদিত একটি সংস্করণ, যা পরিবর্তন করতে হলে formal approval লাগে।"
+            },
+            {
+              "question": "Q6: White-Box এবং Black-Box testing-এর মধ্যে পার্থক্য কী?",
+              "answer": "White-Box সরাসরি ভেতরের কোড ও লজিক্যাল path টেস্ট করে। আর Black-Box ভেতরের কোড না দেখেই বাইরে থেকে input ও output টেস্ট করে।"
+            },
+            {
+              "question": "Q7: Continuous Delivery বনাম Continuous Deployment কী?",
+              "answer": "Continuous Delivery কোডকে release-এর জন্য প্রস্তুত রাখে, তবে release করতে manual trigger লাগে। আর Continuous Deployment প্রতিটি passing commit স্বয়ংক্রিয়ভাবে production-এ পাঠিয়ে দেয়।"
+            },
+            {
+              "question": "Q8: Severity এবং Priority-র মধ্যে পার্থক্য কী?",
+              "answer": "Severity পরিমাপ করে একটি defect সিস্টেম বা business-এ কতটা প্রভাব ফেলছে। আর Priority নির্ধারণ করে defect-টি কত দ্রুত fix করা দরকার।"
+            },
+            {
+              "question": "Q9: User Story এবং Acceptance Criteria-র মধ্যে পার্থক্য কী?",
+              "answer": "User Story user-এর চাহিদা ও লক্ষ্য বর্ণনা করে। আর Acceptance Criteria সেই নির্দিষ্ট শর্তগুলো ঠিক করে যা পূরণ হলে story-টিকে complete ধরা হবে।"
+            },
+            {
+              "question": "Q10: QA এবং Testing-এর মধ্যে পার্থক্য কী?",
+              "answer": "QA defect প্রতিরোধ করার জন্য process উন্নত করার ওপর জোর দেয়, আর Testing সফটওয়্যার চালিয়ে defect খুঁজে বের করার ওপর জোর দেয়।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-revision-flashcards",
+          "title": "চূড়ান্ত Traps",
+          "tldr": "SDLC, Agile, Requirements, Testing এবং Architecture নিয়ে দ্রুত রিভিশনের জন্য quick-fire review cards।",
+          "traps": [
+            {
+              "id": "trap-gt-testing-proves-no-bugs",
+              "statement": "সব টেস্ট পাস করলে নিশ্চিত হওয়া যায় যে কোডে আর কোনো bug নেই।",
+              "explanation": "Testing শুধু bug-এর উপস্থিতি দেখাতে পারে, কখনো এটি প্রমাণ করতে পারে না যে সফটওয়্যার ১০০% bug-মুক্ত।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-gt-more-people",
+              "statement": "পিছিয়ে পড়া প্রজেক্টে বেশি developer যোগ করলে তা সময়মতো শেষ করা যায়।",
+              "explanation": "নতুন লোক যোগ করলে যোগাযোগের জটিলতা এবং ট্রেনিংয়ের সময় বাড়ে, ফলে কাজ আরও ধীর হয়ে যায়।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    }
+  ],
+  "_source_file": "Chapter-11.json"
+}

@@ -1,0 +1,1042 @@
+{
+  "id": "ch-4",
+  "chapterNumber": 4,
+  "title": "HTML, CSS এবং Tailwind CSS-এর মূল ভিত্তি",
+  "description": "লক্ষ্য: Frontend interview-এর জন্য HTML, CSS, responsive design, Flexbox, Grid এবং Tailwind CSS দ্রুত revise করা।",
+  "estimatedMinutes": 60,
+  "sections": [
+    {
+      "id": "sec-html-fundamentals",
+      "title": "PART 1: 🏗️ HTML-এর মূল ভিত্তি",
+      "description": "Markup language-এর মৌলিক ধারণা, document structure, elements, semantics এবং accessibility।",
+      "topics": [
+        {
+          "id": "top-html-structure",
+          "title": "Basic HTML Document Structure",
+          "explanation": "একটি standard HTML document মূলত কয়েকটি structural tag-এর ওপর ভিত্তি করে তৈরি হয়:\n -<!DOCTYPE html>: আধুনিক browser-কে quirks mode-এর বদলে HTML5 standard mode-এ page render করার নির্দেশ দেয়।\n -<html>: পুরো webpage-এর root container element হিসেবে কাজ করে।\n -<head>: এখানে machine-readable metadata এবং external resources থাকে, যেমন page title, charset definition, responsive viewport settings, CSS stylesheets, web fonts এবং tracking scripts।\n -<body>: Browser viewport-এ সরাসরি দৃশ্যমান (visible) সমস্ত content এর ভেতরে থাকে।",
+          "tldr": "Head browser-এর জন্য information রাখে, Body user-এর দেখা content রাখে।",
+          "codeSnippets": [
+            {
+              "language": "html",
+              "code": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\"\n          content=\"width=device-width, initial-scale=1.0\">\n    <title>My Website</title>\n</head>\n<body>\n    <h1>Hello World</h1>\n</body>\n</html>"
+            }
+          ],
+          "questions": [
+            {
+              "question": "<head>-এর ভেতরের content কি webpage-এ দেখা যায়?",
+              "answer": "সাধারণত না। <head>-এ metadata এবং resources থাকে, আর দৃশ্যমান (visible) content <body>-এর ভেতরে থাকে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-head-visibility",
+              "statement": "<head>-এর ভেতরের content webpage-এ দেখা যায়।",
+              "explanation": "সাধারণত না। <head>-এ metadata এবং resources থাকে, আর দৃশ্যমান (visible) content <body>-এর ভেতরে থাকে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "top-tags-elements-attributes",
+          "title": "HTML Tags বনাম Elements বনাম Attributes",
+          "explanation": "• Tag: Angle bracket-এর ভেতরের markup syntax যা কোনো অংশের শুরু বা শেষ নির্দেশ করে (যেমন, <p> অথবা </p>)।\n• Element: Opening tag, attributes, content এবং closing tag মিলে তৈরি সম্পূর্ণ structure।\n• Attribute: Opening tag-এর ভেতরে থাকা key-value metadata, যা element-কে অতিরিক্ত তথ্য বা behavior দেয় (যেমন, class=\"text\")।",
+          "tldr": "Tag হলো markup, Element হলো পুরো structure, Attribute extra information দেয়।",
+          "_star_rating": 3
+        },
+        {
+          "id": "top-block-vs-inline",
+          "title": "Block বনাম Inline Elements",
+          "explanation": "• Block: নতুন line থেকে শুরু হয় এবং container-এর পুরো width জুড়ে থাকে (যেমন, <div>, <p>)।\n• Inline: Text-এর সাথে একই line-এ বসে, শুধু নিজের content-এর সমান width নেয় এবং vertical height/margin ignore করে (যেমন, <span>, <a>)।\n• Display Override: CSS-এর display property ব্যবহার করে এই default behavior পরিবর্তন বা override করা যায়।",
+          "tldr": "Block element সাধারণত নতুন line নেয়, Inline element content-এর পাশে থাকে।",
+          "codeSnippets": [
+            {
+              "language": "css",
+              "code": "span {\n    display: block;\n}"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Block বনাম Inline",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Block",
+                "Inline"
+              ],
+              "rows": [
+                [
+                  "নতুন Line",
+                  "সাধারণত হ্যাঁ",
+                  "সাধারণত না"
+                ],
+                [
+                  "Width",
+                  "পুরো available width",
+                  "শুধু content-এর width"
+                ],
+                [
+                  "উদাহরণ",
+                  "div",
+                  "span"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "একটি inline element কি block element হতে পারে?",
+              "answer": "হ্যাঁ। CSS display property ব্যবহার করে একটি element কীভাবে render হবে তা পরিবর্তন করা যায়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-inline-to-block",
+              "statement": "একটি inline element কখনো block element হতে পারে না।",
+              "explanation": "হ্যাঁ, হতে পারে। CSS display property দিয়ে element-এর rendering behavior পরিবর্তন করা যায়।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-semantic-html",
+          "title": "Semantic HTML",
+          "explanation": "• সংজ্ঞা: Semantic HTML অর্থপূর্ণ (meaningful) tag ব্যবহার করে, যা browser, search engine এবং screen reader-এর কাছে content-এর উদ্দেশ্য ও ভূমিকা স্পষ্ট করে।\n• সুবিধা: এটি accessibility (a11y), SEO ranking এবং code maintainability উল্লেখযোগ্যভাবে উন্নত করে।",
+          "tldr": "Semantic HTML tag দেখেই বোঝা যায় content-এর কাজ কী।",
+          "examples": [
+            "❌ কম semantic:\n<div class=\"header\">\n    Header Content\n</div>",
+            "✅ Semantic:\n<header>\n    Header Content\n</header>"
+          ],
+          "questions": [
+            {
+              "question": "Semantic HTML কেন গুরুত্বপূর্ণ?",
+              "answer": "এটি accessibility, SEO এবং code-এর readability উন্নত করে, পাশাপাশি browser ও assistive technology-কে page-এর structure বুঝতে সাহায্য করে।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-common-semantic-tags",
+          "title": "প্রচলিত Semantic Tags",
+          "explanation": "• <header>: প্রারম্ভিক (introductory) content, logo অথবা main navigation wrapper-এর জন্য।\n• <nav>: মূল navigation link-গুলোর জন্য নির্ধারিত container।\n• <main>: Page-এর মূল ও unique content (প্রতি document-এ একবারই ব্যবহার করা উচিত)।\n• <section>: একই বিষয়ের (thematic) content-এর grouping, সাধারণত একটি heading-সহ থাকে।\n• <article>: স্বয়ংসম্পূর্ণ এবং স্বাধীনভাবে reusable অংশ (যেমন, blog post, comment, card)।\n• <footer>: শেষ অংশের content, যেমন copyright, author info এবং legal links।",
+          "_star_rating": 4
+        },
+        {
+          "id": "top-links",
+          "title": "Links (লিঙ্ক)",
+          "explanation": "• Anchor Element: Hyperlink তৈরি করে, যা user-কে অন্য page, file বা external web resource-এ নিয়ে যায়।\n• target=\"_blank\": Link-টিকে নতুন browser tab বা window-তে open করে।",
+          "tldr": "<a> দিয়ে link তৈরি হয়, _blank নতুন tab-এ খুলে।",
+          "codeSnippets": [
+            {
+              "language": "html",
+              "code": "<a\n    href=\"https://example.com\"\n    target=\"_blank\"\n    rel=\"noopener noreferrer\"\n>\n    Visit Website\n</a>"
+            }
+          ],
+          "questions": [
+            {
+              "question": "target=\"_blank\"-এর সাথে কেন noopener noreferrer ব্যবহার করা হয়?",
+              "answer": "নতুন open হওয়া page যেন মূল (original) page-এ access করতে না পারে এবং security ও performance-সংক্রান্ত সমস্যা এড়ানো যায়, সেজন্য এটি ব্যবহার করা হয়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-links-blank",
+              "statement": "rel attribute ছাড়া শুধু target=\"_blank\" ব্যবহার করা নিরাপদ।",
+              "explanation": "এটি security এবং performance সমস্যা তৈরি করতে পারে। নতুন open হওয়া page যেন মূল page-এ access করতে না পারে, তাই সবসময় rel=\"noopener noreferrer\" ব্যবহার করা উচিত।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "top-images",
+          "title": "Images (ছবি)",
+          "explanation": "• Image Element: Document layout-এ ছবি বা visual graphics যুক্ত করে।\n• alt Attribute: Accessibility (screen readers), SEO indexing এবং কোনো কারণে image URL load না হলে fallback text দেখানোর জন্য অত্যন্ত গুরুত্বপূর্ণ।\n• Decorative Images: শুধু সৌন্দর্যের জন্য ব্যবহৃত ছবিতে খালি alt attribute (alt=\"\") ব্যবহার করুন, যাতে screen reader অপ্রয়োজনীয় তথ্য না পড়ে এগুলো skip করে।",
+          "tldr": "alt image-এর description দেয়, বিশেষ করে accessibility-এর জন্য important।",
+          "codeSnippets": [
+            {
+              "language": "html",
+              "code": "<img\n    src=\"decoration.jpg\"\n    alt=\"\"\n>"
+            }
+          ],
+          "questions": [
+            {
+              "question": "alt attribute কেন গুরুত্বপূর্ণ?",
+              "answer": "এটি screen reader-এর জন্য এবং কোনো কারণে image দেখানো না গেলে বিকল্প তথ্য (alternative information) প্রদান করে।"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "top-forms",
+          "title": "HTML Forms, Labels এবং Placeholders",
+          "explanation": "• HTML Forms: Text, email, password, checkbox, radio এবং file-এর মতো control ব্যবহার করে user input নেয়, validate করে এবং submit করে।\n• <label>: Input field (যেমন textbox বা checkbox)-এর জন্য text description দেওয়ার tag।\n• Placeholder বনাম Label: Placeholder হলো কেবল অস্থায়ী hint যা টাইপ শুরু করলে মুছে যায়—এটি কখনোই স্থায়ী <label>-এর বিকল্প হতে পারে না।",
+          "tldr": "Label হলো field-এর আসল নাম, Placeholder হলো hint।",
+          "codeSnippets": [
+            {
+              "language": "html",
+              "code": "<form>\n    <label for=\"email\">\n        Email\n    </label>\n    <input\n        id=\"email\"\n        type=\"email\"\n        placeholder=\"Enter email\"\n    >\n    <button type=\"submit\">\n        Submit\n    </button>\n</form>"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Placeholder কি label-এর বিকল্প হতে পারে?",
+              "answer": "না। Label অনেক ভালো accessibility দেয় এবং সাধারণত সবসময় ব্যবহার করা উচিত।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-placeholder-label",
+              "statement": "Placeholder কি label-এর বিকল্প হতে পারে?",
+              "explanation": "না। Label অনেক ভালো accessibility দেয় এবং সাধারণত সবসময় ব্যবহার করা উচিত।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-accessibility-and-id-class",
+          "title": "HTML Accessibility-এর মূল বিষয় এবং id বনাম class",
+          "explanation": "• Accessibility Core: Assistive hardware, screen reader এবং keyboard navigation ব্যবহার করেও যেন সবাই ওয়েবসাইটটি সহজে ব্যবহার করতে পারে তা নিশ্চিত করে।\n• Semantic Controls: এমন HTML element যা নিজের কাজ স্পষ্টভাবে প্রকাশ করে এবং built-in functionality ও accessibility দেয়। উদাহরণ: <button>, <input>, <select>, এবং <textarea>।\n• id বনাম class: নির্দিষ্ট target বা anchor-এর জন্য প্রতি page-এ id অবশ্যই unique হতে হবে, অন্যদিকে class একাধিক element-এ reusable styling দেওয়ার জন্য তৈরি।",
+          "tldr": "Accessibility মানে website যেন সবাই—including screen reader users—ব্যবহার করতে পারে। id সাধারণত unique, class অনেক element-এ reuse করা যায়।",
+          "comparisons": [
+            {
+              "title": "id বনাম class",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "id",
+                "class"
+              ],
+              "rows": [
+                [
+                  "Reusable",
+                  "❌ সাধারণত unique",
+                  "✅ হ্যাঁ"
+                ],
+                [
+                  "CSS Selector",
+                  "#id",
+                  ".class"
+                ],
+                [
+                  "JS Selection",
+                  "প্রচলিত",
+                  "প্রচলিত"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Clickable <div>-এর বদলে আসল <button> কেন ব্যবহার করা উচিত?",
+              "answer": "একটি <button> built-in accessibility, keyboard behavior এবং semantic meaning প্রদান করে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-id-reuse",
+              "statement": "class-এর মতো id-ও বারবার reuse করা যায়।",
+              "explanation": "এটি bad practice। একটি element-কে uniquely চেনার জন্য id ব্যবহার করা উচিত।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-css-fundamentals",
+      "title": "CSS-এর মূল ভিত্তি",
+      "description": "Presentation, selectors, specificity, cascade, box model, display, positioning এবং units।",
+      "topics": [
+        {
+          "id": "top-what-is-css-and-selectors",
+          "title": "CSS এবং Selectors",
+          "explanation": "• সংজ্ঞা: CSS (Cascading Style Sheets) HTML-এর presentation, layout, styling, typography, responsive behavior এবং animation নিয়ন্ত্রণ করে।\n• Element Selector: Tag name অনুযায়ী element select করে (যেমন, p, h1)।\n• Class Selector: Dot (.) prefix ব্যবহার করে class attribute অনুযায়ী element select করে (যেমন, .card)।\n• ID Selector: Hash (#) prefix ব্যবহার করে id অনুযায়ী নির্দিষ্ট unique element select করে (যেমন, #title)।\n• Descendant Selector: অন্য কোনো element-এর ভেতরে থাকা element-গুলোকে select করে, এমনকি সেগুলো অনেক গভীরে nested থাকলেও।\n• Direct Child Selector: > syntax ব্যবহার করে শুধুমাত্র সরাসরি (immediate) child element select করে (যেমন, .card > p)।",
+          "tldr": "CSS ওয়েবসাইটকে সুন্দর করে এবং layout control করে।",
+          "codeSnippets": [
+            {
+              "language": "css",
+              "code": "p {\n    color: red;\n}\n.card {\n    padding: 20px;\n}\n#title {\n    color: blue;\n}\n.card p {\n    color: gray;\n}\n.card > p {\n    color: gray;\n}"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "top-specificity-and-cascade",
+          "title": "CSS Specificity এবং Cascade",
+          "explanation": "• Specificity: একই element-এ একাধিক conflicting CSS rule থাকলে কোনটি apply হবে, তা ঠিক করার জন্য browser যে scoring system ব্যবহার করে।\n• Precedence (অগ্রাধিকার): Inline style-এর priority সবচেয়ে বেশি, এরপর ID, তারপর Class, Attribute ও Pseudo-class, এবং শেষে Element ও Pseudo-element selector।\n• !important: সাধারণ specificity ranking-কে bypass করে; এটি cascade maintainability নষ্ট করে, তাই এড়িয়ে চলা উচিত।\n• The Cascade: একাধিক rule-এর specificity সমান হলে, stylesheet-এ সবার পরে লেখা rule-টি জিতে যায় (apply হয়)।",
+          "tldr": "একই element-এর জন্য অনেক CSS থাকলে specificity decide করে কোনটা apply হবে। একই specificity হলে পরে লেখা CSS সাধারণত apply হয়।",
+          "questions": [
+            {
+              "question": "বেশি specificity কি সবসময় জিতে যায়?",
+              "answer": "সাধারণত হ্যাঁ, তবে !important, cascade order, inheritance এবং importance-ও চূড়ান্ত ফলাফলে প্রভাব ফেলতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-specificity-win",
+              "statement": "বেশি specificity কি সবসময় জিতে যায়?",
+              "explanation": "সাধারণত হ্যাঁ, তবে !important, cascade order, inheritance এবং importance-ও চূড়ান্ত ফলাফলে প্রভাব ফেলতে পারে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-box-model-and-sizing",
+          "title": "CSS Box Model",
+          "explanation": "• CSS Box Model: প্রতিটি HTML element একটি আয়তাকার box, যা Content (ভেতরের text/media), Padding (border-এর ভেতরের জায়গা), Border (বাইরের ফ্রেম) এবং Margin (বাইরের জায়গা, অন্য element থেকে দূরত্ব) দিয়ে গঠিত।\n• content-box (Default): Width এবং height শুধু content-এর ওপর প্রযোজ্য হয়; padding ও border আলাদাভাবে যোগ হয়ে element-এর মোট size বাড়িয়ে দেয়।\n• border-box (Modern Standard): Width এবং height-এর ভেতরেই content, padding ও border অন্তর্ভুক্ত থাকে, ফলে size হিসাব করা সহজ হয় এবং layout ভেঙে যাওয়া রোধ হয়।",
+          "tldr": "Content-এর ভেতরের space Padding, বাইরের space Margin। border-box ব্যবহার করলে width হিসাব করা অনেক সহজ হয়।",
+          "codeSnippets": [
+            {
+              "language": "css",
+              "code": "* {\n    box-sizing: border-box;\n}\n\n.card {\n    width: 300px;\n    padding: 20px;\n    border: 5px solid black;\n    box-sizing: border-box;\n}"
+            }
+          ],
+          "questions": [
+            {
+              "question": "content-box এবং border-box-এর মধ্যে পার্থক্য কী?",
+              "answer": "content-box-এ width শুধু content-এর ওপর apply হয়, আর border-box-এ নির্ধারিত width-এর ভেতরেই padding ও border অন্তর্ভুক্ত থাকে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-margin-padding",
+              "statement": "Margin এবং padding একই জিনিস।",
+              "explanation": "ভুল। Padding হলো border-এর ভেতরের জায়গা, আর Margin হলো border-এর বাইরের জায়গা।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-display-and-none-vs-hidden",
+          "title": "CSS Display",
+          "explanation": "• display Property: নির্ধারণ করে একটি element কীভাবে box তৈরি করবে এবং normal document flow-তে কীভাবে আচরণ করবে।\n• block: নতুন line থেকে শুরু হয় এবং পুরো container-এর width জুড়ে ছড়িয়ে পড়ে।\n• inline: কোনো line break ছাড়াই text-এর সাথে পাশাপাশি বসে; এতে width, height এবং vertical spacing কাজ করে না।\n• inline-block: Inline text-এর মতো পাশাপাশি বসে, তবে এতে নিজের মতো width, height এবং vertical spacing দেওয়া যায়।\n• flex / grid: Child element-গুলোর জন্য নমনীয় (flexible) 1D বা 2D container তৈরি করে।\n• display: none: Element-কে layout হিসাব থেকে সম্পূর্ণ সরিয়ে দেয়, ফলে এটি কোনো জায়গা নেয় না।\n• visibility: hidden: Element-কে চোখে অদৃশ্য করে দেয়, কিন্তু layout-এ তার নির্ধারিত জায়গা ঠিকই ধরে রাখে।",
+          "tldr": "display decide করে element page-এ কীভাবে behave করবে। display:none element-কে layout থেকেই সরায়, visibility:hidden শুধু invisible করে।",
+          "comparisons": [
+            {
+              "title": "display: none বনাম visibility: hidden",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "display: none",
+                "visibility: hidden"
+              ],
+              "rows": [
+                [
+                  "দৃশ্যমান (Visible)",
+                  "❌",
+                  "❌"
+                ],
+                [
+                  "জায়গা নেয় (Takes Space)",
+                  "❌",
+                  "✅"
+                ],
+                [
+                  "Layout-এ থাকে",
+                  "❌",
+                  "✅"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-display-none-hidden",
+              "statement": "display: none এবং visibility: hidden একই কাজ করে।",
+              "explanation": "ভুল। display: none layout-এর জায়গা সরিয়ে দেয়; আর visibility: hidden layout-এর জায়গা ধরে রাখে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-position-and-z-index",
+          "title": "CSS Position এবং Z-Index",
+          "explanation": "• static: Default position; স্বাভাবিক page flow মেনে চলে।\n• relative: নিজের স্বাভাবিক জায়গায় থাকে, তবে offset (top, left ইত্যাদি) দিয়ে সরানো যায়।\n• absolute: Normal flow থেকে বের হয়ে যায় এবং তার সবচেয়ে কাছের positioned parent (ancestor)-এর সাপেক্ষে অবস্থান নেয়।\n• fixed: Normal flow থেকে বের হয়ে যায় এবং viewport (screen)-এর সাথে আটকে থাকে।\n• sticky: শুরুতে relative-এর মতো আচরণ করে, তারপর scroll করার সময় নির্দিষ্ট জায়গায় আটকে (stick) থাকে।\n• z-index: একাধিক element overlap করলে কোনটি ওপরে দেখাবে তা নিয়ন্ত্রণ করে।\n• Sizing Units: px হলো fixed, আর %, em, rem, vw ও vh হলো relative unit যা screen বা font অনুযায়ী scale হতে পারে।",
+          "tldr": "Absolute parent-এর relative position হয়, Fixed screen-এর সাথে থাকে, আর Sticky scroll করলে নির্দিষ্ট জায়গায় আটকে যায়। z-index ঠিক করে কোন element সামনে থাকবে। px fixed size, % parent-এর উপর নির্ভরশীল, rem root font-এর উপর, আর vw/vh screen-এর উপর নির্ভরশীল।",
+          "comparisons": [
+            {
+              "title": "CSS Position তুলনা",
+              "headers": [
+                "Position",
+                "Normal Flow",
+                "Reference"
+              ],
+              "rows": [
+                [
+                  "static",
+                  "✅",
+                  "স্বাভাবিক (Normal)"
+                ],
+                [
+                  "relative",
+                  "✅",
+                  "নিজের মূল অবস্থান"
+                ],
+                [
+                  "absolute",
+                  "❌",
+                  "Positioned ancestor"
+                ],
+                [
+                  "fixed",
+                  "❌",
+                  "Viewport"
+                ],
+                [
+                  "sticky",
+                  "✅ শুরুতে",
+                  "Scroll container"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "একটি absolutely positioned element কিসের সাপেক্ষে নিজের অবস্থান ঠিক করে?",
+              "answer": "সাধারণত এর সবচেয়ে কাছের non-static position-যুক্ত ancestor-এর সাপেক্ষে। এমন কোনো ancestor না থাকলে এটি initial containing block ব্যবহার করে।"
+            },
+            {
+              "question": "z-index বাড়ালেই কেন সবসময় overlap সমস্যা সমাধান হয় না?",
+              "answer": "কারণ element-গুলো ভিন্ন ভিন্ন stacking context-এর অধীনে থাকতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-position-absolute",
+              "statement": "Absolute position সবসময় সরাসরি parent-কে ব্যবহার করে।",
+              "explanation": "ভুল। এটি যেকোনো parent নয়, বরং সবচেয়ে কাছের উপযুক্ত positioned ancestor-কে ব্যবহার করে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-flexbox",
+      "title": "PART 3: 💪 FLEXBOX",
+      "description": "Row অথবা column সাজানোর জন্য one-dimensional layout model।",
+      "topics": [
+        {
+          "id": "top-flexbox-core",
+          "title": "Flexbox-এর মূল বিষয়সমূহ",
+          "explanation": "• Flexbox: একটি one-dimensional layout system যা একটি মূল main axis এবং তার লম্বালম্বি cross axis বরাবর item-গুলোকে সাজায়।\n• flex-direction: Main axis-এর দিক নির্ধারণ করে—horizontal (row) অথবা vertical (column)।\n• justify-content: Main axis বরাবর item-গুলোর বণ্টন ও alignment নিয়ন্ত্রণ করে (যেমন, center, space-between)।\n• align-items: লম্বালম্বি cross axis বরাবর alignment নিয়ন্ত্রণ করে।\n• flex-wrap: Item-গুলো এক line-এ থাকবে (nowrap) নাকি জায়গা না হলে পরের line-এ নামবে তা ঠিক করে।\n• flex sizing: Container-এর জায়গা ভাগ করতে flex-grow (বড় হওয়া), flex-shrink (ছোট হওয়া) এবং flex-basis (প্রাথমিক size) ব্যবহার করে।\n• gap: আলাদা margin reset ছাড়াই flex item-গুলোর মাঝে পরিষ্কার ও সমান দূরত্ব তৈরি করে।",
+          "tldr": "Flexbox default row, column দিলে vertical হয়। Justify main axis control করে, Align cross axis control করে। Grow বড় হয়, Shrink ছোট হয়, Basis initial size দেয়। অনেক element-এর মাঝে spacing দিতে gap cleaner।",
+          "codeSnippets": [
+            {
+              "language": "css",
+              "code": ".container {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    gap: 20px;\n}"
+            }
+          ],
+          "questions": [
+            {
+              "question": "justify-content কি সবসময় horizontally align করে?",
+              "answer": "না। এটি main axis বরাবর align করে, যা flex-direction পরিবর্তন হলে বদলে যায়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-justify-content",
+              "statement": "justify-content মানেই সবসময় horizontal alignment।",
+              "explanation": "ভুল। এটি main axis অনুসরণ করে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-grid",
+      "title": "PART 4: 🔲 CSS GRID",
+      "description": "Row এবং column একসাথে নিয়ন্ত্রণ করার two-dimensional layout system।",
+      "topics": [
+        {
+          "id": "top-grid-core",
+          "title": "CSS Grid এবং Flexbox",
+          "explanation": "• CSS Grid: একটি two-dimensional layout system যা একই সাথে row এবং column উভয়ই নিয়ন্ত্রণ করে।\n• Flexbox বনাম Grid: One-dimensional layout-এর (যেমন navbar, item row, button group) জন্য Flexbox এবং জটিল two-dimensional structure-এর (যেমন dashboard, card gallery, full-page layout) জন্য Grid ব্যবহার করুন।",
+          "tldr": "Grid একসাথে row এবং column দুইটাই control করতে পারে। Flexbox এক direction-এর layout-এর জন্য, Grid row+column complex layout-এর জন্য।",
+          "codeSnippets": [
+            {
+              "language": "css",
+              "code": ".container {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));\n}"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Flexbox বনাম Grid",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Flexbox",
+                "Grid"
+              ],
+              "rows": [
+                [
+                  "Dimension",
+                  "One-dimensional",
+                  "Two-dimensional"
+                ],
+                [
+                  "সবচেয়ে উপযোগী",
+                  "Row/Column layout",
+                  "Complex layout"
+                ],
+                [
+                  "Rows",
+                  "পরোক্ষ (Indirect)",
+                  "সরাসরি নিয়ন্ত্রণ"
+                ],
+                [
+                  "Columns",
+                  "পরোক্ষ (Indirect)",
+                  "সরাসরি নিয়ন্ত্রণ"
+                ],
+                [
+                  "Alignment",
+                  "চমৎকার",
+                  "চমৎকার"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Grid বেশি শক্তিশালী বলে কি আমাদের সবসময় Flexbox-এর বদলে Grid ব্যবহার করা উচিত?",
+              "answer": "না। Layout-এর ধরন অনুযায়ী বেছে নিন। One-dimensional alignment-এর জন্য Flexbox প্রায়ই বেশি সহজ এবং কার্যকর।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-grid-replaces-flexbox",
+              "statement": "Grid পুরোপুরি Flexbox-কে replace করে।",
+              "explanation": "ভুল। এরা দুইটি ভিন্ন ধরনের layout সমস্যার সমাধান করে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-responsive-design",
+      "title": "PART 5: 📱 RESPONSIVE DESIGN",
+      "description": "বিভিন্ন screen size অনুযায়ী webpage মানিয়ে নেওয়ার কৌশল।",
+      "topics": [
+        {
+          "id": "top-responsive-essentials",
+          "title": "Responsive Design-এর মূল ধারণা",
+          "explanation": "• Responsive Design: Mobile, tablet, laptop এবং desktop—সব ধরনের screen-এ page layout যেন সুন্দরভাবে মানিয়ে নেয় তা নিশ্চিত করে।\n• Mobile-First: প্রথমে mobile screen-এর জন্য base style লেখা হয়, তারপর বড় screen-এর জন্য min-width media query যোগ করা হয়।\n• Viewport Meta Tag: Device-এর width অনুযায়ী viewport scale ঠিক করে, ফলে mobile browser page-টিকে ছোট করে desktop-এর মতো দেখানো থেকে বিরত থাকে।\n• Fluid Functions: Hard breakpoint ছাড়াই smooth typography এবং component scaling-এর জন্য min(), max() এবং clamp() ব্যবহার করে।\n• Fluid Media: max-width: 100% এবং height: auto ব্যবহার করে ছবি ও media যেন container-এর বাইরে overflow না হয় তা নিশ্চিত করে।",
+          "tldr": "আগে mobile design, তারপর বড় screen-এর জন্য enhance করাকে mobile-first বলে। Mobile responsive website-এর জন্য viewport meta tag খুব important। clamp() দিয়ে minimum, responsive এবং maximum size একসাথে set করা যায়।",
+          "codeSnippets": [
+            {
+              "language": "html",
+              "code": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">"
+            },
+            {
+              "language": "css",
+              "code": "font-size: clamp(1rem, 2vw, 3rem);\n\nimg {\n    max-width: 100%;\n    height: auto;\n}"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-responsive-media-queries-only",
+              "statement": "Responsive design মানেই শুধু media query ব্যবহার করা।",
+              "explanation": "ভুল। Responsive design-এ flexible layout, Grid, Flexbox, relative units, min(), max(), clamp() এবং responsive images-ও ব্যবহার করা হয়।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-pseudo-and-animations",
+      "title": "PART 6: 🎭 PSEUDO SELECTORS এবং 🎬 TRANSITIONS/ANIMATIONS",
+      "description": "Pseudo-classes, pseudo-elements, transitions এবং keyframe animations।",
+      "topics": [
+        {
+          "id": "top-pseudo-elements-classes",
+          "title": "Pseudo-Classes এবং Pseudo-Elements",
+          "explanation": "• Pseudo-Classes: Single-colon (:) selector যা element-এর state বা DOM tree-এর অবস্থান target করে (যেমন, :hover, :focus, :active, :nth-child())।\n• Pseudo-Elements: Double-colon (::) selector যা একটি element-এর ভেতরে virtual অংশ তৈরি বা style করে (যেমন, ::before, ::after, ::first-line)।\n• মূল নিয়ম: Pseudo-class element-এর state যাচাই করে; আর pseudo-element virtual structure তৈরি বা style করে।",
+          "tldr": ":hover state handle করে, ::before element-এর extra part তৈরি করে।",
+          "codeSnippets": [
+            {
+              "language": "css",
+              "code": "button:hover {\n    background: blue;\n}\n\n.title::before {\n    content: \"🔥 \";\n}\n.title::after {\n    content: \" ✓\";\n}"
+            }
+          ],
+          "questions": [
+            {
+              "question": ":hover এবং ::before-এর মধ্যে পার্থক্য কী?",
+              "answer": ":hover হলো একটি pseudo-class যা state-এর জন্য কাজ করে, আর ::before হলো একটি pseudo-element যা virtual content তৈরি করে।"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "top-transitions-animations",
+          "title": "CSS Transitions এবং Animations",
+          "explanation": "• Transitions: দুইটি state-এর মধ্যে CSS property-এর পরিবর্তনকে smooth করে, যা সাধারণত :hover বা class toggle-এর মতো interaction-এ চালু হয়।\n• Keyframe Animations: @keyframes ব্যবহার করে একাধিক ধাপের জটিল motion তৈরি করে, যা কোনো user trigger ছাড়াই নিজে থেকে চলতে পারে, loop হতে পারে এবং নির্দিষ্ট percentage অনুযায়ী animate করতে পারে।",
+          "tldr": "Transition state change smooth করে, Animation keyframe দিয়ে full motion তৈরি করে।",
+          "codeSnippets": [
+            {
+              "language": "css",
+              "code": "button {\n    transition: background 0.3s ease;\n}\nbutton:hover {\n    background: blue;\n}\n\n@keyframes fadeIn {\n    from { opacity: 0; }\n    to { opacity: 1; }\n}\n.box {\n    animation: fadeIn 1s ease;\n}"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Transition বনাম Animation",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Transition",
+                "Animation"
+              ],
+              "rows": [
+                [
+                  "Trigger প্রয়োজন",
+                  "সাধারণত হ্যাঁ",
+                  "অবশ্যই নয়"
+                ],
+                [
+                  "একাধিক ধাপ (Multiple Steps)",
+                  "সীমিত",
+                  "হ্যাঁ"
+                ],
+                [
+                  "Keyframes",
+                  "❌",
+                  "✅"
+                ],
+                [
+                  "জটিলতা (Complexity)",
+                  "সহজ",
+                  "বেশি শক্তিশালী"
+                ]
+              ]
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "sec-tailwind-css",
+      "title": "PART 8: ⚡ TAILWIND CSS",
+      "description": "Utility-first framework styling, spacing, typography, states এবং responsive patterns।",
+      "topics": [
+        {
+          "id": "top-tailwind-fundamentals",
+          "title": "Tailwind-এর মূল ভিত্তি এবং Utilities",
+          "explanation": "• Tailwind CSS: একটি utility-first CSS framework, যেখানে সরাসরি HTML markup-এ ছোট ছোট single-purpose class combine করে custom design তৈরি করা হয়।\n• Spacing Scale: Padding (p-), margin (m-) এবং gap (gap-) নিয়ন্ত্রণের জন্য সুনির্দিষ্ট ও predictable scale।\n• Color Tokens: Background (bg-), text (text-) এবং border (border-)-এর জন্য standard color palette।\n• Typography: Font size, weight, line height এবং alignment-এর জন্য built-in utility class।\n• Sizing: ভগ্নাংশ width (w-1/2), পূর্ণ percentage (w-full) এবং viewport height (h-screen)।",
+          "tldr": "Tailwind-এ আলাদা CSS class লিখার বদলে ছোট utility class combine করে design করা হয়। p = padding, m = margin, x = horizontal, y = vertical।",
+          "codeSnippets": [
+            {
+              "language": "html",
+              "code": "<div class=\"p-6 mt-4 w-full min-h-screen bg-blue-500 rounded-lg\">\n    <h1 class=\"text-4xl font-bold text-center text-white\">Hello</h1>\n</div>"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Tailwind কি CSS-কে পুরোপুরি বাদ দিয়ে দেয়?",
+              "answer": "না। Tailwind নিজেই CSS-এর ওপর তৈরি এবং CSS generate করে। কিছু ক্ষেত্রে আপনার এখনো custom CSS-এর প্রয়োজন হতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-tailwind-inline",
+              "statement": "Tailwind হলো inline CSS।",
+              "explanation": "ঠিক তা নয়। Tailwind utility class ব্যবহার করে, কিন্তু সেই class-গুলো আসলে CSS rule হিসেবে generate হয়।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-tailwind-layout-and-states",
+          "title": "Tailwind Layout, Responsive, States এবং Patterns",
+          "explanation": "• Flex & Grid: Display direction, alignment, grid track এবং gap-এর জন্য দ্রুত ব্যবহারযোগ্য utility class।\n• Breakpoints: Mobile-first prefix (sm:, md:, lg:), যা নির্দিষ্ট screen width এবং তার চেয়ে বড় screen-এ apply হয়।\n• State & Theme: User state (hover:, focus:, active:) এবং dark mode (dark:)-এর জন্য modifier।\n• Conditional Classes: React এবং Next.js-এ template literal বা helper utility ব্যবহার করে সহজেই condition অনুযায়ী class যোগ করা যায়।",
+          "tldr": "Tailwind default mobile-এর জন্য, md: এবং lg: দিয়ে বড় screen-এর style দেওয়া হয়। React-এ condition অনুযায়ী Tailwind class dynamically change করা যায়।",
+          "codeSnippets": [
+            {
+              "language": "jsx",
+              "code": "<button className={isActive ? \"bg-blue-500 text-white\" : \"bg-gray-200 text-black\"}>\n    Button\n</button>"
+            },
+            {
+              "language": "html",
+              "code": "<div class=\"min-h-screen flex items-center justify-center\">\n    <div class=\"bg-white rounded-xl shadow-lg p-6\">\n        Card Content\n    </div>\n</div>"
+            }
+          ],
+          "questions": [
+            {
+              "question": "md: কি শুধুমাত্র medium screen-এ apply হয়?",
+              "answer": "না। Tailwind-এর breakpoint-গুলো সাধারণত mobile-first minimum-width breakpoint, তাই md: medium breakpoint এবং তার চেয়ে বড় সব screen-এ apply হয়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-tailwind-md",
+              "statement": "md: কি শুধুমাত্র medium screen-এ apply হয়?",
+              "explanation": "না। Tailwind-এর breakpoint-গুলো সাধারণত mobile-first minimum-width breakpoint, তাই md: medium breakpoint এবং তার চেয়ে বড় সব screen-এ apply হয়।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-interview-prep",
+      "title": "PARTS 9: ⚖️ তুলনা, TRAPS এবং REVISION",
+      "description": "Master comparison tables, interview checklist traps এবং 30-second formula।",
+      "topics": [
+        {
+          "id": "top-master-comparisons",
+          "title": "Master Comparison Tables",
+          "explanation": "Frontend interview-এর জন্য সম্পূর্ণ reference table-সমূহ।",
+          "comparisons": [
+            {
+              "title": "HTML Semantic বনাম Non-Semantic বিকল্প",
+              "headers": [
+                "Semantic Element",
+                "পুরোনো / Non-Semantic বিকল্প",
+                "উদ্দেশ্য"
+              ],
+              "rows": [
+                [
+                  "<header>",
+                  "<div class=\"header\">",
+                  "প্রারম্ভিক banner এবং ওপরের branding"
+                ],
+                [
+                  "<nav>",
+                  "<div class=\"nav\">",
+                  "মূল navigation link-সমূহ"
+                ],
+                [
+                  "<main>",
+                  "<div id=\"main\">",
+                  "Page-এর মূল ও unique content"
+                ],
+                [
+                  "<article>",
+                  "<div class=\"post\">",
+                  "স্বয়ংসম্পূর্ণ, reusable অংশ"
+                ],
+                [
+                  "<section>",
+                  "<div class=\"section\">",
+                  "একই বিষয়ের content-এর grouping"
+                ],
+                [
+                  "<em> / <strong>",
+                  "<span> (CSS-সহ)",
+                  "অন্তর্নিহিত অর্থ ছাড়াই জোর বা গুরুত্ব বোঝানো"
+                ]
+              ]
+            },
+            {
+              "title": "Margin বনাম Padding",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Margin",
+                "Padding"
+              ],
+              "rows": [
+                [
+                  "অবস্থান (Location)",
+                  "বাইরে",
+                  "ভেতরে"
+                ],
+                [
+                  "Background প্রযোজ্য",
+                  "না",
+                  "হ্যাঁ"
+                ],
+                [
+                  "জায়গা তৈরি করে",
+                  "Element-গুলোর মাঝে",
+                  "Element-এর ভেতরে"
+                ]
+              ]
+            },
+            {
+              "title": "Flexbox বনাম Grid (Master)",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Flexbox",
+                "Grid"
+              ],
+              "rows": [
+                [
+                  "Dimension",
+                  "এক (One)",
+                  "দুই (Two)"
+                ],
+                [
+                  "সবচেয়ে উপযোগী",
+                  "Alignment",
+                  "Layout"
+                ],
+                [
+                  "Rows + Columns",
+                  "সীমিত",
+                  "পূর্ণ নিয়ন্ত্রণ"
+                ],
+                [
+                  "সহজ Layout",
+                  "চমৎকার",
+                  "ভালো"
+                ],
+                [
+                  "জটিল Layout",
+                  "ভালো",
+                  "চমৎকার"
+                ]
+              ]
+            },
+            {
+              "title": "Relative বনাম Absolute বনাম Fixed",
+              "headers": [
+                "Position",
+                "Flow",
+                "Reference"
+              ],
+              "rows": [
+                [
+                  "Relative",
+                  "স্বাভাবিক (Normal)",
+                  "মূল অবস্থান (Original position)"
+                ],
+                [
+                  "Absolute",
+                  "সরানো (Removed)",
+                  "Positioned ancestor"
+                ],
+                [
+                  "Fixed",
+                  "সরানো (Removed)",
+                  "Viewport"
+                ],
+                [
+                  "Sticky",
+                  "শুরুতে স্বাভাবিক",
+                  "Scroll threshold"
+                ]
+              ]
+            },
+            {
+              "title": "CSS বনাম Tailwind",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Traditional CSS",
+                "Tailwind"
+              ],
+              "rows": [
+                [
+                  "Custom Classes",
+                  "সাধারণত হ্যাঁ",
+                  "প্রায়ই না"
+                ],
+                [
+                  "Styling-এর জায়গা",
+                  "CSS File",
+                  "Utility Classes"
+                ],
+                [
+                  "Flexibility",
+                  "অনেক বেশি",
+                  "অনেক বেশি"
+                ],
+                [
+                  "গতি (Speed)",
+                  "পরিস্থিতির ওপর নির্ভরশীল",
+                  "দ্রুত Development"
+                ],
+                [
+                  "Custom CSS",
+                  "সরাসরি",
+                  "এখনো সম্ভব"
+                ]
+              ]
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-interview-qa",
+          "title": "সবচেয়ে বেশি আসা Interview প্রশ্নোত্তর",
+          "questions": [
+            {
+              "question": "Semantic HTML এবং non-semantic <div> element-এর মধ্যে মূল পার্থক্য কী?",
+              "answer": "Semantic HTML tag (যেমন <main>, <header>, <article>) screen reader এবং search engine indexing-এর জন্য স্পষ্ট structural ও accessibility অর্থ বহন করে, অন্যদিকে সাধারণ <div> element শুধু styling-এর জন্য container হিসেবে কাজ করে।"
+            },
+            {
+              "question": "box-sizing: border-box কীভাবে CSS Box Model-কে মৌলিকভাবে পরিবর্তন করে?",
+              "answer": "content-box-এ width এবং height শুধু content area-তে apply হয়, ফলে padding ও border যোগ হয়ে element-এর মোট size বেড়ে যায়। কিন্তু border-box-এ নির্ধারিত width-এর ভেতরেই padding ও border হিসাব করা হয়।"
+            },
+            {
+              "question": "display: none এবং visibility: hidden-এর মধ্যে পার্থক্য কী?",
+              "answer": "display: none element-কে layout flow এবং rendering tree থেকে সম্পূর্ণ সরিয়ে দেয়, ফলে কোনো জায়গা নেয় না। আর visibility: hidden element-কে চোখে অদৃশ্য করে, কিন্তু layout-এ তার পুরো জায়গা ধরে রাখে।"
+            },
+            {
+              "question": "একটি absolutely positioned element-এর containing block কীভাবে নির্ধারিত হয়?",
+              "answer": "একটি absolutely positioned element তার সবচেয়ে কাছের non-static position-যুক্ত ancestor-এর সাপেক্ষে অবস্থান নেয়। তেমন কোনো ancestor না থাকলে এটি default হিসেবে initial containing block ব্যবহার করে।"
+            },
+            {
+              "question": "Tailwind CSS কেন শুধু inline style-এর মতো নয়?",
+              "answer": "Tailwind standard CSS class এবং stylesheet-এ compile হয়। Inline style-এর মতো না হয়ে এটি media query, hover ও focus pseudo-class, pseudo-element, CSS variable এবং build-step purging সমর্থন করে।"
+            },
+            {
+              "question": "কখন Flexbox-এর বদলে CSS Grid বেছে নেওয়া উচিত?",
+              "answer": "যখন element-গুলোকে একটি axis বরাবর সাজাতে হয় (যেমন navbar বা button), তখন one-dimensional layout-এর জন্য Flexbox বেছে নিন। আর যখন row এবং column একসাথে align করতে হয়, তখন two-dimensional layout-এর জন্য Grid বেছে নিন।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-flashcards-and-traps",
+          "title": "চূড়ান্ত Traps (Final Traps)",
+          "explanation": "প্রচলিত frontend trap, interview-এ উত্তর দেওয়ার কৌশল এবং সম্পূর্ণ visual memory map।",
+          "keyPoints": [
+            "Interview Golden Rule ক্রম: ১. সংজ্ঞা (Definition) -> ২. মূল উদ্দেশ্য (Core Purpose) -> ৩. বাস্তব উদাহরণ (Concrete Example) -> ৪. সাধারণ ভুল/Trap।",
+            "উত্তর দেওয়ার ফর্মুলা: Definition -> Purpose -> Example -> Use Case -> Common Trap"
+          ],
+          "traps": [
+            {
+              "id": "trap-final-1",
+              "statement": "HTML একটি programming language।",
+              "explanation": "HTML কোনো programming language নয়; এটি content-এর structure তৈরি করার একটি markup language।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-final-2",
+              "statement": "div এবং section একে অপরের বদলে ব্যবহার করা যায়।",
+              "explanation": "div হলো একটি সাধারণ non-semantic container; আর section একই বিষয়ের content-কে semantically group করে।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-final-3",
+              "statement": "একাধিক element-এ একই id attribute reuse করা যায়।",
+              "explanation": "একটি document-এ id অবশ্যই unique হতে হবে। Reusable style-এর জন্য class ব্যবহার করুন।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-4",
+              "statement": "Margin এবং padding একই ধরনের spacing property।",
+              "explanation": "Padding border-এর ভেতরে জায়গা তৈরি করে; আর margin border-এর বাইরে জায়গা তৈরি করে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-5",
+              "statement": "display: none এবং visibility: hidden একই layout ফলাফল দেয়।",
+              "explanation": "display: none element-কে layout হিসাব থেকে সরিয়ে দেয়; আর visibility: hidden তার দখলকৃত জায়গা ধরে রাখে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-6",
+              "statement": "justify-content সবসময় horizontally align করে।",
+              "explanation": "justify-content main axis বরাবর align করে, যা flex-direction: column হলে vertical হয়ে যায়।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-7",
+              "statement": "position: absolute সবসময় তার ঠিক ওপরের (immediate) parent-এর সাপেক্ষে position হয়।",
+              "explanation": "এটি সবসময় immediate parent নয়, বরং সবচেয়ে কাছের non-static positioned ancestor-এর সাপেক্ষে অবস্থান নেয়।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-8",
+              "statement": "CSS Grid পুরোপুরি Flexbox-কে replace করে।",
+              "explanation": "Grid এবং Flexbox একে অপরের পরিপূরক সমস্যার সমাধান করে; 1D alignment-এর জন্য Flexbox সেরা, আর 2D layout-এর জন্য Grid।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-9",
+              "statement": "Tailwind CSS মানেই শুধু inline style।",
+              "explanation": "Tailwind standard CSS class-এ compile হয় এবং media query, state ও CSS variable সাপোর্ট করে, যা inline style পারে না।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-final-10",
+              "statement": "Responsive web design শুধু media query দিয়েই করা হয়।",
+              "explanation": "Responsive design-এ fluid units, Flexbox, Grid, min/max/clamp function এবং auto-wrapping layout-ও ব্যবহার করা হয়।",
+              "category": "common-mistake"
+            }
+          ],
+          "memoryMap": {
+            "nodes": [
+              {
+                "id": "node-root",
+                "label": "Frontend-এর মূল ভিত্তি",
+                "description": "HTML, CSS এবং Tailwind CSS"
+              },
+              {
+                "id": "node-html",
+                "label": "HTML",
+                "description": "Structure এবং Semantics"
+              },
+              {
+                "id": "node-css",
+                "label": "CSS",
+                "description": "Style, Cascade এবং Box Model"
+              },
+              {
+                "id": "node-flexbox",
+                "label": "Flexbox",
+                "description": "1D Alignment এবং Flow"
+              },
+              {
+                "id": "node-grid",
+                "label": "Grid",
+                "description": "2D Rows + Columns"
+              },
+              {
+                "id": "node-responsive",
+                "label": "Responsive",
+                "description": "Mobile-First এবং Fluid Units"
+              },
+              {
+                "id": "node-tailwind",
+                "label": "Tailwind",
+                "description": "Utility Classes এবং Tokens"
+              }
+            ],
+            "connections": [
+              {
+                "from": "node-root",
+                "to": "node-html"
+              },
+              {
+                "from": "node-root",
+                "to": "node-css"
+              },
+              {
+                "from": "node-css",
+                "to": "node-flexbox"
+              },
+              {
+                "from": "node-css",
+                "to": "node-grid"
+              },
+              {
+                "from": "node-css",
+                "to": "node-responsive"
+              },
+              {
+                "from": "node-root",
+                "to": "node-tailwind"
+              }
+            ]
+          },
+          "_star_rating": 5
+        }
+      ]
+    }
+  ],
+  "_source_file": "Chapter-4.json"
+}

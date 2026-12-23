@@ -2,7 +2,7 @@
   "id": "chapter-8",
   "chapterNumber": 8,
   "title": "AI, Data Science & Machine Learning",
-  "description": "Interactive Interview Revision Cheat Sheet",
+  "description": "ইন্টারঅ্যাক্টিভ ইন্টারভিউ রিভিশন চিট শিট (Interactive Interview Revision Cheat Sheet)",
   "estimatedMinutes": 70,
   "sections": [
     {
@@ -12,29 +12,45 @@
         {
           "id": "topic-ai-ml-dl",
           "title": "AI vs Machine Learning vs Deep Learning",
-          "explanation": "• Artificial Intelligence (AI): The broad field of building machines or software that can perform tasks that normally require human intelligence.\n• Machine Learning (ML): A subset of AI where computers learn patterns from data instead of being explicitly programmed with every rule.\n• Deep Learning (DL): A specialized subset of Machine Learning that uses neural networks with multiple layers to learn complex patterns.",
+          "explanation": "• Artificial Intelligence (AI): এমন মেশিন বা সফটওয়্যার তৈরির বিস্তৃত ক্ষেত্র, যা সাধারণত মানুষের বুদ্ধিমত্তা প্রয়োজন হয় এমন কাজ করতে পারে।\n• Machine Learning (ML): AI-এর একটি subset, যেখানে প্রতিটি rule আলাদা করে প্রোগ্রাম না করেই কম্পিউটার data থেকে নিজেই pattern শেখে।\n• Deep Learning (DL): Machine Learning-এর একটি বিশেষ subset, যা জটিল pattern শেখার জন্য একাধিক layer-বিশিষ্ট neural networks ব্যবহার করে।",
           "tldr": "AI হলো এমন প্রযুক্তি যেখানে কম্পিউটার মানুষের বুদ্ধিমত্তার মতো কাজ করার চেষ্টা করে। ML-এ প্রতিটি rule লিখে দিতে হয় না, data থেকে computer নিজেই pattern শেখে। Deep Learning হলো ML-এর advanced অংশ যেখানে অনেক layer-এর neural network ব্যবহার করা হয়।",
           "examples": [
-            "AI Examples: Chatbots, Recommendation systems, Voice assistants, Self-driving systems, Image recognition",
-            "ML Example: Providing a model with examples of Email → Spam and Email → Not Spam so it learns the pattern automatically instead of explicit IF-THEN rules",
-            "DL Applications: Image recognition, Speech recognition, Natural language processing, Large Language Models (LLMs), Autonomous vehicles"
+            "AI-এর উদাহরণ: Chatbots, Recommendation systems, Voice assistants, Self-driving systems, Image recognition",
+            "ML-এর উদাহরণ: আলাদা করে IF-THEN rules না লিখে model-কে Email → Spam এবং Email → Not Spam-এর উদাহরণ দেওয়া, যাতে এটি নিজেই pattern শিখে নেয়",
+            "DL-এর ব্যবহার: Image recognition, Speech recognition, Natural language processing, Large Language Models (LLMs), Autonomous vehicles"
           ],
           "comparisons": [
             {
-              "title": "Quick Comparison",
-              "headers": ["Concept", "Meaning", "Example"],
+              "title": "সংক্ষিপ্ত তুলনা (Quick Comparison)",
+              "headers": [
+                "Concept",
+                "অর্থ (Meaning)",
+                "উদাহরণ (Example)"
+              ],
               "rows": [
-                ["AI", "Broad field of intelligent machines", "ChatGPT"],
-                ["ML", "Learns patterns from data", "Spam detection"],
-                ["DL", "Uses multi-layer neural networks", "Image recognition"]
+                [
+                  "AI",
+                  "বুদ্ধিমান মেশিন তৈরির বিস্তৃত ক্ষেত্র",
+                  "ChatGPT"
+                ],
+                [
+                  "ML",
+                  "Data থেকে patterns শেখে",
+                  "Spam detection"
+                ],
+                [
+                  "DL",
+                  "Multi-layer neural networks ব্যবহার করে",
+                  "Image recognition"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-ai-ml-subset",
-              "statement": "Is every AI system based on Machine Learning?",
-              "explanation": "No. Traditional rule-based systems can also be AI without using Machine Learning.",
+              "statement": "সব AI সিস্টেমই কি Machine Learning-এর ওপর ভিত্তি করে তৈরি?",
+              "explanation": "না। প্রচলিত rule-based systems-ও Machine Learning ছাড়াই AI হতে পারে।",
               "category": "conceptual"
             }
           ]
@@ -42,30 +58,42 @@
         {
           "id": "topic-supervised-unsupervised",
           "title": "Supervised vs Unsupervised Learning",
-          "explanation": "-Supervised Learning: Model is trained using labeled data where the dataset contains the correct answers (labels or targets) to learn the relationship between input features and correct output.\n-Unsupervised Learning: Dataset does not contain labels; the model tries to discover hidden patterns, structures, or groups by itself (such as clustering).",
+          "explanation": "-Supervised Learning: এখানে labeled data দিয়ে model train করা হয়, যেখানে dataset-এ সঠিক উত্তর (labels বা targets) আগে থেকেই দেওয়া থাকে যাতে model input features এবং সঠিক output-এর সম্পর্ক শিখতে পারে।\n-Unsupervised Learning: এখানে dataset-এ কোনো labels থাকে না; model নিজেই লুকানো patterns, structures বা groups খুঁজে বের করার চেষ্টা করে (যেমন clustering)।",
           "tldr": "Supervised Learning-এ input-এর সাথে correct answer আগে থেকেই থাকে। Unsupervised Learning-এ correct answer থাকে না, model নিজে pattern বা group খুঁজে বের করে।",
           "keyPoints": [
-            "Supervised Learning main types: Classification and Regression",
-            "Unsupervised Learning common technique: Clustering (e.g., K-Means algorithm)"
+            "Supervised Learning-এর প্রধান দুটি ধরন: Classification এবং Regression",
+            "Unsupervised Learning-এর পরিচিত কৌশল: Clustering (যেমন K-Means algorithm)"
           ],
           "examples": [
             "Supervised: Hours Studied + Attendance → Pass / Fail",
-            "Unsupervised: Customer Data → Group Similar Customers Together"
+            "Unsupervised: Customer Data → একই ধরনের Customers-কে একসাথে Group করা"
           ],
           "comparisons": [
             {
-              "title": "Comparison",
+              "title": "তুলনা (Comparison)",
               "headers": [
-                "Feature",
+                "বৈশিষ্ট্য (Feature)",
                 "Supervised Learning",
                 "Unsupervised Learning"
               ],
               "rows": [
-                ["Labels", "Available", "Not available"],
-                ["Goal", "Predict output", "Find patterns"],
-                ["Example", "Spam detection", "Customer segmentation"],
                 [
-                  "Common Algorithms",
+                  "Labels",
+                  "থাকে (Available)",
+                  "থাকে না (Not available)"
+                ],
+                [
+                  "লক্ষ্য (Goal)",
+                  "Output predict করা",
+                  "Patterns খুঁজে বের করা"
+                ],
+                [
+                  "উদাহরণ (Example)",
+                  "Spam detection",
+                  "Customer segmentation"
+                ],
+                [
+                  "সাধারণ Algorithms",
                   "Linear Regression, Decision Tree",
                   "K-Means"
                 ]
@@ -75,8 +103,8 @@
           "traps": [
             {
               "id": "trap-clustering-supervised",
-              "statement": "Is clustering supervised learning?",
-              "explanation": "No. Clustering is usually an unsupervised learning technique because the data does not have predefined labels.",
+              "statement": "Clustering কি supervised learning?",
+              "explanation": "না। Clustering সাধারণত একটি unsupervised learning technique, কারণ এতে data-র আগে থেকে নির্ধারিত কোনো labels থাকে না।",
               "category": "common-mistake"
             }
           ]
@@ -84,7 +112,7 @@
         {
           "id": "topic-features-targets",
           "title": "Features vs Label / Target",
-          "explanation": "• Features: The input data or columns (X) used to make predictions (e.g., Study Hours, Attendance).\n• Label / Target: The final output or answer (y) that the model tries to predict (e.g., Pass / Fail).",
+          "explanation": "• Features: Prediction করার জন্য যে input data বা columns (X) ব্যবহার করা হয় (যেমন Study Hours, Attendance)।\n• Label / Target: চূড়ান্ত output বা উত্তর (y), যা model predict করার চেষ্টা করে (যেমন Pass / Fail)।",
           "tldr": "Feature হলো input, আর Label/Target হলো যেটা predict করতে হবে।",
           "examples": [
             "Features: Hours Studied, Attendance, Age, Salary, Experience",
@@ -93,8 +121,8 @@
           "traps": [
             {
               "id": "trap-multiple-features",
-              "statement": "Can a dataset have multiple features?",
-              "explanation": "Yes. A model can use multiple input features to predict one or more target values.",
+              "statement": "একটি dataset-এ কি একাধিক features থাকতে পারে?",
+              "explanation": "হ্যাঁ। একটি model এক বা একাধিক target value predict করার জন্য একাধিক input features ব্যবহার করতে পারে।",
               "category": "conceptual"
             }
           ]
@@ -102,29 +130,44 @@
         {
           "id": "topic-regression-classification",
           "title": "Regression vs Classification",
-          "explanation": "• Regression: Predicts a continuous numerical number or quantity (e.g., House Price, Salary, Temperature).\n• Classification: Predicts a discrete group, class, or category (e.g., Spam / Not Spam, Cat / Dog).",
+          "explanation": "• Regression: কোনো continuous numerical মান বা সংখ্যা predict করে (যেমন House Price, Salary, Temperature)।\n• Classification: কোনো নির্দিষ্ট group, class বা category predict করে (যেমন Spam / Not Spam, Cat / Dog)।",
           "tldr": "Number predict করলে Regression, Category predict করলে Classification।",
           "examples": [
-            "Regression Examples: House Price → $350,000, Temperature → 28.5°C, Salary → $40,000",
-            "Classification Examples: Email → Spam / Not Spam, Transaction → Fraud / Safe, Image → Cat / Dog"
+            "Regression উদাহরণ: House Price → $350,000, Temperature → 28.5°C, Salary → $40,000",
+            "Classification উদাহরণ: Email → Spam / Not Spam, Transaction → Fraud / Safe, Image → Cat / Dog"
           ],
           "comparisons": [
             {
               "title": "Regression vs Classification",
-              "headers": ["Regression", "Classification"],
+              "headers": [
+                "Regression",
+                "Classification"
+              ],
               "rows": [
-                ["Predicts a number", "Predicts a category"],
-                ["House price", "Spam detection"],
-                ["Temperature", "Cat vs Dog"],
-                ["Salary prediction", "Fraud detection"]
+                [
+                  "সংখ্যা (number) predict করে",
+                  "Category predict করে"
+                ],
+                [
+                  "House price",
+                  "Spam detection"
+                ],
+                [
+                  "Temperature",
+                  "Cat vs Dog"
+                ],
+                [
+                  "Salary prediction",
+                  "Fraud detection"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-logistic-regression",
-              "statement": "Is Logistic Regression used for regression problems?",
-              "explanation": "Despite its name, Logistic Regression is mainly used for classification, especially binary classification.",
+              "statement": "Logistic Regression কি regression problem-এর জন্য ব্যবহার করা হয়?",
+              "explanation": "নামে Regression থাকলেও, Logistic Regression মূলত classification-এর জন্য ব্যবহৃত হয় — বিশেষ করে binary classification-এ।",
               "category": "interview-gotcha"
             }
           ]
@@ -162,24 +205,24 @@
         {
           "id": "topic-dataset-splits",
           "title": "Training, Validation, and Test Data",
-          "explanation": "• Training Data: Used to train the model and learn patterns.\n• Validation Data: Used during development to tune hyperparameters, compare models, improve performance, and detect overfitting.\n• Test Data: Used to evaluate the final model on unseen data.",
+          "explanation": "• Training Data: Model-কে train করতে এবং patterns শেখাতে ব্যবহার করা হয়।\n• Validation Data: Development চলাকালীন hyperparameters tune করতে, একাধিক model তুলনা করতে, performance বাড়াতে এবং overfitting ধরতে ব্যবহার করা হয়।\n• Test Data: একদম নতুন (unseen) data-তে চূড়ান্ত model-এর performance যাচাই করতে ব্যবহার করা হয়।",
           "tldr": "Train = শেখানো, Validation = ঠিকঠাক করা, Test = Final exam।",
           "keyPoints": [
-            "The test set should ideally be used only after the final model is selected.",
-            "Typical Split: 70% Training / 15% Validation / 15% Test, or 80% Training / 20% Test depending on dataset size and problem.",
-            "For classification problems with imbalanced classes, stratified splitting can help maintain similar class distributions."
+            "চূড়ান্ত model বেছে নেওয়ার পরেই কেবল test set ব্যবহার করা উচিত।",
+            "সাধারণ Split: Dataset-এর আকার ও problem অনুযায়ী 70% Training / 15% Validation / 15% Test, অথবা 80% Training / 20% Test।",
+            "Imbalanced classes থাকা classification problem-এ একই রকম class distribution ধরে রাখতে stratified splitting সাহায্য করে।"
           ],
           "traps": [
             {
               "id": "trap-repeated-test-tuning",
-              "statement": "Why should we not repeatedly tune the model using the test dataset?",
-              "explanation": "Because the model can indirectly become optimized for the test data, making the final evaluation less reliable.",
+              "statement": "Test dataset ব্যবহার করে বারবার model tune করা উচিত নয় কেন?",
+              "explanation": "কারণ এতে model পরোক্ষভাবে test data-র জন্য optimize হয়ে যেতে পারে, ফলে চূড়ান্ত evaluation আর নির্ভরযোগ্য থাকে না।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-separate-train-test",
-              "statement": "Why should training and test data be separated?",
-              "explanation": "Because evaluating the model on the same data it learned from does not reliably measure its ability to generalize to unseen data.",
+              "statement": "Training এবং test data আলাদা রাখা উচিত কেন?",
+              "explanation": "কারণ যে data থেকে model শিখেছে, সেই একই data দিয়ে evaluate করলে নতুন (unseen) data-তে model কেমন generalize করবে তা সঠিকভাবে বোঝা যায় না।",
               "category": "conceptual"
             }
           ]
@@ -187,28 +230,43 @@
         {
           "id": "topic-overfitting-underfitting",
           "title": "Overfitting vs Underfitting",
-          "explanation": "-Overfitting: Overfitting happens when a model learns the training data too well, including noise and unnecessary details, leading to very good training performance but poor testing performance.\n-Underfitting: Underfitting happens when the model is too simple to learn the important patterns, resulting in poor training and testing performance.",
+          "explanation": "-Overfitting: যখন একটি model training data-কে অতিরিক্ত ভালোভাবে শিখে ফেলে — এমনকি noise এবং অপ্রয়োজনীয় details-ও মুখস্থ করে ফেলে — তখন training performance খুব ভালো হয় কিন্তু test performance খারাপ হয়। একেই Overfitting বলে।\n-Underfitting: যখন model-টি এতটাই সহজ (simple) হয় যে গুরুত্বপূর্ণ patterns-ই শিখতে পারে না, ফলে training এবং test উভয় ক্ষেত্রেই performance খারাপ হয়। একেই Underfitting বলে।",
           "tldr": "Training data মুখস্থ করে ফেলে, কিন্তু নতুন problem solve করতে পারে না (Overfitting)। Model ঠিকমতো শেখেইনি (Underfitting)।",
           "keyPoints": [
-            "Techniques to reduce overfitting: Use more training data, Simplify the model, Regularization, Cross-validation, Early stopping, Dropout for neural networks, Remove irrelevant features."
+            "Overfitting কমানোর উপায়: বেশি training data ব্যবহার করা, model সহজ করা (simplify), Regularization, Cross-validation, Early stopping, neural network-এ Dropout ব্যবহার করা, এবং অপ্রয়োজনীয় features বাদ দেওয়া।"
           ],
           "comparisons": [
             {
               "title": "Overfitting vs Underfitting",
-              "headers": ["Overfitting", "Underfitting"],
+              "headers": [
+                "Overfitting",
+                "Underfitting"
+              ],
               "rows": [
-                ["Model too complex", "Model too simple"],
-                ["Training score high", "Training score low"],
-                ["Test score poor", "Test score poor"],
-                ["Learns noise", "Misses important patterns"]
+                [
+                  "Model অতিরিক্ত জটিল (too complex)",
+                  "Model অতিরিক্ত সহজ (too simple)"
+                ],
+                [
+                  "Training score অনেক বেশি",
+                  "Training score কম"
+                ],
+                [
+                  "Test score খারাপ",
+                  "Test score খারাপ"
+                ],
+                [
+                  "Noise-ও শিখে ফেলে",
+                  "গুরুত্বপূর্ণ patterns ধরতে পারে না"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-high-training-acc",
-              "statement": "Is higher training accuracy always good?",
-              "explanation": "No. Very high training accuracy with poor validation/test accuracy may indicate overfitting.",
+              "statement": "বেশি training accuracy কি সবসময় ভালো?",
+              "explanation": "না। Training accuracy অনেক বেশি কিন্তু validation/test accuracy খারাপ হওয়াটা overfitting-এর লক্ষণ হতে পারে।",
               "category": "interview-gotcha"
             }
           ]
@@ -216,35 +274,63 @@
         {
           "id": "topic-common-algorithms",
           "title": "Common Machine Learning Algorithms",
-          "explanation": "Overview of foundational supervised and unsupervised algorithms used across industry applications.",
+          "explanation": "ইন্ডাস্ট্রির বিভিন্ন application-এ ব্যবহৃত মৌলিক supervised এবং unsupervised algorithms-এর সংক্ষিপ্ত পরিচিতি।",
           "tldr": "কাছাকাছি similar data দেখে prediction দেয় (KNN)। Many Trees + Combined Predictions = More Robust Model (Random Forest)।",
           "keyPoints": [
-            "Linear Regression: Supervised, predicts continuous numerical values (price, salary, temperature).",
-            "Logistic Regression: Supervised, commonly used for classification and predicting class probabilities.",
-            "Decision Tree: Supervised, makes predictions using a sequence of condition-based questions.",
-            "Random Forest: Supervised, combines multiple Decision Trees using voting to make more robust and reliable predictions.",
-            "K-Means: Unsupervised, groups similar data points into clusters.",
-            "K-Nearest Neighbors (KNN): Supervised, predicts a new data point based on the closest or most similar data points."
+            "Linear Regression: Supervised, continuous numerical মান predict করে (যেমন price, salary, temperature)।",
+            "Logistic Regression: Supervised, সাধারণত classification এবং class probabilities predict করতে ব্যবহৃত হয়।",
+            "Decision Tree: Supervised, ধারাবাহিক condition-based প্রশ্নের মাধ্যমে prediction করে।",
+            "Random Forest: Supervised, একাধিক Decision Trees-এর ফলাফল voting-এর মাধ্যমে মিলিয়ে আরও নির্ভরযোগ্য (robust) prediction দেয়।",
+            "K-Means: Unsupervised, কাছাকাছি বা একই ধরনের data points-কে clusters-এ ভাগ করে।",
+            "K-Nearest Neighbors (KNN): Supervised, সবচেয়ে কাছের বা সবচেয়ে মিল থাকা data points দেখে নতুন data point-এর মান predict করে।"
           ],
           "comparisons": [
             {
-              "title": "Algorithm Summary",
-              "headers": ["Algorithm", "Type", "Main Use"],
+              "title": "Algorithm Summary (অ্যালগরিদম সারসংক্ষেপ)",
+              "headers": [
+                "Algorithm",
+                "ধরন (Type)",
+                "মূল ব্যবহার (Main Use)"
+              ],
               "rows": [
-                ["Linear Regression", "Supervised", "Predict numbers"],
-                ["Logistic Regression", "Supervised", "Classification"],
-                ["Decision Tree", "Supervised", "Rule-based decisions"],
-                ["Random Forest", "Supervised", "Robust predictions"],
-                ["K-Means", "Unsupervised", "Clustering"],
-                ["KNN", "Supervised", "Similarity-based prediction"]
+                [
+                  "Linear Regression",
+                  "Supervised",
+                  "সংখ্যা (numbers) predict করা"
+                ],
+                [
+                  "Logistic Regression",
+                  "Supervised",
+                  "Classification"
+                ],
+                [
+                  "Decision Tree",
+                  "Supervised",
+                  "Rule-based সিদ্ধান্ত নেওয়া"
+                ],
+                [
+                  "Random Forest",
+                  "Supervised",
+                  "নির্ভরযোগ্য (robust) prediction"
+                ],
+                [
+                  "K-Means",
+                  "Unsupervised",
+                  "Clustering"
+                ],
+                [
+                  "KNN",
+                  "Supervised",
+                  "Similarity-based prediction"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-random-forest-trees",
-              "statement": "Does Random Forest always use just one Decision Tree?",
-              "explanation": "No. Random Forest combines predictions from multiple Decision Trees.",
+              "statement": "Random Forest কি সবসময় মাত্র একটি Decision Tree ব্যবহার করে?",
+              "explanation": "না। Random Forest একাধিক Decision Trees-এর prediction একসাথে মিলিয়ে চূড়ান্ত ফলাফল দেয়।",
               "category": "common-mistake"
             }
           ]
@@ -277,18 +363,18 @@
         {
           "id": "topic-model-evaluation",
           "title": "Model Evaluation & Confusion Matrix",
-          "explanation": "• Model Evaluation: Checks how accurately a trained model predicts new, unseen data.\n• Accuracy: The percentage of total correct predictions out of all predictions.\n• Precision: Out of all positive predictions made, how many were actually correct.\n• Recall: Out of all real positive cases, how many the model successfully found.\n• F1-Score: The balance between Precision and Recall using their harmonic mean.",
+          "explanation": "• Model Evaluation: Train করা একটি model নতুন, unseen data-তে কতটা সঠিকভাবে predict করতে পারে তা যাচাই করে।\n• Accuracy: মোট সব predictions-এর মধ্যে কত শতাংশ সঠিক হয়েছে।\n• Precision: Model যতগুলো positive prediction করেছে, তার মধ্যে আসলেই কতগুলো সঠিক ছিল।\n• Recall: বাস্তবে যতগুলো positive case ছিল, তার মধ্যে model কতগুলো সফলভাবে ধরতে পেরেছে।\n• F1-Score: Precision এবং Recall-এর harmonic mean ব্যবহার করে দুটির মধ্যে ভারসাম্য (balance) পরিমাপ করে।",
           "tldr": "Precision = যা ধরেছে তার মধ্যে কতটা ঠিক, Recall = আসলগুলোর মধ্যে কতটা ধরতে পেরেছে। শুধু Accuracy দেখে খুশি হওয়া যাবে না, especially data imbalance থাকলে।",
           "keyPoints": [
-            "Confusion Matrix: A simple table comparing actual answers with predicted answers (TP, TN, FP, FN).",
-            "Accuracy: Total correct predictions divided by all predictions.",
-            "Precision: Correct positive predictions divided by all positive guesses made.",
-            "Recall: Correct positive predictions divided by all actual positive cases.",
-            "F1-Score: A balanced metric combining Precision and Recall, ideal for imbalanced data."
+            "Confusion Matrix: একটি সহজ টেবিল যা আসল উত্তর (actual) এবং model-এর অনুমানের (predicted) তুলনা দেখায় (TP, TN, FP, FN)।",
+            "Accuracy: মোট সঠিক prediction-কে সব prediction-এর সংখ্যা দিয়ে ভাগ।",
+            "Precision: সঠিক positive prediction-কে মোট positive অনুমানের সংখ্যা দিয়ে ভাগ।",
+            "Recall: সঠিক positive prediction-কে মোট আসল positive case-এর সংখ্যা দিয়ে ভাগ।",
+            "F1-Score: Precision এবং Recall-এর সমন্বিত balanced metric, যা imbalanced data-র জন্য খুবই উপযোগী।"
           ],
           "comparisons": [
             {
-              "title": "Confusion Matrix for Binary Classification",
+              "title": "Binary Classification-এর জন্য Confusion Matrix",
               "headers": [
                 "Actual / Predicted",
                 "Predicted Positive",
@@ -300,19 +386,23 @@
                   "True Positive (TP)",
                   "False Negative (FN)"
                 ],
-                ["Actual Negative", "False Positive (FP)", "True Negative (TN)"]
+                [
+                  "Actual Negative",
+                  "False Positive (FP)",
+                  "True Negative (TN)"
+                ]
               ]
             }
           ],
           "examples": [
-            "Spam Detection: 100 emails (80 Normal, 20 Spam). 75 Normal correctly predicted, 15 Spam correctly predicted, 5 Normal predicted as Spam, 5 Spam predicted as Normal. Accuracy = 90/100 = 90%. Precision = 15/20 = 75%.",
-            "Imbalanced Data: 990 Normal, 10 Fraud transactions. Predicting everything as Normal gives 99% accuracy but 0 detected frauds, rendering the model useless."
+            "Spam Detection: মোট ১০০টি email (৮০টি Normal, ২০টি Spam)। ৭৫টি Normal সঠিকভাবে predict হয়েছে, ১৫টি Spam সঠিকভাবে predict হয়েছে, ৫টি Normal-কে Spam বলা হয়েছে, আর ৫টি Spam-কে Normal বলা হয়েছে। Accuracy = 90/100 = 90%। Precision = 15/20 = 75%।",
+            "Imbalanced Data: ৯৯০টি Normal, ১০টি Fraud transaction। সবগুলোকে Normal predict করলেও Accuracy হবে 99%, কিন্তু একটিও fraud ধরা পড়বে না — ফলে model-টি কাজের হবে না।"
           ],
           "traps": [
             {
               "id": "trap-precision-vs-recall",
-              "statement": "When is Recall more important than Precision, and vice versa?",
-              "explanation": "Recall is important when missing a positive case is costly (e.g., disease detection or fraud detection). Precision is important when false positives are costly (e.g., incorrectly flagging legitimate transactions or emails).",
+              "statement": "কখন Precision-এর চেয়ে Recall বেশি গুরুত্বপূর্ণ, আর কখন এর উল্টোটা?",
+              "explanation": "কোনো positive case মিস হয়ে গেলে বড় ক্ষতি হলে Recall বেশি গুরুত্বপূর্ণ (যেমন রোগ নির্ণয় বা fraud detection)। আর ভুল করে negative-কে positive (false positive) বলে ফেললে বড় ক্ষতি হলে Precision বেশি গুরুত্বপূর্ণ (যেমন আসল transaction বা দরকারি email-কে ভুল করে spam/fraud বলা)।",
               "category": "interview-gotcha"
             }
           ]
@@ -320,21 +410,21 @@
         {
           "id": "topic-data-preprocessing",
           "title": "Data Preprocessing",
-          "explanation": "-Data Preprocessing: Raw data usually needs to be prepared before training a Machine Learning model by handling missing values, removing duplicate records, fixing formats, encoding categorical values, scaling numerical features, removing irrelevant features, and handling outliers.",
+          "explanation": "-Data Preprocessing: Machine Learning model train করার আগে raw data সাধারণত প্রস্তুত করে নিতে হয় — এর মধ্যে রয়েছে missing values handle করা, duplicate records বাদ দেওয়া, format ঠিক করা, categorical values encode করা, numerical features scale করা, অপ্রয়োজনীয় features বাদ দেওয়া এবং outliers handle করা।",
           "tldr": "Raw data সাধারণত সরাসরি model-এ দেওয়া যায় না, আগে clean এবং prepare করতে হয়।",
           "keyPoints": [
-            "Missing Values: Can remove rows, fill with mean, median, mode, or use advanced imputation. Mean is sensitive to outliers, while median is more robust.",
-            "Duplicate Data: Can bias the model, distort statistics, and create misleading patterns.",
-            "Categorical Encoding: Converted using Label Encoding or One-Hot Encoding."
+            "Missing Values: সারি (rows) বাদ দেওয়া যায়, অথবা mean, median, mode কিংবা advanced imputation দিয়ে পূরণ করা যায়। Outliers-এর কারণে mean সহজেই প্রভাবিত হয়, কিন্তু median বেশি robust।",
+            "Duplicate Data: Model-কে biased করে ফেলতে পারে, statistics বিকৃত করে এবং ভুল pattern তৈরি করে।",
+            "Categorical Encoding: Label Encoding অথবা One-Hot Encoding ব্যবহার করে সংখ্যায় রূপান্তর করা হয়।"
           ],
           "examples": [
-            "One-Hot Encoding Example: Color (Red → [1, 0, 0], Blue → [0, 1, 0], Green → [0, 0, 1])"
+            "One-Hot Encoding উদাহরণ: Color (Red → [1, 0, 0], Blue → [0, 1, 0], Green → [0, 0, 1])"
           ],
           "traps": [
             {
               "id": "trap-label-encoding",
-              "statement": "Should we always use Label Encoding for categories?",
-              "explanation": "No. Label Encoding may introduce an artificial order. For categories without natural order, One-Hot Encoding is often safer.",
+              "statement": "Categories-এর জন্য কি সবসময় Label Encoding ব্যবহার করা উচিত?",
+              "explanation": "না। Label Encoding-এ কৃত্রিম একটি ক্রম (artificial order) তৈরি হতে পারে। যেসব category-র নিজস্ব কোনো ক্রম নেই, সেগুলোর জন্য One-Hot Encoding সাধারণত বেশি নিরাপদ।",
               "category": "interview-gotcha"
             }
           ]
@@ -354,11 +444,23 @@
           "comparisons": [
             {
               "title": "Normalization vs Standardization",
-              "headers": ["Normalization", "Standardization"],
+              "headers": [
+                "Normalization",
+                "Standardization"
+              ],
               "rows": [
-                ["Usually scales to a fixed range", "Centers data around mean"],
-                ["Common range: 0 to 1", "Mean ≈ 0"],
-                ["Min-Max Scaling", "Standard Scaling"],
+                [
+                  "Usually scales to a fixed range",
+                  "Centers data around mean"
+                ],
+                [
+                  "Common range: 0 to 1",
+                  "Mean ≈ 0"
+                ],
+                [
+                  "Min-Max Scaling",
+                  "Standard Scaling"
+                ],
                 [
                   "Sensitive to outliers",
                   "Also affected by outliers, but differently"
@@ -385,7 +487,6 @@
             "Spread Values: Range is highest minus lowest, IQR covers the middle half of data, and Standard Deviation shows how far numbers spread from the mean.",
             "Why Spread Matters: Two groups can have the same average score but look totally different in how spread out they are."
           ],
-
           "traps": [
             {
               "id": "trap-mean-vs-median-skew",
@@ -420,7 +521,6 @@
           "title": "Correlation",
           "explanation": "• Correlation: Measures how two variables are related and change together.\n• Positive Correlation: Both move in the same direction (e.g., more Study Time means higher Scores).\n• Negative Correlation: One goes up while the other goes down (e.g., more Exercise means lower Body Fat).\n• Zero Correlation: No clear relationship between the two (e.g., Shoe Size vs Exam Score).\n• Correlation ≠ Causation: Being related does not mean one causes the other (e.g., Ice Cream Sales and Drowning Cases both rise in hot weather, but ice cream does not cause drowning).",
           "tldr": "দুইটা জিনিস related হলেই একটার কারণে আরেকটা হচ্ছে—এটা বলা যাবে না।",
-
           "traps": [
             {
               "id": "trap-correlation-causation",
@@ -434,12 +534,12 @@
     },
     {
       "id": "sec-nlp-pipeline-review",
-      "title": "Interview Guide, Pipeline & Flashcards",
+      "title": "Interview Guide, Pipeline (ইন্টারভিউ গাইড ও পাইপলাইন)",
       "topics": [
         {
           "id": "topic-nlp",
           "title": "NLP — Natural Language Processing",
-          "explanation": "-Natural Language Processing: NLP is a branch of AI that helps computers understand, process, interpret, and generate human language.",
+          "explanation": "-Natural Language Processing: NLP হলো AI-এর এমন একটি শাখা, যা কম্পিউটারকে মানুষের ভাষা বুঝতে, process করতে, ব্যাখ্যা করতে এবং generate করতে সাহায্য করে।",
           "tldr": "NLP হলো computer দিয়ে মানুষের ভাষা বোঝা এবং generate করানো।",
           "examples": [
             "ChatGPT, Language translation, Spam detection, Sentiment analysis, Voice assistants, Text summarization, Chatbots",
@@ -448,8 +548,8 @@
           "traps": [
             {
               "id": "trap-nlp-text-only",
-              "statement": "Is NLP only used for text?",
-              "explanation": "No. NLP can also work with spoken language when combined with technologies such as speech recognition and speech synthesis.",
+              "statement": "NLP কি শুধু text-এর জন্যই ব্যবহৃত হয়?",
+              "explanation": "না। Speech recognition এবং speech synthesis-এর মতো প্রযুক্তির সাথে যুক্ত হয়ে NLP মানুষের কথ্য ভাষা (spoken language) নিয়েও কাজ করতে পারে।",
               "category": "conceptual"
             }
           ]
@@ -470,7 +570,11 @@
           "comparisons": [
             {
               "title": "Stemming vs Lemmatization",
-              "headers": ["Method", "Technique", "Output Example"],
+              "headers": [
+                "Method",
+                "Technique",
+                "Output Example"
+              ],
               "rows": [
                 [
                   "Stemming",
@@ -520,46 +624,45 @@
         {
           "id": "topic-ml-pipeline",
           "title": "Basic Machine Learning Pipeline",
-          "explanation": "Understanding the end-to-end ML workflow from data collection to continuous production monitoring.",
+          "explanation": "Data সংগ্রহ থেকে শুরু করে production-এ নিয়মিত monitoring পর্যন্ত সম্পূর্ণ end-to-end ML workflow বোঝা।",
           "tldr": "Model deploy করলেই কাজ শেষ না—real-world data change হলে model-এর performance কমে যেতে পারে।",
           "keyPoints": [
-            "1. Collect Data: Gather raw data from databases, files, APIs, or websites.",
-            "2. Clean Data: Remove duplicate rows, fix wrong values, and handle missing data.",
-            "3. Preprocess Data: Convert text or categories to numbers and scale values to a similar range.",
-            "4. Explore Data: Check charts and summary numbers to understand patterns, outliers, and relationships.",
-            "5. Split Data: Divide records into training, validation, and test sets.",
-            "6. Train Model: Feed training data into the chosen algorithm to learn patterns.",
-            "7. Tune Model: Adjust settings (hyperparameters) to get the best performance and avoid overfitting.",
-            "8. Evaluate Model: Test on new data using metrics like Accuracy, F1-score, or error rates.",
-            "9. Deploy Model: Launch the model live via an API or website so users can get real-time predictions.",
-            "10. Monitor & Retrain: Track accuracy over time and update the model when user behavior or data changes (data drift)."
+            "1. Collect Data: Databases, files, APIs বা websites থেকে raw data সংগ্রহ করা।",
+            "2. Clean Data: Duplicate rows বাদ দেওয়া, ভুল মান ঠিক করা এবং missing data handle করা।",
+            "3. Preprocess Data: Text বা categories-কে সংখ্যায় রূপান্তর করা এবং values-কে কাছাকাছি range-এ scale করা।",
+            "4. Explore Data: Charts ও summary statistics দেখে patterns, outliers এবং সম্পর্কগুলো বোঝা।",
+            "5. Split Data: Dataset-কে training, validation এবং test sets-এ ভাগ করা।",
+            "6. Train Model: Patterns শেখার জন্য নির্বাচিত algorithm-এ training data দেওয়া।",
+            "7. Tune Model: সেরা performance পেতে এবং overfitting এড়াতে settings (hyperparameters) adjust করা।",
+            "8. Evaluate Model: Accuracy, F1-score বা error rates-এর মতো metrics দিয়ে নতুন data-তে model test করা।",
+            "9. Deploy Model: API বা website-এর মাধ্যমে model-টি live করা যাতে users real-time predictions পেতে পারে।",
+            "10. Monitor & Retrain: সময়ের সাথে accuracy নজরে রাখা এবং user behavior বা data বদলে গেলে (data drift) model update করা।"
           ],
           "traps": [
             {
               "id": "trap-deployment-final-step",
-              "statement": "Is deploying a model the final step of Machine Learning?",
-              "explanation": "No. After deployment, the model should be monitored and potentially retrained as data and real-world behavior change.",
+              "statement": "Model deploy করাই কি Machine Learning-এর শেষ ধাপ?",
+              "explanation": "না। Deployment-এর পরেও model-কে নিয়মিত monitor করতে হয় এবং বাস্তব data ও behavior বদলে গেলে প্রয়োজনে আবার retrain করতে হয়।",
               "category": "common-mistake"
             }
           ]
         },
-
         {
           "id": "topic-interview-qa",
-          "title": "COMMON INTERVIEW QUESTIONS",
-          "explanation": "Frequently asked interview questions covering core AI, ML, evaluation metrics, and practical pipelines.",
+          "title": "COMMON INTERVIEW QUESTIONS (সাধারণ ইন্টারভিউ প্রশ্নোত্তর)",
+          "explanation": "Core AI, ML, evaluation metrics এবং practical pipelines নিয়ে ইন্টারভিউতে সবচেয়ে বেশি জিজ্ঞাসা করা প্রশ্নোত্তর।",
           "questions": [
             {
               "question": "What is the difference between AI, ML, and Deep Learning?",
-              "answer": "AI is the broad discipline of creating intelligent agents. ML is a subset of AI where systems learn representations from data. Deep Learning is a specialized branch of ML utilizing multi-layered artificial neural networks."
+              "answer": "AI হলো বুদ্ধিমান সিস্টেম (intelligent agents) তৈরির বিস্তৃত ক্ষেত্র। ML হলো AI-এর একটি subset, যেখানে সিস্টেম data থেকে pattern শেখে। আর Deep Learning হলো ML-এর একটি বিশেষ শাখা, যা multi-layered artificial neural networks ব্যবহার করে।"
             },
             {
               "question": "Why is Accuracy often insufficient for evaluating classification models?",
-              "answer": "Accuracy can be heavily distorted on imbalanced datasets where a naive model predicting only the majority class achieves high accuracy while entirely failing to identify minority instances."
+              "answer": "Imbalanced datasets-এ Accuracy খুব বিভ্রান্তিকর হতে পারে — কারণ একটি সাধারণ model শুধু majority class predict করেই অনেক বেশি accuracy পেতে পারে, অথচ minority class-এর একটি উদাহরণও সঠিকভাবে ধরতে পারে না।"
             },
             {
               "question": "How do you detect and prevent Overfitting in Machine Learning?",
-              "answer": "Overfitting is identified by high training performance paired with poor validation/test performance. It is mitigated using regularization (L1/L2), cross-validation, pruning, dropout, or collecting more training data."
+              "answer": "Training performance অনেক ভালো কিন্তু validation/test performance খারাপ হলে Overfitting বোঝা যায়। Regularization (L1/L2), cross-validation, pruning, dropout ব্যবহার করে অথবা আরও বেশি training data সংগ্রহ করে এটি কমানো যায়।"
             },
             {
               "question": "What is the difference between Normalization and Standardization?",
@@ -577,42 +680,123 @@
         },
         {
           "id": "topic-flashcards-and-summary",
-          "title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
-          "explanation": "Quick revision flashcards, common runtime traps, interview answering strategy, and complete visual memory map.",
+          "title": "FINAL TRAPS (শেষ মুহূর্তের সতর্কতা)",
+          "explanation": "সাধারণ runtime traps, interview-তে উত্তর দেওয়ার কৌশল এবং সম্পূর্ণ visual memory map।",
           "keyPoints": [
-            "Golden Interview Rule: Understand when and why each concept is used (Imbalanced Dataset → Don't rely only on Accuracy; Distance-Based Algorithm → Consider Feature Scaling; High Train + Low Test → Overfitting; No Labels → Unsupervised Learning; Number → Regression; Category → Classification)"
+            "Golden Interview Rule: কোন concept কখন এবং কেন ব্যবহার হয় তা বোঝো (Imbalanced Dataset → শুধু Accuracy-এর ওপর ভরসা করবে না; Distance-Based Algorithm → Feature Scaling বিবেচনা করো; High Train + Low Test → Overfitting; No Labels → Unsupervised Learning; Number → Regression; Category → Classification)।"
           ],
           "comparisons": [
             {
               "title": "Final Interview Cheat Sheet",
-              "headers": ["Topic", "Remember This"],
+              "headers": [
+                "Topic",
+                "মনে রাখো (Remember This)"
+              ],
               "rows": [
-                ["AI", "Broad field of intelligent systems"],
-                ["ML", "Learns patterns from data"],
-                ["Deep Learning", "Uses multi-layer neural networks"],
-                ["Supervised", "Labeled data"],
-                ["Unsupervised", "Unlabeled data"],
-                ["Regression", "Predicts numbers"],
-                ["Classification", "Predicts categories"],
-                ["Overfitting", "Good train, poor test"],
-                ["Underfitting", "Poor train, poor test"],
-                ["Precision", "Predicted positives that are correct"],
-                ["Recall", "Actual positives successfully found"],
-                ["F1", "Balance between Precision and Recall"],
-                ["K-Means", "Clustering algorithm"],
-                ["KNN", "Uses nearest neighbors"],
-                ["Random Forest", "Multiple Decision Trees"],
-                ["Normalization", "Brings features to similar scale"],
-                ["Correlation", "Measures statistical relationship"],
-                ["NLP", "AI for human language"],
-                ["Tokenization", "Splitting text into words"],
-                ["Lemmatization", "Dictionary-based root word extraction"],
-                ["TF-IDF", "Term Frequency × Inverse Document Frequency"],
-                ["IQR", "Q3 - Q1 (Middle 50% spread)"],
-                ["Violin Plot", "Box plot + Kernel density distribution"],
-                ["CRISP-DM", "Standard 6-phase data mining framework"],
-                ["Data Drift", "Real-world data changes over time"],
-                ["ML Deployment", "Not the end — monitor and retrain"]
+                [
+                  "AI",
+                  "বুদ্ধিমান সিস্টেম তৈরির বিস্তৃত ক্ষেত্র"
+                ],
+                [
+                  "ML",
+                  "Data থেকে patterns শেখে"
+                ],
+                [
+                  "Deep Learning",
+                  "Multi-layer neural networks ব্যবহার করে"
+                ],
+                [
+                  "Supervised",
+                  "Labeled data থাকে"
+                ],
+                [
+                  "Unsupervised",
+                  "Unlabeled data থাকে"
+                ],
+                [
+                  "Regression",
+                  "সংখ্যা (numbers) predict করে"
+                ],
+                [
+                  "Classification",
+                  "Categories predict করে"
+                ],
+                [
+                  "Overfitting",
+                  "Train ভালো, test খারাপ"
+                ],
+                [
+                  "Underfitting",
+                  "Train খারাপ, test-ও খারাপ"
+                ],
+                [
+                  "Precision",
+                  "Positive অনুমানগুলোর মধ্যে কতটা সঠিক"
+                ],
+                [
+                  "Recall",
+                  "আসল positive-গুলোর মধ্যে কতটা ধরতে পেরেছে"
+                ],
+                [
+                  "F1",
+                  "Precision এবং Recall-এর ভারসাম্য (balance)"
+                ],
+                [
+                  "K-Means",
+                  "Clustering algorithm"
+                ],
+                [
+                  "KNN",
+                  "সবচেয়ে কাছের neighbors ব্যবহার করে"
+                ],
+                [
+                  "Random Forest",
+                  "একাধিক Decision Trees-এর সমষ্টি"
+                ],
+                [
+                  "Normalization",
+                  "Features-কে একই স্কেলে (similar scale) নিয়ে আসে"
+                ],
+                [
+                  "Correlation",
+                  "Statistical সম্পর্ক পরিমাপ করে"
+                ],
+                [
+                  "NLP",
+                  "মানুষের ভাষার জন্য AI"
+                ],
+                [
+                  "Tokenization",
+                  "Text-কে আলাদা আলাদা শব্দে (words/tokens) ভাগ করা"
+                ],
+                [
+                  "Lemmatization",
+                  "Dictionary-ভিত্তিক মূল শব্দ (root word) বের করা"
+                ],
+                [
+                  "TF-IDF",
+                  "Term Frequency × Inverse Document Frequency"
+                ],
+                [
+                  "IQR",
+                  "Q3 - Q1 (মাঝের 50% data-র বিস্তার)"
+                ],
+                [
+                  "Violin Plot",
+                  "Box plot + Kernel density distribution"
+                ],
+                [
+                  "CRISP-DM",
+                  "Standard 6-phase data mining framework"
+                ],
+                [
+                  "Data Drift",
+                  "সময়ের সাথে বাস্তব data-র পরিবর্তন"
+                ],
+                [
+                  "ML Deployment",
+                  "এটাই শেষ নয় — monitor ও retrain করতে হয়"
+                ]
               ]
             }
           ],
@@ -741,8 +925,8 @@
           "traps": [
             {
               "id": "trap-final-1",
-              "statement": "High training accuracy guarantees high model quality.",
-              "explanation": "High training accuracy coupled with weak validation/test performance indicates overfitting.",
+              "statement": "বেশি training accuracy মানেই model-এর quality ভালো।",
+              "explanation": "Training accuracy অনেক বেশি হওয়ার পাশাপাশি validation/test performance দুর্বল হলে তা overfitting নির্দেশ করে।",
               "category": "interview-gotcha"
             },
             {
@@ -763,58 +947,82 @@
               {
                 "id": "mm-collect",
                 "label": "Collect Data",
-                "description": "Gather data from sources"
+                "description": "বিভিন্ন উৎস থেকে data সংগ্রহ"
               },
               {
                 "id": "mm-clean",
                 "label": "Clean Data",
-                "description": "Fix issues and duplicates"
+                "description": "ভুল ও duplicates ঠিক করা"
               },
               {
                 "id": "mm-preprocess",
                 "label": "Preprocess Data",
-                "description": "Encode and scale features"
+                "description": "Features encode ও scale করা"
               },
               {
                 "id": "mm-split",
                 "label": "Split Data",
-                "description": "Train, validation, test sets"
+                "description": "Train, validation, test sets-এ ভাগ"
               },
               {
                 "id": "mm-train",
                 "label": "Train Model",
-                "description": "Learn patterns"
+                "description": "Data থেকে patterns শেখানো"
               },
               {
                 "id": "mm-validate",
                 "label": "Validate Model",
-                "description": "Tune hyperparameters"
+                "description": "Hyperparameters tune করা"
               },
               {
                 "id": "mm-evaluate",
                 "label": "Evaluate Model",
-                "description": "Test using metrics"
+                "description": "Metrics দিয়ে test করা"
               },
               {
                 "id": "mm-deploy",
                 "label": "Deploy Model",
-                "description": "Put into application"
+                "description": "Application-এ যুক্ত করা"
               },
               {
                 "id": "mm-monitor",
                 "label": "Monitor Model",
-                "description": "Track data drift"
+                "description": "Data drift নজরে রাখা"
               }
             ],
             "connections": [
-              { "from": "mm-collect", "to": "mm-clean" },
-              { "from": "mm-clean", "to": "mm-preprocess" },
-              { "from": "mm-preprocess", "to": "mm-split" },
-              { "from": "mm-split", "to": "mm-train" },
-              { "from": "mm-train", "to": "mm-validate" },
-              { "from": "mm-validate", "to": "mm-evaluate" },
-              { "from": "mm-evaluate", "to": "mm-deploy" },
-              { "from": "mm-deploy", "to": "mm-monitor" }
+              {
+                "from": "mm-collect",
+                "to": "mm-clean"
+              },
+              {
+                "from": "mm-clean",
+                "to": "mm-preprocess"
+              },
+              {
+                "from": "mm-preprocess",
+                "to": "mm-split"
+              },
+              {
+                "from": "mm-split",
+                "to": "mm-train"
+              },
+              {
+                "from": "mm-train",
+                "to": "mm-validate"
+              },
+              {
+                "from": "mm-validate",
+                "to": "mm-evaluate"
+              },
+              {
+                "from": "mm-evaluate",
+                "to": "mm-deploy"
+              },
+              {
+                "from": "mm-deploy",
+                "to": "mm-monitor"
+              }
             ]
           }
         }

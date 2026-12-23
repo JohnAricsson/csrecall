@@ -1,0 +1,466 @@
+{
+  "id": "chapter-10",
+  "chapterNumber": 10,
+  "title": "বেসিক Software Security",
+  "description": "মৌলিক security concepts, web attacks, password safety এবং defense best practices-এর জন্য Interactive Revision Cheat Sheet ও Interview Guide।",
+  "estimatedMinutes": 30,
+  "sections": [
+    {
+      "id": "section-1",
+      "title": "মূল Security Principles: The CIA Triad",
+      "topics": [
+        {
+          "id": "topic-1",
+          "title": "THE CIA TRIAD (CONFIDENTIALITY, INTEGRITY, AVAILABILITY)",
+          "explanation": "CIA Triad হলো software security-এর মূল ভিত্তি। এর তিনটি প্রধান লক্ষ্য আছে:\n\n-Confidentiality: শুধুমাত্র authorized ব্যক্তিরাই private data দেখতে পারবে। এর জন্য আমরা Encryption, Passwords এবং Role-Based Access Control ব্যবহার করি।\nউদাহরণ: একজন student শুধু নিজের grade sheet দেখতে পারবে, অন্যদেরটা নয়।\n\n-Integrity: Data সঠিক এবং unauthorized user-এর পরিবর্তন থেকে নিরাপদ থাকতে হবে। এর জন্য আমরা Hashing এবং Input Validation ব্যবহার করি।\nউদাহরণ: কোনো hacker গোপনে account balance $100 থেকে $10,000 করে দিতে পারবে না।\n\n- Availability: User-দের যখন প্রয়োজন, তখন system ও data চালু থাকতে হবে। এর জন্য আমরা Backups, Load Balancers এবং Rate Limiting ব্যবহার করি।\nউদাহরণ: হাজার হাজার student একসাথে ভিজিট করলেও university-র result website crash করবে না।",
+          "tldr": "Confidentiality: যার permission আছে সে-ই শুধু দেখবে। Integrity: কেউ data পরিবর্তন করতে পারবে না। Availability: প্রয়োজনের সময় system চালু থাকবে।",
+          "keyPoints": [
+            "Confidentiality unauthorized ব্যক্তিদের data দেখা থেকে আটকায় (Encryption, MFA)।",
+            "Integrity unauthorized পরিবর্তন আটকায় এবং data সঠিক রাখে (Hashing, validation)।",
+            "Availability নিশ্চিত করে যে user-রা যেকোনো সময় website বা service access করতে পারবে (Backups, load balancers)।"
+          ],
+          "comparisons": [
+            {
+              "title": "CIA Triad সারাংশ",
+              "headers": [
+                "Principle",
+                "মূল প্রশ্ন",
+                "লক্ষ্য",
+                "প্রধান Tools"
+              ],
+              "rows": [
+                [
+                  "Confidentiality",
+                  "কে এটি দেখতে পারবে?",
+                  "Data leak আটকানো",
+                  "Encryption, MFA, Access Control"
+                ],
+                [
+                  "Integrity",
+                  "আমরা কি এটি বিশ্বাস করতে পারি?",
+                  "Unauthorized edit আটকানো",
+                  "Hashing, Checksums, Validation"
+                ],
+                [
+                  "Availability",
+                  "User-রা কি এটি খুলতে পারবে?",
+                  "Downtime আটকানো",
+                  "Backups, Load Balancing, Rate Limits"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-1-1",
+              "statement": "Encryption কি স্বয়ংক্রিয়ভাবে integrity এবং authenticity রক্ষা করে?",
+              "explanation": "না। Encryption শুধু data গোপন রাখে (confidentiality)। Data পরিবর্তন হয়নি তা যাচাই করতে এখনো hashing বা digital signatures প্রয়োজন।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "section-2",
+      "title": "সাধারণ Web Vulnerabilities ও প্রতিরোধ",
+      "topics": [
+        {
+          "id": "topic-2",
+          "title": "সাধারণ WEB VULNERABILITIES-এর পরিচিতি",
+          "explanation": "Vulnerability হলো code-এর এমন একটি bug বা security দুর্বলতা, যা কাজে লাগিয়ে attacker-রা data চুরি করতে, system ভেঙে দিতে বা login screen bypass করতে পারে। সবচেয়ে সাধারণ web সমস্যাগুলো হলো SQL Injection (SQLi), Cross-Site Scripting (XSS), Cross-Site Request Forgery (CSRF) এবং Broken Access Control।",
+          "tldr": "Vulnerability হলো কোডের দুর্বলতা বা ভুল, যা কাজে লাগিয়ে হ্যাকাররা ক্ষতি করতে পারে।",
+          "keyPoints": [
+            "SQL Injection (SQLi): ক্ষতিকর database queries চালানো।",
+            "Cross-Site Scripting (XSS): অন্য user-দের browser-এ ক্ষতিকর script inject করা।",
+            "Cross-Site Request Forgery (CSRF): Logged-in user-কে ধোঁকা দিয়ে unwanted action চালানো।",
+            "Broken Access Control: Permission না থাকা সত্ত্বেও user-দের কোনো action করতে পারা।"
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-3",
+          "title": "SQL INJECTION (SQLI) ও PARAMETERIZED QUERIES",
+          "explanation": "SQL Injection তখন ঘটে যখন user input সরাসরি SQL string-এর ভেতর যোগ করা হয়। Database engine তখন user input-কে executable SQL command হিসেবে ধরে নেয়, ফলে attacker-রা permission ছাড়াই record পড়তে বা মুছে ফেলতে পারে।\n\nসমাধান: Parameterized Queries (Prepared Statements)। এগুলো প্রথমে SQL command-এর কাঠামো পাঠায়, আর input-কে আলাদাভাবে শুধুমাত্র data হিসেবে পাঠায়।",
+          "tldr": "User input সরাসরি SQL query-এর সাথে জোড়া যাবে না। Parameterized query ব্যবহার করতে হবে।",
+          "keyPoints": [
+            "SQL statement তৈরি করতে কখনোই string concatenation ব্যবহার করবে না।",
+            "Parameterized queries database-কে বাধ্য করে input-কে শুধু data হিসেবে ধরতে, runnable code হিসেবে নয়।",
+            "ORM ব্যবহার করলে সুবিধা পাওয়া যায়, তবে ORM-এর ভেতরে raw query লিখলে তা এখনো vulnerable হতে পারে।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "// VULNERABLE: Direct string concatenation\nconst query = \"SELECT * FROM users WHERE email = '\" + userInput + \"'\";",
+              "explanation": "খারাপ পদ্ধতি: userInput পুরো query-র logic বদলে দিতে পারে।"
+            },
+            {
+              "language": "javascript",
+              "code": "// SAFE: Parameterized Query\nconst query = \"SELECT * FROM users WHERE email = ?\";\ndb.execute(query, [userInput]);",
+              "explanation": "ভালো পদ্ধতি: userInput আলাদাভাবে শুধু data হিসেবে পাঠানো হয়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-3-1",
+              "statement": "SQL Injection আটকাতে কি শুধু input validation-ই যথেষ্ট?",
+              "explanation": "না। Parameterized queries হলো মূল প্রতিরক্ষা। Input validation শুধুমাত্র দ্বিতীয় স্তরের (secondary) প্রতিরক্ষা।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-4",
+          "title": "CROSS-SITE SCRIPTING (XSS) ও প্রতিরোধ",
+          "explanation": "Cross-Site Scripting ঘটে যখন কোনো app untrusted user input-কে পরিষ্কার (clean) না করেই সরাসরি webpage-এ দেখায়। তখন ক্ষতিকর JavaScript অন্য user-এর browser-এ রান হয় এবং session cookies চুরি করতে পারে।\n\nপ্রধান ধরনগুলো:\n-Stored XSS: ক্ষতিকর script database-এ save হয়ে থাকে (যেমন comment box-এ) এবং যে কেউ ওই পেজ দেখলেই রান হয়।\n- Reflected XSS: ক্ষতিকর script কোনো URL parameter বা search query থেকে সাথে সাথে bounce back করে রান হয়।\n- DOM-based XSS: দুর্বলতাটি সরাসরি client-side JavaScript-এ থাকে যখন তা অনিরাপদভাবে DOM পরিবর্তন করে।\n\nপ্রতিরক্ষা: Output encoding (< এবং >-এর মতো special character-গুলোকে text entity-তে রূপান্তর করা), innerHTML এড়িয়ে চলা এবং cookie-তে HttpOnly flag ব্যবহার করা।",
+          "tldr": "XSS আটকাতে output safely encode করতে হবে। HttpOnly cookie XSS-এর ক্ষতি কমাতে সাহায্য করে।",
+          "keyPoints": [
+            "Stored XSS database-এ save থাকে; Reflected XSS সরাসরি request parameters দিয়ে আসে।",
+            "HTML-এ লেখার আগে সবসময় output escape এবং encode করতে হবে।",
+            "HttpOnly cookies JavaScript (document.cookie) দিয়ে পড়া যায় না, ফলে চুরির ক্ষতি কমে।"
+          ],
+          "traps": [
+            {
+              "id": "trap-4-1",
+              "statement": "HttpOnly cookie flag কি XSS attack পুরোপুরি বন্ধ করে?",
+              "explanation": "না। HttpOnly শুধু cookie-কে JavaScript দিয়ে পড়া থেকে রক্ষা করে। Attacker এখনো পেজ manipulate করতে বা user-এর হয়ে অন্য action চালাতে পারে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-5",
+          "title": "CROSS-SITE REQUEST FORGERY (CSRF) ও প্রতিরোধ",
+          "explanation": "CSRF একজন authenticated user-এর browser-কে ধোঁকা দিয়ে এমন একটি target website-এ unauthorized request পাঠায়, যেখানে user আগেই logged in আছে। যেহেতু browser-গুলো request-এর সাথে cookies স্বয়ংক্রিয়ভাবে পাঠিয়ে দেয়, তাই target server মনে করে আসল user-ই request পাঠিয়েছে।\n\nপ্রতিরক্ষা: Anti-CSRF tokens (unique, secret token যা server-এ verify করা হয়) এবং cookie-র SameSite flag-কে Lax বা Strict সেট করা।",
+          "tldr": "CSRF-এ attacker অন্য site থেকে logged-in user-এর browser দিয়ে unwanted request পাঠানোর চেষ্টা করে।",
+          "keyPoints": [
+            "CSRF browser-এর স্বয়ংক্রিয়ভাবে পাঠানো cookies-এর অপব্যবহার করে।",
+            "CSRF tokens প্রমাণ করে যে request-টি আসল web page থেকেই এসেছে, কোনো attacker-এর site থেকে নয়।",
+            "SameSite cookies (Strict/Lax) third-party site-এর request-এ browser-কে cookie পাঠানো থেকে বিরত রাখে।"
+          ],
+          "traps": [
+            {
+              "id": "trap-5-1",
+              "statement": "Token-based headers (যেমন Authorization: Bearer) কি cookies-এর মতোই CSRF-এর জন্য ঝুঁকিপূর্ণ?",
+              "explanation": "না। Browser-গুলো স্বয়ংক্রিয়ভাবে cookies পাঠায়, কিন্তু cross-site request-এ custom authorization headers স্বয়ংক্রিয়ভাবে যুক্ত করে না।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "section-3",
+      "title": "Identity, Access Control ও Authorization",
+      "topics": [
+        {
+          "id": "topic-6",
+          "title": "AUTHENTICATION VS AUTHORIZATION ও LEAST PRIVILEGE",
+          "explanation": "Authentication পরিচয় যাচাই করে: 'তুমি কে?' (email/password, OTP, MFA দিয়ে login)।\nAuthorization অনুমতি (permissions) যাচাই করে: 'তুমি কী করতে পারবে?' (এই user কি এই post delete করতে পারবে?)।\n\nRole-Based Access Control (RBAC): সরাসরি user-কে না দিয়ে role-এর ওপর permission দেওয়া (যেমন Admin বনাম Student)।\n\nPrinciple of Least Privilege: প্রতিটি user এবং database account-কে তাদের কাজ শেষ করার জন্য যতটুকু সর্বনিম্ন permission দরকার, ঠিক ততটুকুই দাও।",
+          "tldr": "Authentication = তুমি কে? Authorization = তুমি কী করতে পারবে? যতটুকু permission দরকার, শুধু ততটুকুই দিতে হবে।",
+          "keyPoints": [
+            "Authentication আগে হয়; পরিচয় নিশ্চিত হওয়ার পর authorization হয়।",
+            "Frontend permission check শুধু user experience-এর জন্য; authorization সবসময় backend-এ enforce করতে হবে।",
+            "কোনো user account বা service compromise হলে Least privilege ক্ষতির পরিমাণ সীমিত রাখে।"
+          ],
+          "comparisons": [
+            {
+              "title": "Authentication বনাম Authorization",
+              "headers": [
+                "Authentication (AuthN)",
+                "Authorization (AuthZ)"
+              ],
+              "rows": [
+                [
+                  "তুমি কে?",
+                  "তোমার কী করার অনুমতি আছে?"
+                ],
+                [
+                  "Credentials যাচাই করে",
+                  "Permissions যাচাই করে"
+                ],
+                [
+                  "Login-এর সময় হয়",
+                  "প্রতিটি protected request-এ check করা হয়"
+                ],
+                [
+                  "উদাহরণ: Passwords, OTP, MFA",
+                  "উদাহরণ: Admin role, edit permissions"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-6-1",
+              "statement": "একজন user সফলভাবে authenticated হলেই কি সে স্বয়ংক্রিয়ভাবে সব action করার জন্য authorized হয়ে যায়?",
+              "explanation": "না। একজন সাধারণ logged-in user-এর admin features বা অন্য user-এর private data access করার permission থাকা উচিত নয়।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-6-2",
+              "statement": "Security-র জন্য frontend-এ edit বা delete button লুকিয়ে রাখাই কি যথেষ্ট?",
+              "explanation": "না। Attacker-রা Postman বা cURL ব্যবহার করে সরাসরি API call করতে পারে। তাই server-এ অবশ্যই permission যাচাই করতে হবে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "section-4",
+      "title": "Password Security ও Cryptography",
+      "topics": [
+        {
+          "id": "topic-7",
+          "title": "PASSWORD HASHING, SALTS ও HASHING VS ENCRYPTION",
+          "explanation": "কখনোই plaintext-এ password store করবে না। bcrypt, Argon2 বা PBKDF2-এর মতো slow, dedicated password hashing algorithm ব্যবহার করো।\n\n-Salt: Hash করার আগে password-এর সাথে যোগ করা একটি unique random string। এটি নিশ্চিত করে যে দুজন user-এর একই password হলেও তাদের hash সম্পূর্ণ আলাদা হবে, যা precomputed Rainbow Table attack আটকায়।\n\n-Hashing: Hashing হলো একমুখী (one-way) প্রক্রিয়া। Hash থেকে মূল plain text আর ফিরিয়ে আনা যায় না।\n- Encryption: Encryption হলো দ্বিমুখী (two-way) প্রক্রিয়া। Secret key ব্যবহার করে ciphertext থেকে আবার মূল plain text-এ decrypt করা যায়।",
+          "tldr": "Salt হলো random value, যা একই password-এর hash-ও আলাদা করে দেয়। Password-এর জন্য Hashing, secret data protect করার জন্য Encryption।",
+          "keyPoints": [
+            "Password-এর জন্য কখনোই MD5 বা SHA-1-এর মতো fast hashing algorithm ব্যবহার করবে না।",
+            "bcrypt বা Argon2-এর মতো slow, adaptive hashing algorithm ব্যবহার করো।",
+            "Salt গোপন রাখার দরকার নেই; এর কাজ শুধু uniqueness তৈরি করা।",
+            "Password যাচাইয়ের জন্য hashing এবং reversible confidential data-র জন্য encryption ব্যবহার করো।"
+          ],
+          "comparisons": [
+            {
+              "title": "Hashing বনাম Encryption",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "Hashing",
+                "Encryption"
+              ],
+              "rows": [
+                [
+                  "দিক (Direction)",
+                  "One-way (একমুখী)",
+                  "Two-way (Reversible)"
+                ],
+                [
+                  "Key দরকার?",
+                  "Decrypt করার জন্য কোনো key নেই",
+                  "Encryption/decryption key দরকার"
+                ],
+                [
+                  "মূল উদ্দেশ্য",
+                  "Password verification, integrity",
+                  "Data in transit বা at rest রক্ষা করা"
+                ],
+                [
+                  "Output পুনরুদ্ধার",
+                  "মূল data ফেরত পাওয়া যায় না",
+                  "Key দিয়ে মূল data ফেরত পাওয়া যায়"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-7-1",
+              "statement": "Salt value-গুলো কি private key-র মতো গোপন রাখতে হয়?",
+              "explanation": "না। Salt database-এ hash-এর পাশেই store করা থাকে। এর কাজ হলো rainbow table attack আটকাতে uniqueness দেওয়া, গোপনীয়তা নয়।",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-7-2",
+              "statement": "Admin-রা যেন recover করতে পারে সেজন্য কি password encrypt করে রাখা উচিত?",
+              "explanation": "না। Password অবশ্যই one-way hashed হতে হবে। User password ভুলে গেলে password reset flow দিতে হবে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "section-5",
+      "title": "Web Application Defense ও Infrastructure",
+      "topics": [
+        {
+          "id": "topic-8",
+          "title": "COOKIES, RATE LIMITING, BRUTE FORCE ও INPUT VALIDATION",
+          "explanation": "নিরাপদ Cookie Flags:\n- HttpOnly: JavaScript-এর access আটকায়, ফলে cookie XSS চুরি থেকে বাঁচে।\n- Secure: Browser-কে বলে শুধু HTTPS-এর মাধ্যমেই cookie পাঠাতে।\n- SameSite: CSRF আটকাতে cross-site cookie পাঠানো নিয়ন্ত্রণ করে।\n\n-Rate Limiting: একটি নির্দিষ্ট সময়ের মধ্যে কোনো client কতগুলো request পাঠাতে পারবে তা সীমিত করে। অতিরিক্ত request-এ HTTP 429 (Too Many Requests) return করে। এটি password guessing এবং API abuse আটকায়।\n-HTTPS & TLS: HTTPS client এবং server-এর মধ্যে চলাচল করা data encrypt করে (Port 443)। HTTP হলো unencrypted plain text (Port 80)।\n\n-Input Validation: আসা data প্রত্যাশিত type এবং range-এর মধ্যে আছে কিনা যাচাই করে। সবসময় server side-এ validate করবে, কারণ client-side check বন্ধ বা bypass করা যায়।",
+          "tldr": "Frontend validation bypass করা যায়, তাই server-side validation অবশ্যই দরকার। কেউ যেন খুব বেশি request পাঠিয়ে login abuse করতে না পারে সেজন্য rate limit করা হয়।",
+          "keyPoints": [
+            "Sensitive cookie-গুলোতে HttpOnly, Secure এবং SameSite flags ব্যবহার করো।",
+            "Brute force এবং resource exhaustion আটকাতে rate limiting HTTP 429 return করে।",
+            "HTTPS data in transit encrypt করে, তবে database-এর ভেতরে data at rest-ও আলাদাভাবে encrypt করতে হবে।",
+            "কখনোই শুধু client-side form validation-এর ওপর নির্ভর করবে না।"
+          ],
+          "comparisons": [
+            {
+              "title": "HTTP বনাম HTTPS",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "HTTP",
+                "HTTPS"
+              ],
+              "rows": [
+                [
+                  "Encryption",
+                  "কোনো encryption নেই",
+                  "TLS দিয়ে encrypted"
+                ],
+                [
+                  "Default Port",
+                  "Port 80",
+                  "Port 443"
+                ],
+                [
+                  "Data নিরাপত্তা",
+                  "Plain text অবস্থায় data intercept হতে পারে",
+                  "Data in transit নিরাপদ থাকে"
+                ],
+                [
+                  "Certificate",
+                  "কোনো SSL/TLS certificate লাগে না",
+                  "বৈধ SSL/TLS certificate লাগে"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-8-1",
+              "statement": "HTTPS কি তোমার database-এর ভেতরে store থাকা data রক্ষা করে?",
+              "explanation": "না। HTTPS শুধু network দিয়ে যাওয়া data (data in transit) রক্ষা করে। Disk-এ save থাকা data-র জন্য আলাদা encryption (data at rest) লাগে।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-8-2",
+              "statement": "Rate limiting কি বড় ধরনের DDoS attack পুরোপুরি সমাধান করতে পারে?",
+              "explanation": "না। Rate limiting ব্যক্তিগত brute-force চেষ্টা ও সাধারণ abuse আটকায়, কিন্তু বড় distributed DDoS attack-এর জন্য CDN এবং infrastructure scrubber প্রয়োজন।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "section-6",
+      "title": "Interview Guide",
+      "topics": [
+        {
+          "id": "topic-9",
+          "title": "সাধারণ INTERVIEW QUESTIONS",
+          "explanation": "সাধারণ software security interview প্রশ্ন এবং আদর্শ উত্তর।",
+          "questions": [
+            {
+              "question": "Authentication এবং Authorization-এর মধ্যে পার্থক্য কী?",
+              "answer": "Authentication প্রমাণ করে তুমি কে (যেমন email এবং password দিয়ে login)। আর login-এর পর তুমি কোন resource access বা modify করতে পারবে তা ঠিক করে Authorization।"
+            },
+            {
+              "question": "একটি web application-কে SQL Injection থেকে কীভাবে রক্ষা করবে?",
+              "answer": "Parameterized Queries বা Prepared Statements ব্যবহার করতে হবে। কখনোই raw user input সরাসরি SQL query string-এর সাথে concatenate করা যাবে না।"
+            },
+            {
+              "question": "Hashing এবং Encryption-এর মধ্যে পার্থক্য কী?",
+              "answer": "Hashing হলো একটি একমুখী (one-way) mathematical function যা password verification-এর জন্য ব্যবহৃত হয়। আর Encryption হলো দ্বিমুখী (two-way) প্রক্রিয়া যা secret key দিয়ে আবার আগের অবস্থায় ফিরিয়ে আনা যায়।"
+            },
+            {
+              "question": "Password hash করার সময় আমরা Salt কেন যোগ করি?",
+              "answer": "Salt hash করার আগে password-এর সাথে random data যোগ করে। এতে একই password-এর জন্যও আলাদা আলাদা hash তৈরি হয়, ফলে rainbow tables অকার্যকর হয়ে পড়ে।"
+            },
+            {
+              "question": "Authentication routes-এ Rate Limiting কেন গুরুত্বপূর্ণ?",
+              "answer": "এটি আসা request-এর হার সীমিত করে, ফলে attacker-রা login endpoint-এ brute-force script বা credential stuffing tool ব্যবহার করতে পারে না।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "topic-11",
+          "title": "চূড়ান্ত INTERVIEW TRAP CHECKLIST ও MEMORY MAP",
+          "explanation": "Security রিভিশনের জন্য সাধারণ traps-এর দ্রুত চেকলিস্ট এবং একটি memory map।",
+          "keyPoints": [
+            "Security interview-এর উত্তর ৪ ধাপে সাজাও: ১. সংজ্ঞা (Definition) ২. বাস্তব ঝুঁকি (Real-world Danger) ৩. মূল সমাধান (Primary Solution) ৪. সাধারণ ভুল/Edge Case।"
+          ],
+          "traps": [
+            {
+              "id": "trap-11-1",
+              "statement": "Frontend validation থাকলে কি backend validation-এর আর দরকার নেই?",
+              "explanation": "না। API tools ব্যবহার করে frontend check সহজেই bypass করা যায়। তাই server-side validation বাধ্যতামূলক।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-11-2",
+              "statement": "Password store করার জন্য কি MD5 বা SHA-256 ব্যবহার করা যায়?",
+              "explanation": "না। এগুলো দ্রুতগতির general-purpose algorithm। Password-এর জন্য bcrypt বা Argon2-এর মতো slow, adaptive hashing দরকার।",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-11-3",
+              "statement": "HttpOnly flag কি XSS vulnerability দূর করে দেয়?",
+              "explanation": "না। এটি শুধু JavaScript দিয়ে cookie চুরি হওয়া আটকায়, কিন্তু attacker এখনো পেজের কনটেন্ট বদলাতে বা অ্যাকশন ট্রিগার করতে পারে।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-11-4",
+              "statement": "HTTPS কি database-এর table-গুলো encrypt করে?",
+              "explanation": "না। HTTPS শুধু client এবং server-এর মধ্যকার connection নিরাপদ করে। Database storage-এর জন্য encryption at rest দরকার।",
+              "category": "common-mistake"
+            }
+          ],
+          "memoryMap": {
+            "nodes": [
+              {
+                "id": "node-1",
+                "label": "CIA Triad",
+                "description": "Confidentiality, Integrity, Availability"
+              },
+              {
+                "id": "node-2",
+                "label": "Authentication",
+                "description": "পরিচয় প্রমাণ করা (তুমি কে?)"
+              },
+              {
+                "id": "node-3",
+                "label": "Authorization",
+                "description": "অনুমতি যাচাই করা (তুমি কী করতে পারবে?)"
+              },
+              {
+                "id": "node-4",
+                "label": "SQL Injection",
+                "description": "Parameterized queries দিয়ে সমাধান"
+              },
+              {
+                "id": "node-5",
+                "label": "XSS",
+                "description": "Output encoding এবং নিরাপদ DOM API দিয়ে সমাধান"
+              },
+              {
+                "id": "node-6",
+                "label": "CSRF",
+                "description": "Anti-CSRF tokens এবং SameSite cookies দিয়ে সমাধান"
+              },
+              {
+                "id": "node-7",
+                "label": "Password Hashing",
+                "description": "Slow one-way hash (bcrypt, Argon2) + Salt"
+              },
+              {
+                "id": "node-8",
+                "label": "Rate Limiting",
+                "description": "HTTP 429 দিয়ে brute force প্রতিরোধ"
+              },
+              {
+                "id": "node-9",
+                "label": "HTTPS",
+                "description": "Data in transit-এর জন্য TLS সুরক্ষা"
+              }
+            ],
+            "connections": []
+          },
+          "_star_rating": 5
+        }
+      ]
+    }
+  ],
+  "_source_file": "Chapter-10.json"
+}

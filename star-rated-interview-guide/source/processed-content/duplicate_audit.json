@@ -1,0 +1,1160 @@
+{
+  "total_extracted": 459,
+  "regular_questions": 242,
+  "traps": 217,
+  "exact_duplicate_groups": [
+    [
+      {
+        "orig_id": "ch1:topic-22:q1",
+        "kind": "question",
+        "q_en": "What is a higher-order function?"
+      },
+      {
+        "orig_id": "ch1:topic-14:q12",
+        "kind": "question",
+        "q_en": "Q12. What is a Higher-Order Function?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch1:topic-22:q2",
+        "kind": "question",
+        "q_en": "What is the difference between map() and filter()?"
+      },
+      {
+        "orig_id": "ch1:topic-14:q11",
+        "kind": "question",
+        "q_en": "Q11. What is the difference between map() and filter()?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch1:topic-10:trap-10-2",
+        "kind": "trap",
+        "q_en": "Can a constructor have a return type?"
+      },
+      {
+        "orig_id": "ch1:topic-23:q1",
+        "kind": "question",
+        "q_en": "Can a constructor have a return type?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch1:topic-26:q1",
+        "kind": "question",
+        "q_en": "What is an abstract class?"
+      },
+      {
+        "orig_id": "ch1:topic-14:q14",
+        "kind": "question",
+        "q_en": "Q14. What is an Abstract Class?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-ds-overview:q1",
+        "kind": "question",
+        "q_en": "Is a Hash Table linear or non-linear?"
+      },
+      {
+        "orig_id": "ch2:top-ds-overview:trap-ds-overview-1",
+        "kind": "trap",
+        "q_en": "Is a Hash Table linear or non-linear?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-arrays:trap-array-1",
+        "kind": "trap",
+        "q_en": "Array lookup and array search are both O(1)."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-1",
+        "kind": "trap",
+        "q_en": "Array lookup and array search are both O(1)."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-strings:q1",
+        "kind": "question",
+        "q_en": "Does immutability mean a variable cannot be reassigned?"
+      },
+      {
+        "orig_id": "ch2:top-strings:trap-string-1",
+        "kind": "trap",
+        "q_en": "Does immutability mean a variable cannot be reassigned?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-vector:trap-vec-1",
+        "kind": "trap",
+        "q_en": "Every vector push_back() is O(1)."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-3",
+        "kind": "trap",
+        "q_en": "Every vector push_back() is O(1)."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-linked-lists:trap-ll-1",
+        "kind": "trap",
+        "q_en": "Linked List insertion is always O(1)."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-2",
+        "kind": "trap",
+        "q_en": "Linked List insertion is always O(1)."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-stack:q1",
+        "kind": "question",
+        "q_en": "What happens if you call pop() on an empty stack?"
+      },
+      {
+        "orig_id": "ch2:top-stack:trap-stack-1",
+        "kind": "trap",
+        "q_en": "What happens if you call pop() on an empty stack?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-circular-queue:q1",
+        "kind": "question",
+        "q_en": "Why use a circular queue?"
+      },
+      {
+        "orig_id": "ch2:top-circular-queue:trap-cq-1",
+        "kind": "trap",
+        "q_en": "Why use a circular queue?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-trees:q1",
+        "kind": "question",
+        "q_en": "Can a tree contain cycles?"
+      },
+      {
+        "orig_id": "ch2:top-trees:trap-tree-1",
+        "kind": "trap",
+        "q_en": "Can a tree contain cycles?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-bst:trap-bst-1",
+        "kind": "trap",
+        "q_en": "BST operations are always O(log n)."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-4",
+        "kind": "trap",
+        "q_en": "BST operations are always O(log n)."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-tree-traversals:trap-trav-1",
+        "kind": "trap",
+        "q_en": "Inorder traversal always returns sorted values."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-5",
+        "kind": "trap",
+        "q_en": "Inorder traversal always returns sorted values."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-priority-queue:trap-heap-1",
+        "kind": "trap",
+        "q_en": "A Heap is fully sorted."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-6",
+        "kind": "trap",
+        "q_en": "A Heap is fully sorted."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-adj-matrix:q1",
+        "kind": "question",
+        "q_en": "Is an adjacency matrix good for sparse graphs?"
+      },
+      {
+        "orig_id": "ch2:top-adj-matrix:trap-adjmat-1",
+        "kind": "trap",
+        "q_en": "Is an adjacency matrix good for sparse graphs?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-graph-visited:trap-vis-1",
+        "kind": "trap",
+        "q_en": "A visited array is optional in cyclic graphs."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-9",
+        "kind": "trap",
+        "q_en": "A visited array is optional in cyclic graphs."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-bfs:trap-bfs-1",
+        "kind": "trap",
+        "q_en": "BFS finds the shortest path in every graph."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-7",
+        "kind": "trap",
+        "q_en": "BFS finds the shortest path in every graph."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-dfs:trap-dfs-1",
+        "kind": "trap",
+        "q_en": "DFS always uses an explicit stack."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-8",
+        "kind": "trap",
+        "q_en": "DFS always uses an explicit stack."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-hashing-fundamentals:trap-hash-1",
+        "kind": "trap",
+        "q_en": "Hash Tables always guarantee O(1)."
+      },
+      {
+        "orig_id": "ch2:top-flashcards-and-traps:trap-final-10",
+        "kind": "trap",
+        "q_en": "Hash Tables always guarantee O(1)."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch2:top-pattern-two-sum:q1",
+        "kind": "question",
+        "q_en": "Why check the complement before adding the current element?"
+      },
+      {
+        "orig_id": "ch2:top-pattern-two-sum:trap-twosum-1",
+        "kind": "trap",
+        "q_en": "Why check the complement before adding the current element?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch4:top-forms:q1",
+        "kind": "question",
+        "q_en": "Can a placeholder replace a label?"
+      },
+      {
+        "orig_id": "ch4:top-forms:trap-placeholder-label",
+        "kind": "trap",
+        "q_en": "Can a placeholder replace a label?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch4:top-specificity-and-cascade:q1",
+        "kind": "question",
+        "q_en": "Does higher specificity always win?"
+      },
+      {
+        "orig_id": "ch4:top-specificity-and-cascade:trap-specificity-win",
+        "kind": "trap",
+        "q_en": "Does higher specificity always win?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch4:top-tailwind-layout-and-states:q1",
+        "kind": "question",
+        "q_en": "Is md: applied only to medium screens?"
+      },
+      {
+        "orig_id": "ch4:top-tailwind-layout-and-states:trap-tailwind-md",
+        "kind": "trap",
+        "q_en": "Is md: applied only to medium screens?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-react-intro-spa:trap-react-framework",
+        "kind": "trap",
+        "q_en": "React is a framework."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-react-framework",
+        "kind": "trap",
+        "q_en": "React is a framework."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-react-intro-spa:trap-spa-automatic",
+        "kind": "trap",
+        "q_en": "React automatically makes every application a SPA."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-spa-automatic",
+        "kind": "trap",
+        "q_en": "React automatically makes every application a SPA."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-react-architectural-pillars:trap-vdom-update-one",
+        "kind": "trap",
+        "q_en": "React always updates only one DOM element."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-vdom-update-one",
+        "kind": "trap",
+        "q_en": "React always updates only one DOM element."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-state-vs-props:trap-state-direct-mutation",
+        "kind": "trap",
+        "q_en": "State can be updated directly via assignment like count = count + 1."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-state-direct-mutation",
+        "kind": "trap",
+        "q_en": "State can be updated directly via assignment like count = count + 1."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-react-hooks:trap-useeffect-render-loop",
+        "kind": "trap",
+        "q_en": "Fetching data inside useEffect without dependencies is fine."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-useeffect-render-loop",
+        "kind": "trap",
+        "q_en": "Fetching data inside useEffect without dependencies is fine."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-react-hooks:trap-index-as-key",
+        "kind": "trap",
+        "q_en": "Using array index as key is always safe for dynamic lists."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-index-as-key",
+        "kind": "trap",
+        "q_en": "Using array index as key is always safe for dynamic lists."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-nodejs-fundamentals:trap-nodejs-cpu-intensive",
+        "kind": "trap",
+        "q_en": "Node.js is ideal for CPU-intensive synchronous calculations."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-nodejs-cpu-intensive",
+        "kind": "trap",
+        "q_en": "Node.js is ideal for CPU-intensive synchronous calculations."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-express-routing-middleware:trap-middleware-hanging",
+        "kind": "trap",
+        "q_en": "Middleware executes and passes execution automatically without next() or res."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-middleware-hanging",
+        "kind": "trap",
+        "q_en": "Middleware executes and passes execution automatically without next() or res."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-server-client-components-hydration:trap-rsc-usestate",
+        "kind": "trap",
+        "q_en": "You can use useState and onClick handlers in default App Router components without 'use client'."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-rsc-usestate",
+        "kind": "trap",
+        "q_en": "You can use useState and onClick handlers in default App Router components without 'use client'."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch6:top-rest-api-http-methods:trap-401-vs-403",
+        "kind": "trap",
+        "q_en": "401 and 403 status codes mean the exact same thing."
+      },
+      {
+        "orig_id": "ch6:top-flashcards-and-traps:trap-401-vs-403",
+        "kind": "trap",
+        "q_en": "401 and 403 status codes mean the exact same thing."
+      },
+      {
+        "orig_id": "ch7:topic-16:trap-401-vs-403",
+        "kind": "trap",
+        "q_en": "401 and 403 status codes mean the exact same thing."
+      }
+    ],
+    [
+      {
+        "orig_id": "ch7:topic-1-1:q1",
+        "kind": "question",
+        "q_en": "What happens when you type a URL into a browser?"
+      },
+      {
+        "orig_id": "ch7:topic-14:q1",
+        "kind": "question",
+        "q_en": "What happens when you type a URL into a browser?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch7:topic-3-1:q1",
+        "kind": "question",
+        "q_en": "What is the difference between TCP and UDP?"
+      },
+      {
+        "orig_id": "ch7:topic-14:q2",
+        "kind": "question",
+        "q_en": "What is the difference between TCP and UDP?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch7:topic-6-1:q1",
+        "kind": "question",
+        "q_en": "What is the difference between a MAC address and an IP address?"
+      },
+      {
+        "orig_id": "ch7:topic-14:q5",
+        "kind": "question",
+        "q_en": "What is the difference between a MAC address and an IP address?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-table-keys:q1",
+        "kind": "question",
+        "q_en": "What is a Primary Key?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q3",
+        "kind": "question",
+        "q_en": "Q3: What is a Primary Key?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-table-keys:q2",
+        "kind": "question",
+        "q_en": "What is a Foreign Key?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q4",
+        "kind": "question",
+        "q_en": "Q4: What is a Foreign Key?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-delete-truncate-drop:q1",
+        "kind": "question",
+        "q_en": "What is the difference between DELETE, TRUNCATE, and DROP?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q7",
+        "kind": "question",
+        "q_en": "Q7: What is the difference between DELETE, TRUNCATE, and DROP?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-groupby-having:q1",
+        "kind": "question",
+        "q_en": "What is the difference between WHERE and HAVING?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q6",
+        "kind": "question",
+        "q_en": "Q6: What is the difference between WHERE and HAVING?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-joins:q1",
+        "kind": "question",
+        "q_en": "What is the difference between INNER JOIN and LEFT JOIN?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q8",
+        "kind": "question",
+        "q_en": "Q8: What is the difference between INNER JOIN and LEFT JOIN?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-subquery:q1",
+        "kind": "question",
+        "q_en": "What is a Subquery?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q9",
+        "kind": "question",
+        "q_en": "Q9: What is a Subquery?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-cte:q1",
+        "kind": "question",
+        "q_en": "What is a CTE?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q10",
+        "kind": "question",
+        "q_en": "Q10: What is a CTE?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-transactions:q1",
+        "kind": "question",
+        "q_en": "What is a Transaction?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q11",
+        "kind": "question",
+        "q_en": "Q11: What is a Transaction?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-acid:q1",
+        "kind": "question",
+        "q_en": "What does ACID stand for?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q12",
+        "kind": "question",
+        "q_en": "Q12: What does ACID stand for?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-indexing:q1",
+        "kind": "question",
+        "q_en": "What is an Index?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q13",
+        "kind": "question",
+        "q_en": "Q13: What is an Index?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-normal-forms:q1",
+        "kind": "question",
+        "q_en": "What is Normalization?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q15",
+        "kind": "question",
+        "q_en": "Q15: What is Normalization?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-denormalization:q1",
+        "kind": "question",
+        "q_en": "What is Denormalization?"
+      },
+      {
+        "orig_id": "ch12:topic-dbms-interview-qa:q16",
+        "kind": "question",
+        "q_en": "Q16: What is Denormalization?"
+      }
+    ],
+    [
+      {
+        "orig_id": "ch12:top-denormalization:trap-normalization",
+        "kind": "trap",
+        "q_en": "Normalization always makes queries faster."
+      },
+      {
+        "orig_id": "ch12:topic-dbms-flashcards:trap-final-5",
+        "kind": "trap",
+        "q_en": "Normalization always makes queries faster."
+      }
+    ]
+  ],
+  "near_duplicate_pairs": [
+    {
+      "ratio": 0.955,
+      "a_id": "ch12:top-normal-forms:q1",
+      "a_q": "What is Normalization?",
+      "b_id": "ch12:top-denormalization:q1",
+      "b_q": "What is Denormalization?"
+    },
+    {
+      "ratio": 0.955,
+      "a_id": "ch12:top-normal-forms:q1",
+      "a_q": "What is Normalization?",
+      "b_id": "ch12:topic-dbms-interview-qa:q16",
+      "b_q": "Q16: What is Denormalization?"
+    },
+    {
+      "ratio": 0.955,
+      "a_id": "ch12:top-denormalization:q1",
+      "a_q": "What is Denormalization?",
+      "b_id": "ch12:topic-dbms-interview-qa:q15",
+      "b_q": "Q15: What is Normalization?"
+    },
+    {
+      "ratio": 0.955,
+      "a_id": "ch12:topic-dbms-interview-qa:q15",
+      "a_q": "Q15: What is Normalization?",
+      "b_id": "ch12:topic-dbms-interview-qa:q16",
+      "b_q": "Q16: What is Denormalization?"
+    },
+    {
+      "ratio": 0.946,
+      "a_id": "ch12:top-sql-vs-nosql:q1",
+      "a_q": "What is the main difference between SQL and NoSQL?",
+      "b_id": "ch12:topic-dbms-interview-qa:q2",
+      "b_q": "Q2: What is the difference between SQL and NoSQL?"
+    },
+    {
+      "ratio": 0.941,
+      "a_id": "ch6:top-react-intro-spa:q2",
+      "a_q": "Does React automatically make every application a SPA?",
+      "b_id": "ch6:top-react-intro-spa:trap-spa-automatic",
+      "b_q": "React automatically makes every application a SPA."
+    },
+    {
+      "ratio": 0.941,
+      "a_id": "ch6:top-react-intro-spa:q2",
+      "a_q": "Does React automatically make every application a SPA?",
+      "b_id": "ch6:top-flashcards-and-traps:trap-spa-automatic",
+      "b_q": "React automatically makes every application a SPA."
+    },
+    {
+      "ratio": 0.933,
+      "a_id": "ch3:topic-14:trap-14-1",
+      "a_q": "When should you use DP?",
+      "b_id": "ch5:topic-array-map:q1",
+      "b_q": "When should you use map()?"
+    },
+    {
+      "ratio": 0.933,
+      "a_id": "ch4:top-html-structure:q1",
+      "a_q": "Is content inside <head> visible on the webpage?",
+      "b_id": "ch4:top-html-structure:trap-head-visibility",
+      "b_q": "Content inside <head> is visible on the webpage."
+    },
+    {
+      "ratio": 0.933,
+      "a_id": "ch12:top-sql-vs-nosql:q2",
+      "a_q": "Is NoSQL always better for large applications?",
+      "b_id": "ch12:top-sql-vs-nosql:trap-sql-nosql",
+      "b_q": "NoSQL is always better for large applications."
+    },
+    {
+      "ratio": 0.932,
+      "a_id": "ch4:top-flexbox-core:q1",
+      "a_q": "Does justify-content always align horizontally?",
+      "b_id": "ch4:top-flashcards-and-traps:trap-final-6",
+      "b_q": "justify-content always aligns horizontally."
+    },
+    {
+      "ratio": 0.93,
+      "a_id": "ch6:top-react-architectural-pillars:q3",
+      "a_q": "Does React always update only one DOM element?",
+      "b_id": "ch6:top-react-architectural-pillars:trap-vdom-update-one",
+      "b_q": "React always updates only one DOM element."
+    },
+    {
+      "ratio": 0.93,
+      "a_id": "ch6:top-react-architectural-pillars:q3",
+      "a_q": "Does React always update only one DOM element?",
+      "b_id": "ch6:top-flashcards-and-traps:trap-vdom-update-one",
+      "b_q": "React always updates only one DOM element."
+    },
+    {
+      "ratio": 0.928,
+      "a_id": "ch1:topic-17:q1",
+      "a_q": "What is the difference between stack and heap memory?",
+      "b_id": "ch1:topic-14:q8",
+      "b_q": "Q8. What is the difference between Stack and Heap?"
+    },
+    {
+      "ratio": 0.925,
+      "a_id": "ch6:top-express-routing-middleware:q1",
+      "a_q": "What is the difference between GET and POST routes?",
+      "b_id": "ch7:topic-14:q8",
+      "b_q": "What is the difference between GET and POST?"
+    },
+    {
+      "ratio": 0.923,
+      "a_id": "ch1:topic-22:q2",
+      "a_q": "What is the difference between map() and filter()?",
+      "b_id": "ch1:topic-22:q3",
+      "b_q": "What is the difference between find() and filter()?"
+    },
+    {
+      "ratio": 0.923,
+      "a_id": "ch1:topic-22:q3",
+      "a_q": "What is the difference between find() and filter()?",
+      "b_id": "ch1:topic-14:q11",
+      "b_q": "Q11. What is the difference between map() and filter()?"
+    },
+    {
+      "ratio": 0.915,
+      "a_id": "ch2:top-interview-qa:q3",
+      "a_q": "What is the main difference between BFS and DFS?",
+      "b_id": "ch6:top-nextjs-rendering-strategies:q2",
+      "b_q": "What is the main difference between SSG and ISR?"
+    },
+    {
+      "ratio": 0.914,
+      "a_id": "ch4:top-flexbox-core:trap-justify-content",
+      "a_q": "justify-content always means horizontal.",
+      "b_id": "ch4:top-flashcards-and-traps:trap-final-6",
+      "b_q": "justify-content always aligns horizontally."
+    },
+    {
+      "ratio": 0.909,
+      "a_id": "ch6:top-interview-qa:q11",
+      "a_q": "What is SSR?",
+      "b_id": "ch6:top-interview-qa:q12",
+      "b_q": "What is SSG?"
+    },
+    {
+      "ratio": 0.909,
+      "a_id": "ch6:top-interview-qa:q11",
+      "a_q": "What is SSR?",
+      "b_id": "ch6:top-interview-qa:q13",
+      "b_q": "What is ISR?"
+    },
+    {
+      "ratio": 0.899,
+      "a_id": "ch6:top-interview-qa:q2",
+      "a_q": "What is the difference between State and Props?",
+      "b_id": "ch7:topic-14:q8",
+      "b_q": "What is the difference between GET and POST?"
+    },
+    {
+      "ratio": 0.897,
+      "a_id": "ch1:topic-14:q8",
+      "a_q": "Q8. What is the difference between Stack and Heap?",
+      "b_id": "ch7:topic-3-1:q1",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.897,
+      "a_id": "ch1:topic-14:q8",
+      "a_q": "Q8. What is the difference between Stack and Heap?",
+      "b_id": "ch7:topic-14:q2",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.897,
+      "a_id": "ch7:topic-3-1:q1",
+      "a_q": "What is the difference between TCP and UDP?",
+      "b_id": "ch7:topic-14:q4",
+      "b_q": "What is the difference between HTTP and HTTPS?"
+    },
+    {
+      "ratio": 0.897,
+      "a_id": "ch7:topic-14:q2",
+      "a_q": "What is the difference between TCP and UDP?",
+      "b_id": "ch7:topic-14:q4",
+      "b_q": "What is the difference between HTTP and HTTPS?"
+    },
+    {
+      "ratio": 0.896,
+      "a_id": "ch2:top-interview-qa:q3",
+      "a_q": "What is the main difference between BFS and DFS?",
+      "b_id": "ch12:top-sql-vs-nosql:q1",
+      "b_q": "What is the main difference between SQL and NoSQL?"
+    },
+    {
+      "ratio": 0.896,
+      "a_id": "ch6:top-nextjs-rendering-strategies:q2",
+      "a_q": "What is the main difference between SSG and ISR?",
+      "b_id": "ch12:top-sql-vs-nosql:q1",
+      "b_q": "What is the main difference between SQL and NoSQL?"
+    },
+    {
+      "ratio": 0.894,
+      "a_id": "ch3:topic-6:trap-6-1",
+      "a_q": "Why is Merge Sort preferred for Linked Lists?",
+      "b_id": "ch3:topic-8:q3",
+      "b_q": "Why is Merge Sort better for Linked Lists?"
+    },
+    {
+      "ratio": 0.894,
+      "a_id": "ch7:topic-3-1:q1",
+      "a_q": "What is the difference between TCP and UDP?",
+      "b_id": "ch7:topic-14:q8",
+      "b_q": "What is the difference between GET and POST?"
+    },
+    {
+      "ratio": 0.894,
+      "a_id": "ch7:topic-14:q2",
+      "a_q": "What is the difference between TCP and UDP?",
+      "b_id": "ch7:topic-14:q8",
+      "b_q": "What is the difference between GET and POST?"
+    },
+    {
+      "ratio": 0.894,
+      "a_id": "ch1:topic-23:q3",
+      "a_q": "What is a copy constructor?",
+      "b_id": "ch1:topic-14:q2",
+      "b_q": "Q2. What is a Constructor?"
+    },
+    {
+      "ratio": 0.893,
+      "a_id": "ch5:topic-spread-operator:q1",
+      "a_q": "Does spread create a deep copy?",
+      "b_id": "ch5:top-flashcards-and-traps:trap-hf-5",
+      "b_q": "Spread Creates a Deep Copy"
+    },
+    {
+      "ratio": 0.891,
+      "a_id": "ch3:topic-13:trap-13-1",
+      "a_q": "Why does Dijkstra fail with negative edge weights?",
+      "b_id": "ch3:topic-15:q3",
+      "b_q": "Why does Dijkstra's algorithm fail with negative edge weights?"
+    },
+    {
+      "ratio": 0.887,
+      "a_id": "ch9:topic-deadlocks-coffman:trap-cycle-deadlock",
+      "a_q": "Does a cycle in a Resource Allocation Graph always mean a deadlock?",
+      "b_id": "ch9:topic-flashcards-and-summary-os:trap-final-2",
+      "b_q": "A cycle in a resource allocation graph always guarantees a deadlock."
+    },
+    {
+      "ratio": 0.887,
+      "a_id": "ch2:top-interview-qa:q7",
+      "a_q": "What is the difference between a Heap and a BST?",
+      "b_id": "ch11:topic-testing-strategies-levels:trap-driver-vs-stub",
+      "b_q": "What is the difference between a Driver and a Stub?"
+    },
+    {
+      "ratio": 0.879,
+      "a_id": "ch1:topic-6:q1",
+      "a_q": "What is the difference between forEach() and map()?",
+      "b_id": "ch1:topic-14:q8",
+      "b_q": "Q8. What is the difference between Stack and Heap?"
+    },
+    {
+      "ratio": 0.879,
+      "a_id": "ch1:topic-14:q8",
+      "a_q": "Q8. What is the difference between Stack and Heap?",
+      "b_id": "ch6:top-interview-qa:q2",
+      "b_q": "What is the difference between State and Props?"
+    },
+    {
+      "ratio": 0.879,
+      "a_id": "ch4:top-block-vs-inline:q1",
+      "a_q": "Can an inline element become a block element?",
+      "b_id": "ch4:top-block-vs-inline:trap-inline-to-block",
+      "b_q": "An inline element cannot become a block element."
+    },
+    {
+      "ratio": 0.879,
+      "a_id": "ch6:top-interview-qa:q2",
+      "a_q": "What is the difference between State and Props?",
+      "b_id": "ch7:topic-14:q4",
+      "b_q": "What is the difference between HTTP and HTTPS?"
+    },
+    {
+      "ratio": 0.874,
+      "a_id": "ch7:topic-14:q8",
+      "a_q": "What is the difference between GET and POST?",
+      "b_id": "ch12:topic-dbms-interview-qa:q2",
+      "b_q": "Q2: What is the difference between SQL and NoSQL?"
+    },
+    {
+      "ratio": 0.87,
+      "a_id": "ch2:top-interview-qa:q3",
+      "a_q": "What is the main difference between BFS and DFS?",
+      "b_id": "ch12:topic-dbms-interview-qa:q1",
+      "b_q": "Q1: What is the difference between DBMS and RDBMS?"
+    },
+    {
+      "ratio": 0.869,
+      "a_id": "ch1:topic-14:q1",
+      "a_q": "Q1. What is the difference between a Class and an Object?",
+      "b_id": "ch2:top-interview-qa:q7",
+      "b_q": "What is the difference between a Heap and a BST?"
+    },
+    {
+      "ratio": 0.867,
+      "a_id": "ch1:topic-22:q2",
+      "a_q": "What is the difference between map() and filter()?",
+      "b_id": "ch11:topic-interview-qa:q10",
+      "b_q": "Q10: What is the difference between QA and Testing?"
+    },
+    {
+      "ratio": 0.867,
+      "a_id": "ch1:topic-14:q8",
+      "a_q": "Q8. What is the difference between Stack and Heap?",
+      "b_id": "ch7:topic-14:q4",
+      "b_q": "What is the difference between HTTP and HTTPS?"
+    },
+    {
+      "ratio": 0.867,
+      "a_id": "ch1:topic-14:q11",
+      "a_q": "Q11. What is the difference between map() and filter()?",
+      "b_id": "ch11:topic-interview-qa:q10",
+      "b_q": "Q10: What is the difference between QA and Testing?"
+    },
+    {
+      "ratio": 0.867,
+      "a_id": "ch2:top-interview-qa:q7",
+      "a_q": "What is the difference between a Heap and a BST?",
+      "b_id": "ch7:topic-14:q8",
+      "b_q": "What is the difference between GET and POST?"
+    },
+    {
+      "ratio": 0.867,
+      "a_id": "ch6:top-interview-qa:q2",
+      "a_q": "What is the difference between State and Props?",
+      "b_id": "ch12:topic-dbms-interview-qa:q2",
+      "b_q": "Q2: What is the difference between SQL and NoSQL?"
+    },
+    {
+      "ratio": 0.864,
+      "a_id": "ch1:topic-6:q1",
+      "a_q": "What is the difference between forEach() and map()?",
+      "b_id": "ch7:topic-3-1:q1",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.864,
+      "a_id": "ch1:topic-6:q1",
+      "a_q": "What is the difference between forEach() and map()?",
+      "b_id": "ch7:topic-14:q2",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.864,
+      "a_id": "ch1:topic-14:q8",
+      "a_q": "Q8. What is the difference between Stack and Heap?",
+      "b_id": "ch7:topic-14:q8",
+      "b_q": "What is the difference between GET and POST?"
+    },
+    {
+      "ratio": 0.864,
+      "a_id": "ch2:top-priority-queue:q1",
+      "a_q": "Is a heap fully sorted?",
+      "b_id": "ch2:top-priority-queue:trap-heap-1",
+      "b_q": "A Heap is fully sorted."
+    },
+    {
+      "ratio": 0.864,
+      "a_id": "ch2:top-priority-queue:q1",
+      "a_q": "Is a heap fully sorted?",
+      "b_id": "ch2:top-flashcards-and-traps:trap-final-6",
+      "b_q": "A Heap is fully sorted."
+    },
+    {
+      "ratio": 0.864,
+      "a_id": "ch6:top-interview-qa:q2",
+      "a_q": "What is the difference between State and Props?",
+      "b_id": "ch7:topic-3-1:q1",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.864,
+      "a_id": "ch6:top-interview-qa:q2",
+      "a_q": "What is the difference between State and Props?",
+      "b_id": "ch7:topic-14:q2",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.864,
+      "a_id": "ch7:topic-14:q4",
+      "a_q": "What is the difference between HTTP and HTTPS?",
+      "b_id": "ch7:topic-14:q8",
+      "b_q": "What is the difference between GET and POST?"
+    },
+    {
+      "ratio": 0.864,
+      "a_id": "ch7:topic-14:q8",
+      "a_q": "What is the difference between GET and POST?",
+      "b_id": "ch11:topic-interview-qa:q10",
+      "b_q": "Q10: What is the difference between QA and Testing?"
+    },
+    {
+      "ratio": 0.863,
+      "a_id": "ch7:topic-14:q8",
+      "a_q": "What is the difference between GET and POST?",
+      "b_id": "ch11:topic-interview-qa:q8",
+      "b_q": "Q8: What is the difference between Severity and Priority?"
+    },
+    {
+      "ratio": 0.857,
+      "a_id": "ch2:top-interview-qa:q7",
+      "a_q": "What is the difference between a Heap and a BST?",
+      "b_id": "ch12:top-cte:q2",
+      "b_q": "What is the difference between a Subquery and a CTE?"
+    },
+    {
+      "ratio": 0.857,
+      "a_id": "ch6:top-interview-qa:q2",
+      "a_q": "What is the difference between State and Props?",
+      "b_id": "ch12:topic-dbms-interview-qa:q1",
+      "b_q": "Q1: What is the difference between DBMS and RDBMS?"
+    },
+    {
+      "ratio": 0.857,
+      "a_id": "ch6:top-interview-qa:q10",
+      "a_q": "What is the difference between React and Next.js?",
+      "b_id": "ch7:topic-14:q8",
+      "b_q": "What is the difference between GET and POST?"
+    },
+    {
+      "ratio": 0.854,
+      "a_id": "ch5:topic-async-await:trap-await-blocking",
+      "a_q": "Does await block the entire JavaScript application?",
+      "b_id": "ch5:top-interview-qa:q3",
+      "b_q": "Does await block the entire JavaScript runtime?"
+    },
+    {
+      "ratio": 0.854,
+      "a_id": "ch6:top-express-routing-middleware:q1",
+      "a_q": "What is the difference between GET and POST routes?",
+      "b_id": "ch6:top-interview-qa:q2",
+      "b_q": "What is the difference between State and Props?"
+    },
+    {
+      "ratio": 0.854,
+      "a_id": "ch1:topic-6:q1",
+      "a_q": "What is the difference between forEach() and map()?",
+      "b_id": "ch7:topic-14:q8",
+      "b_q": "What is the difference between GET and POST?"
+    },
+    {
+      "ratio": 0.854,
+      "a_id": "ch11:topic-interview-qa:q10",
+      "a_q": "Q10: What is the difference between QA and Testing?",
+      "b_id": "ch12:topic-dbms-interview-qa:q2",
+      "b_q": "Q2: What is the difference between SQL and NoSQL?"
+    },
+    {
+      "ratio": 0.854,
+      "a_id": "ch12:topic-dbms-interview-qa:q1",
+      "a_q": "Q1: What is the difference between DBMS and RDBMS?",
+      "b_id": "ch12:topic-dbms-interview-qa:q2",
+      "b_q": "Q2: What is the difference between SQL and NoSQL?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch6:top-interview-qa:q2",
+      "a_q": "What is the difference between State and Props?",
+      "b_id": "ch12:top-delete-truncate-drop:q1",
+      "b_q": "What is the difference between DELETE, TRUNCATE, and DROP?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch6:top-interview-qa:q2",
+      "a_q": "What is the difference between State and Props?",
+      "b_id": "ch12:topic-dbms-interview-qa:q7",
+      "b_q": "Q7: What is the difference between DELETE, TRUNCATE, and DROP?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch11:topic-testing-strategies-levels:trap-driver-vs-stub",
+      "a_q": "What is the difference between a Driver and a Stub?",
+      "b_id": "ch12:top-cte:q2",
+      "b_q": "What is the difference between a Subquery and a CTE?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch1:topic-6:q1",
+      "a_q": "What is the difference between forEach() and map()?",
+      "b_id": "ch6:top-interview-qa:q10",
+      "b_q": "What is the difference between React and Next.js?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch1:topic-22:q2",
+      "a_q": "What is the difference between map() and filter()?",
+      "b_id": "ch7:topic-3-1:q1",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch1:topic-22:q2",
+      "a_q": "What is the difference between map() and filter()?",
+      "b_id": "ch7:topic-14:q2",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch1:topic-14:q11",
+      "a_q": "Q11. What is the difference between map() and filter()?",
+      "b_id": "ch7:topic-3-1:q1",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch1:topic-14:q11",
+      "a_q": "Q11. What is the difference between map() and filter()?",
+      "b_id": "ch7:topic-14:q2",
+      "b_q": "What is the difference between TCP and UDP?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch7:topic-3-1:q1",
+      "a_q": "What is the difference between TCP and UDP?",
+      "b_id": "ch12:topic-dbms-interview-qa:q1",
+      "b_q": "Q1: What is the difference between DBMS and RDBMS?"
+    },
+    {
+      "ratio": 0.851,
+      "a_id": "ch7:topic-14:q2",
+      "a_q": "What is the difference between TCP and UDP?",
+      "b_id": "ch12:topic-dbms-interview-qa:q1",
+      "b_q": "Q1: What is the difference between DBMS and RDBMS?"
+    },
+    {
+      "ratio": 0.85,
+      "a_id": "ch6:top-react-intro-spa:q1",
+      "a_q": "Is React a framework?",
+      "b_id": "ch6:top-react-intro-spa:trap-react-framework",
+      "b_q": "React is a framework."
+    },
+    {
+      "ratio": 0.85,
+      "a_id": "ch6:top-react-intro-spa:q1",
+      "a_q": "Is React a framework?",
+      "b_id": "ch6:top-flashcards-and-traps:trap-react-framework",
+      "b_q": "React is a framework."
+    }
+  ]
+}

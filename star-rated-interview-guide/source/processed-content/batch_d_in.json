@@ -1,0 +1,1779 @@
+[
+  {
+    "orig_id": "ch8:topic-ai-ml-dl:trap-ai-ml-subset",
+    "orig_ch": 8,
+    "orig_topic": "topic-ai-ml-dl",
+    "orig_topic_title": "AI vs Machine Learning vs Deep Learning",
+    "kind": "trap",
+    "q_en": "Is every AI system based on Machine Learning?",
+    "a_en": "No. Traditional rule-based systems can also be AI without using Machine Learning.",
+    "q_bn": "সব AI সিস্টেমই কি Machine Learning-এর ওপর ভিত্তি করে তৈরি?",
+    "a_bn": "না। প্রচলিত rule-based systems-ও Machine Learning ছাড়াই AI হতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch8:topic-ai-ml-dl:trap-ai-ml-subset"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-supervised-unsupervised:trap-clustering-supervised",
+    "orig_ch": 8,
+    "orig_topic": "topic-supervised-unsupervised",
+    "orig_topic_title": "Supervised vs Unsupervised Learning",
+    "kind": "trap",
+    "q_en": "Is clustering supervised learning?",
+    "a_en": "No. Clustering is usually an unsupervised learning technique because the data does not have predefined labels.",
+    "q_bn": "Clustering কি supervised learning?",
+    "a_bn": "না। Clustering সাধারণত একটি unsupervised learning technique, কারণ এতে data-র আগে থেকে নির্ধারিত কোনো labels থাকে না।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch8:topic-supervised-unsupervised:trap-clustering-supervised"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-features-targets:trap-multiple-features",
+    "orig_ch": 8,
+    "orig_topic": "topic-features-targets",
+    "orig_topic_title": "Features vs Label / Target",
+    "kind": "trap",
+    "q_en": "Can a dataset have multiple features?",
+    "a_en": "Yes. A model can use multiple input features to predict one or more target values.",
+    "q_bn": "একটি dataset-এ কি একাধিক features থাকতে পারে?",
+    "a_bn": "হ্যাঁ। একটি model এক বা একাধিক target value predict করার জন্য একাধিক input features ব্যবহার করতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch8:topic-features-targets:trap-multiple-features"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-regression-classification:trap-logistic-regression",
+    "orig_ch": 8,
+    "orig_topic": "topic-regression-classification",
+    "orig_topic_title": "Regression vs Classification",
+    "kind": "trap",
+    "q_en": "Is Logistic Regression used for regression problems?",
+    "a_en": "Despite its name, Logistic Regression is mainly used for classification, especially binary classification.",
+    "q_bn": "Logistic Regression কি regression problem-এর জন্য ব্যবহার করা হয়?",
+    "a_bn": "নামে Regression থাকলেও, Logistic Regression মূলত classification-এর জন্য ব্যবহৃত হয় — বিশেষ করে binary classification-এ।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-regression-classification:trap-logistic-regression"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-data-info-knowledge:trap-data-vs-info",
+    "orig_ch": 8,
+    "orig_topic": "topic-data-info-knowledge",
+    "orig_topic_title": "Data, Information, Knowledge & CRISP-DM",
+    "kind": "trap",
+    "q_en": "Are data and information the same thing?",
+    "a_en": "No. Data is raw facts without processing, while information is structured and processed data with context.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch8:topic-data-info-knowledge:trap-data-vs-info"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-dataset-splits:trap-repeated-test-tuning",
+    "orig_ch": 8,
+    "orig_topic": "topic-dataset-splits",
+    "orig_topic_title": "Training, Validation, and Test Data",
+    "kind": "trap",
+    "q_en": "Why should we not repeatedly tune the model using the test dataset?",
+    "a_en": "Because the model can indirectly become optimized for the test data, making the final evaluation less reliable.",
+    "q_bn": "Test dataset ব্যবহার করে বারবার model tune করা উচিত নয় কেন?",
+    "a_bn": "কারণ এতে model পরোক্ষভাবে test data-র জন্য optimize হয়ে যেতে পারে, ফলে চূড়ান্ত evaluation আর নির্ভরযোগ্য থাকে না।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-dataset-splits:trap-repeated-test-tuning"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-dataset-splits:trap-separate-train-test",
+    "orig_ch": 8,
+    "orig_topic": "topic-dataset-splits",
+    "orig_topic_title": "Training, Validation, and Test Data",
+    "kind": "trap",
+    "q_en": "Why should training and test data be separated?",
+    "a_en": "Because evaluating the model on the same data it learned from does not reliably measure its ability to generalize to unseen data.",
+    "q_bn": "Training এবং test data আলাদা রাখা উচিত কেন?",
+    "a_bn": "কারণ যে data থেকে model শিখেছে, সেই একই data দিয়ে evaluate করলে নতুন (unseen) data-তে model কেমন generalize করবে তা সঠিকভাবে বোঝা যায় না।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch8:topic-dataset-splits:trap-separate-train-test"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-overfitting-underfitting:trap-high-training-acc",
+    "orig_ch": 8,
+    "orig_topic": "topic-overfitting-underfitting",
+    "orig_topic_title": "Overfitting vs Underfitting",
+    "kind": "trap",
+    "q_en": "Is higher training accuracy always good?",
+    "a_en": "No. Very high training accuracy with poor validation/test accuracy may indicate overfitting.",
+    "q_bn": "বেশি training accuracy কি সবসময় ভালো?",
+    "a_bn": "না। Training accuracy অনেক বেশি কিন্তু validation/test accuracy খারাপ হওয়াটা overfitting-এর লক্ষণ হতে পারে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-overfitting-underfitting:trap-high-training-acc"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-common-algorithms:trap-random-forest-trees",
+    "orig_ch": 8,
+    "orig_topic": "topic-common-algorithms",
+    "orig_topic_title": "Common Machine Learning Algorithms",
+    "kind": "trap",
+    "q_en": "Does Random Forest always use just one Decision Tree?",
+    "a_en": "No. Random Forest combines predictions from multiple Decision Trees.",
+    "q_bn": "Random Forest কি সবসময় মাত্র একটি Decision Tree ব্যবহার করে?",
+    "a_bn": "না। Random Forest একাধিক Decision Trees-এর prediction একসাথে মিলিয়ে চূড়ান্ত ফলাফল দেয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch8:topic-common-algorithms:trap-random-forest-trees"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-clustering-association:trap-kmeans-k-required",
+    "orig_ch": 8,
+    "orig_topic": "topic-clustering-association",
+    "orig_topic_title": "Hierarchical Clustering & Association Rules",
+    "kind": "trap",
+    "q_en": "Does Hierarchical Clustering require setting K in advance like K-Means?",
+    "a_en": "No. Unlike K-Means, hierarchical clustering builds a complete dendrogram tree and allows cutting at any chosen distance level.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-clustering-association:trap-kmeans-k-required"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-model-evaluation:trap-precision-vs-recall",
+    "orig_ch": 8,
+    "orig_topic": "topic-model-evaluation",
+    "orig_topic_title": "Model Evaluation & Confusion Matrix",
+    "kind": "trap",
+    "q_en": "When is Recall more important than Precision, and vice versa?",
+    "a_en": "Recall is important when missing a positive case is costly (e.g., disease detection or fraud detection). Precision is important when false positives are costly (e.g., incorrectly flagging legitimate transactions or emails).",
+    "q_bn": "কখন Precision-এর চেয়ে Recall বেশি গুরুত্বপূর্ণ, আর কখন এর উল্টোটা?",
+    "a_bn": "কোনো positive case মিস হয়ে গেলে বড় ক্ষতি হলে Recall বেশি গুরুত্বপূর্ণ (যেমন রোগ নির্ণয় বা fraud detection)। আর ভুল করে negative-কে positive (false positive) বলে ফেললে বড় ক্ষতি হলে Precision বেশি গুরুত্বপূর্ণ (যেমন আসল transaction বা দরকারি email-কে ভুল করে spam/fraud বলা)।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-model-evaluation:trap-precision-vs-recall"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-data-preprocessing:trap-label-encoding",
+    "orig_ch": 8,
+    "orig_topic": "topic-data-preprocessing",
+    "orig_topic_title": "Data Preprocessing",
+    "kind": "trap",
+    "q_en": "Should we always use Label Encoding for categories?",
+    "a_en": "No. Label Encoding may introduce an artificial order. For categories without natural order, One-Hot Encoding is often safer.",
+    "q_bn": "Categories-এর জন্য কি সবসময় Label Encoding ব্যবহার করা উচিত?",
+    "a_bn": "না। Label Encoding-এ কৃত্রিম একটি ক্রম (artificial order) তৈরি হতে পারে। যেসব category-র নিজস্ব কোনো ক্রম নেই, সেগুলোর জন্য One-Hot Encoding সাধারণত বেশি নিরাপদ।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-data-preprocessing:trap-label-encoding"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-feature-scaling:trap-data-leakage-scaling",
+    "orig_ch": 8,
+    "orig_topic": "topic-feature-scaling",
+    "orig_topic_title": "Normalization and Feature Scaling",
+    "kind": "trap",
+    "q_en": "Should we scale data before splitting into train and test sets?",
+    "a_en": "No. To avoid data leakage, fit the scaler on the training data and then apply it to validation/test data.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch8:topic-feature-scaling:trap-data-leakage-scaling"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-descriptive-stats-exploration:trap-mean-vs-median-skew",
+    "orig_ch": 8,
+    "orig_topic": "topic-descriptive-stats-exploration",
+    "orig_topic_title": "Descriptive Statistics: Central Tendency & Dispersion",
+    "kind": "trap",
+    "q_en": "Should you always use Mean to represent the center of a distribution?",
+    "a_en": "No. If the data has extreme outliers or heavy skewness, the Median gives a much more reliable central location than the Mean.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-descriptive-stats-exploration:trap-mean-vs-median-skew"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-multivariate-visualization:trap-boxplot-vs-violin",
+    "orig_ch": 8,
+    "orig_topic": "topic-multivariate-visualization",
+    "orig_topic_title": "Multivariate Data Exploration & Visualization",
+    "kind": "trap",
+    "q_en": "What extra information does a Violin Plot show compared to a traditional Box Plot?",
+    "a_en": "A Box Plot only provides summary statistics (min, quartiles, median, max), whereas a Violin Plot also displays full kernel density curves showing where data points are densely clustered.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-multivariate-visualization:trap-boxplot-vs-violin"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-correlation:trap-correlation-causation",
+    "orig_ch": 8,
+    "orig_topic": "topic-correlation",
+    "orig_topic_title": "Correlation",
+    "kind": "trap",
+    "q_en": "Can two variables have correlation but no causal relationship?",
+    "a_en": "Yes. Correlation only shows statistical association, not necessarily cause and effect.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch8:topic-correlation:trap-correlation-causation"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-nlp:trap-nlp-text-only",
+    "orig_ch": 8,
+    "orig_topic": "topic-nlp",
+    "orig_topic_title": "NLP — Natural Language Processing",
+    "kind": "trap",
+    "q_en": "Is NLP only used for text?",
+    "a_en": "No. NLP can also work with spoken language when combined with technologies such as speech recognition and speech synthesis.",
+    "q_bn": "NLP কি শুধু text-এর জন্যই ব্যবহৃত হয়?",
+    "a_bn": "না। Speech recognition এবং speech synthesis-এর মতো প্রযুক্তির সাথে যুক্ত হয়ে NLP মানুষের কথ্য ভাষা (spoken language) নিয়েও কাজ করতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch8:topic-nlp:trap-nlp-text-only"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-text-preprocessing-nlp:trap-stemming-dictionary",
+    "orig_ch": 8,
+    "orig_topic": "topic-text-preprocessing-nlp",
+    "orig_topic_title": "Text Preprocessing in NLP",
+    "kind": "trap",
+    "q_en": "Does stemming always produce a valid English dictionary word?",
+    "a_en": "No. Stemming blindly cuts affixes, so words like 'university' might be cut to 'univers', which is not a proper dictionary word.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-text-preprocessing-nlp:trap-stemming-dictionary"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-tfidf-vectorization:trap-tfidf-word-order",
+    "orig_ch": 8,
+    "orig_topic": "topic-tfidf-vectorization",
+    "orig_topic_title": "TF-IDF Vectorization & Feature Representation",
+    "kind": "trap",
+    "q_en": "Does standard TF-IDF retain word order and sentence grammar?",
+    "a_en": "No. TF-IDF is a bag-of-words method that tracks word counts and rarity without preserving sentence grammar or sequential word order.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch8:topic-tfidf-vectorization:trap-tfidf-word-order"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-ml-pipeline:trap-deployment-final-step",
+    "orig_ch": 8,
+    "orig_topic": "topic-ml-pipeline",
+    "orig_topic_title": "Basic Machine Learning Pipeline",
+    "kind": "trap",
+    "q_en": "Is deploying a model the final step of Machine Learning?",
+    "a_en": "No. After deployment, the model should be monitored and potentially retrained as data and real-world behavior change.",
+    "q_bn": "Model deploy করাই কি Machine Learning-এর শেষ ধাপ?",
+    "a_bn": "না। Deployment-এর পরেও model-কে নিয়মিত monitor করতে হয় এবং বাস্তব data ও behavior বদলে গেলে প্রয়োজনে আবার retrain করতে হয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch8:topic-ml-pipeline:trap-deployment-final-step"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-interview-qa:q1",
+    "orig_ch": 8,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is the difference between AI, ML, and Deep Learning?",
+    "a_en": "AI is the broad discipline of creating intelligent agents. ML is a subset of AI where systems learn representations from data. Deep Learning is a specialized branch of ML utilizing multi-layered artificial neural networks.",
+    "q_bn": "AI, ML এবং Deep Learning-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "AI হলো বুদ্ধিমান সিস্টেম (intelligent agents) তৈরির বিস্তৃত ক্ষেত্র। ML হলো AI-এর একটি subset, যেখানে সিস্টেম data থেকে pattern শেখে। আর Deep Learning হলো ML-এর একটি বিশেষ শাখা, যা multi-layered artificial neural networks ব্যবহার করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch8:topic-interview-qa:q1"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-interview-qa:q2",
+    "orig_ch": 8,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Why is Accuracy often insufficient for evaluating classification models?",
+    "a_en": "Accuracy can be heavily distorted on imbalanced datasets where a naive model predicting only the majority class achieves high accuracy while entirely failing to identify minority instances.",
+    "q_bn": "Classification model evaluate করার জন্য শুধু Accuracy অনেক সময় যথেষ্ট নয় কেন?",
+    "a_bn": "Imbalanced datasets-এ Accuracy খুব বিভ্রান্তিকর হতে পারে — কারণ একটি সাধারণ model শুধু majority class predict করেই অনেক বেশি accuracy পেতে পারে, অথচ minority class-এর একটি উদাহরণও সঠিকভাবে ধরতে পারে না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch8:topic-interview-qa:q2"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-interview-qa:q3",
+    "orig_ch": 8,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "How do you detect and prevent Overfitting in Machine Learning?",
+    "a_en": "Overfitting is identified by high training performance paired with poor validation/test performance. It is mitigated using regularization (L1/L2), cross-validation, pruning, dropout, or collecting more training data.",
+    "q_bn": "Machine Learning-এ Overfitting কীভাবে শনাক্ত (detect) ও প্রতিরোধ (prevent) করবে?",
+    "a_bn": "Training performance অনেক ভালো কিন্তু validation/test performance খারাপ হলে Overfitting বোঝা যায়। Regularization (L1/L2), cross-validation, pruning, dropout ব্যবহার করে অথবা আরও বেশি training data সংগ্রহ করে এটি কমানো যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch8:topic-interview-qa:q3"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-interview-qa:q4",
+    "orig_ch": 8,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is the difference between Normalization and Standardization?",
+    "a_en": "Normalization (Min-Max) bounds feature values to a fixed range (typically 0 to 1), whereas Standardization (Standard Scaler) rescales data to zero mean and unit variance.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch8:topic-interview-qa:q4"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-interview-qa:q5",
+    "orig_ch": 8,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is the difference between Stemming and Lemmatization in NLP?",
+    "a_en": "Stemming uses rule-based heuristic chopping of word endings which may produce non-dictionary words. Lemmatization uses a vocabulary dictionary and morphological analysis to extract the valid root lemma.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch8:topic-interview-qa:q5"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-interview-qa:q6",
+    "orig_ch": 8,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "How does TF-IDF help in NLP classification tasks?",
+    "a_en": "TF-IDF assigns numerical weights to words by penalizing common ubiquitous words (low IDF) and rewarding distinctive domain words (high IDF), converting unstructured text into clean numerical vectors for machine learning classifiers.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch8:topic-interview-qa:q6"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-flashcards-and-summary:trap-final-1",
+    "orig_ch": 8,
+    "orig_topic": "topic-flashcards-and-summary",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "High training accuracy guarantees high model quality.",
+    "a_en": "High training accuracy coupled with weak validation/test performance indicates overfitting.",
+    "q_bn": "বেশি training accuracy মানেই model-এর quality ভালো।",
+    "a_bn": "Training accuracy অনেক বেশি হওয়ার পাশাপাশি validation/test performance দুর্বল হলে তা overfitting নির্দেশ করে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch8:topic-flashcards-and-summary:trap-final-1"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-flashcards-and-summary:trap-final-2",
+    "orig_ch": 8,
+    "orig_topic": "topic-flashcards-and-summary",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Correlation implies direct causation.",
+    "a_en": "Correlation only indicates statistical co-movement and does not establish a causal relationship.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch8:topic-flashcards-and-summary:trap-final-2"
+    ]
+  },
+  {
+    "orig_id": "ch8:topic-flashcards-and-summary:trap-final-3",
+    "orig_ch": 8,
+    "orig_topic": "topic-flashcards-and-summary",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Common stopwords carry the highest weight in TF-IDF vectorization.",
+    "a_en": "Common stopwords appear across almost every document, making their IDF score 0 and nullifying their TF-IDF weight.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch8:topic-flashcards-and-summary:trap-final-3"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-os-kernel-modes:trap-mode-switch",
+    "orig_ch": 9,
+    "orig_topic": "topic-os-kernel-modes",
+    "orig_topic_title": "Operating System Roles & Dual-Mode Operations",
+    "kind": "trap",
+    "q_en": "Can user programs run privileged hardware instructions directly?",
+    "a_en": "No. User programs must make a system call to switch the CPU to Kernel Mode (mode bit 0) first.",
+    "q_bn": "User programs কি সরাসরি privileged hardware instructions চালাতে পারে?",
+    "a_bn": "না। User programs-কে প্রথমে একটি system call করতে হয়, যাতে CPU Kernel Mode (mode bit 0)-এ switch করতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch9:topic-os-kernel-modes:trap-mode-switch"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-process-structure-lifecycle:trap-ready-vs-waiting",
+    "orig_ch": 9,
+    "orig_topic": "topic-process-structure-lifecycle",
+    "orig_topic_title": "Process Memory Structure & Lifecycle",
+    "kind": "trap",
+    "q_en": "Are Ready and Waiting states the same?",
+    "a_en": "No. A ready process has all resources and only needs the CPU. A waiting process is stuck waiting for an I/O event.",
+    "q_bn": "Ready আর Waiting state কি একই জিনিস?",
+    "a_bn": "না। Ready process-এর কাছে সব resource আছে, শুধু CPU পেলেই চলবে। কিন্তু Waiting process কোনো I/O event শেষ হওয়ার জন্য আটকে থাকে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch9:topic-process-structure-lifecycle:trap-ready-vs-waiting"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-threads-concurrency:trap-multithread-parallel",
+    "orig_ch": 9,
+    "orig_topic": "topic-threads-concurrency",
+    "orig_topic_title": "Threads, Multithreading Models & Amdahl's Law",
+    "kind": "trap",
+    "q_en": "Does multithreading always mean true parallel execution?",
+    "a_en": "No. On a single-core CPU, multithreading is concurrent time-slicing, not true hardware parallelism.",
+    "q_bn": "Multithreading মানেই কি সবসময় সত্যিকারের parallel execution?",
+    "a_bn": "না। Single-core CPU-তে multithreading আসলে concurrent time-slicing করে চলে, এটি সত্যিকারের hardware parallelism নয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch9:topic-threads-concurrency:trap-multithread-parallel"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-cpu-scheduling-algorithms:trap-rr-quantum",
+    "orig_ch": 9,
+    "orig_topic": "topic-cpu-scheduling-algorithms",
+    "orig_topic_title": "CPU Scheduling Algorithms & Criteria",
+    "kind": "trap",
+    "q_en": "Should the Round Robin time quantum be extremely small?",
+    "a_en": "No. If too small, the CPU spends more time switching contexts than running actual instructions.",
+    "q_bn": "Round Robin-এ time quantum কি একদম খুব ছোট হওয়া উচিত?",
+    "a_bn": "না। Quantum খুব ছোট হলে CPU আসল instructions চালানোর চেয়ে context switch করতেই বেশি সময় নষ্ট করবে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch9:topic-cpu-scheduling-algorithms:trap-rr-quantum"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-synchronization-mutex-semaphore:trap-mutex-vs-semaphore",
+    "orig_ch": 9,
+    "orig_topic": "topic-synchronization-mutex-semaphore",
+    "orig_topic_title": "Race Conditions, Critical Section & Semaphores",
+    "kind": "trap",
+    "q_en": "Can any thread release a Mutex lock?",
+    "a_en": "No. A mutex must be unlocked by the exact thread that acquired it. A semaphore can be signaled by different threads.",
+    "q_bn": "যেকোনো thread কি একটি Mutex lock release করতে পারে?",
+    "a_bn": "না। যে thread Mutex lock acquire করেছে, একমাত্র সেই thread-ই তা unlock করতে পারে। তবে Semaphore যেকোনো অন্য thread থেকে signal করা যায়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch9:topic-synchronization-mutex-semaphore:trap-mutex-vs-semaphore"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-deadlocks-coffman:trap-cycle-deadlock",
+    "orig_ch": 9,
+    "orig_topic": "topic-deadlocks-coffman",
+    "orig_topic_title": "Deadlock Characterization, Prevention & Banker's Algorithm",
+    "kind": "trap",
+    "q_en": "Does a cycle in a Resource Allocation Graph always mean a deadlock?",
+    "a_en": "False. It guarantees deadlock only for single-instance resources. If resources have multiple instances, a cycle might not be deadlocked.",
+    "q_bn": "Resource Allocation Graph-এ cycle থাকলেই কি সবসময় deadlock হয়?",
+    "a_bn": "ভুল। শুধুমাত্র single-instance resources-এর ক্ষেত্রেই এটি deadlock নিশ্চিত করে। Multiple-instance resources থাকলে cycle সত্ত্বেও deadlock নাও হতে পারে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch9:topic-deadlocks-coffman:trap-cycle-deadlock",
+      "ch9:topic-flashcards-and-summary-os:trap-final-2"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-memory-paging-virtual:trap-page-fault-bug",
+    "orig_ch": 9,
+    "orig_topic": "topic-memory-paging-virtual",
+    "orig_topic_title": "Virtual Memory, Paging, Page Faults & Thrashing",
+    "kind": "trap",
+    "q_en": "Is a Page Fault an application crash error?",
+    "a_en": "No. It is a standard hardware-OS mechanism to fetch missing pages on demand from disk into RAM.",
+    "q_bn": "Page Fault কি কোনো application crash error?",
+    "a_bn": "না। এটি একটি স্বাভাবিক hardware-OS mechanism, যা প্রয়োজন অনুযায়ী disk থেকে missing pages RAM-এ নিয়ে আসে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch9:topic-memory-paging-virtual:trap-page-fault-bug"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-system-design-scaling:trap-lb-bottlenecks",
+    "orig_ch": 9,
+    "orig_topic": "topic-system-design-scaling",
+    "orig_topic_title": "Scalability, Load Balancing & High Availability",
+    "kind": "trap",
+    "q_en": "Does putting a Load Balancer in front solve every scalability bottleneck?",
+    "a_en": "No. Unoptimized databases, slow disk I/O, and un-cached backend bottlenecks can still bring the system down.",
+    "q_bn": "সামনে একটি Load Balancer বসালেই কি সব scalability bottleneck সমাধান হয়ে যায়?",
+    "a_bn": "না। Unoptimized database, ধীর disk I/O এবং cache না করা backend bottlenecks তখনও পুরো system-কে down করে দিতে পারে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch9:topic-system-design-scaling:trap-lb-bottlenecks"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-interview-qa-os:q1",
+    "orig_ch": 9,
+    "orig_topic": "topic-interview-qa-os",
+    "orig_topic_title": "Common Technical Interview Questions",
+    "kind": "question",
+    "q_en": "What is the key difference between a Process and a Thread?",
+    "a_en": "A process is an isolated executing program with its own memory space. A thread is a lightweight unit of execution within a process that shares the process heap and code space.",
+    "q_bn": "Process এবং Thread-এর মধ্যে মূল পার্থক্য কী?",
+    "a_bn": "Process হলো একটি isolated executing program, যার নিজস্ব আলাদা memory space থাকে। অন্যদিকে Thread হলো একটি process-এর ভেতরের lightweight execution unit, যা ওই process-এর heap এবং code space share করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch9:topic-interview-qa-os:q1"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-interview-qa-os:q2",
+    "orig_ch": 9,
+    "orig_topic": "topic-interview-qa-os",
+    "orig_topic_title": "Common Technical Interview Questions",
+    "kind": "question",
+    "q_en": "Why is Context Switching pure system overhead?",
+    "a_en": "Because while saving registers, updating the PCB, and flushing CPU caches, no user application instructions are being computed.",
+    "q_bn": "Context Switching-কে কেন পুরোপুরি system overhead বলা হয়?",
+    "a_bn": "কারণ registers save করা, PCB update করা এবং CPU cache flush করার সময় কোনো user application-এর আসল instruction execute হয় না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch9:topic-interview-qa-os:q2"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-interview-qa-os:q3",
+    "orig_ch": 9,
+    "orig_topic": "topic-interview-qa-os",
+    "orig_topic_title": "Common Technical Interview Questions",
+    "kind": "question",
+    "q_en": "What are the four Coffman conditions necessary for a Deadlock?",
+    "a_en": "Mutual Exclusion, Hold and Wait, No Preemption, and Circular Wait. All four must exist simultaneously.",
+    "q_bn": "Deadlock হওয়ার জন্য প্রয়োজনীয় ৪টি Coffman condition কী কী?",
+    "a_bn": "Mutual Exclusion, Hold and Wait, No Preemption এবং Circular Wait। এই চারটি শর্ত একসাথে উপস্থিত থাকলেই deadlock হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch9:topic-interview-qa-os:q3"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-interview-qa-os:q4",
+    "orig_ch": 9,
+    "orig_topic": "topic-interview-qa-os",
+    "orig_topic_title": "Common Technical Interview Questions",
+    "kind": "question",
+    "q_en": "How does Paging avoid External Fragmentation?",
+    "a_en": "By breaking memory into fixed-sized blocks (pages and frames). Any free physical frame can be allocated to any process, eliminating unusable variable-sized gaps.",
+    "q_bn": "Paging কীভাবে External Fragmentation দূর করে?",
+    "a_bn": "Memory-কে সমান আকারের fixed-sized blocks (pages এবং frames)-এ ভাগ করার মাধ্যমে। যেকোনো ফাঁকা physical frame যেকোনো process-কে দেওয়া যায়, ফলে অব্যবহৃত variable-sized ফাঁকা জায়গা আর তৈরি হয় না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch9:topic-interview-qa-os:q4"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-interview-qa-os:q5",
+    "orig_ch": 9,
+    "orig_topic": "topic-interview-qa-os",
+    "orig_topic_title": "Common Technical Interview Questions",
+    "kind": "question",
+    "q_en": "What causes Thrashing and how do you fix it?",
+    "a_en": "Thrashing is caused by lack of physical RAM where the OS spends all time servicing page faults. It is fixed by reducing running processes or installing more RAM.",
+    "q_bn": "Thrashing কেন হয় এবং এটি কীভাবে সমাধান করা যায়?",
+    "a_bn": "Physical RAM-এর অভাবে যখন OS সব সময় page fault সামলাতেই ব্যস্ত থাকে, তখন Thrashing হয়। চলমান process কমিয়ে অথবা আরও RAM লাগিয়ে এটি সমাধান করা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch9:topic-interview-qa-os:q5"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-interview-qa-os:q6",
+    "orig_ch": 9,
+    "orig_topic": "topic-interview-qa-os",
+    "orig_topic_title": "Common Technical Interview Questions",
+    "kind": "question",
+    "q_en": "What is the primary difference between a Mutex and a Semaphore?",
+    "a_en": "A mutex is an ownership lock (only the locker can unlock). A semaphore is a signaling mechanism with a counter that can be incremented by any thread.",
+    "q_bn": "Mutex এবং Semaphore-এর মধ্যে প্রধান পার্থক্য কী?",
+    "a_bn": "Mutex হলো একটি ownership lock (যে thread lock করে, শুধু সেই unlock করতে পারে)। আর Semaphore হলো counter-সহ একটি signaling mechanism, যা যেকোনো thread থেকে increment/signal করা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch9:topic-interview-qa-os:q6"
+    ]
+  },
+  {
+    "orig_id": "ch9:topic-flashcards-and-summary-os:trap-final-1",
+    "orig_ch": 9,
+    "orig_topic": "topic-flashcards-and-summary-os",
+    "orig_topic_title": "Rapid Revision Flashcards & Final Traps",
+    "kind": "trap",
+    "q_en": "Threads share all memory segments including the stack.",
+    "a_en": "False. Threads share the code, data, and heap segments, but each thread strictly keeps its own private stack and registers.",
+    "q_bn": "Threads stack-সহ সব memory segment share করে।",
+    "a_bn": "ভুল। Threads শুধু code, data এবং heap segment share করে, কিন্তু প্রতিটি thread-এর নিজস্ব আলাদা private stack ও registers থাকে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch9:topic-flashcards-and-summary-os:trap-final-1"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-software-engineering-crisis:trap-software-wear-out",
+    "orig_ch": 11,
+    "orig_topic": "topic-software-engineering-crisis",
+    "orig_topic_title": "Software Engineering & The Software Crisis",
+    "kind": "trap",
+    "q_en": "Does software wear out over time like hardware?",
+    "a_en": "No. Hardware wears out physically. Software deteriorates when new changes introduce bugs.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch11:topic-software-engineering-crisis:trap-software-wear-out"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-software-engineering-crisis:trap-add-programmers",
+    "orig_ch": 11,
+    "orig_topic": "topic-software-engineering-crisis",
+    "orig_topic_title": "Software Engineering & The Software Crisis",
+    "kind": "trap",
+    "q_en": "Can you speed up a delayed project by adding more developers?",
+    "a_en": "No. New people need training and increase communication overhead, slowing things down.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch11:topic-software-engineering-crisis:trap-add-programmers"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-sdlc-lifecycle:trap-sdlc-after-deployment",
+    "orig_ch": 11,
+    "orig_topic": "topic-sdlc-lifecycle",
+    "orig_topic_title": "Software Development Life Cycle (SDLC)",
+    "kind": "trap",
+    "q_en": "Does SDLC end right after deployment?",
+    "a_en": "No. Maintenance is the longest phase and lasts as long as the software is in use.",
+    "q_bn": "Deployment-এর পরপরই কি SDLC শেষ হয়ে যায়?",
+    "a_bn": "না। Maintenance হলো সবচেয়ে দীর্ঘ ধাপ এবং সফটওয়্যার যতদিন ব্যবহৃত হয় ততদিন এটি চলতে থাকে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-sdlc-lifecycle:trap-sdlc-after-deployment"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-process-models-comparison:trap-waterfall-change",
+    "orig_ch": 11,
+    "orig_topic": "topic-process-models-comparison",
+    "orig_topic_title": "SDLC Process Models: Waterfall, V-Model & Prototyping",
+    "kind": "trap",
+    "q_en": "Can Waterfall easily handle changing customer requirements?",
+    "a_en": "No. Waterfall assumes stable requirements; changes require restarting or costly rework.",
+    "q_bn": "Waterfall কি সহজে পরিবর্তনশীল customer requirements handle করতে পারে?",
+    "a_bn": "না। Waterfall ধরে নেয় requirements স্থির থাকবে; কোনো পরিবর্তন হলে নতুন করে শুরু করতে হয় বা ব্যয়বহুল rework করতে হয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-process-models-comparison:trap-waterfall-change"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-waterfall-vs-agile:trap-agile-no-documentation",
+    "orig_ch": 11,
+    "orig_topic": "topic-waterfall-vs-agile",
+    "orig_topic_title": "Agile Principles",
+    "kind": "trap",
+    "q_en": "Does Agile mean you should never write documentation?",
+    "a_en": "No. Agile simply avoids useless paperwork, keeping documentation light and useful.",
+    "q_bn": "Agile মানে কি কখনোই documentation লেখা যাবে না?",
+    "a_bn": "না। Agile শুধু অপ্রয়োজনীয় কাগজপত্র এড়িয়ে চলে এবং documentation-কে হালকা ও কার্যকর রাখে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch11:topic-waterfall-vs-agile:trap-agile-no-documentation"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-scrum-framework:trap-changing-sprint-backlog",
+    "orig_ch": 11,
+    "orig_topic": "topic-scrum-framework",
+    "orig_topic_title": "Scrum",
+    "kind": "trap",
+    "q_en": "Can the Product Owner add new items mid-sprint?",
+    "a_en": "No. The sprint backlog is locked during the sprint. New ideas wait for the next sprint.",
+    "q_bn": "Product Owner কি sprint চলাকালীন মাঝপথে নতুন item যোগ করতে পারেন?",
+    "a_bn": "না। Sprint চলাকালীন sprint backlog লক থাকে। নতুন আইডিয়াগুলো পরের sprint-এর জন্য অপেক্ষা করে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch11:topic-scrum-framework:trap-changing-sprint-backlog"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-extreme-programming-xp:trap-xp-pair-programming",
+    "orig_ch": 11,
+    "orig_topic": "topic-extreme-programming-xp",
+    "orig_topic_title": "Extreme Programming (XP)",
+    "kind": "trap",
+    "q_en": "In Pair Programming, do both developers write code separately?",
+    "a_en": "No. Both work on one machine; one types while the other reviews logic and plans ahead.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch11:topic-extreme-programming-xp:trap-xp-pair-programming"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-requirements-engineering-overview:trap-requirement-vs-design",
+    "orig_ch": 11,
+    "orig_topic": "topic-requirements-engineering-overview",
+    "orig_topic_title": "Software Requirements Engineering",
+    "kind": "trap",
+    "q_en": "Is a specific technical implementation always a requirement?",
+    "a_en": "No. A requirement describes the needed behavior or constraint; implementation details belong to design unless explicitly required.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch11:topic-requirements-engineering-overview:trap-requirement-vs-design"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-requirement-elicitation:trap-elicitation-one-source",
+    "orig_ch": 11,
+    "orig_topic": "topic-requirement-elicitation",
+    "orig_topic_title": "Requirement Elicitation",
+    "kind": "trap",
+    "q_en": "Should requirements always come only from the client?",
+    "a_en": "No. Different stakeholders and actual users can reveal different requirements and constraints.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-requirement-elicitation:trap-elicitation-one-source"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-functional-vs-non-functional:trap-security-classification",
+    "orig_ch": 11,
+    "orig_topic": "topic-functional-vs-non-functional",
+    "orig_topic_title": "Functional vs Non-Functional Requirements",
+    "kind": "trap",
+    "q_en": "Is security purely a functional requirement?",
+    "a_en": "No. Security is a non-functional quality trait that leads to functional features like login pages.",
+    "q_bn": "Security কি পুরোপুরি একটি functional requirement?",
+    "a_bn": "না। Security একটি non-functional quality বৈশিষ্ট্য, যা থেকে login page-এর মতো functional features তৈরি হয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch11:topic-functional-vs-non-functional:trap-security-classification"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-user-stories:trap-story-equals-implementation",
+    "orig_ch": 11,
+    "orig_topic": "topic-user-stories",
+    "orig_topic_title": "User Stories & Acceptance Criteria",
+    "kind": "trap",
+    "q_en": "Does a user story describe exactly how developers must implement a feature?",
+    "a_en": "No. It describes the user need and expected value; implementation details are usually left to the development team.",
+    "q_bn": "একটি user story কি ঠিক কীভাবে developer-দের feature-টি implement করতে হবে তা বলে দেয়?",
+    "a_bn": "না। এটি user-এর চাহিদা এবং প্রত্যাশিত value বর্ণনা করে; implementation details সাধারণত development team-এর ওপর ছেড়ে দেওয়া হয়।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch11:topic-user-stories:trap-story-equals-implementation"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-requirement-analysis-prioritization:trap-requirement-validation-code-testing",
+    "orig_ch": 11,
+    "orig_topic": "topic-requirement-analysis-prioritization",
+    "orig_topic_title": "Requirement Analysis, Prioritization & Validation",
+    "kind": "trap",
+    "q_en": "Is requirement validation the same as testing the finished application?",
+    "a_en": "No. Requirement validation happens before implementation to ensure the requirements themselves are correct and usable.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-requirement-analysis-prioritization:trap-requirement-validation-code-testing"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-software-design-principles:trap-high-coupling",
+    "orig_ch": 11,
+    "orig_topic": "topic-software-design-principles",
+    "orig_topic_title": "Software Design",
+    "kind": "trap",
+    "q_en": "Is high coupling good for software design?",
+    "a_en": "No. High coupling causes domino-effect bugs whenever you make a change.",
+    "q_bn": "High coupling কি software design-এর জন্য ভালো?",
+    "a_bn": "না। High coupling থাকলে যেকোনো পরিবর্তন করলেই domino-effect-এর মতো একের পর এক bug তৈরি হয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-software-design-principles:trap-high-coupling"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-software-quality:trap-qa-qc-same",
+    "orig_ch": 11,
+    "orig_topic": "topic-software-quality",
+    "orig_topic_title": "Software Quality Assurance VS Quality Control",
+    "kind": "trap",
+    "q_en": "Are Quality Assurance and Quality Control the same?",
+    "a_en": "No. QA focuses on preventing defects by improving processes, while QC focuses on finding defects by checking and testing the software.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch11:topic-software-quality:trap-qa-qc-same"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-verification-vs-validation:trap-developer-testing",
+    "orig_ch": 11,
+    "orig_topic": "topic-verification-vs-validation",
+    "orig_topic_title": "Testing Fundamentals: Verification vs Validation",
+    "kind": "trap",
+    "q_en": "Should only the original developer test their own code?",
+    "a_en": "No. Developers have blind spots; independent testers test aggressively to find hidden bugs.",
+    "q_bn": "শুধু মূল developer-এরই কি নিজের কোড টেস্ট করা উচিত?",
+    "a_bn": "না। Developer-দের নিজস্ব blind spots থাকতে পারে; লুকানো bug ধরার জন্য independent tester-রা আরও গভীরভাবে টেস্ট করেন।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch11:topic-verification-vs-validation:trap-developer-testing"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-testing-strategies-levels:trap-driver-vs-stub",
+    "orig_ch": 11,
+    "orig_topic": "topic-testing-strategies-levels",
+    "orig_topic_title": "Testing Strategies",
+    "kind": "trap",
+    "q_en": "What is the difference between a Driver and a Stub?",
+    "a_en": "A Driver acts as the caller module. A Stub acts as the called module being simulated.",
+    "q_bn": "Driver এবং Stub-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Driver হলো caller module হিসেবে কাজ করে। আর Stub হলো called module হিসেবে কাজ করে, যেটিকে simulate করা হচ্ছে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch11:topic-testing-strategies-levels:trap-driver-vs-stub"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-black-box-techniques:trap-boundary-middle-values",
+    "orig_ch": 11,
+    "orig_topic": "topic-black-box-techniques",
+    "orig_topic_title": "Common Black-Box Testing Techniques",
+    "kind": "trap",
+    "q_en": "Does Boundary Value Analysis mainly focus on random middle values?",
+    "a_en": "No. It focuses on values at and around the boundaries where defects commonly occur.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch11:topic-black-box-techniques:trap-boundary-middle-values"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-test-case-bug-basics:trap-severity-priority-same",
+    "orig_ch": 11,
+    "orig_topic": "topic-test-case-bug-basics",
+    "orig_topic_title": "Test Cases, Bugs, Severity & Priority",
+    "kind": "trap",
+    "q_en": "Are Severity and Priority the same thing?",
+    "a_en": "No. Severity measures impact; Priority determines urgency.",
+    "q_bn": "Severity এবং Priority কি একই জিনিস?",
+    "a_bn": "না। Severity প্রভাব (impact) মাপে; আর Priority জরুরি অবস্থা (urgency) নির্ধারণ করে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch11:topic-test-case-bug-basics:trap-severity-priority-same"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-test-types-smoke-regression:trap-smoke-equals-regression",
+    "orig_ch": 11,
+    "orig_topic": "topic-test-types-smoke-regression",
+    "orig_topic_title": "Smoke, Sanity & Regression Testing",
+    "kind": "trap",
+    "q_en": "Is Smoke Testing the same as Regression Testing?",
+    "a_en": "No. Smoke testing checks whether a build is stable enough for further testing, while regression checks whether existing functionality was broken by changes.",
+    "q_bn": "Smoke Testing কি Regression Testing-এর মতোই?",
+    "a_bn": "না। Smoke testing দেখে build-টি আরও টেস্ট করার মতো stable কিনা, আর regression দেখে পরিবর্তনের কারণে আগের কোনো functionality ভেঙে গেছে কিনা।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-test-types-smoke-regression:trap-smoke-equals-regression"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-white-vs-black-box:trap-independent-path",
+    "orig_ch": 11,
+    "orig_topic": "topic-white-vs-black-box",
+    "orig_topic_title": "White-Box Testing",
+    "kind": "trap",
+    "q_en": "Does re-running an old code path count as a new independent path?",
+    "a_en": "No. An independent path must cover at least one brand new code condition or edge.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch11:topic-white-vs-black-box:trap-independent-path"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-git-basics-concepts:trap-git-without-github",
+    "orig_ch": 11,
+    "orig_topic": "topic-git-basics-concepts",
+    "orig_topic_title": "Git & Version Control in Practice",
+    "kind": "trap",
+    "q_en": "Does Git need GitHub to work?",
+    "a_en": "No. Git works completely offline on your local computer.",
+    "q_bn": "Git কাজ করার জন্য কি GitHub দরকার হয়?",
+    "a_bn": "না। Git আপনার কম্পিউটারে সম্পূর্ণ অফলাইনে কাজ করতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch11:topic-git-basics-concepts:trap-git-without-github"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-cicd-fundamentals:trap-delivery-vs-deployment",
+    "orig_ch": 11,
+    "orig_topic": "topic-cicd-fundamentals",
+    "orig_topic_title": "CI/CD & DevOps Automation",
+    "kind": "trap",
+    "q_en": "Are Continuous Delivery and Continuous Deployment the exact same thing?",
+    "a_en": "No. Continuous Delivery needs manual sign-off; Continuous Deployment ships automatically.",
+    "q_bn": "Continuous Delivery এবং Continuous Deployment কি হুবহু একই জিনিস?",
+    "a_bn": "না। Continuous Delivery-তে manual sign-off লাগে; কিন্তু Continuous Deployment স্বয়ংক্রিয়ভাবে ship করে দেয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch11:topic-cicd-fundamentals:trap-delivery-vs-deployment"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-architecture-debt-practices:trap-microservices-by-default",
+    "orig_ch": 11,
+    "orig_topic": "topic-architecture-debt-practices",
+    "orig_topic_title": "Technical Debt, Code Review & Scalability",
+    "kind": "trap",
+    "q_en": "Should every new application start as microservices?",
+    "a_en": "No. Microservices add distributed network complexity. Most apps should start as a modular monolith.",
+    "q_bn": "প্রতিটি নতুন application কি microservices দিয়ে শুরু করা উচিত?",
+    "a_bn": "না। Microservices distributed network-এর জটিলতা বাড়ায়। বেশিরভাগ অ্যাপ একটি modular monolith হিসেবে শুরু করা উচিত।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-architecture-debt-practices:trap-microservices-by-default"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-software-principles:trap-dry-over-abstraction",
+    "orig_ch": 11,
+    "orig_topic": "topic-software-principles",
+    "orig_topic_title": "Core Design Principles: DRY, KISS, YAGNI & SOLID",
+    "kind": "trap",
+    "q_en": "Does DRY mean combining any two code blocks that look similar?",
+    "a_en": "No. Only combine them if they represent the exact same business rule, not just accidental similarity.",
+    "q_bn": "DRY মানে কি দেখতে একরকম যেকোনো দুটি code block একত্র করে ফেলা?",
+    "a_bn": "না। শুধু তখনই একত্র করুন যখন তারা হুবহু একই business rule represent করে, নিছক কাকতালীয় মিলের কারণে নয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-software-principles:trap-dry-over-abstraction"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q1",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q1: Why is fixing a bug in maintenance much more expensive than in requirements?",
+    "a_en": "Because a late bug requires redesigning, rewriting code, re-testing multiple components, and pushing patches to production.",
+    "q_bn": "Q1: Requirements ধাপের তুলনায় maintenance ধাপে bug fix করা এত বেশি ব্যয়বহুল কেন?",
+    "a_bn": "কারণ দেরিতে bug ধরা পড়লে নতুন করে ডিজাইন করা, কোড আবার লেখা, একাধিক component পুনরায় টেস্ট করা এবং production-এ patch পাঠানো লাগে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q1"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q2",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q2: What is the key difference between Verification and Validation?",
+    "a_en": "Verification checks if the product matches technical specs ('Are we building the product right?'). Validation checks if it solves user needs ('Are we building the right product?').",
+    "q_bn": "Q2: Verification এবং Validation-এর মধ্যে মূল পার্থক্য কী?",
+    "a_bn": "Verification যাচাই করে প্রোডাক্টটি technical specs অনুযায়ী হয়েছে কিনা ('Are we building the product right?')। আর Validation যাচাই করে এটি user-এর আসল চাহিদা মেটাচ্ছে কিনা ('Are we building the right product?')।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q2"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q3",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q3: What are High Cohesion and Low Coupling?",
+    "a_en": "High Cohesion means a class has one clear, focused job. Low Coupling means modules stay independent with minimal shared connections.",
+    "q_bn": "Q3: High Cohesion এবং Low Coupling বলতে কী বোঝায়?",
+    "a_bn": "High Cohesion মানে একটি class-এর একটিই পরিষ্কার ও নির্দিষ্ট কাজ থাকবে। আর Low Coupling মানে modules একে অপরের সাথে খুব কম নির্ভরতা নিয়ে স্বাধীনভাবে কাজ করবে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q3"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q4",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q4: What are the three roles in Scrum?",
+    "a_en": "Product Owner (manages backlog priorities), Scrum Master (removes blockers and guards the process), and the Development Team (builds the increments).",
+    "q_bn": "Q4: Scrum-এর তিনটি role কী কী?",
+    "a_bn": "Product Owner (backlog-এর priority সামলান), Scrum Master (blockers দূর করেন ও process রক্ষা করেন) এবং Development Team (increments তৈরি করে)।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q4"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q5",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q5: What is a software baseline in SCM?",
+    "a_en": "A formally reviewed and approved version of a document or codebase that requires formal approval to modify.",
+    "q_bn": "Q5: SCM-এ software baseline কী?",
+    "a_bn": "কোনো document বা codebase-এর আনুষ্ঠানিকভাবে review ও অনুমোদিত একটি সংস্করণ, যা পরিবর্তন করতে হলে formal approval লাগে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q5"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q6",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q6: What is the difference between White-Box and Black-Box testing?",
+    "a_en": "White-Box tests internal paths and code structure directly. Black-Box tests inputs and outputs from the outside without checking code.",
+    "q_bn": "Q6: White-Box এবং Black-Box testing-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "White-Box সরাসরি ভেতরের কোড ও লজিক্যাল path টেস্ট করে। আর Black-Box ভেতরের কোড না দেখেই বাইরে থেকে input ও output টেস্ট করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q6"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q7",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q7: What is Continuous Delivery vs Continuous Deployment?",
+    "a_en": "Continuous Delivery keeps code ready to release with a manual release trigger. Continuous Deployment automatically ships every passing commit to production.",
+    "q_bn": "Q7: Continuous Delivery বনাম Continuous Deployment কী?",
+    "a_bn": "Continuous Delivery কোডকে release-এর জন্য প্রস্তুত রাখে, তবে release করতে manual trigger লাগে। আর Continuous Deployment প্রতিটি passing commit স্বয়ংক্রিয়ভাবে production-এ পাঠিয়ে দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q7"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q8",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q8: What is the difference between Severity and Priority?",
+    "a_en": "Severity measures how much a defect impacts the system or business. Priority measures how urgently the defect should be fixed.",
+    "q_bn": "Q8: Severity এবং Priority-র মধ্যে পার্থক্য কী?",
+    "a_bn": "Severity পরিমাপ করে একটি defect সিস্টেম বা business-এ কতটা প্রভাব ফেলছে। আর Priority নির্ধারণ করে defect-টি কত দ্রুত fix করা দরকার।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q8"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q9",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q9: What is the difference between a User Story and Acceptance Criteria?",
+    "a_en": "A User Story describes a user's need and goal. Acceptance Criteria define the specific conditions that must be satisfied for the story to be considered complete.",
+    "q_bn": "Q9: User Story এবং Acceptance Criteria-র মধ্যে পার্থক্য কী?",
+    "a_bn": "User Story user-এর চাহিদা ও লক্ষ্য বর্ণনা করে। আর Acceptance Criteria সেই নির্দিষ্ট শর্তগুলো ঠিক করে যা পূরণ হলে story-টিকে complete ধরা হবে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q9"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-interview-qa:q10",
+    "orig_ch": 11,
+    "orig_topic": "topic-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q10: What is the difference between QA and Testing?",
+    "a_en": "QA focuses on improving processes to prevent defects, while Testing focuses on executing software to discover defects.",
+    "q_bn": "Q10: QA এবং Testing-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "QA defect প্রতিরোধ করার জন্য process উন্নত করার ওপর জোর দেয়, আর Testing সফটওয়্যার চালিয়ে defect খুঁজে বের করার ওপর জোর দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch11:topic-interview-qa:q10"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-revision-flashcards:trap-gt-testing-proves-no-bugs",
+    "orig_ch": 11,
+    "orig_topic": "topic-revision-flashcards",
+    "orig_topic_title": "Quick Flashcards",
+    "kind": "trap",
+    "q_en": "Running all tests guarantees there are zero bugs left in the code.",
+    "a_en": "Testing only shows that bugs exist, never that software is 100% bug-free.",
+    "q_bn": "সব টেস্ট পাস করলে নিশ্চিত হওয়া যায় যে কোডে আর কোনো bug নেই।",
+    "a_bn": "Testing শুধু bug-এর উপস্থিতি দেখাতে পারে, কখনো এটি প্রমাণ করতে পারে না যে সফটওয়্যার ১০০% bug-মুক্ত।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-revision-flashcards:trap-gt-testing-proves-no-bugs"
+    ]
+  },
+  {
+    "orig_id": "ch11:topic-revision-flashcards:trap-gt-more-people",
+    "orig_ch": 11,
+    "orig_topic": "topic-revision-flashcards",
+    "orig_topic_title": "Quick Flashcards",
+    "kind": "trap",
+    "q_en": "Adding more developers to a late project helps finish it on time.",
+    "a_en": "Adding people adds communication delays and training time, slowing work down further.",
+    "q_bn": "পিছিয়ে পড়া প্রজেক্টে বেশি developer যোগ করলে তা সময়মতো শেষ করা যায়।",
+    "a_bn": "নতুন লোক যোগ করলে যোগাযোগের জটিলতা এবং ট্রেনিংয়ের সময় বাড়ে, ফলে কাজ আরও ধীর হয়ে যায়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch11:topic-revision-flashcards:trap-gt-more-people"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-database-dbms:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-database-dbms",
+    "orig_topic_title": "Database & DBMS",
+    "kind": "question",
+    "q_en": "Is MySQL a database or a DBMS?",
+    "a_en": "MySQL is a DBMS. It is software used to create and manage databases.",
+    "q_bn": "MySQL কি একটি database নাকি DBMS?",
+    "a_bn": "MySQL একটি DBMS। এটি এমন একটি software যা দিয়ে database তৈরি এবং manage করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-database-dbms:q1"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-database-dbms:trap-dbms",
+    "orig_ch": 12,
+    "orig_topic": "top-database-dbms",
+    "orig_topic_title": "Database & DBMS",
+    "kind": "trap",
+    "q_en": "MySQL is just a database.",
+    "a_en": "MySQL is a Database Management System that manages databases.",
+    "q_bn": "MySQL শুধুমাত্র একটি database।",
+    "a_bn": "MySQL হলো একটি Database Management System (DBMS), যা database-গুলো manage করে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch12:top-database-dbms:trap-dbms"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-sql-vs-nosql:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-sql-vs-nosql",
+    "orig_topic_title": "SQL vs NoSQL",
+    "kind": "question",
+    "q_en": "What is the main difference between SQL and NoSQL?",
+    "a_en": "SQL databases use relational tables and relationships. NoSQL databases use flexible non-relational data models.",
+    "q_bn": "SQL এবং NoSQL-এর মধ্যে মূল পার্থক্য কী?",
+    "a_bn": "SQL database relational table এবং relationship ব্যবহার করে। অন্যদিকে NoSQL database flexible non-relational data model ব্যবহার করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-sql-vs-nosql:q1",
+      "ch12:topic-dbms-interview-qa:q2"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-sql-vs-nosql:q2",
+    "orig_ch": 12,
+    "orig_topic": "top-sql-vs-nosql",
+    "orig_topic_title": "SQL vs NoSQL",
+    "kind": "question",
+    "q_en": "Is NoSQL always better for large applications?",
+    "a_en": "No. Both SQL and NoSQL can scale. The choice depends on the data model, queries, relationships, and system needs.",
+    "q_bn": "বড় application-এর জন্য কি NoSQL সবসময়ই ভালো?",
+    "a_bn": "না। SQL এবং NoSQL দুইটাই scale করতে পারে। কোনটা ভালো হবে তা নির্ভর করে data model, query, relationship এবং system-এর চাহিদার ওপর।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-sql-vs-nosql:q2",
+      "ch12:top-sql-vs-nosql:trap-sql-nosql",
+      "ch12:topic-dbms-flashcards:trap-final-4"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-table-keys:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-table-keys",
+    "orig_topic_title": "Tables, Rows, Columns & Keys",
+    "kind": "question",
+    "q_en": "What is a Primary Key?",
+    "a_en": "A Primary Key uniquely identifies each row in a table. It must be unique and cannot be NULL.",
+    "q_bn": "Primary Key কী?",
+    "a_bn": "Primary Key একটি table-এর প্রতিটি row-কে uniquely identify করে। এটি অবশ্যই unique হতে হবে এবং NULL হতে পারবে না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-table-keys:q1",
+      "ch12:topic-dbms-interview-qa:q3"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-table-keys:q2",
+    "orig_ch": 12,
+    "orig_topic": "top-table-keys",
+    "orig_topic_title": "Tables, Rows, Columns & Keys",
+    "kind": "question",
+    "q_en": "What is a Foreign Key?",
+    "a_en": "A Foreign Key creates a relationship by referencing a key from another table.",
+    "q_bn": "Foreign Key কী?",
+    "a_bn": "Foreign Key অন্য একটি table-এর key-কে reference করে relationship তৈরি করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-table-keys:q2",
+      "ch12:topic-dbms-interview-qa:q4"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-relationships:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-relationships",
+    "orig_topic_title": "Database Relationships",
+    "kind": "question",
+    "q_en": "How do you create a Many-to-Many relationship?",
+    "a_en": "Usually by creating a junction table with foreign keys from both tables.",
+    "q_bn": "Many-to-Many relationship কীভাবে তৈরি করা হয়?",
+    "a_bn": "সাধারণত একটি junction table তৈরি করে, যেখানে উভয় table-এর foreign key থাকে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-relationships:q1",
+      "ch12:topic-dbms-interview-qa:q17"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-constraints:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-constraints",
+    "orig_topic_title": "Database Constraints",
+    "kind": "question",
+    "q_en": "What is the difference between Primary Key and UNIQUE?",
+    "a_en": "Both prevent duplicates. A Primary Key uniquely identifies a row and cannot be NULL.",
+    "q_bn": "Primary Key এবং UNIQUE-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "উভয়ই duplicate value আটকায়। তবে Primary Key একটি row-কে uniquely identify করে এবং কখনো NULL হতে পারে না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-constraints:q1"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-sql-crud:trap-update-delete",
+    "orig_ch": 12,
+    "orig_topic": "top-sql-crud",
+    "orig_topic_title": "CRUD Operations",
+    "kind": "trap",
+    "q_en": "UPDATE and DELETE are safe without WHERE.",
+    "a_en": "Without WHERE, all matching rows can be changed or deleted.",
+    "q_bn": "WHERE ছাড়া UPDATE এবং DELETE চালানো নিরাপদ।",
+    "a_bn": "WHERE ছাড়া চালালে table-এর সব matching row পরিবর্তন বা ডিলিট হয়ে যেতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch12:top-sql-crud:trap-update-delete"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-delete-truncate-drop:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-delete-truncate-drop",
+    "orig_topic_title": "DELETE vs TRUNCATE vs DROP",
+    "kind": "question",
+    "q_en": "What is the difference between DELETE, TRUNCATE, and DROP?",
+    "a_en": "DELETE removes rows. TRUNCATE removes all rows. DROP removes the table.",
+    "q_bn": "DELETE, TRUNCATE এবং DROP-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "DELETE নির্দিষ্ট row মুছে ফেলে। TRUNCATE table-এর সব row মুছে ফেলে। আর DROP পুরো table-টাই মুছে ফেলে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-delete-truncate-drop:q1",
+      "ch12:topic-dbms-interview-qa:q7"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-null:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-null",
+    "orig_topic_title": "NULL Values",
+    "kind": "question",
+    "q_en": "Is NULL the same as zero or an empty string?",
+    "a_en": "No. NULL means the value is missing or unknown.",
+    "q_bn": "NULL কি শূন্য (zero) অথবা empty string-এর সমান?",
+    "a_bn": "না। NULL মানে হলো value-টি missing বা unknown।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-null:q1",
+      "ch12:topic-dbms-flashcards:trap-final-1"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-groupby-having:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-groupby-having",
+    "orig_topic_title": "GROUP BY & HAVING",
+    "kind": "question",
+    "q_en": "What is the difference between WHERE and HAVING?",
+    "a_en": "WHERE filters rows before grouping. HAVING filters grouped results.",
+    "q_bn": "WHERE এবং HAVING-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "WHERE group করার আগে row filter করে। আর HAVING group করা ফলাফল filter করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-groupby-having:q1",
+      "ch12:topic-dbms-interview-qa:q6"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-groupby-having:trap-where-having",
+    "orig_ch": 12,
+    "orig_topic": "top-groupby-having",
+    "orig_topic_title": "GROUP BY & HAVING",
+    "kind": "trap",
+    "q_en": "WHERE and HAVING are the same.",
+    "a_en": "WHERE filters rows. HAVING filters groups and aggregate results.",
+    "q_bn": "WHERE এবং HAVING একই জিনিস।",
+    "a_bn": "WHERE row filter করে। আর HAVING group এবং aggregate ফলাফল filter করে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch12:top-groupby-having:trap-where-having",
+      "ch12:topic-dbms-flashcards:trap-final-2"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-joins:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-joins",
+    "orig_topic_title": "INNER JOIN, LEFT JOIN & Other JOINs",
+    "kind": "question",
+    "q_en": "What is the difference between INNER JOIN and LEFT JOIN?",
+    "a_en": "INNER JOIN returns only matching rows. LEFT JOIN returns all rows from the left table and matching rows from the right table.",
+    "q_bn": "INNER JOIN এবং LEFT JOIN-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "INNER JOIN শুধুমাত্র matching row-গুলো return করে। আর LEFT JOIN left table-এর সব row এবং right table-এর matching row-গুলো return করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-joins:q1",
+      "ch12:topic-dbms-interview-qa:q8"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-joins:q2",
+    "orig_ch": 12,
+    "orig_topic": "top-joins",
+    "orig_topic_title": "INNER JOIN, LEFT JOIN & Other JOINs",
+    "kind": "question",
+    "q_en": "What happens when there is no match in a LEFT JOIN?",
+    "a_en": "The left table row is returned and the right table values are NULL.",
+    "q_bn": "LEFT JOIN-এ কোনো match না পাওয়া গেলে কী হয়?",
+    "a_bn": "Left table-এর row-টি ঠিকই return হয়, আর right table-এর column-গুলোর মান NULL আসে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-joins:q2"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-self-join:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-self-join",
+    "orig_topic_title": "SELF JOIN",
+    "kind": "question",
+    "q_en": "What is a Self JOIN?",
+    "a_en": "A Self JOIN joins a table with itself. It is useful for hierarchical relationships.",
+    "q_bn": "Self JOIN কী?",
+    "a_bn": "Self JOIN হলো একটি table-কে নিজের সাথেই join করা। Hierarchical relationship-এর ক্ষেত্রে এটি খুবই কার্যকর।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-self-join:q1"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-subquery:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-subquery",
+    "orig_topic_title": "Subquery",
+    "kind": "question",
+    "q_en": "What is a Subquery?",
+    "a_en": "A Subquery is a SQL query inside another SQL query.",
+    "q_bn": "Subquery কী?",
+    "a_bn": "Subquery হলো একটি SQL query-র ভেতরে লেখা আরেকটি SQL query।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-subquery:q1",
+      "ch12:topic-dbms-interview-qa:q9"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-cte:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-cte",
+    "orig_topic_title": "Common Table Expression (CTE)",
+    "kind": "question",
+    "q_en": "What is a CTE?",
+    "a_en": "A CTE is a temporary named result used inside a SQL query.",
+    "q_bn": "CTE কী?",
+    "a_bn": "CTE হলো একটি temporary named result, যা কোনো SQL query-র ভেতরে ব্যবহার করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-cte:q1",
+      "ch12:topic-dbms-interview-qa:q10"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-cte:q2",
+    "orig_ch": 12,
+    "orig_topic": "top-cte",
+    "orig_topic_title": "Common Table Expression (CTE)",
+    "kind": "question",
+    "q_en": "What is the difference between a Subquery and a CTE?",
+    "a_en": "A Subquery is written inside another query. A CTE gives a temporary result a name and can make complex queries easier to read.",
+    "q_bn": "Subquery এবং CTE-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Subquery আরেকটি query-র সরাসরি ভেতরে লেখা হয়। আর CTE একটি temporary result-কে নাম দেয়, ফলে জটিল query পড়া অনেক সহজ হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-cte:q2"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-transactions:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-transactions",
+    "orig_topic_title": "Database Transactions",
+    "kind": "question",
+    "q_en": "What is a Transaction?",
+    "a_en": "A Transaction is a group of database operations treated as one unit of work.",
+    "q_bn": "Transaction কী?",
+    "a_bn": "Transaction হলো একগুচ্ছ database operation, যা একটি একক unit of work হিসেবে পরিচালিত হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-transactions:q1",
+      "ch12:topic-dbms-interview-qa:q11"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-transactions:q2",
+    "orig_ch": 12,
+    "orig_topic": "top-transactions",
+    "orig_topic_title": "Database Transactions",
+    "kind": "question",
+    "q_en": "What is the difference between COMMIT and ROLLBACK?",
+    "a_en": "COMMIT saves changes permanently. ROLLBACK cancels transaction changes.",
+    "q_bn": "COMMIT এবং ROLLBACK-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "COMMIT পরিবর্তনগুলো স্থায়ীভাবে save করে। আর ROLLBACK transaction-এর পরিবর্তনগুলো বাতিল করে দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-transactions:q2"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-acid:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-acid",
+    "orig_topic_title": "ACID Properties",
+    "kind": "question",
+    "q_en": "What does ACID stand for?",
+    "a_en": "Atomicity, Consistency, Isolation, and Durability.",
+    "q_bn": "ACID-এর পূর্ণরূপ কী?",
+    "a_bn": "ACID-এর পূর্ণরূপ হলো Atomicity, Consistency, Isolation এবং Durability।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-acid:q1",
+      "ch12:topic-dbms-interview-qa:q12"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-acid:q2",
+    "orig_ch": 12,
+    "orig_topic": "top-acid",
+    "orig_topic_title": "ACID Properties",
+    "kind": "question",
+    "q_en": "What is the difference between Atomicity and Durability?",
+    "a_en": "Atomicity means all operations succeed or fail together. Durability means committed data remains saved.",
+    "q_bn": "Atomicity এবং Durability-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Atomicity মানে সব operation একসাথে সফল বা ব্যর্থ হবে। আর Durability মানে commit করা data স্থায়ীভাবে সংরক্ষিত থাকবে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-acid:q2"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-indexing:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-indexing",
+    "orig_topic_title": "Database Index",
+    "kind": "question",
+    "q_en": "What is an Index?",
+    "a_en": "An Index is a data structure that helps the database find data faster.",
+    "q_bn": "Index কী?",
+    "a_bn": "Index হলো একটি data structure, যা database-কে দ্রুত data খুঁজে পেতে সাহায্য করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-indexing:q1",
+      "ch12:topic-dbms-interview-qa:q13"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-indexing:q2",
+    "orig_ch": 12,
+    "orig_topic": "top-indexing",
+    "orig_topic_title": "Database Index",
+    "kind": "question",
+    "q_en": "Why not create an Index on every column?",
+    "a_en": "Indexes use storage and add extra work during INSERT, UPDATE, and DELETE.",
+    "q_bn": "প্রতিটি column-এ কেন Index তৈরি করা হয় না?",
+    "a_bn": "Index অতিরিক্ত storage নেয় এবং `INSERT`, `UPDATE` ও `DELETE`-এর সময় বাড়তি কাজ তৈরি করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-indexing:q2",
+      "ch12:topic-dbms-interview-qa:q14"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-indexing:trap-index",
+    "orig_ch": 12,
+    "orig_topic": "top-indexing",
+    "orig_topic_title": "Database Index",
+    "kind": "trap",
+    "q_en": "More indexes always make a database faster.",
+    "a_en": "Indexes improve many read operations but can slow down write operations.",
+    "q_bn": "বেশি index থাকলে database সবসময় দ্রুত হয়।",
+    "a_bn": "Index অনেক read operation দ্রুত করে ঠিকই, কিন্তু write operation ধীর করে দিতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch12:top-indexing:trap-index",
+      "ch12:topic-dbms-flashcards:trap-final-3"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-btree:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-btree",
+    "orig_topic_title": "B-Tree Index",
+    "kind": "question",
+    "q_en": "Why is B-Tree useful for database indexes?",
+    "a_en": "It supports efficient searching, ordered data, and range queries.",
+    "q_bn": "Database index-এর জন্য B-Tree কেন উপযোগী?",
+    "a_bn": "এটি দ্রুত searching, ordered data এবং range query সাপোর্ট করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-btree:q1"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-normal-forms:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-normal-forms",
+    "orig_topic_title": "1NF, 2NF & 3NF",
+    "kind": "question",
+    "q_en": "What is Normalization?",
+    "a_en": "Normalization organizes data to reduce duplication and improve consistency.",
+    "q_bn": "Normalization কী?",
+    "a_bn": "Normalization হলো duplicate data কমানো এবং consistency বাড়ানোর জন্য data গুছিয়ে রাখার প্রক্রিয়া।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-normal-forms:q1",
+      "ch12:topic-dbms-interview-qa:q15"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-normal-forms:q2",
+    "orig_ch": 12,
+    "orig_topic": "top-normal-forms",
+    "orig_topic_title": "1NF, 2NF & 3NF",
+    "kind": "question",
+    "q_en": "What is the difference between 1NF, 2NF, and 3NF?",
+    "a_en": "1NF uses atomic values. 2NF removes partial dependency. 3NF removes transitive dependency.",
+    "q_bn": "1NF, 2NF এবং 3NF-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "1NF atomic value নিশ্চিত করে। 2NF partial dependency দূর করে। আর 3NF transitive dependency দূর করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-normal-forms:q2"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-denormalization:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-denormalization",
+    "orig_topic_title": "Denormalization",
+    "kind": "question",
+    "q_en": "What is Denormalization?",
+    "a_en": "Denormalization intentionally adds some duplicate data to improve read performance.",
+    "q_bn": "Denormalization কী?",
+    "a_bn": "Denormalization হলো read performance বাড়ানোর জন্য ইচ্ছাকৃতভাবে কিছু duplicate data যোগ করা।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-denormalization:q1",
+      "ch12:topic-dbms-interview-qa:q16"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-denormalization:trap-normalization",
+    "orig_ch": 12,
+    "orig_topic": "top-denormalization",
+    "orig_topic_title": "Denormalization",
+    "kind": "trap",
+    "q_en": "Normalization always makes queries faster.",
+    "a_en": "Normalization improves data organization, but highly normalized data may require more JOIN operations.",
+    "q_bn": "Normalization সবসময় query দ্রুত করে।",
+    "a_bn": "Normalization data organization ভালো করে, তবে অতিরিক্ত normalized data-র ক্ষেত্রে বেশি JOIN operation লাগতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch12:top-denormalization:trap-normalization",
+      "ch12:topic-dbms-flashcards:trap-final-5"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-sql-common-patterns:q1",
+    "orig_ch": 12,
+    "orig_topic": "top-sql-common-patterns",
+    "orig_topic_title": "Common SQL Query Patterns",
+    "kind": "question",
+    "q_en": "How do you find duplicate records?",
+    "a_en": "Usually use GROUP BY with COUNT and HAVING COUNT greater than 1.",
+    "q_bn": "Duplicate record কীভাবে খুঁজে বের করবে?",
+    "a_bn": "সাধারণত `GROUP BY`-এর সাথে `COUNT` এবং `HAVING COUNT(*) > 1` ব্যবহার করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-sql-common-patterns:q1"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-sql-common-patterns:q2",
+    "orig_ch": 12,
+    "orig_topic": "top-sql-common-patterns",
+    "orig_topic_title": "Common SQL Query Patterns",
+    "kind": "question",
+    "q_en": "How do you find records without a matching record?",
+    "a_en": "A common solution is LEFT JOIN with IS NULL.",
+    "q_bn": "Matching record নেই এমন record কীভাবে খুঁজে বের করবে?",
+    "a_bn": "এর একটি সাধারণ সমাধান হলো `LEFT JOIN`-এর সাথে `IS NULL` ব্যবহার করা।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-sql-common-patterns:q2"
+    ]
+  },
+  {
+    "orig_id": "ch12:top-sql-common-patterns:q3",
+    "orig_ch": 12,
+    "orig_topic": "top-sql-common-patterns",
+    "orig_topic_title": "Common SQL Query Patterns",
+    "kind": "question",
+    "q_en": "How do you find the second highest salary?",
+    "a_en": "You can use a Subquery, LIMIT and OFFSET, or a window function depending on the database.",
+    "q_bn": "দ্বিতীয় সর্বোচ্চ (second highest) salary কীভাবে বের করবে?",
+    "a_bn": "Database অনুযায়ী Subquery, `LIMIT` ও `OFFSET`, অথবা window function ব্যবহার করে বের করা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:top-sql-common-patterns:q3"
+    ]
+  },
+  {
+    "orig_id": "ch12:topic-dbms-interview-qa:q1",
+    "orig_ch": 12,
+    "orig_topic": "topic-dbms-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q1: What is the difference between DBMS and RDBMS?",
+    "a_en": "A DBMS manages database data. An RDBMS stores data in related tables and supports relationships.",
+    "q_bn": "Q1: DBMS এবং RDBMS-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "DBMS database-এর data manage করে। আর RDBMS সম্পর্কযুক্ত table-এ data store করে এবং table-গুলোর মধ্যে relationship সাপোর্ট করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:topic-dbms-interview-qa:q1"
+    ]
+  },
+  {
+    "orig_id": "ch12:topic-dbms-interview-qa:q5",
+    "orig_ch": 12,
+    "orig_topic": "topic-dbms-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q5: What is NULL?",
+    "a_en": "NULL means a value is missing or unknown. It is not zero or an empty string.",
+    "q_bn": "Q5: NULL কী?",
+    "a_bn": "NULL মানে কোনো value missing বা unknown। এটি শূন্য (zero) বা empty string নয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:topic-dbms-interview-qa:q5"
+    ]
+  },
+  {
+    "orig_id": "ch12:topic-dbms-interview-qa:q18",
+    "orig_ch": 12,
+    "orig_topic": "topic-dbms-interview-qa",
+    "orig_topic_title": "High-Yield Interview Questions",
+    "kind": "question",
+    "q_en": "Q18: Can SQL databases scale?",
+    "a_en": "Yes. SQL databases can scale. The choice depends on application requirements.",
+    "q_bn": "Q18: SQL database কি scale করতে পারে?",
+    "a_bn": "হ্যাঁ। SQL database-ও scale করতে পারে। কোন database বেছে নেবে তা application-এর requirement-এর ওপর নির্ভর করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch12:topic-dbms-interview-qa:q18"
+    ]
+  }
+]

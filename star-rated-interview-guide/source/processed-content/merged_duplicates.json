@@ -1,0 +1,559 @@
+[
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch1:topic-23:q1",
+    "kept_id": "ch1:topic-10:trap-10-2",
+    "q_en": "Can a constructor have a return type?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch1:topic-14:q11",
+    "kept_id": "ch1:topic-22:q2",
+    "q_en": "Q11. What is the difference between map() and filter()?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch1:topic-14:q12",
+    "kept_id": "ch1:topic-22:q1",
+    "q_en": "Q12. What is a Higher-Order Function?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch1:topic-14:q14",
+    "kept_id": "ch1:topic-26:q1",
+    "q_en": "Q14. What is an Abstract Class?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-ds-overview:trap-ds-overview-1",
+    "kept_id": "ch2:top-ds-overview:q1",
+    "q_en": "Is a Hash Table linear or non-linear?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-strings:trap-string-1",
+    "kept_id": "ch2:top-strings:q1",
+    "q_en": "Does immutability mean a variable cannot be reassigned?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-stack:trap-stack-1",
+    "kept_id": "ch2:top-stack:q1",
+    "q_en": "What happens if you call pop() on an empty stack?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-circular-queue:trap-cq-1",
+    "kept_id": "ch2:top-circular-queue:q1",
+    "q_en": "Why use a circular queue?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-trees:trap-tree-1",
+    "kept_id": "ch2:top-trees:q1",
+    "q_en": "Can a tree contain cycles?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-adj-matrix:trap-adjmat-1",
+    "kept_id": "ch2:top-adj-matrix:q1",
+    "q_en": "Is an adjacency matrix good for sparse graphs?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-pattern-two-sum:trap-twosum-1",
+    "kept_id": "ch2:top-pattern-two-sum:q1",
+    "q_en": "Why check the complement before adding the current element?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-1",
+    "kept_id": "ch2:top-arrays:trap-array-1",
+    "q_en": "Array lookup and array search are both O(1)."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-2",
+    "kept_id": "ch2:top-linked-lists:trap-ll-1",
+    "q_en": "Linked List insertion is always O(1)."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-3",
+    "kept_id": "ch2:top-vector:trap-vec-1",
+    "q_en": "Every vector push_back() is O(1)."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-4",
+    "kept_id": "ch2:top-bst:trap-bst-1",
+    "q_en": "BST operations are always O(log n)."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-5",
+    "kept_id": "ch2:top-tree-traversals:trap-trav-1",
+    "q_en": "Inorder traversal always returns sorted values."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-6",
+    "kept_id": "ch2:top-priority-queue:trap-heap-1",
+    "q_en": "A Heap is fully sorted."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-7",
+    "kept_id": "ch2:top-bfs:trap-bfs-1",
+    "q_en": "BFS finds the shortest path in every graph."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-8",
+    "kept_id": "ch2:top-dfs:trap-dfs-1",
+    "q_en": "DFS always uses an explicit stack."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-9",
+    "kept_id": "ch2:top-graph-visited:trap-vis-1",
+    "q_en": "A visited array is optional in cyclic graphs."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch2:top-flashcards-and-traps:trap-final-10",
+    "kept_id": "ch2:top-hashing-fundamentals:trap-hash-1",
+    "q_en": "Hash Tables always guarantee O(1)."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch4:top-forms:trap-placeholder-label",
+    "kept_id": "ch4:top-forms:q1",
+    "q_en": "Can a placeholder replace a label?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch4:top-specificity-and-cascade:trap-specificity-win",
+    "kept_id": "ch4:top-specificity-and-cascade:q1",
+    "q_en": "Does higher specificity always win?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch4:top-tailwind-layout-and-states:trap-tailwind-md",
+    "kept_id": "ch4:top-tailwind-layout-and-states:q1",
+    "q_en": "Is md: applied only to medium screens?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch4:top-flashcards-and-traps:trap-final-1",
+    "kept_id": "ch4:top-what-is-html:trap-html-1",
+    "q_en": "HTML is a programming language."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-react-framework",
+    "kept_id": "ch6:top-react-intro-spa:trap-react-framework",
+    "q_en": "React is a framework."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-spa-automatic",
+    "kept_id": "ch6:top-react-intro-spa:trap-spa-automatic",
+    "q_en": "React automatically makes every application a SPA."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-vdom-update-one",
+    "kept_id": "ch6:top-react-architectural-pillars:trap-vdom-update-one",
+    "q_en": "React always updates only one DOM element."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-state-direct-mutation",
+    "kept_id": "ch6:top-state-vs-props:trap-state-direct-mutation",
+    "q_en": "State can be updated directly via assignment like count = count + 1."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-useeffect-render-loop",
+    "kept_id": "ch6:top-react-hooks:trap-useeffect-render-loop",
+    "q_en": "Fetching data inside useEffect without dependencies is fine."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-index-as-key",
+    "kept_id": "ch6:top-react-hooks:trap-index-as-key",
+    "q_en": "Using array index as key is always safe for dynamic lists."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-nodejs-cpu-intensive",
+    "kept_id": "ch6:top-nodejs-fundamentals:trap-nodejs-cpu-intensive",
+    "q_en": "Node.js is ideal for CPU-intensive synchronous calculations."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-middleware-hanging",
+    "kept_id": "ch6:top-express-routing-middleware:trap-middleware-hanging",
+    "q_en": "Middleware executes and passes execution automatically without next() or res."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-rsc-usestate",
+    "kept_id": "ch6:top-server-client-components-hydration:trap-rsc-usestate",
+    "q_en": "You can use useState and onClick handlers in default App Router components without 'use client'."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch6:top-flashcards-and-traps:trap-401-vs-403",
+    "kept_id": "ch6:top-rest-api-http-methods:trap-401-vs-403",
+    "q_en": "401 and 403 status codes mean the exact same thing."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch7:topic-14:q1",
+    "kept_id": "ch7:topic-1-1:q1",
+    "q_en": "What happens when you type a URL into a browser?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch7:topic-14:q2",
+    "kept_id": "ch7:topic-3-1:q1",
+    "q_en": "What is the difference between TCP and UDP?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch7:topic-14:q5",
+    "kept_id": "ch7:topic-6-1:q1",
+    "q_en": "What is the difference between a MAC address and an IP address?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch7:topic-16:trap-401-vs-403",
+    "kept_id": "ch6:top-rest-api-http-methods:trap-401-vs-403",
+    "q_en": "401 and 403 status codes mean the exact same thing."
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q3",
+    "kept_id": "ch12:top-table-keys:q1",
+    "q_en": "Q3: What is a Primary Key?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q4",
+    "kept_id": "ch12:top-table-keys:q2",
+    "q_en": "Q4: What is a Foreign Key?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q6",
+    "kept_id": "ch12:top-groupby-having:q1",
+    "q_en": "Q6: What is the difference between WHERE and HAVING?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q7",
+    "kept_id": "ch12:top-delete-truncate-drop:q1",
+    "q_en": "Q7: What is the difference between DELETE, TRUNCATE, and DROP?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q8",
+    "kept_id": "ch12:top-joins:q1",
+    "q_en": "Q8: What is the difference between INNER JOIN and LEFT JOIN?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q9",
+    "kept_id": "ch12:top-subquery:q1",
+    "q_en": "Q9: What is a Subquery?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q10",
+    "kept_id": "ch12:top-cte:q1",
+    "q_en": "Q10: What is a CTE?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q11",
+    "kept_id": "ch12:top-transactions:q1",
+    "q_en": "Q11: What is a Transaction?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q12",
+    "kept_id": "ch12:top-acid:q1",
+    "q_en": "Q12: What does ACID stand for?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q13",
+    "kept_id": "ch12:top-indexing:q1",
+    "q_en": "Q13: What is an Index?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q15",
+    "kept_id": "ch12:top-normal-forms:q1",
+    "q_en": "Q15: What is Normalization?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q16",
+    "kept_id": "ch12:top-denormalization:q1",
+    "q_en": "Q16: What is Denormalization?"
+  },
+  {
+    "reason": "exact_duplicate",
+    "removed_id": "ch12:topic-dbms-flashcards:trap-final-5",
+    "kept_id": "ch12:top-denormalization:trap-normalization",
+    "q_en": "Normalization always makes queries faster."
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch1:topic-14:q8",
+    "kept_id": "ch1:topic-17:q1",
+    "q_en": "Q8. What is the difference between Stack and Heap?",
+    "kept_q_en": "What is the difference between stack and heap memory?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch1:topic-14:q9",
+    "kept_id": "ch1:topic-18:q1",
+    "q_en": "Q9. What is Pass by Value vs Pass by Reference?",
+    "kept_q_en": "What is the difference between pass by value and pass by reference?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch1:topic-16:trap-16-1",
+    "kept_id": "ch1:topic-7:trap-7-1",
+    "q_en": "\"Nested loops always mean O(n²).\"",
+    "kept_q_en": "Do two loops always mean O(n²)?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch1:topic-14:q10",
+    "kept_id": "ch1:topic-20:q1",
+    "q_en": "Q10. What is Shallow Copy vs Deep Copy?",
+    "kept_q_en": "What is the difference between shallow copy and deep copy?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch1:topic-14:q13",
+    "kept_id": "ch1:topic-25:q1",
+    "q_en": "Q13. What is a Virtual Function?",
+    "kept_q_en": "Why is the virtual keyword used in C++?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch1:topic-14:q15",
+    "kept_id": "ch1:topic-27:q1",
+    "q_en": "Q15. What is Exception Handling?",
+    "kept_q_en": "Why is exception handling important?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch2:top-priority-queue:trap-heap-1",
+    "kept_id": "ch2:top-priority-queue:q1",
+    "q_en": "A Heap is fully sorted.",
+    "kept_q_en": "Is a heap fully sorted?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch2:top-tree-traversals:trap-trav-1",
+    "kept_id": "ch2:top-tree-traversals:q1",
+    "q_en": "Inorder traversal always returns sorted values.",
+    "kept_q_en": "Does inorder traversal always produce sorted output?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch3:topic-8:q3",
+    "kept_id": "ch3:topic-6:trap-6-1",
+    "q_en": "Why is Merge Sort better for Linked Lists?",
+    "kept_q_en": "Why is Merge Sort preferred for Linked Lists?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch3:topic-15:q3",
+    "kept_id": "ch3:topic-13:trap-13-1",
+    "q_en": "Why does Dijkstra's algorithm fail with negative edge weights?",
+    "kept_q_en": "Why does Dijkstra fail with negative edge weights?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch4:top-what-is-html:trap-html-1",
+    "kept_id": "ch4:top-what-is-html:q1",
+    "q_en": "HTML is a programming language.",
+    "kept_q_en": "Is HTML a programming language?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch4:top-html-structure:trap-head-visibility",
+    "kept_id": "ch4:top-html-structure:q1",
+    "q_en": "Content inside <head> is visible on the webpage.",
+    "kept_q_en": "Is content inside <head> visible on the webpage?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch4:top-block-vs-inline:trap-inline-to-block",
+    "kept_id": "ch4:top-block-vs-inline:q1",
+    "q_en": "An inline element cannot become a block element.",
+    "kept_q_en": "Can an inline element become a block element?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch4:top-flexbox-core:trap-justify-content",
+    "kept_id": "ch4:top-flexbox-core:q1",
+    "q_en": "justify-content always means horizontal.",
+    "kept_q_en": "Does justify-content always align horizontally?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch4:top-flashcards-and-traps:trap-final-6",
+    "kept_id": "ch4:top-flexbox-core:q1",
+    "q_en": "justify-content always aligns horizontally.",
+    "kept_q_en": "Does justify-content always align horizontally?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch4:top-flashcards-and-traps:trap-final-9",
+    "kept_id": "ch4:top-tailwind-fundamentals:trap-tailwind-inline",
+    "q_en": "Tailwind CSS is just inline styles.",
+    "kept_q_en": "Tailwind is inline CSS."
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch4:top-flashcards-and-traps:trap-final-10",
+    "kept_id": "ch4:top-responsive-essentials:trap-responsive-media-queries-only",
+    "q_en": "Responsive web design is achieved only through media queries.",
+    "kept_q_en": "Responsive design means only media queries."
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch5:top-flashcards-and-traps:trap-hf-5",
+    "kept_id": "ch5:topic-spread-operator:q1",
+    "q_en": "Spread Creates a Deep Copy",
+    "kept_q_en": "Does spread create a deep copy?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch5:topic-spread-operator:trap-spread-shallow",
+    "kept_id": "ch5:topic-spread-operator:q1",
+    "q_en": "Spread creates a shallow copy.",
+    "kept_q_en": "Does spread create a deep copy?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch5:top-interview-qa:q3",
+    "kept_id": "ch5:topic-async-await:trap-await-blocking",
+    "q_en": "Does await block the entire JavaScript runtime?",
+    "kept_q_en": "Does await block the entire JavaScript application?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch5:top-flashcards-and-traps:trap-hf-3",
+    "kept_id": "ch5:topic-async-await:trap-await-blocking",
+    "q_en": "await Blocks JavaScript Completely",
+    "kept_q_en": "Does await block the entire JavaScript application?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch5:top-flashcards-and-traps:trap-hf-1",
+    "kept_id": "ch5:top-interview-qa:q1",
+    "q_en": "Arrow Functions Always Work as Object Methods",
+    "kept_q_en": "Can arrow functions be used as object methods?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch6:top-react-intro-spa:trap-react-framework",
+    "kept_id": "ch6:top-react-intro-spa:q1",
+    "q_en": "React is a framework.",
+    "kept_q_en": "Is React a framework?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch6:top-react-intro-spa:trap-spa-automatic",
+    "kept_id": "ch6:top-react-intro-spa:q2",
+    "q_en": "React automatically makes every application a SPA.",
+    "kept_q_en": "Does React automatically make every application a SPA?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch6:top-react-architectural-pillars:trap-vdom-update-one",
+    "kept_id": "ch6:top-react-architectural-pillars:q3",
+    "q_en": "React always updates only one DOM element.",
+    "kept_q_en": "Does React always update only one DOM element?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch7:topic-16:trap-post-secure-by-default",
+    "kept_id": "ch7:topic-9-1:trap-9-1",
+    "q_en": "POST requests are inherently secure and encrypted by default compared to GET.",
+    "kept_q_en": "POST is automatically secure because data is hidden in the request body."
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch9:topic-flashcards-and-summary-os:trap-final-2",
+    "kept_id": "ch9:topic-deadlocks-coffman:trap-cycle-deadlock",
+    "q_en": "A cycle in a resource allocation graph always guarantees a deadlock.",
+    "kept_q_en": "Does a cycle in a Resource Allocation Graph always mean a deadlock?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q2",
+    "kept_id": "ch12:top-sql-vs-nosql:q1",
+    "q_en": "Q2: What is the difference between SQL and NoSQL?",
+    "kept_q_en": "What is the main difference between SQL and NoSQL?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch12:top-sql-vs-nosql:trap-sql-nosql",
+    "kept_id": "ch12:top-sql-vs-nosql:q2",
+    "q_en": "NoSQL is always better for large applications.",
+    "kept_q_en": "Is NoSQL always better for large applications?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch12:topic-dbms-flashcards:trap-final-4",
+    "kept_id": "ch12:top-sql-vs-nosql:q2",
+    "q_en": "SQL cannot scale.",
+    "kept_q_en": "Is NoSQL always better for large applications?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q17",
+    "kept_id": "ch12:top-relationships:q1",
+    "q_en": "Q17: How do you implement Many-to-Many relationships?",
+    "kept_q_en": "How do you create a Many-to-Many relationship?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch12:topic-dbms-interview-qa:q14",
+    "kept_id": "ch12:top-indexing:q2",
+    "q_en": "Q14: Why not index every column?",
+    "kept_q_en": "Why not create an Index on every column?"
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch12:topic-dbms-flashcards:trap-final-3",
+    "kept_id": "ch12:top-indexing:trap-index",
+    "q_en": "More indexes always improve performance.",
+    "kept_q_en": "More indexes always make a database faster."
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch12:topic-dbms-flashcards:trap-final-2",
+    "kept_id": "ch12:top-groupby-having:trap-where-having",
+    "q_en": "HAVING and WHERE do the same job.",
+    "kept_q_en": "WHERE and HAVING are the same."
+  },
+  {
+    "reason": "same_concept_near_duplicate",
+    "removed_id": "ch12:topic-dbms-flashcards:trap-final-1",
+    "kept_id": "ch12:top-null:q1",
+    "q_en": "NULL means zero.",
+    "kept_q_en": "Is NULL the same as zero or an empty string?"
+  }
+]

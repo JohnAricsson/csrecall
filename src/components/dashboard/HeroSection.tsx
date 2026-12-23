@@ -11,6 +11,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
+import { OfflinePackBanner } from "@/components/dashboard/OfflinePackBanner";
 import { cn } from "@/lib/utils";
 
 // ─── 2D Elliptical Revolving Orbit Showcase ──────────────────────────────────
@@ -506,6 +507,9 @@ export function HeroSection() {
             <HeroOrbitShowcase />
           </motion.div>
         </div>
+
+        {/* ── Offline PDF Pack Promo Banner ── */}
+        <OfflinePackBanner />
 
         {/* ── Row 2: 3D Flip Feature Cards with Distinct Comic Colorways ── */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3 w-full max-w-5xl mx-auto mt-2 sm:mt-3">

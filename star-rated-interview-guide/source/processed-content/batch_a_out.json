@@ -1,0 +1,1486 @@
+[
+  {
+    "question": "Does every variable directly store the actual data?",
+    "answer": "না, সব variable সরাসরি আসল data store করে না। Primitive বা value type variable-গুলো সাধারণত সরাসরি value-টা নিজের memory location-এ রাখে। কিন্তু reference type (যেমন object বা array) ক্ষেত্রে variable-এ আসল data-র বদলে memory address বা reference থাকে। তাই দুইটা variable একই object-কে point করলে একটা দিয়ে বদলালে অন্যটাতেও পরিবর্তন দেখা যায়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Variables & References",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-1:trap-1-1",
+    "merged_source_ids": [
+      "ch1:topic-1:trap-1-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What happens if you dereference a null or invalid pointer?",
+    "answer": "Null বা invalid pointer dereference করলে program-এ undefined behavior তৈরি হয় এবং বেশিরভাগ সময় crash (যেমন segmentation fault) করে। কারণ ওই pointer-টা কোনো valid memory address-কে নির্দেশ করে না, তাই সেখানে read বা write করার অনুমতি থাকে না। তাই কোনো pointer ব্যবহারের আগে সবসময় চেক করে নেওয়া ভালো যে সেটি `nullptr` বা uninitialized নয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Programming Fundamentals",
+    "topic": "Pointers & Safety",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-1:trap-1-2",
+    "merged_source_ids": [
+      "ch1:topic-1:trap-1-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does const prevent object mutation in JavaScript?",
+    "answer": "না, JavaScript-এ `const` শুধু variable-এ নতুন value বা নতুন object reassign করা আটকায়। এটি কোনো object-কে পুরোপুরি immutable করে দেয় না। যেমন `const user = { name: \"Rahim\" };` লেখার পর `user.name = \"Karim\";` করা যাবে, কারণ reference একই থাকছে। কিন্তু `user = {};` দিলে error আসবে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Const & Mutability",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-2:trap-2-1",
+    "merged_source_ids": [
+      "ch1:topic-2:trap-2-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "How can you create a shallow copy of an object or array?",
+    "answer": "JavaScript-এ spread syntax ব্যবহার করে সহজেই shallow copy করা যায়, যেমন `const userCopy = { ...user };` বা `const copy = [...array];`। এতে একদম ওপরের level-এর property বা element-গুলো নতুন object/array-তে copy হয়ে যায়। তবে মাথায় রাখতে হবে, ভেতরে কোনো nested object থাকলে সেটার শুধু reference copy হয়, আসল nested object আলাদা হয় না।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Shallow Copy",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-2:trap-2-2",
+    "merged_source_ids": [
+      "ch1:topic-2:trap-2-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between pass by value and pass by reference?",
+    "answer": "Pass by value-তে function-এ variable-এর একটা আলাদা copy পাঠানো হয়, তাই function-এর ভেতরে মান বদলালেও আসল variable-এ কোনো প্রভাব পড়ে না। অন্যদিকে pass by reference-এ আসল variable-এর reference বা address পাঠানো হয়। ফলে function-এর ভেতর থেকে সরাসরি মূল variable-এর মান পরিবর্তন করা যায়। বড় data copy না করে কাজ করার জন্য reference বেশ কাজের, তবে ভুল পরিবর্তন হওয়ার ঝুঁকিও থাকে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Parameter Passing",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-18:q1",
+    "merged_source_ids": [
+      "ch1:topic-18:q1",
+      "ch1:topic-14:q9"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is pointer arithmetic safe in every situation?",
+    "answer": "না, pointer arithmetic সব জায়গায় নিরাপদ নয়। এটি শুধুমাত্র একই array বা valid memory block-এর সীমার (bounds) মধ্যে থাকলেই safe। সীমার বাইরে চলে গেলে তা garbage memory read করতে পারে, data নষ্ট করতে পারে, অথবা program crash করাতে পারে। তাই C/C++-এ pointer এগোনো বা পেছানোর সময় array size সম্পর্কে খুব সতর্ক থাকতে হয়।",
+    "stars": 1,
+    "difficulty": "Advanced",
+    "chapter": "Programming Fundamentals",
+    "topic": "Pointer Arithmetic",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-3:trap-3-1",
+    "merged_source_ids": [
+      "ch1:topic-3:trap-3-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between stack and heap memory?",
+    "answer": "Stack memory মূলত function call, local variable এবং call frame রাখার জন্য ব্যবহৃত হয়, আর এটি LIFO (Last In, First Out) নিয়মে খুব দ্রুত manage হয়। অন্যদিকে heap memory ব্যবহার করা হয় dynamically allocated data বা বড় object রাখার জন্য, যেগুলোর lifetime একটা function-এর বাইরেও থাকতে পারে। Stack-এর size তুলনামূলক ছোট এবং memory নিজেই allocate/free হয়। Heap অনেক বড় হলেও এর memory management (manual free বা garbage collection) তুলনামূলক ধীরগতির।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Programming Fundamentals",
+    "topic": "Stack vs Heap",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-17:q1",
+    "merged_source_ids": [
+      "ch1:topic-17:q1",
+      "ch1:topic-14:q8"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why does a stack overflow happen?",
+    "answer": "যখন call stack-এর নির্ধারিত memory সীমা শেষ হয়ে যায়, তখন stack overflow হয়। সবচেয়ে সাধারণ কারণ হলো base case ছাড়া recursion বা খুব গভীরে nested function call। প্রতিটি function call stack-এ একটা নতুন frame নেয়, তাই থামতে না পারলে মেমোরি ভরে গিয়ে program crash করে। খুব বড় local array stack-এ রাখলেও মাঝে মাঝে এই সমস্যা হতে পারে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Stack Overflow",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-17:q2",
+    "merged_source_ids": [
+      "ch1:topic-17:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are all objects always stored entirely on the heap?",
+    "answer": "না, এটাকে সব language-এর জন্য একই নিয়ম ধরে নেওয়া ঠিক নয়। Object কোথায় store হবে তা programming language, compiler, এবং runtime implementation-এর ওপর নির্ভর করে। অনেক আধুনিক JVM বা compiler escape analysis করে ছোট object-কে stack-এও রাখতে পারে। তাই ইন্টারভিউতে সবসময় উল্লেখ করা ভালো যে এটা সাধারণ মডেল, কিন্তু আসলে implementation-dependent।",
+    "stars": 1,
+    "difficulty": "Advanced",
+    "chapter": "Programming Fundamentals",
+    "topic": "Memory Allocation",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-17:trap-17-1",
+    "merged_source_ids": [
+      "ch1:topic-17:trap-17-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is immutability useful in programming?",
+    "answer": "Immutable data একবার তৈরি হওয়ার পর পরিবর্তন করা যায় না, তাই program-এর আচরণ বোঝা ও debug করা অনেক সহজ হয়। যখন একাধিক function বা thread একই data ব্যবহার করে, তখন কেউ অজান্তে মান বদলে দেবে—এই ঝুঁকি থাকে না। ফলে unexpected side effect কমে এবং concurrent programming-এ bug কম হয়। এজন্যই React-এর state বা functional programming-এ immutability খুব জনপ্রিয়।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Programming Fundamentals",
+    "topic": "Immutability",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-19:q1",
+    "merged_source_ids": [
+      "ch1:topic-19:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is const the same as immutable in JavaScript?",
+    "answer": "না, JavaScript-এ `const` এবং immutable এক জিনিস নয়। `const` শুধু নিশ্চিত করে যে ওই variable-এ পরে নতুন কোনো reference বা মান assign করা যাবে না। কিন্তু variable-টা যদি কোনো object বা array-কে point করে, তাহলে তার ভেতরের property বা element সহজেই বদলানো যায়। সত্যিকারের immutability দরকার হলে `Object.freeze()` বা নতুন copy তৈরি করার পদ্ধতি ব্যবহার করতে হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Const vs Immutable",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-19:q2",
+    "merged_source_ids": [
+      "ch1:topic-19:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between shallow copy and deep copy?",
+    "answer": "Shallow copy শুধু ওপরের level-এর property-গুলো নতুন object-এ copy করে, কিন্তু ভেতরের nested object-গুলোর শুধু reference copy হয়। তাই copy করা nested object বদলালে মূল object-ও বদলে যায়। অন্যদিকে deep copy সব level-এর nested object-সহ পুরোপুরি আলাদা ও স্বাধীন copy তৈরি করে। ফলে একটাতে পরিবর্তন করলে অন্যটাতে কোনো প্রভাব পড়ে না, যদিও deep copy করতে তুলনামূলক বেশি সময় ও memory লাগে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Programming Fundamentals",
+    "topic": "Shallow vs Deep Copy",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-20:q1",
+    "merged_source_ids": [
+      "ch1:topic-20:q1",
+      "ch1:topic-14:q10"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are x++ and ++x always interchangeable?",
+    "answer": "না, যখন expression-এর রিটার্ন করা value ব্যবহার করা হয়, তখন এগুলো আলাদা ফলাফল দেয়। `++x` (pre-increment) আগে মান ১ বাড়ায় এবং তারপর বাড়ানো মানটা ব্যবহার করে। আর `x++` (post-increment) আগে বর্তমান মানটা ব্যবহার করে এবং পরে ১ বাড়ায়। তবে একা একটা statement হিসেবে (যেমন `for` loop-এর update অংশে) রাখলে সাধারণত দুটো একই কাজ করে।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Increment Operators",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-9:q1",
+    "merged_source_ids": [
+      "ch1:topic-9:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is a function in programming?",
+    "answer": "Function হলো code-এর একটা নির্দিষ্ট ও reusable block যা কোনো একটা কাজ করার জন্য লেখা হয়। একই code বারবার না লিখে function call করে ব্যবহার করা যায়, এতে code পরিষ্কার ও সহজে maintain করার যোগ্য থাকে। এটি input (parameter) নিতে পারে এবং কাজ শেষে output return করতে পারে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Functions",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-21:q1",
+    "merged_source_ids": [
+      "ch1:topic-21:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between a parameter and an argument?",
+    "answer": "Parameter হলো সেই variable-এর নাম যেটা function define করার সময় parenthesis-এর ভেতরে লেখা হয়। আর argument হলো function call করার সময় সেই parameter-এর জায়গায় যে আসল value বা data পাঠানো হয়। যেমন `add(a, b)` definition-এ `a` ও `b` হলো parameter, আর `add(5, 3)` call-এ `5` ও `3` হলো argument।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Parameters & Arguments",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-21:q2",
+    "merged_source_ids": [
+      "ch1:topic-21:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Which loop guarantees at least one execution?",
+    "answer": "`do...while` loop অন্তত একবার execute হওয়ার নিশ্চয়তা দেয়। কারণ এই loop-এ প্রথমে body-র code একবার চলে, তারপর condition চেক করা হয়। তাই শুরুতেই condition false হলেও body একবার চলবেই। কিন্তু `for` বা `while` loop-এ শুরুতে condition চেক হয় বলে condition false হলে একবারও না-ও চলতে পারে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Control Flow & Loops",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-5:q1",
+    "merged_source_ids": [
+      "ch1:topic-5:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is every built-in string or array operation O(1)?",
+    "answer": "না, সব built-in operation মোটেও O(1) নয়। Array-তে index দিয়ে access করা বা শেষে element push করা সাধারণত O(1) হতে পারে। কিন্তু searching, copying, replacing, sorting, বা নতুন substring তৈরি করার মতো কাজগুলোতে O(n) বা O(n log n) সময় লাগে। তাই built-in method ব্যবহার করলেই তার আসল time complexity জেনে রাখা খুব জরুরি।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Built-in Complexity",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-4:trap-4-1",
+    "merged_source_ids": [
+      "ch1:topic-4:trap-4-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why are sets useful in algorithms?",
+    "answer": "Set শুধু unique value রাখে এবং অনেক language-এ এটি average case-এ O(1) সময়ে কোনো element আছে কি না (membership checking) তা জানিয়ে দেয়। তাই duplicate খুঁজে বের করা, array থেকে unique item বের করা, বা দ্রুত lookup দরকার এমন problem-এ Set দারুণ কাজের। Nested loop দিয়ে O(n²) সময়ে যেসব কাজ করতে হতো, Set দিয়ে সেগুলো অনেক সময় O(n)-এ সমাধান করা যায়।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Sets in Algorithms",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-12:q1",
+    "merged_source_ids": [
+      "ch1:topic-12:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between forEach() and map()?",
+    "answer": "JavaScript-এ `forEach()` মূলত প্রতিটি element-এর ওপর কোনো side effect (যেমন console log করা বা বাইরে কিছু update করা) চালানোর জন্য ব্যবহার করা হয় এবং এটি `undefined` return করে। অন্যদিকে `map()` প্রতিটি element-কে transform করে একই দৈর্ঘ্যের একটা নতুন array return করে। তাই নতুন array দরকার হলে `map()`, আর শুধু কিছু action চালাতে হলে `forEach()` ব্যবহার করা হয়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "forEach vs map",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-6:q1",
+    "merged_source_ids": [
+      "ch1:topic-6:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can you use break or continue inside forEach()?",
+    "answer": "না, সাধারণ `forEach()` callback-এর ভেতরে `break` বা `continue` ব্যবহার করা যায় না, দিলে syntax error হবে। কারণ callback function-এর ভেতরে `return` দিলেও সেটা শুধু বর্তমান iteration-টা শেষ করে, পুরো loop থামায় না। মাঝপথে loop থামাতে বা skip করতে চাইলে `for`, `for...of`, `.some()`, `.every()`, অথবা `.find()` ব্যবহার করা উচিত।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Programming Fundamentals",
+    "topic": "forEach Limitations",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-6:trap-6-1",
+    "merged_source_ids": [
+      "ch1:topic-6:trap-6-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is a higher-order function?",
+    "answer": "যে function অন্য কোনো function-কে argument হিসেবে নেয়, অথবা একটা নতুন function return করে (কিংবা দুটোই করে), তাকে higher-order function বলে। যেমন JavaScript-এ `map()`, `filter()`, এবং `reduce()` হলো জনপ্রিয় higher-order function, কারণ এগুলো callback function নেয়। এর সাহায্যে code বেশি modular, reusable এবং সহজে পড়ার মতো করে লেখা যায়।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Programming Fundamentals",
+    "topic": "Higher-Order Functions",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-22:q1",
+    "merged_source_ids": [
+      "ch1:topic-22:q1",
+      "ch1:topic-14:q12"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between map() and filter()?",
+    "answer": "`map()` array-র প্রতিটি element-কে transform করে সমান দৈর্ঘ্যের একটা নতুন array তৈরি করে। অন্যদিকে `filter()` প্রতিটি element-এ একটা শর্ত (condition) চেক করে এবং শুধু যে element-গুলো শর্ত পূরণ করে সেগুলো নিয়ে একটা নতুন array return করে। তাই `filter()`-এর রিটার্ন করা array-এর length মূল array-এর সমান বা তার চেয়ে ছোট হয়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "map vs filter",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-22:q2",
+    "merged_source_ids": [
+      "ch1:topic-22:q2",
+      "ch1:topic-14:q11"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between find() and filter()?",
+    "answer": "`find()` শর্ত মেলে এমন প্রথম element-টা পাওয়া মাত্রই থেমে যায় এবং শুধু সেই একটা element return করে (কিছু না মিললে `undefined`)। আর `filter()` পুরো array ঘুরে শর্ত মেলে এমন সবগুলো element-কে একটা নতুন array-তে রেখে return করে। তাই একটা নির্দিষ্ট item খুঁজলে `find()` বেশি দ্রুত ও উপযোগী।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "find vs filter",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-22:q3",
+    "merged_source_ids": [
+      "ch1:topic-22:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What happens if a recursive function has no base case?",
+    "answer": "Base case না থাকলে function-টি থামার কোনো শর্ত পায় না এবং বারবার নিজেকে call করতেই থাকে। প্রতিটি call call stack-এ নতুন memory নেয় বলে অল্প সময়েই stack-এর সীমা শেষ হয়ে যায়। এর ফলে stack overflow বা recursion error হয়ে program crash করে। তাই যেকোনো recursive function লেখার সময় সঠিক base case এবং তার দিকে এগিয়ে যাওয়ার লজিক থাকা বাধ্যতামূলক।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Recursion Base Case",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-13:trap-13-1",
+    "merged_source_ids": [
+      "ch1:topic-13:trap-13-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Do two loops in a function always mean O(n²) time complexity?",
+    "answer": "না, শুধু loop-এর সংখ্যা দেখে O(n²) বলা যায় না। যদি দুটি loop পরপর (consecutive) চলে, তাহলে মোট সময় হয় O(n) + O(n) = O(2n), যা বড় n-এর জন্য O(n)। অন্যদিকে একটা loop-এর ভেতরে আরেকটা loop (nested) থাকলে এবং দুটোই n বার চললে তখন O(n²) হয়। এমনকি nested loop-এও inner loop যদি constant বার চলে, তাহলে complexity O(n)-ই থাকে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Time Complexity",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-7:trap-7-1",
+    "merged_source_ids": [
+      "ch1:topic-7:trap-7-1",
+      "ch1:topic-16:trap-16-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does input memory always count toward space complexity?",
+    "answer": "এখানে দুইটা আলাদা ধারণা আছে: input space এবং auxiliary space। সাধারণত interview-তে যখন space complexity জানতে চাওয়া হয়, তখন interviewer algorithm-এর নিজের ব্যবহার করা অতিরিক্ত memory বা auxiliary space বুঝতে চান। তাই উত্তর দেওয়ার সময় পরিষ্কার করে বলে দেওয়া ভালো যে তুমি input বাদে extra space নাকি total space হিসাব করছ।",
+    "stars": 1,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Space Complexity",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-8:q1",
+    "merged_source_ids": [
+      "ch1:topic-8:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does a class definition never consume any memory?",
+    "answer": "এই কথাটা পুরোপুরি নিখুঁত নয়—এটি কিছুটা সহজ করে বলার জন্য ব্যবহৃত হয়। সাধারণত instance data-র জন্য memory নেয় class থেকে তৈরি object-গুলো। তবে static variable/member, class metadata, এবং runtime implementation (যেমন C++-এ vtable বা Java-তে class loader data)-এর জন্যও memory খরচ হয়। তাই বলাই ভালো যে instance data object-এ থাকে, তবে class-সংশ্লিষ্ট কিছু জিনিস আলাদা memory নেয়।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Class Memory",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-10:trap-10-1",
+    "merged_source_ids": [
+      "ch1:topic-10:trap-10-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can a constructor have a return type?",
+    "answer": "না, constructor-এর কোনো return type থাকতে পারে না—এমনকি `void`-ও লেখা যায় না। কারণ constructor-এর কাজ কোনো value return করা নয়, বরং নতুন object তৈরি হওয়ার সময় তার state initialize করা। যদি ভুল করে return type (যেমন `void MyClass()`) লিখে দাও, তাহলে Java বা C++-এ সেটা constructor না হয়ে সাধারণ একটা method হিসেবে ধরা হবে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Constructors",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-10:trap-10-2",
+    "merged_source_ids": [
+      "ch1:topic-10:trap-10-2",
+      "ch1:topic-23:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is encapsulation simply making every variable private?",
+    "answer": "না, শুধু সব variable `private` করে দেওয়া আর চোখ বুজে public getter/setter বসিয়ে দিলেই ভালো encapsulation হয় না। এর আসল উদ্দেশ্য হলো object-এর data-তে access নিয়ন্ত্রণ করা এবং সবসময় valid state বজায় রাখা। যেমন `age` কখনো negative হতে না দেওয়া বা `balance` শুধু deposit/withdraw method দিয়ে বদলানো। মানে শুধু hide করা নয়, meaningful control রাখাই আসল encapsulation।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Encapsulation",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-10:trap-10-3",
+    "merged_source_ids": [
+      "ch1:topic-10:trap-10-3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What problem can multiple inheritance cause?",
+    "answer": "Multiple inheritance-এ সবচেয়ে বড় সমস্যা হলো ambiguity, যার জনপ্রিয় উদাহরণ Diamond Problem। যদি B এবং C দুটো class-ই A থেকে inherit করে, আর D যদি B ও C দুটো থেকেই inherit করে, তাহলে D-এর কাছে A-এর দুইটা copy চলে আসতে পারে। তখন D থেকে A-এর কোনো member call করলে compiler বুঝবে না কোনটা নেবে। C++-এ `virtual inheritance` দিয়ে এই সমস্যা সমাধান করা যায়, আর Java/C#-এ class-এর বদলে interface ব্যবহার করে এড়ানো হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Multiple Inheritance",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-10:trap-10-4",
+    "merged_source_ids": [
+      "ch1:topic-10:trap-10-4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can a destructor be overloaded?",
+    "answer": "না, destructor overload করা যায় না। একটি class-এ মাত্র একটাই destructor থাকতে পারে এবং এতে কোনো parameter-ও পাস করা যায় না। কারণ object যখন scope-এর বাইরে চলে যায় বা destroy হয়, তখন runtime নিজে থেকেই destructor call করে—সেখানে আলাদা parameter পাঠানোর সুযোগ থাকে না।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Destructors",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-23:q2",
+    "merged_source_ids": [
+      "ch1:topic-23:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is a copy constructor?",
+    "answer": "Copy constructor হলো এমন একটা বিশেষ constructor যা একই class-এর আগে থেকে থাকা আরেকটা object-এর data নিয়ে নতুন একটা object তৈরি করে। C++-এ pass by value বা একটা object থেকে আরেকটা object initialize করার সময় এটা call হয়। Object-এর ভেতরে pointer বা dynamic memory থাকলে deep copy নিশ্চিত করার জন্য নিজের custom copy constructor লেখা খুব গুরুত্বপূর্ণ।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Copy Constructor",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-23:q3",
+    "merged_source_ids": [
+      "ch1:topic-23:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the purpose of access modifiers?",
+    "answer": "Access modifiers (যেমন `public`, `private`, `protected`) ঠিক করে দেয় একটা class-এর data বা method-গুলো কোথা থেকে access করা যাবে। এর মাধ্যমে বাইরের code যাতে সরাসরি গুরুত্বপূর্ণ internal data নষ্ট করতে না পারে তা আটকে রাখা যায়। এভাবে access নিয়ন্ত্রণ করে access modifiers encapsulation ও security নিশ্চিত করে এবং code maintain করা সহজ করে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Access Modifiers",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-24:q1",
+    "merged_source_ids": [
+      "ch1:topic-24:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is the virtual keyword used in C++?",
+    "answer": "C++-এ `virtual` keyword ব্যবহার করা হয় dynamic dispatch বা runtime polymorphism চালু করার জন্য। কোনো base-class pointer বা reference দিয়ে derived-class object-কে point করলে, `virtual` ছাড়া base class-এর method-টাই call হয়ে যায়। কিন্তু method-টা `virtual` হলে runtime-এ আসল object-এর ধরন দেখে derived class-এর overridden method-টা চলে। Derived class-এ memory leak এড়াতে base class-এর destructor-ও সাধারণত `virtual` রাখা হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Virtual Functions",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-25:q1",
+    "merged_source_ids": [
+      "ch1:topic-25:q1",
+      "ch1:topic-14:q13"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is dynamic binding in OOP?",
+    "answer": "Dynamic binding (বা late binding) মানে হলো কোন method implementation-টা চলবে তা compile time-এ নয়, বরং program চলাকালীন runtime-এ ঠিক করা হয়। এটা নির্ভর করে reference বা pointer-টা আসলে কোন ধরনের object-কে point করছে তার ওপর। এর ফলে একই interface বা base type ব্যবহার করে ভিন্ন ভিন্ন object-এর আলাদা আচরণ পাওয়া যায়, যা runtime polymorphism-এর মূল ভিত্তি।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Dynamic Binding",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-25:q2",
+    "merged_source_ids": [
+      "ch1:topic-25:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is an abstract class?",
+    "answer": "Abstract class হলো এমন একটা base class যেটা মূলত অন্য class-গুলোর জন্য একটা common structure বা abstraction দেয়। এতে অন্তত একটা abstract (বা C++-এ pure virtual) method থাকলে সেটিকে সরাসরি instantiate করে object বানানো যায় না। এর ভেতরে সাধারণ implemented method, constructor, এবং variable-ও থাকতে পারে। Child class-গুলো এটাকে inherit করে অসম্পূর্ণ abstract method-গুলোর আসল implementation লেখে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Abstract Classes",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-26:q1",
+    "merged_source_ids": [
+      "ch1:topic-26:q1",
+      "ch1:topic-14:q14"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is an interface in OOP?",
+    "answer": "Interface হলো behaviour-এর একটা contract, যেখানে শুধু কী কী method থাকতে হবে তার signature বলা থাকে—মূল implementation সাধারণত থাকে না। যে class কোনো interface implement করে, তাকে ওই সবগুলো method-এর কাজ লিখে দিতে হয়। এটি loose coupling তৈরি করতে সাহায্য করে এবং Java বা C#-এর মতো language-এ একটি class একাধিক interface implement করতে পারে। তবে default method-এর মতো কিছু detail language ভেদে ভিন্ন হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Interfaces",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-26:q2",
+    "merged_source_ids": [
+      "ch1:topic-26:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is exception handling important?",
+    "answer": "Program চলাকালীন অপ্রত্যাশিত সমস্যা—যেমন file না পাওয়া, শূন্য দিয়ে ভাগ করা, বা network fail করা—যেকোনো সময় হতে পারে। Exception handling-এর মাধ্যমে আমরা এই ধরনের error-গুলো ধরে সুন্দরভাবে handle করতে পারি, যাতে পুরো program হঠাৎ crash না করে। এতে ব্যবহারকারীকে অর্থপূর্ণ বার্তা দেখানো যায় এবং resource (যেমন file বা database connection) সঠিকভাবে বন্ধ করা যায়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Exception Handling",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-27:q1",
+    "merged_source_ids": [
+      "ch1:topic-27:q1",
+      "ch1:topic-14:q15"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the purpose of try-catch?",
+    "answer": "`try` block-এর ভেতরে সেই code-গুলো রাখা হয় যেগুলোতে runtime error বা exception হতে পারে। আর `catch` block সেই error-টা ধরে প্রয়োজনীয় fallback বা error message দেওয়ার কাজ করে। যদি `try` block-এ কোনো error না হয়, তাহলে `catch` block skip হয়ে যায়। অনেক language-এ এর সাথে `finally` block-ও থাকে, যেটা error হোক বা না হোক সবসময় চলে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "try-catch Blocks",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-27:q2",
+    "merged_source_ids": [
+      "ch1:topic-27:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does a namespace itself provide functionality?",
+    "answer": "না, namespace নিজে কোনো কাজ বা functionality দেয় না। এর আসল কাজ হলো class, function বা variable-এর নামগুলোকে গুছিয়ে রাখা, যাতে একই নামের দুটো জিনিসের মধ্যে naming conflict না হয়। যেমন C++-এ `std::cout` বললে `std` namespace-এর `cout`-কে বোঝানো হয়। আসল কাজ করে namespace-এর ভেতরে থাকা function এবং class-গুলো।",
+    "stars": 1,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Namespaces",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-11:q1",
+    "merged_source_ids": [
+      "ch1:topic-11:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is an off-by-one error?",
+    "answer": "যখন কোনো loop বা array index-এর boundary ঠিক এক ঘর বেশি বা এক ঘর কম হয়ে যায়, তখন তাকে off-by-one error বলে। যেমন 0-indexed array-তে `i < n`-এর বদলে ভুল করে `i <= n` লিখে ফেললে শেষ iteration-এ invalid index access হয়। এ ধরনের ছোট ভুল থেকে ভুল output বা runtime crash পর্যন্ত হতে পারে, তাই loop-এর শর্ত সবসময় ভালো করে মিলিয়ে দেখা দরকার।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Off-by-One Errors",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-28:q1",
+    "merged_source_ids": [
+      "ch1:topic-28:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is an infinite loop?",
+    "answer": "Infinite loop হলো এমন একটা loop যেটার থামার শর্ত (termination condition) কখনোই false হয় না এবং তাই সেটি চলতেই থাকে। সাধারণত loop-এর ভেতরের counter variable update করতে ভুলে গেলে বা ভুল condition দিলে এটা ঘটে। এতে CPU পুরো ব্যস্ত হয়ে যেতে পারে এবং program hang করে যেতে পারে। তবে server listener-এর মতো কিছু জায়গায় ইচ্ছাকৃতভাবেও infinite loop (exit শর্তসহ) ব্যবহার করা হয়।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Infinite Loops",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-28:q2",
+    "merged_source_ids": [
+      "ch1:topic-28:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between a Class and an Object?",
+    "answer": "Class হলো একটা নকশা বা blueprint, যেটা ঠিক করে দেয় কোনো object-এর কী কী property (data) এবং behaviour (method) থাকবে। আর Object হলো সেই class থেকে তৈরি আসল instance, যেটার নিজস্ব runtime state এবং memory থাকে। যেমন `Car` যদি একটা class হয়, তাহলে তোমার লাল Toyota বা নীল Honda হলো সেই class-এর আলাদা আলাদা object।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Class vs Object",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-14:q1",
+    "merged_source_ids": [
+      "ch1:topic-14:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is a Constructor?",
+    "answer": "Constructor হলো class-এর ভেতরের একটা বিশেষ member function, যার নাম সাধারণত class-এর নামের মতোই হয় (Python-এ `__init__`)। যখনই ওই class থেকে নতুন কোনো object তৈরি করা হয়, constructor নিজে থেকেই call হয়। এর প্রধান কাজ হলো object-এর শুরুতে তার property-গুলো initialize করা এবং দরকারি setup শেষ করা।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Constructors",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-14:q2",
+    "merged_source_ids": [
+      "ch1:topic-14:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between Overloading and Overriding?",
+    "answer": "Overloading-এ একই class-এর মধ্যে একই নামের একাধিক method থাকে, কিন্তু তাদের parameter list (সংখ্যা বা ধরন) আলাদা হয় এবং এটি সাধারণত compile time-এ ঠিক হয়। অন্যদিকে Overriding ঘটে inheritance-এর সময়—যখন derived class তার parent class-এর কোনো method-এর নাম ও parameter ঠিক রেখে নিজের আলাদা implementation লেখে। Overriding মূলত runtime polymorphism দেয় এবং কোনটা চলবে তা runtime-এ object-এর আসল type দেখে ঠিক হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Overloading vs Overriding",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-14:q3",
+    "merged_source_ids": [
+      "ch1:topic-14:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why do we use Getters and Setters?",
+    "answer": "Getters এবং setters সরাসরি field access না করে object-এর data read ও update করার জন্য নিয়ন্ত্রিত পথ তৈরি করে। এর ফলে setter-এর ভেতরে validation বসানো যায়—যেমন ভুল বা negative মান সেট হওয়া আটকানো। এতে ভবিষ্যতে ভেতরের implementation বদলালেও বাইরের code ভাঙে না, তাই code-এর maintainability ও নিরাপত্তা বাড়ে। তবে সব field-এ অন্ধভাবে getter/setter না দিয়ে যেখানে দরকার সেখানেই ব্যবহার করা ভালো।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Getters & Setters",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-14:q4",
+    "merged_source_ids": [
+      "ch1:topic-14:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What are the Four Pillars of OOP?",
+    "answer": "OOP-এর চারটি মূল স্তম্ভ হলো Encapsulation, Inheritance, Abstraction, এবং Polymorphism। Encapsulation data ও method-কে একসাথে রেখে access নিয়ন্ত্রণ করে, আর Inheritance একটা class-কে অন্য class-এর বৈশিষ্ট্য ব্যবহার করার সুযোগ দেয়। Abstraction অপ্রয়োজনীয় জটিলতা লুকিয়ে জরুরি অংশ দেখায়, আর Polymorphism একই interface দিয়ে ভিন্ন আচরণ করার সুবিধা দেয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Four Pillars of OOP",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-14:q5",
+    "merged_source_ids": [
+      "ch1:topic-14:q5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between Abstraction and Encapsulation?",
+    "answer": "Abstraction মূলত অপ্রয়োজনীয় implementation detail লুকিয়ে রেখে ব্যবহারকারীর সামনে শুধু দরকারি functionality তুলে ধরে—যেমন গাড়ির steering ও brake দেখলেই চলে, engine কীভাবে চলে তা জানতে হয় না। অন্যদিকে Encapsulation data এবং সেই data-র ওপর কাজ করা method-গুলোকে একসাথে বেঁধে রাখে এবং সরাসরি access আটকে valid state রক্ষা করে। সহজ কথায়, Abstraction হলো কী দেখাবে (design level), আর Encapsulation হলো কীভাবে রক্ষা করবে (implementation level)।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Abstraction vs Encapsulation",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-14:q6",
+    "merged_source_ids": [
+      "ch1:topic-14:q6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is Runtime Polymorphism?",
+    "answer": "যখন কোন method-টা execute হবে তা compile time-এ নয়, বরং program চলাকালীন (runtime-এ) object-এর আসল type দেখে ঠিক করা হয়, তখন তাকে runtime polymorphism বলে। যেমন base class `Animal`-এর pointer দিয়ে `Dog` বা `Cat` object ধরে `speak()` call করলে আলাদা আলাদা আওয়াজ আসে। C++-এ এটি সাধারণত `virtual` function, method overriding এবং base class pointer বা reference দিয়ে করা হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Runtime Polymorphism",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch1:topic-14:q7",
+    "merged_source_ids": [
+      "ch1:topic-14:q7"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does const make JavaScript objects completely immutable?",
+    "answer": "না, `const` শুধু variable-এর reference বদলানো (reassignment) আটকায়। ওই variable যে object-কে point করছে, তার ভেতরের property-গুলো চাইলে সহজেই বদলানো, যোগ করা বা মুছে ফেলা যায়। যেমন `const user = { age: 20 }; user.age = 21;` পুরোপুরি valid। Object-কে অপরিবর্তনীয় রাখতে হলে `Object.freeze()` বা immutable pattern ব্যবহার করতে হয়।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Const vs Immutable",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-2",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does a class never use any memory?",
+    "answer": "না, এটা পুরোপুরি ঠিক নয়। আমরা সাধারণত বলি object-গুলো memory নেয়, কারণ প্রতিটি instance-এর নিজের data রাখার জন্য আলাদা memory লাগে। কিন্তু static member, runtime-এ class metadata, বা virtual method table-এর মতো জিনিসগুলোর জন্যও কিছু memory খরচ হয়। তাই বিষয়টা ভাষা ও runtime implementation-এর ওপর নির্ভর করে।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Class Memory",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-3",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Do primitive data types always have the same memory size across all languages and systems?",
+    "answer": "না, primitive type-এর size সবসময় সব জায়গায় সমান থাকে না। যেমন C বা C++-এ `int`-এর size compiler, CPU architecture (32-bit vs 64-bit) এবং OS-এর ওপর নির্ভর করে বদলাতে পারে। তবে Java-এর মতো কিছু language-এ portability রাখার জন্য `int` সবসময় 4 byte হিসেবে ফিক্স করা থাকে। তাই নিরাপদ হতে হলে language specification দেখে নেওয়া উচিত।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Primitive Type Sizes",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-4",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does forEach() support the break statement?",
+    "answer": "না, JavaScript-এর `forEach()`-এর ভেতরে `break` ব্যবহার করা যায় না, কারণ প্রতিটি iteration আসলে একটা আলাদা callback function call। মাঝে কোনো শর্ত মিললেই loop থামাতে চাইলে `for`, `for...of`, `.some()`, অথবা `.find()` ব্যবহার করতে হবে। এতে অপ্রয়োজনীয় iteration কমে গিয়ে code দ্রুত কাজ করে।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "forEach Control Flow",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-5",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is a recursive call alone enough to write a working recursion?",
+    "answer": "না, শুধু recursive call থাকলেই recursion কাজ করবে না—অবশ্যই একটা সঠিক base case থাকতে হবে। Base case ঠিক করে দেয় কখন recursion থামবে, আর প্রতিটি recursive step-এ input-কে সেই base case-এর দিকে ছোট করে আনতে হয়। তা না হলে function অনন্তকাল নিজেকে call করে stack overflow ঘটাবে।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Recursion Essentials",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-6",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are method overloading and method overriding the same thing?",
+    "answer": "না, এই দুটো একদম আলাদা ধারণা। Overloading-এ একই নামের method-গুলোর parameter list আলাদা থাকে এবং এটি সাধারণত compile time-এ resolve হয়। অন্যদিকে Overriding-এ derived class parent class-এর একই signature-এর method-কে নিজের মতো করে নতুনভাবে লেখে, যা runtime polymorphism তৈরি করে।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Overloading vs Overriding",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-7",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-7"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does making all variables private automatically ensure good encapsulation?",
+    "answer": "না, শুধু সব variable `private` করে দেওয়াটা ভালো encapsulation-এর গ্যারান্টি নয়। যদি প্রতিটি field-এর জন্য কোনো validation ছাড়াই public getter এবং setter দিয়ে দাও, তাহলে কার্যত data উন্মুক্তই থেকে যায়। ভালো encapsulation মানে হলো object-এর state সুরক্ষিত রাখতে meaningful নিয়ম ও নিয়ন্ত্রিত method প্রদান করা।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Object-Oriented Programming (OOP)",
+    "topic": "Encapsulation Quality",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-8",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-8"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does pass by value always guarantee the original object cannot be modified?",
+    "answer": "না, এটা কী ধরনের value পাস করা হচ্ছে এবং কোন language ব্যবহার করছ তার ওপর নির্ভর করে। যেমন JavaScript বা Java-তে object-এর reference-টা নিজেই by value পাস হয়। তাই function-এর ভেতরে ওই reference-এ নতুন object assign করলে বাইরের variable বদলায় না, কিন্তু ওই object-এর property mutate করলে আসল object-টা বদলে যায়।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Programming Fundamentals",
+    "topic": "Pass by Value Nuance",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-9",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-9"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does a shallow copy always create a completely independent object?",
+    "answer": "না, shallow copy শুধু প্রথম level-এর value-গুলো আলাদা করে। যদি object-এর ভেতরে কোনো nested object বা array থাকে, তাহলে copy করা object আর মূল object দুটোই একই nested reference share করে। তাই nested অংশে কোনো পরিবর্তন করলে দুটোতেই তা দেখা যায়; পুরোপুরি স্বাধীন copy পেতে হলে deep copy করতে হবে।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Programming Fundamentals",
+    "topic": "Shallow Copy Pitfall",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-10",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-10"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is stack and heap behavior identical in every programming language?",
+    "answer": "না, সব programming language-এ stack ও heap-এর আচরণ হুবহু এক নয়। C/C++-এ programmer নিজেই heap memory allocate ও free করে, কিন্তু Java বা JavaScript-এ garbage collector এই কাজটা করে। এমনকি কিছু compiler optimisation করে ছোট object-কেও stack-এ রেখে দিতে পারে। তাই ভাষা অনুযায়ী memory model বোঝা জরুরি।",
+    "stars": 1,
+    "difficulty": "Advanced",
+    "chapter": "Programming Fundamentals",
+    "topic": "Memory Models",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-11",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-11"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is a higher-order function the same thing as a callback?",
+    "answer": "না, এরা এক জিনিস নয় তবে একসাথে খুব ব্যবহৃত হয়। Callback হলো সেই function যেটাকে argument হিসেবে অন্য একটা function-এ পাঠানো হয়। আর Higher-order function হলো সেই function যেটা callback গ্রহণ করে অথবা একটা নতুন function return করে। যেমন `arr.map(fn)`-এ `map` হলো higher-order function আর `fn` হলো callback।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Programming Fundamentals",
+    "topic": "HOF vs Callback",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch1:topic-16:trap-16-12",
+    "merged_source_ids": [
+      "ch1:topic-16:trap-16-12"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is a Hash Table a linear or non-linear data structure?",
+    "answer": "Hash Table-কে সাধারণত আলাদাভাবে hash-based (বা associative) data structure হিসেবে ধরা হয়। Array বা Linked List-এর মতো sequential না হয়ে এটি একটি hash function ব্যবহার করে সরাসরি key থেকে bucket index বের করে data রাখে। এর ফলে average case-এ খুব দ্রুত O(1) সময়ে lookup, insert এবং delete করা সম্ভব হয়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Hash Table Classification",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-ds-overview:q1",
+    "merged_source_ids": [
+      "ch2:top-ds-overview:q1",
+      "ch2:top-ds-overview:trap-ds-overview-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is array searching always O(1)?",
+    "answer": "না, array-তে index দিয়ে সরাসরি value access (lookup) করা O(1), কিন্তু কোনো নির্দিষ্ট value খোঁজা (search) সাধারণত O(n)। কারণ unsorted array-তে মানটা কোথায় আছে তা জানতে শুরু থেকে শেষ পর্যন্ত linear search করতে হতে পারে। তবে array যদি আগে থেকেই sorted থাকে, তাহলে Binary Search দিয়ে O(log n) সময়েই খুঁজে পাওয়া যায়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Array Search Complexity",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-arrays:q1",
+    "merged_source_ids": [
+      "ch2:top-arrays:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are array lookup and array search both O(1)?",
+    "answer": "না, এই দুটো প্রায়ই গুলিয়ে ফেলা হয়। Index জানা থাকলে সরাসরি element-টা বের করাকে বলে lookup বা random access, যা contiguous memory-র কারণে O(1) সময়ে হয়। কিন্তু value দিয়ে index খুঁজে বের করাকে বলে search, যা unsorted array-তে linear search দিয়ে O(n) সময় নেয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Lookup vs Search",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch2:top-arrays:trap-array-1",
+    "merged_source_ids": [
+      "ch2:top-arrays:trap-array-1",
+      "ch2:top-flashcards-and-traps:trap-final-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does string immutability mean the variable cannot be reassigned?",
+    "answer": "না, string value-টা নিজে immutable, মানে তৈরি হওয়ার পর ওই memory-র অক্ষরগুলো বদলানো যায় না। তবে যে variable-টা ওই string-কে ধরে রেখেছে, তাতে অনায়াসে নতুন একটা string reassign করা যায়। তখন আগের string বদলায় না, বরং একটা নতুন string তৈরি হয়ে variable-টা নতুন string-কে point করে।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "String Immutability",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-strings:q1",
+    "merged_source_ids": [
+      "ch2:top-strings:q1",
+      "ch2:top-strings:trap-string-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is every push_back() operation on a C++ vector strictly O(1)?",
+    "answer": "না, প্রতিটা একক `push_back()` সবসময় strictly O(1) নয়—এটি আসলে amortized O(1)। যখন vector-এর capacity পূর্ণ হয়ে যায়, তখন বড় একটা নতুন array allocate করে পুরোনো সব element copy করতে হয়, যা ওই নির্দিষ্ট call-এ O(n) সময় নেয়। তবে capacity সাধারণত দ্বিগুণ করে বাড়ানো হয় বলে অনেকগুলো call-এর গড় সময় O(1)-ই থাকে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Dynamic Array Complexity",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-vector:q1",
+    "merged_source_ids": [
+      "ch2:top-vector:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is every vector push_back() operation O(1)?",
+    "answer": "গড়ে (amortized) O(1), কিন্তু প্রতিটা call আলাদাভাবে O(1) নয়। যখন vector-এর বর্তমান capacity শেষ হয়ে যায়, তখন resize করতে হয় এবং সব পুরোনো element নতুন memory block-এ move করতে হয়। ওই resize হওয়ার ধাপটায় O(n) সময় লাগে, তাই worst case-এ একক `push_back()` O(n)।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Amortized push_back",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch2:top-vector:trap-vec-1",
+    "merged_source_ids": [
+      "ch2:top-vector:trap-vec-1",
+      "ch2:top-flashcards-and-traps:trap-final-3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is insertion in a linked list always O(1)?",
+    "answer": "না, Linked List-এ insertion সবসময় O(1) নয়। শুধুমাত্র যখন insertion position বা আগের node-এর reference আগে থেকেই জানা থাকে (যেমন শুরুতে `head`-এ বা `tail` pointer থাকলে শেষে), তখনই pointer বদলে O(1) সময়ে insert করা যায়। কিন্তু কোনো নির্দিষ্ট index বা value-র পরে insert করতে হলে আগে head থেকে traverse করে জায়গাটা খুঁজে বের করতে হয়, যাতে O(n) সময় লাগে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Linked List Insertion",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-linked-lists:q1",
+    "merged_source_ids": [
+      "ch2:top-linked-lists:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is Linked List insertion always guaranteed to be O(1)?",
+    "answer": "না, এটা একটা বহুল প্রচলিত ভুল ধারণা। Pointer adjust করাটা O(1) হলেও সেই নির্দিষ্ট জায়গাটা খুঁজে বের করতে সাধারণত list traverse করতে হয়। তাই অবস্থান আগে থেকে জানা না থাকলে insertion-এর মোট time complexity দাঁড়ায় O(n)।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Linked List Pitfall",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch2:top-linked-lists:trap-ll-1",
+    "merged_source_ids": [
+      "ch2:top-linked-lists:trap-ll-1",
+      "ch2:top-flashcards-and-traps:trap-final-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What happens if you call pop() on an empty stack?",
+    "answer": "খালি stack-এ `pop()` call করাটা invalid operation এবং এতে stack underflow হয়। Implementation অনুযায়ী এটি error/exception throw করতে পারে অথবা C++-এর মতো কিছু জায়গায় undefined behavior তৈরি করে crash করাতে পারে। তাই কোনো element remove বা `top()`/`peek()` করার আগে সবসময় `isEmpty()` চেক করে নেওয়া উচিত।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Stack Underflow",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-stack:q1",
+    "merged_source_ids": [
+      "ch2:top-stack:q1",
+      "ch2:top-stack:trap-stack-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why do we use a circular queue instead of a regular array queue?",
+    "answer": "সাধারণ array-based queue-তে বারবার dequeue করার পর সামনের দিকের জায়গাগুলো ফাঁকা পড়ে থাকে, কিন্তু rear শেষে পৌঁছে গেলে আর নতুন element ঢোকানো যায় না। Circular queue modulo (`%`) arithmetic ব্যবহার করে rear-কে আবার সামনের ফাঁকা জায়গায় ঘুরিয়ে আনে। এতে কোনো extra shifting ছাড়াই memory-এর সর্বোচ্চ ব্যবহার নিশ্চিত হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Circular Queue",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-circular-queue:q1",
+    "merged_source_ids": [
+      "ch2:top-circular-queue:q1",
+      "ch2:top-circular-queue:trap-cq-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can a standard tree contain cycles?",
+    "answer": "না, একটি standard tree-তে কখনোই cycle থাকতে পারে না। Tree হলো একটা connected, acyclic graph—যেখানে N সংখ্যক node থাকলে ঠিক N−1 টা edge থাকে। আর দুটি node-এর মধ্যে সবসময় মাত্র একটাই unique path থাকে; কোনো cycle তৈরি হলে সেটা আর tree না থেকে সাধারণ graph হয়ে যাবে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Tree Properties",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-trees:q1",
+    "merged_source_ids": [
+      "ch2:top-trees:q1",
+      "ch2:top-trees:trap-tree-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is BST search always O(log n)?",
+    "answer": "না, BST-এর search complexity নির্ভর করে tree-টা কতটা balanced তার ওপর। Tree balanced থাকলে প্রতি ধাপে অর্ধেক node বাদ পড়ে বলে O(log n) সময় লাগে। কিন্তু sorted order-এ data insert করলে BST একদিকে ঝুঁকে গিয়ে (skewed) Linked List-এর মতো হয়ে যায়, তখন search-এর সময় খারাপ হয়ে O(n) হয়ে যায়। এজন্য AVL বা Red-Black Tree-এর মতো self-balancing BST ব্যবহার করা হয়।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "BST Complexity",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-bst:q1",
+    "merged_source_ids": [
+      "ch2:top-bst:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are BST operations always O(log n)?",
+    "answer": "না, এটা শুধু balanced BST-এর ক্ষেত্রে সত্যি। Insert, search, বা delete করার সময় যদি BST একপাশে হেলে গিয়ে skewed tree হয়ে যায়, তাহলে height n-এর সমান হয়ে যায়। ফলে সবগুলো operation-এর worst-case complexity বেড়ে O(n) হয়ে যেতে পারে।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Skewed BST",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch2:top-bst:trap-bst-1",
+    "merged_source_ids": [
+      "ch2:top-bst:trap-bst-1",
+      "ch2:top-flashcards-and-traps:trap-final-4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does inorder traversal always produce sorted output?",
+    "answer": "না, inorder traversal (Left → Root → Right) যেকোনো binary tree-তে sorted output দেয় না। শুধুমাত্র যখন tree-টি একটি valid Binary Search Tree (BST) হয়—অর্থাৎ বাম subtree-তে সব ছোট মান আর ডান subtree-তে সব বড় মান থাকে—তখনই inorder traversal ascending sorted order-এ element দেয়। সাধারণ binary tree-তে এটা শুধু বাম থেকে ডানে একটা traversal order তৈরি করে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Inorder Traversal",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-tree-traversals:q1",
+    "merged_source_ids": [
+      "ch2:top-tree-traversals:q1",
+      "ch2:top-tree-traversals:trap-trav-1",
+      "ch2:top-flashcards-and-traps:trap-final-5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is a heap always fully sorted?",
+    "answer": "না, একটা heap কখনোই সম্পূর্ণ sorted থাকে না। এতে শুধুমাত্র parent-child heap property নিশ্চিত থাকে—যেমন min-heap-এ parent সবসময় তার child-গুলোর চেয়ে ছোট বা সমান হয়। ফলে root-এ সবচেয়ে ছোট (বা max-heap-এ বড়) element-টা O(1) সময়ে পাওয়া যায়। তবে দুই sibling বা আলাদা branch-এর node-গুলোর মধ্যে কোনো নির্দিষ্ট order থাকে না।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Heap Property",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-priority-queue:q1",
+    "merged_source_ids": [
+      "ch2:top-priority-queue:q1",
+      "ch2:top-priority-queue:trap-heap-1",
+      "ch2:top-flashcards-and-traps:trap-final-6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is an adjacency matrix a good choice for sparse graphs?",
+    "answer": "সাধারণত না, কারণ graph-এ edge-এর সংখ্যা খুব কম হলেও adjacency matrix পুরো V × V মানে O(V²) memory দখল করে রাখে। এতে বেশিরভাগ ঘরই 0 হয়ে ফাঁকা পড়ে থাকে এবং অকারণে memory নষ্ট হয়। Sparse graph-এ কোনো node-এর neighbour খুঁজতেও পুরো row scan করতে হয়। তাই sparse graph-এর জন্য adjacency list-ই ভালো পছন্দ।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Adjacency Matrix",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-adj-matrix:q1",
+    "merged_source_ids": [
+      "ch2:top-adj-matrix:q1",
+      "ch2:top-adj-matrix:trap-adjmat-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Which graph representation is generally preferred for sparse graphs?",
+    "answer": "Sparse graph-এর জন্য সাধারণত Adjacency List ব্যবহার করা হয়। কারণ এতে শুধু যেসব edge আসলেই আছে সেগুলোই store করা হয়, তাই মোট space complexity থাকে O(V + E)। অন্যদিকে edge খুব বেশি (dense graph) হলে বা দ্রুত O(1) সময়ে দুটো node-এর মধ্যে edge আছে কি না চেক করতে হলে Adjacency Matrix বেশি কাজের।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Adjacency List",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-adj-matrix-vs-list:q1",
+    "merged_source_ids": [
+      "ch2:top-adj-matrix-vs-list:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does running BFS from one node always visit the entire graph?",
+    "answer": "না, একটা starting node থেকে BFS চালালে শুধু ওই node-টা যে connected component-এ আছে কেবল সেটাই ভিজিট হয়। যদি graph-টা disconnected হয়, তাহলে অন্য component-এর node-গুলো বাদ পড়ে যাবে। পুরো graph ভিজিট করতে হলে সব node-এর ওপর একটা loop চালিয়ে যেগুলো এখনো unvisited, সেগুলো থেকে নতুন করে BFS (বা DFS) শুরু করতে হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "BFS Connectivity",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-graph-visited:q1",
+    "merged_source_ids": [
+      "ch2:top-graph-visited:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is a visited array optional when traversing cyclic graphs?",
+    "answer": "না, cyclic graph-এ traversal করার সময় `visited` array বা set রাখা একদম বাধ্যতামূলক। এটি না রাখলে traversal একই cycle-এ বারবার ঘুরতে থাকবে এবং infinite loop বা stack overflow তৈরি করবে। এমনকি cycle না থাকলেও একাধিক path থাকলে একই node বারবার process হয়ে performance নষ্ট করে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Visited Tracking",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch2:top-graph-visited:trap-vis-1",
+    "merged_source_ids": [
+      "ch2:top-graph-visited:trap-vis-1",
+      "ch2:top-flashcards-and-traps:trap-final-9"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does BFS always find the shortest path in a graph?",
+    "answer": "না, BFS সব graph-এ shortest path দেয় না। এটি শুধু unweighted graph-এ অথবা সব edge-এর weight সমান হলে edge সংখ্যার ভিত্তিতে shortest path খুঁজে দেয়, কারণ এটি level by level এগোয়। Edge-এর weight আলাদা হলে (weighted graph) কম edge-এর path-এর মোট cost বেশি হতে পারে। তখন non-negative weight-এর জন্য Dijkstra-র মতো algorithm ব্যবহার করতে হয়।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "BFS Shortest Path",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-bfs:q1",
+    "merged_source_ids": [
+      "ch2:top-bfs:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does BFS find the shortest path in every type of graph?",
+    "answer": "না, weighted graph-এ যেখানে আলাদা আলাদা edge cost থাকে, সেখানে BFS সঠিক shortest path নিশ্চিত করতে পারে না। BFS কেবল unweighted বা equal-cost edge-এর graph-এ ন্যূনতম সংখ্যক edge-ওয়ালা path খুঁজে দেয়। Weighted graph-এ shortest path বের করতে Dijkstra বা Bellman-Ford ব্যবহার করা উচিত।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "BFS Limitations",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch2:top-bfs:trap-bfs-1",
+    "merged_source_ids": [
+      "ch2:top-bfs:trap-bfs-1",
+      "ch2:top-flashcards-and-traps:trap-final-7"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does DFS always require an explicit stack?",
+    "answer": "না, DFS করার জন্য সবসময় আলাদা করে explicit stack লিখতে হয় না। Recursive implementation-এ programming language-এর নিজস্ব call stack-টাই stack হিসেবে কাজ করে। তবে graph খুব গভীর হলে call stack overflow এড়াতে iterative DFS এবং explicit stack ব্যবহার করা বেশি নিরাপদ।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "DFS Implementation",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch2:top-dfs:trap-dfs-1",
+    "merged_source_ids": [
+      "ch2:top-dfs:trap-dfs-1",
+      "ch2:top-flashcards-and-traps:trap-final-8"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Which graph traversal is better, BFS or DFS?",
+    "answer": "কোনোটাই সবসময় সেরা নয়—পুরোটা problem-এর প্রয়োজনের ওপর নির্ভর করে। Level-order traversal এবং unweighted graph-এ shortest path বের করতে হলে BFS ব্যবহার করা ভালো। অন্যদিকে গভীর exploration, cycle detection, topological sort, বা backtracking-এর মতো problem-এ DFS বেশি উপযোগী এবং সাধারণত কম memory নেয় (wide graph-এর ক্ষেত্রে)।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "BFS vs DFS Choice",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-bfs-vs-dfs:q1",
+    "merged_source_ids": [
+      "ch2:top-bfs-vs-dfs:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does hashing always guarantee O(1) lookup time?",
+    "answer": "না, Hash Table-এ O(1) হলো average-case performance, কোনো চূড়ান্ত গ্যারান্টি নয়। ভালো hash function এবং কম load factor থাকলে lookup প্রায় O(1)-ই থাকে। কিন্তু খুব দুর্বল hash function বা অতিরিক্ত collision হলে অনেক key একই bucket-এ জমা হতে পারে, তখন worst-case lookup সময় বেড়ে O(n) হয়ে যায়।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Hashing Complexity",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-hashing-fundamentals:q1",
+    "merged_source_ids": [
+      "ch2:top-hashing-fundamentals:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Do Hash Tables always guarantee O(1) operations?",
+    "answer": "না, O(1) শুধু average case-এর হিসাব। যদি বারবার hash collision হতে থাকে এবং সব element এক জায়গায় জমে যায়, তাহলে search, insert ও delete-এর সময় O(n) পর্যন্ত চলে যেতে পারে। এজন্য ভালো hash function ও সময়ে সময়ে rehashing করা খুব জরুরি।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Hash Table Worst Case",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch2:top-hashing-fundamentals:trap-hash-1",
+    "merged_source_ids": [
+      "ch2:top-hashing-fundamentals:trap-hash-1",
+      "ch2:top-flashcards-and-traps:trap-final-10"
+    ],
+    "improved": true
+  },
+  {
+    "question": "When should you use a HashSet instead of a HashMap?",
+    "answer": "যখন শুধু কোনো element array বা data-র মধ্যে আছে কি না তা দ্রুত চেক করা (membership checking) অথবা duplicate ধরা দরকার হয়, তখন HashSet ব্যবহার করা উচিত। এখানে key-এর সাথে আলাদা কোনো value বা count রাখার প্রয়োজন থাকে না। আর যদি প্রতিটা key-এর বিপরীতে কোনো তথ্য (যেমন frequency, index, বা user object) store করতে হয়, তখন HashMap ব্যবহার করতে হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "HashMap vs HashSet",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-hashmap-vs-hashset:q1",
+    "merged_source_ids": [
+      "ch2:top-hashmap-vs-hashset:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is hashing better than nested loops for frequency counting?",
+    "answer": "Nested loop দিয়ে প্রতিটি element-এর count গুনতে গেলে পুরো array বারবার ঘুরতে হয়, ফলে time complexity হয় O(n²)। কিন্তু hashing (HashMap বা object/dictionary) ব্যবহার করলে একবার array traverse করেই প্রতিটি element-এর count store করা যায়। এতে অতিরিক্ত O(n) space লাগলেও time complexity কমে গড়ে O(n) হয়ে যায়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Frequency Counter",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-pattern-frequency-counter:q1",
+    "merged_source_ids": [
+      "ch2:top-pattern-frequency-counter:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "In Two Sum, why do we check the complement before adding the current element to the HashMap?",
+    "answer": "এটার মূল কারণ হলো ভুল করে একই element দুবার ব্যবহার হয়ে যাওয়া আটকানো। ধরো `target = 6` আর বর্তমান element `3`—যদি আগেই `3` map-এ ঢুকিয়ে দিয়ে তারপর `6 - 3 = 3` খুঁজো, তাহলে নিজের সাথে নিজেকেই মিলিয়ে ফেলবে। আগে complement চেক করে না পেলে তবেই বর্তমান element-টা map-এ যোগ করলে সবসময় দুটি আলাদা index পাওয়া নিশ্চিত থাকে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Two Sum Pattern",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-pattern-two-sum:q1",
+    "merged_source_ids": [
+      "ch2:top-pattern-two-sum:q1",
+      "ch2:top-pattern-two-sum:trap-twosum-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why should we avoid nested loops for duplicate detection?",
+    "answer": "Nested loop ব্যবহার করে প্রতিটি জোড়া (pair) মিলিয়ে duplicate খুঁজতে গেলে O(n²) সময় লাগে, যা বড় input-এ অনেক ধীর হয়ে যায়। এর বদলে একটা HashSet নিয়ে একবার loop চালালেই হয়ে যায়—element-টা আগে থেকে set-এ থাকলে duplicate ধরা পড়ে, না থাকলে add করে দেওয়া হয়। এতে average time complexity কমে O(n) হয়ে যায়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Duplicate Detection",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-pattern-duplicate-detection:q1",
+    "merged_source_ids": [
+      "ch2:top-pattern-duplicate-detection:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "How does frequency counting help solve anagram problems?",
+    "answer": "দুটি string তখনই anagram হয় যখন তাদের মধ্যে একই character-গুলো হুবহু একই সংখ্যায় থাকে (শুধু সাজানোর ক্রম আলাদা)। Frequency counter দিয়ে প্রথম string-এর প্রতিটি character-এর count বাড়িয়ে এবং দ্বিতীয় string-এর জন্য কমিয়ে দেখা যায়। শেষে যদি সব character-এর count শূন্য হয়, তাহলে string দুটি anagram। এটি sorting-এর O(n log n)-এর বদলে O(n) সময়ে সমাধান দেয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Anagram Frequency",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-pattern-char-frequency:q1",
+    "merged_source_ids": [
+      "ch2:top-pattern-char-frequency:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "When should you use an Adjacency Matrix versus an Adjacency List?",
+    "answer": "Graph যদি dense হয় (অর্থাৎ অনেক edge থাকে) অথবা খুব দ্রুত O(1) সময়ে দুটো vertex-এর মধ্যে edge আছে কি না জানতে হয়, তাহলে Adjacency Matrix ভালো। তবে বেশিরভাগ বাস্তব graph sparse হয় বলে সেখানে Adjacency List ব্যবহার করা হয়। কারণ Adjacency List মাত্র O(V + E) space নেয় এবং কোনো node-এর সব neighbour ঘুরতে সময় কম লাগে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Graph Representations",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-interview-qa:q1",
+    "merged_source_ids": [
+      "ch2:top-interview-qa:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why do graph traversals use a visited array?",
+    "answer": "Graph-এ cycle এবং একটা node-এ যাওয়ার একাধিক path থাকতে পারে। তাই কোনো tracking না রাখলে BFS বা DFS একই node-এ বারবার ঢুকে যাবে এবং infinite loop তৈরি করবে। `visited` array বা set মনে রাখে কোন node-গুলো আগে দেখা হয়ে গেছে, যাতে প্রতিটি node ও edge মাত্র একবার process হয় এবং linear time O(V + E) বজায় থাকে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Graph Visited Array",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-interview-qa:q2",
+    "merged_source_ids": [
+      "ch2:top-interview-qa:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the main difference between BFS and DFS?",
+    "answer": "BFS একটা Queue ব্যবহার করে এবং starting node থেকে level by level চারদিকে ছড়িয়ে explore করে, তাই এটি unweighted graph-এ shortest path দেয়। অন্যদিকে DFS একটা Stack বা Recursion ব্যবহার করে এবং backtrack করার আগে একটা path ধরে যতদূর সম্ভব গভীরে চলে যায়। দুটোরই time complexity সাধারণত O(V + E), তবে কোনটা ব্যবহার করবে তা problem-এর ওপর নির্ভর করে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "BFS vs DFS",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-interview-qa:q3",
+    "merged_source_ids": [
+      "ch2:top-interview-qa:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between an Array and a Linked List?",
+    "answer": "Array contiguous memory-তে data রাখে, তাই index দিয়ে সরাসরি O(1) সময়ে element access করা যায় এবং cache performance ভালো হয়। কিন্তু মাঝখানে insert বা delete করতে element shift করতে হয় বলে O(n) লাগে। অন্যদিকে Linked List-এর node-গুলো pointer দিয়ে যুক্ত থাকে এবং ছড়ানো-ছিটানো memory-তে থাকে। এখানে position জানা থাকলে insert/delete O(1) হয়, তবে কোনো index খুঁজতে হলে head থেকে O(n) traverse করতে হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Array vs Linked List",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-interview-qa:q4",
+    "merged_source_ids": [
+      "ch2:top-interview-qa:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is a Hash Collision and how is it handled?",
+    "answer": "যখন দুটি আলাদা key hash function-এর মাধ্যমে একই bucket বা array index-এ map হয়ে যায়, তখন তাকে hash collision বলে। যেহেতু সীমিত size-এর array-তে অসীম ধরনের key রাখা হয়, তাই collision হওয়া স্বাভাবিক। এটা handle করার দুটি প্রধান পদ্ধতি হলো Separate Chaining (একই bucket-এ Linked List বা tree রাখা) এবং Open Addressing (linear/quadratic probing দিয়ে পাশের ফাঁকা জায়গা খোঁজা)।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Hash Collisions",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-interview-qa:q5",
+    "merged_source_ids": [
+      "ch2:top-interview-qa:q5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why can a Hash Table's performance degrade to O(n)?",
+    "answer": "যদি hash function দুর্বল হয় অথবা table-এ load factor অনেক বেশি হয়ে যায়, তাহলে অনেক key একই bucket বা কাছাকাছি probe sequence-এ জমা হতে থাকে। এর ফলে ওই bucket-এ কোনো key খুঁজতে গিয়ে পুরো chain বা array scan করতে হয়, যা average O(1) থেকে খারাপ হয়ে O(n) হয়ে যায়। এজন্য ভালো hash function বেছে নেওয়া এবং threshold পেরোলেই resize/rehash করা জরুরি।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Hash Degradation",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-interview-qa:q6",
+    "merged_source_ids": [
+      "ch2:top-interview-qa:q6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between a Heap and a BST?",
+    "answer": "Heap (যেমন min-heap বা max-heap) শুধু parent এবং child-এর মধ্যে priority সম্পর্ক নিশ্চিত করে—তাই root-এ min বা max পাওয়া যায় O(1)-এ, তবে দুই subtree-র মধ্যে কোনো sorting থাকে না। অন্যদিকে BST-তে পুরো ordering থাকে: left subtree-র সব মান root-এর চেয়ে ছোট এবং right subtree-র সব মান বড়। তাই দ্রুত min/max দরকার হলে Heap, আর sorted traversal বা range search দরকার হলে BST ব্যবহার করা হয়।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Heap vs BST",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch2:top-interview-qa:q7",
+    "merged_source_ids": [
+      "ch2:top-interview-qa:q7"
+    ],
+    "improved": true
+  }
+]

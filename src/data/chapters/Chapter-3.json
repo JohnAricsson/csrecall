@@ -1,49 +1,64 @@
 {
   "id": "chapter-3",
   "chapterNumber": 3,
-  "title": "ALGORITHMS",
-  "description": "Goal: Quickly revise core algorithms, time complexity, use cases, edge cases, and common interview traps.",
+  "title": "ALGORITHMS (অ্যালগরিদম)",
+  "description": "লক্ষ্য: Core algorithms, time complexity, use cases, edge cases এবং common interview traps দ্রুত রিভিশন করা।",
   "estimatedMinutes": 70,
   "sections": [
     {
       "id": "section-1",
-      "title": "Searching Algorithms",
+      "title": "Searching Algorithms (সার্চিং অ্যালগরিদম)",
       "topics": [
         {
           "id": "topic-1",
           "title": "Linear Search",
-          "explanation": "-Linear Search: Linear Search checks each element one by one from the beginning until the target is found, or the end of the collection is reached.",
+          "explanation": "-Linear Search: Linear Search শুরু থেকে একে একে প্রতিটি element check করে যতক্ষণ না target পাওয়া যায়, অথবা পুরো collection-এর শেষ পর্যন্ত পৌঁছানো যায়।",
           "tldr": "শুরু থেকে এক এক করে সব element check করে target খোঁজে।",
           "keyPoints": [
-            "Works on sorted and unsorted data.",
-            "Works with arrays and linked lists.",
-            "Simple to implement.",
-            "Not efficient for large datasets."
+            "Sorted এবং unsorted — দুই ধরনের data-তেই কাজ করে।",
+            "Arrays এবং linked lists উভয়ের সাথেই কাজ করে।",
+            "Implement করা খুব সহজ।",
+            "বড় datasets-এর জন্য efficient নয়।"
           ],
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "int linearSearch(int arr[], int size, int target) {\n    for (int i = 0; i < size; i++) {\n        if (arr[i] == target) {\n            return i;\n        }\n    }\n    return -1;\n}",
-              "explanation": "C++ Implementation of Linear Search"
+              "explanation": "Linear Search-এর C++ Implementation"
             }
           ],
           "comparisons": [
             {
               "title": "Linear Search Complexity",
-              "headers": ["Case", "Complexity"],
+              "headers": [
+                "Case",
+                "Complexity"
+              ],
               "rows": [
-                ["Best Case", "O(1)"],
-                ["Average Case", "O(n)"],
-                ["Worst Case", "O(n)"],
-                ["Space Complexity", "O(1)"]
+                [
+                  "Best Case",
+                  "O(1)"
+                ],
+                [
+                  "Average Case",
+                  "O(n)"
+                ],
+                [
+                  "Worst Case",
+                  "O(n)"
+                ],
+                [
+                  "Space Complexity",
+                  "O(1)"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-1-1",
-              "statement": "When is Linear Search better than Binary Search?",
-              "explanation": "Linear Search is useful when the data is unsorted, very small, or stored in a linked list where random access is inefficient.",
+              "statement": "কখন Binary Search-এর চেয়ে Linear Search বেশি ভালো?",
+              "explanation": "যখন data unsorted থাকে, dataset অনেক ছোট হয়, অথবা data linked list-এ রাখা থাকে যেখানে random access inefficient — তখন Linear Search বেশি কার্যকর।",
               "category": "interview-gotcha"
             }
           ]
@@ -51,51 +66,91 @@
         {
           "id": "topic-2",
           "title": "Binary Search",
-          "explanation": "-Binary Search: Binary Search finds an element in a sorted collection by repeatedly dividing the search space into two halves. The data must be sorted.\nHow It Works: Find the middle element. Compare it with the target. If the target is smaller, search the left half. If the target is larger, search the right half. Repeat until the target is found or no elements remain.",
+          "explanation": "-Binary Search: Binary Search একটি sorted collection-এর মধ্যে search space-কে বারবার দুই ভাগে ভাগ করে target element খুঁজে বের করে। এর জন্য data অবশ্যই sorted হতে হবে।\nকীভাবে কাজ করে: প্রথমে middle element বের করো। Target-এর সাথে compare করো। Target ছোট হলে বাম অর্ধেকে (left half) search করো, আর বড় হলে ডান অর্ধেকে (right half) search করো। Target না পাওয়া পর্যন্ত অথবা আর কোনো element বাকি না থাকা পর্যন্ত এই প্রক্রিয়া চালাতে থাকো।",
           "tldr": "Sorted array হলে মাঝখান থেকে দেখে প্রতি step-এ অর্ধেক data বাদ দেয়।",
           "keyPoints": [
-            "Prefer: int mid = low + (high - low) / 2; instead of: int mid = (low + high) / 2; The second version may cause integer overflow when low and high are very large."
+            "সবসময় `int mid = low + (high - low) / 2;` ব্যবহার করা ভালো, `int mid = (low + high) / 2;` এর বদলে। কারণ low এবং high অনেক বড় হলে দ্বিতীয়টাতে integer overflow হতে পারে।"
           ],
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "int binarySearch(int arr[], int size, int target) {\n    int low = 0;\n    int high = size - 1;\n    while (low <= high) {\n        int mid = low + (high - low) / 2;\n        if (arr[mid] == target) {\n            return mid;\n        }\n        else if (arr[mid] < target) {\n            low = mid + 1;\n        }\n        else {\n            high = mid - 1;\n        }\n    }\n    return -1;\n}",
-              "explanation": "C++ Implementation of Binary Search"
+              "explanation": "Binary Search-এর C++ Implementation"
             }
           ],
           "comparisons": [
             {
               "title": "Binary Search Complexity",
-              "headers": ["Version", "Time Complexity", "Space Complexity"],
+              "headers": [
+                "Version",
+                "Time Complexity",
+                "Space Complexity"
+              ],
               "rows": [
-                ["Iterative", "O(log n)", "O(1)"],
-                ["Recursive", "O(log n)", "O(log n)"]
+                [
+                  "Iterative",
+                  "O(log n)",
+                  "O(1)"
+                ],
+                [
+                  "Recursive",
+                  "O(log n)",
+                  "O(log n)"
+                ]
               ]
             },
             {
               "title": "Linear Search vs Binary Search",
-              "headers": ["Feature", "Linear Search", "Binary Search"],
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "Linear Search",
+                "Binary Search"
+              ],
               "rows": [
-                ["Data Requirement", "Any order", "Sorted"],
-                ["Best Time", "O(1)", "O(1)"],
-                ["Worst Time", "O(n)", "O(log n)"],
-                ["Space", "O(1)", "O(1) iterative"],
-                ["Linked List Friendly", "Yes", "Usually No"],
-                ["Large Sorted Data", "Poor", "Excellent"]
+                [
+                  "Data Requirement",
+                  "যেকোনো order-এ",
+                  "Sorted হতে হবে"
+                ],
+                [
+                  "Best Time",
+                  "O(1)",
+                  "O(1)"
+                ],
+                [
+                  "Worst Time",
+                  "O(n)",
+                  "O(log n)"
+                ],
+                [
+                  "Space",
+                  "O(1)",
+                  "O(1) iterative"
+                ],
+                [
+                  "Linked List Friendly",
+                  "হ্যাঁ",
+                  "সাধারণত না"
+                ],
+                [
+                  "Large Sorted Data",
+                  "দুর্বল (Poor)",
+                  "চমৎকার (Excellent)"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-2-1",
-              "statement": "Can Binary Search work on an unsorted array?",
-              "explanation": "No. Standard Binary Search requires sorted data.",
+              "statement": "Unsorted array-তে কি Binary Search কাজ করতে পারে?",
+              "explanation": "না। Standard Binary Search কাজ করার জন্য data অবশ্যই sorted হতে হয়।",
               "category": "common-mistake"
             },
             {
               "id": "trap-2-2",
-              "statement": "What happens if duplicate elements exist in Binary Search?",
-              "explanation": "Standard Binary Search may return any matching index. Finding the first or last occurrence requires a modified Binary Search.",
+              "statement": "Binary Search-এ duplicate elements থাকলে কী হয়?",
+              "explanation": "Standard Binary Search যেকোনো একটি matching index return করতে পারে। First বা last occurrence বের করতে হলে modified Binary Search ব্যবহার করতে হয়।",
               "category": "interview-gotcha"
             }
           ]
@@ -104,43 +159,58 @@
     },
     {
       "id": "section-2",
-      "title": "Basic Sorting Algorithms",
+      "title": "Basic Sorting Algorithms (বেসিক সর্টিং অ্যালগরিদম)",
       "topics": [
         {
           "id": "topic-3",
           "title": "Bubble Sort",
-          "explanation": "-Bubble Sort: Bubble Sort repeatedly compares adjacent elements and swaps them if they are in the wrong order. After each pass, the largest unsorted element moves to its correct position.",
+          "explanation": "-Bubble Sort: Bubble Sort বারবার পাশাপাশি থাকা দুটি (adjacent) element compare করে এবং ভুল order-এ থাকলে সেগুলো swap করে দেয়। প্রতিটি pass শেষে সবচেয়ে বড় unsorted element-টি তার সঠিক জায়গায় চলে যায়।",
           "tldr": "পাশের দুইটা element compare করে swap করতে করতে বড় element শেষে চলে যায়।",
           "keyPoints": [
-            "In-place: Yes",
-            "Stable: Yes",
-            "Easy to understand",
-            "Poor performance for large datasets"
+            "In-place: হ্যাঁ (অতিরিক্ত memory লাগে না)",
+            "Stable: হ্যাঁ (সমান element-এর order ঠিক থাকে)",
+            "বুঝতে ও লিখতে খুব সহজ",
+            "বড় datasets-এর জন্য performance অনেক খারাপ"
           ],
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "void bubbleSort(int arr[], int n) {\n    bool swapped;\n    for (int i = 0; i < n - 1; i++) {\n        swapped = false;\n        for (int j = 0; j < n - i - 1; j++) {\n            if (arr[j] > arr[j + 1]) {\n                swap(arr[j], arr[j + 1]);\n                swapped = true;\n            }\n        }\n        if (!swapped) {\n            break;\n        }\n    }\n}",
-              "explanation": "C++ Implementation of Bubble Sort"
+              "explanation": "Bubble Sort-এর C++ Implementation"
             }
           ],
           "comparisons": [
             {
               "title": "Bubble Sort Complexity",
-              "headers": ["Case", "Complexity"],
+              "headers": [
+                "Case",
+                "Complexity"
+              ],
               "rows": [
-                ["Best Case", "O(n) with early exit"],
-                ["Average Case", "O(n²)"],
-                ["Worst Case", "O(n²)"],
-                ["Space", "O(1)"]
+                [
+                  "Best Case",
+                  "O(n) (early exit সহ)"
+                ],
+                [
+                  "Average Case",
+                  "O(n²)"
+                ],
+                [
+                  "Worst Case",
+                  "O(n²)"
+                ],
+                [
+                  "Space",
+                  "O(1)"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-3-1",
-              "statement": "Why can Bubble Sort have O(n) best-case complexity?",
-              "explanation": "With a swapped flag, the algorithm stops after the first pass if no swaps occur, meaning the array is already sorted.",
+              "statement": "Bubble Sort-এর best-case complexity কীভাবে O(n) হতে পারে?",
+              "explanation": "একটি swapped flag ব্যবহার করলে, প্রথম pass-এ কোনো swap না হলেই algorithm থেমে যায় — এর মানে array-টি আগে থেকেই sorted ছিল।",
               "category": "interview-gotcha"
             }
           ]
@@ -148,38 +218,53 @@
         {
           "id": "topic-4",
           "title": "Selection Sort",
-          "explanation": "-Selection Sort: Selection Sort repeatedly finds the smallest element from the unsorted portion and places it at the beginning of that portion.",
+          "explanation": "-Selection Sort: Selection Sort বারবার unsorted অংশ থেকে সবচেয়ে ছোট element-টি খুঁজে বের করে এবং সেই unsorted অংশের শুরুতে বসিয়ে দেয়।",
           "tldr": "প্রতি round-এ সবচেয়ে ছোট element খুঁজে সামনে বসায়।",
           "keyPoints": [
-            "In-place: Yes",
-            "Stable: No, in the standard implementation",
-            "Performs fewer swaps than Bubble Sort",
-            "Still performs O(n²) comparisons"
+            "In-place: হ্যাঁ",
+            "Stable: না, standard implementation-এ এটি unstable",
+            "Bubble Sort-এর তুলনায় কম swap করে",
+            "তবুও O(n²) সংখ্যক comparison করতেই হয়"
           ],
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "void selectionSort(int arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        int minIdx = i;\n        for (int j = i + 1; j < n; j++) {\n            if (arr[j] < arr[minIdx]) {\n                minIdx = j;\n            }\n        }\n        swap(arr[i], arr[minIdx]);\n    }\n}",
-              "explanation": "C++ Implementation of Selection Sort"
+              "explanation": "Selection Sort-এর C++ Implementation"
             }
           ],
           "comparisons": [
             {
               "title": "Selection Sort Complexity",
-              "headers": ["Case", "Complexity"],
+              "headers": [
+                "Case",
+                "Complexity"
+              ],
               "rows": [
-                ["Best Case", "O(n²)"],
-                ["Average Case", "O(n²)"],
-                ["Worst Case", "O(n²)"],
-                ["Space", "O(1)"]
+                [
+                  "Best Case",
+                  "O(n²)"
+                ],
+                [
+                  "Average Case",
+                  "O(n²)"
+                ],
+                [
+                  "Worst Case",
+                  "O(n²)"
+                ],
+                [
+                  "Space",
+                  "O(1)"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-4-1",
-              "statement": "Why is Selection Sort always O(n²), even if the array is already sorted?",
-              "explanation": "It still scans the remaining unsorted portion to find the minimum element during every pass.",
+              "statement": "Array আগে থেকেই sorted থাকলেও Selection Sort কেন সবসময় O(n²)?",
+              "explanation": "কারণ এটি প্রতিটি pass-এ minimum element খোঁজার জন্য বাকি পুরো unsorted অংশটাই scan করে।",
               "category": "conceptual"
             }
           ]
@@ -187,38 +272,53 @@
         {
           "id": "topic-5",
           "title": "Insertion Sort",
-          "explanation": "-Insertion Sort: Insertion Sort builds a sorted portion of the array one element at a time. Each new element is inserted into its correct position within the already sorted portion.",
+          "explanation": "-Insertion Sort: Insertion Sort একবারে একটি করে element নিয়ে array-এর sorted অংশ তৈরি করে। প্রতিটি নতুন element-কে আগে থেকে sorted থাকা অংশের ভেতর তার সঠিক জায়গায় বসিয়ে দেওয়া হয়।",
           "tldr": "এক একটা element নিয়ে আগে sorted থাকা অংশে সঠিক জায়গায় ঢুকায়।",
           "keyPoints": [
-            "In-place: Yes",
-            "Stable: Yes",
-            "Excellent for small datasets",
-            "Efficient for nearly sorted arrays"
+            "In-place: হ্যাঁ",
+            "Stable: হ্যাঁ",
+            "ছোট datasets-এর জন্য দারুণ কাজ করে",
+            "প্রায় sorted (nearly sorted) array-এর জন্য খুবই efficient"
           ],
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "void insertionSort(int arr[], int n) {\n    for (int i = 1; i < n; i++) {\n        int key = arr[i];\n        int j = i - 1;\n        while (j >= 0 && arr[j] > key) {\n            arr[j + 1] = arr[j];\n            j--;\n        }\n        arr[j + 1] = key;\n    }\n}",
-              "explanation": "C++ Implementation of Insertion Sort"
+              "explanation": "Insertion Sort-এর C++ Implementation"
             }
           ],
           "comparisons": [
             {
               "title": "Insertion Sort Complexity",
-              "headers": ["Case", "Complexity"],
+              "headers": [
+                "Case",
+                "Complexity"
+              ],
               "rows": [
-                ["Best Case", "O(n)"],
-                ["Average Case", "O(n²)"],
-                ["Worst Case", "O(n²)"],
-                ["Space", "O(1)"]
+                [
+                  "Best Case",
+                  "O(n)"
+                ],
+                [
+                  "Average Case",
+                  "O(n²)"
+                ],
+                [
+                  "Worst Case",
+                  "O(n²)"
+                ],
+                [
+                  "Space",
+                  "O(1)"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-5-1",
-              "statement": "When is Insertion Sort useful in practice?",
-              "explanation": "For small arrays or nearly sorted data. It is also used as part of some hybrid sorting algorithms.",
+              "statement": "বাস্তবে (in practice) Insertion Sort কখন কাজে লাগে?",
+              "explanation": "ছোট array বা nearly sorted data-র জন্য এটি খুবই উপকারী। এছাড়া কিছু hybrid sorting algorithm-এর অংশ হিসেবেও এটি ব্যবহার করা হয়।",
               "category": "interview-gotcha"
             }
           ]
@@ -232,39 +332,54 @@
         {
           "id": "topic-6",
           "title": "Merge Sort",
-          "explanation": "-Merge Sort: Merge Sort is a divide-and-conquer algorithm that divides the array into two halves, recursively sorts each half, and merges the sorted halves.",
+          "explanation": "-Merge Sort: Merge Sort একটি divide-and-conquer algorithm, যা array-কে দুই ভাগে ভাগ করে, প্রতিটি ভাগকে recursively sort করে এবং শেষে sorted ভাগ দুটিকে merge করে দেয়।",
           "tldr": "Array-কে ছোট ছোট ভাগ করে sort করে পরে merge করে।",
           "keyPoints": [
-            "Stable: Yes",
-            "Guaranteed O(n log n): Yes",
-            "In-place for arrays: No",
-            "Good for Linked Lists",
-            "Requires extra memory for arrays"
+            "Stable: হ্যাঁ",
+            "Guaranteed O(n log n): হ্যাঁ (সব case-েই)",
+            "Array-এর জন্য In-place: না",
+            "Linked Lists-এর জন্য খুব ভালো",
+            "Array-এর ক্ষেত্রে extra memory প্রয়োজন হয়"
           ],
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "void merge(int arr[], int l, int m, int r) {\n    int n1 = m - l + 1;\n    int n2 = r - m;\n    vector<int> left(n1);\n    vector<int> right(n2);\n    for (int i = 0; i < n1; i++) {\n        left[i] = arr[l + i];\n    }\n    for (int j = 0; j < n2; j++) {\n        right[j] = arr[m + 1 + j];\n    }\n    int i = 0;\n    int j = 0;\n    int k = l;\n    while (i < n1 && j < n2) {\n        if (left[i] <= right[j]) {\n            arr[k++] = left[i++];\n        } else {\n            arr[k++] = right[j++];\n        }\n    }\n    while (i < n1) {\n        arr[k++] = left[i++];\n    }\n    while (j < n2) {\n        arr[k++] = right[j++];\n    }\n}\nvoid mergeSort(int arr[], int l, int r) {\n    if (l >= r) {\n        return;\n    }\n    int m = l + (r - l) / 2;\n    mergeSort(arr, l, m);\n    mergeSort(arr, m + 1, r);\n    merge(arr, l, m, r);\n}",
-              "explanation": "C++ Implementation of Merge Sort"
+              "explanation": "Merge Sort-এর C++ Implementation"
             }
           ],
           "comparisons": [
             {
               "title": "Merge Sort Complexity",
-              "headers": ["Case", "Complexity"],
+              "headers": [
+                "Case",
+                "Complexity"
+              ],
               "rows": [
-                ["Best Case", "O(n log n)"],
-                ["Average Case", "O(n log n)"],
-                ["Worst Case", "O(n log n)"],
-                ["Space", "O(n)"]
+                [
+                  "Best Case",
+                  "O(n log n)"
+                ],
+                [
+                  "Average Case",
+                  "O(n log n)"
+                ],
+                [
+                  "Worst Case",
+                  "O(n log n)"
+                ],
+                [
+                  "Space",
+                  "O(n)"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-6-1",
-              "statement": "Why is Merge Sort preferred for Linked Lists?",
-              "explanation": "Linked Lists can be split and merged efficiently using pointers without requiring random access.",
+              "statement": "Linked Lists-এর জন্য Merge Sort কেন বেশি পছন্দ করা হয়?",
+              "explanation": "Linked Lists-এ random access ছাড়াই শুধু pointers ব্যবহার করে সহজে এবং efficiently split ও merge করা যায়।",
               "category": "interview-gotcha"
             }
           ]
@@ -272,14 +387,14 @@
         {
           "id": "topic-7",
           "title": "Quick Sort",
-          "explanation": "-Quick Sort: Quick Sort is a divide-and-conquer algorithm that selects a pivot, places smaller elements on one side, places larger elements on the other side, and recursively sorts both partitions.",
+          "explanation": "-Quick Sort: Quick Sort একটি divide-and-conquer algorithm, যা একটি pivot বেছে নেয়, pivot-এর চেয়ে ছোট elements এক পাশে এবং বড় elements অন্য পাশে রাখে, তারপর দুই partition-কেই recursively sort করে।",
           "tldr": "একটা pivot ধরে ছোটগুলো এক পাশে, বড়গুলো আরেক পাশে রেখে recursively sort করে।",
           "keyPoints": [
-            "Stable: No",
-            "Usually in-place",
-            "Fast in practice",
-            "Worst case depends heavily on pivot selection",
-            "Avoiding Worst Case: Use better pivot strategies: Random pivot, Median-of-three, Three-way partitioning for many duplicates"
+            "Stable: না",
+            "সাধারণত in-place হিসেবে কাজ করে",
+            "বাস্তবে (in practice) খুবই fast",
+            "Worst case অনেকটাই pivot selection-এর ওপর নির্ভর করে",
+            "Worst Case এড়ানোর উপায়: ভালো pivot strategy ব্যবহার করো — যেমন Random pivot, Median-of-three, অথবা অনেক duplicate থাকলে Three-way partitioning"
           ],
           "codeSnippets": [
             {
@@ -291,20 +406,35 @@
           "comparisons": [
             {
               "title": "Quick Sort Complexity",
-              "headers": ["Case", "Complexity"],
+              "headers": [
+                "Case",
+                "Complexity"
+              ],
               "rows": [
-                ["Best Case", "O(n log n)"],
-                ["Average Case", "O(n log n)"],
-                ["Worst Case", "O(n²)"],
-                ["Average Space", "O(log n) recursion stack"]
+                [
+                  "Best Case",
+                  "O(n log n)"
+                ],
+                [
+                  "Average Case",
+                  "O(n log n)"
+                ],
+                [
+                  "Worst Case",
+                  "O(n²)"
+                ],
+                [
+                  "Average Space",
+                  "O(log n) recursion stack"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-7-1",
-              "statement": "When does Quick Sort become O(n²)?",
-              "explanation": "When partitions are consistently unbalanced, such as repeatedly choosing the smallest or largest element as the pivot.",
+              "statement": "কখন Quick Sort-এর complexity O(n²) হয়ে যায়?",
+              "explanation": "যখন partitions বারবার unbalanced হয় — যেমন প্রতিবার সবচেয়ে ছোট বা সবচেয়ে বড় element-কে pivot হিসেবে বেছে নেওয়া হলে।",
               "category": "common-mistake"
             }
           ]
@@ -314,13 +444,13 @@
           "title": "Important Sorting Concepts & Master Comparison",
           "tldr": "একই value থাকলে stable sort তাদের আগের order নষ্ট করে না। নতুন বড় memory না নিয়ে existing array-তেই কাজ করলে in-place।",
           "keyPoints": [
-            "Common Stable Algorithms: Bubble Sort, Insertion Sort, Merge Sort",
-            "Common Unstable Algorithms: Selection Sort, Quick Sort",
-            "In-Place Examples: Bubble Sort -> O(1), Selection Sort -> O(1), Insertion Sort -> O(1), Quick Sort -> Usually in-place, but recursion uses stack space",
-            "Not Typically In-Place: Merge Sort for arrays -> O(n) extra space"
+            "সাধারণ Stable Algorithms: Bubble Sort, Insertion Sort, Merge Sort",
+            "সাধারণ Unstable Algorithms: Selection Sort, Quick Sort",
+            "In-Place উদাহরণ: Bubble Sort -> O(1), Selection Sort -> O(1), Insertion Sort -> O(1), Quick Sort -> সাধারণত in-place, তবে recursion-এর জন্য stack space লাগে",
+            "সাধারণত In-Place নয়: Array-এর জন্য Merge Sort -> O(n) extra space লাগে"
           ],
           "examples": [
-            "Input: (A, 5), (B, 3), (C, 5) -> After stable sorting: (B, 3), (A, 5), (C, 5). A remains before C because both have the same key."
+            "Input: (A, 5), (B, 3), (C, 5) -> Stable sorting-এর পর: (B, 3), (A, 5), (C, 5)। এখানে A এবং C-এর key সমান হওয়ায় A আগের মতোই C-এর আগে থাকে।"
           ],
           "comparisons": [
             {
@@ -334,16 +464,37 @@
                 "Stable"
               ],
               "rows": [
-                ["Bubble Sort", "O(n)", "O(n²)", "O(n²)", "O(1)", "✅ Yes"],
-                ["Selection Sort", "O(n²)", "O(n²)", "O(n²)", "O(1)", "❌ No"],
-                ["Insertion Sort", "O(n)", "O(n²)", "O(n²)", "O(1)", "✅ Yes"],
+                [
+                  "Bubble Sort",
+                  "O(n)",
+                  "O(n²)",
+                  "O(n²)",
+                  "O(1)",
+                  "✅ হ্যাঁ"
+                ],
+                [
+                  "Selection Sort",
+                  "O(n²)",
+                  "O(n²)",
+                  "O(n²)",
+                  "O(1)",
+                  "❌ না"
+                ],
+                [
+                  "Insertion Sort",
+                  "O(n)",
+                  "O(n²)",
+                  "O(n²)",
+                  "O(1)",
+                  "✅ হ্যাঁ"
+                ],
                 [
                   "Merge Sort",
                   "O(n log n)",
                   "O(n log n)",
                   "O(n log n)",
                   "O(n)",
-                  "✅ Yes"
+                  "✅ হ্যাঁ"
                 ],
                 [
                   "Quick Sort",
@@ -351,7 +502,7 @@
                   "O(n log n)",
                   "O(n²)",
                   "O(log n)*",
-                  "❌ No"
+                  "❌ না"
                 ]
               ]
             }
@@ -359,27 +510,27 @@
           "traps": [
             {
               "id": "trap-8-1",
-              "statement": "Why does stability matter in sorting?",
-              "explanation": "Stability is important when sorting records by multiple fields while preserving the order established by previous sorting operations.",
+              "statement": "Sorting-এ stability কেন গুরুত্বপূর্ণ?",
+              "explanation": "যখন কোনো records-কে একাধিক field অনুযায়ী sort করতে হয় এবং আগের sorting-এর order ধরে রাখতে হয়, তখন stability খুব গুরুত্বপূর্ণ।",
               "category": "interview-gotcha"
             }
           ],
           "questions": [
             {
               "question": "Why use low + (high - low) / 2 in Binary Search?",
-              "answer": "It avoids potential integer overflow caused by (low + high)."
+              "answer": "এটি (low + high) যোগ করার ফলে হতে পারা সম্ভাব্য integer overflow এড়াতে সাহায্য করে।"
             },
             {
               "question": "What is a stable sorting algorithm?",
-              "answer": "A stable sorting algorithm preserves the relative order of elements with equal keys."
+              "answer": "যে sorting algorithm সমান key থাকা elements-এর আগের relative order বজায় রাখে, তাকে stable sorting algorithm বলে।"
             },
             {
               "question": "Why is Merge Sort better for Linked Lists?",
-              "answer": "Linked Lists can be efficiently split and merged using pointers, while Quick Sort relies more heavily on partitioning and efficient element access."
+              "answer": "Linked Lists-এ pointers ব্যবহার করে সহজেই split ও merge করা যায়, কিন্তু Quick Sort-এ partitioning এবং দ্রুত element access বেশি প্রয়োজন হয়।"
             },
             {
               "question": "When should you choose Merge Sort over Quick Sort?",
-              "answer": "Choose Merge Sort when you need: Stable sorting, Guaranteed O(n log n) performance, Predictable worst-case behavior. Choose Quick Sort when: Extra memory is limited, Average practical performance is more important."
+              "answer": "Merge Sort বেছে নেবে যখন দরকার: Stable sorting, Guaranteed O(n log n) performance, এবং Predictable worst-case behavior। আর Quick Sort বেছে নেবে যখন: Extra memory সীমিত থাকে এবং বাস্তবে average performance বেশি গুরুত্বপূর্ণ হয়।"
             }
           ]
         }
@@ -387,46 +538,58 @@
     },
     {
       "id": "section-4",
-      "title": "Greedy Algorithms & Graphs",
+      "title": "Greedy Algorithms & Graphs (গ্রিডি অ্যালগরিদম ও গ্রাফ)",
       "topics": [
         {
           "id": "topic-9",
           "title": "Greedy Algorithms & Fractional Knapsack",
-          "explanation": "-Greedy Algorithm:Greedy Algorithm solves a problem step by step by choosing the best available option at the current moment. Once a decision is made, it usually does not reconsider it.\nAdvantages: Simple, Fast, Often memory efficient.\nLimitation: A locally optimal choice does not always produce a globally optimal solution. \n-Fractional Knapsack: Items can be taken fully or partially (in fractions).",
+          "explanation": "-Greedy Algorithm: Greedy Algorithm ধাপে ধাপে problem solve করে, যেখানে প্রতি মুহূর্তে সবচেয়ে ভালো (locally optimal) option-টি বেছে নেওয়া হয়। একবার কোনো decision নিলে সাধারণত তা আর বদলানো হয় না।\nসুবিধা (Advantages): সহজ, দ্রুত (Fast), এবং প্রায়ই memory efficient।\nসীমাবদ্ধতা (Limitation): প্রতি ধাপে locally optimal choice নিলে সবসময় globally optimal solution পাওয়া যায় না।\n-Fractional Knapsack: এতে items পুরোপুরি অথবা আংশিকভাবে (fractions-এ) নেওয়া যায়।",
           "tldr": "প্রতি step-এ তখনকার সবচেয়ে ভালো option নেয়। Value/weight ratio সবচেয়ে বেশি যেটার, সেটা আগে নেয়।",
           "keyPoints": [
-            "Core Idea: Local Best Choice -> Repeat -> Hope for Global Optimal Solution",
-            "Fractional Knapsack: Sort items by value/weight ratio descending, take full item if fits, otherwise take required fraction."
+            "মূল ধারণা: Local Best Choice -> Repeat -> Global Optimal Solution পাওয়ার আশা",
+            "Fractional Knapsack: Items-কে value/weight ratio অনুযায়ী বড় থেকে ছোট (descending) order-এ sort করো, জায়গা হলে পুরো item নাও, না হলে প্রয়োজনমতো fraction নাও।"
           ],
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "#include <iostream>\n#include <vector>\n#include <algorithm>\nusing namespace std;\nstruct Item {\n    int value;\n    int weight;\n};\nbool compare(Item a, Item b) {\n    double ratioA = (double)a.value / a.weight;\n    double ratioB = (double)b.value / b.weight;\n    return ratioA > ratioB;\n}\ndouble fractionalKnapsack(int W, vector<Item>& items) {\n    sort(items.begin(), items.end(), compare);\n    double totalValue = 0.0;\n    for (auto& item : items) {\n        if (W >= item.weight) {\n            W -= item.weight;\n            totalValue += item.value;\n        } else {\n            totalValue += item.value *\n                          ((double)W / item.weight);\n            break;\n        }\n    }\n    return totalValue;\n}",
-              "explanation": "C++ Implementation of Fractional Knapsack"
+              "explanation": "Fractional Knapsack-এর C++ Implementation"
             }
           ],
           "comparisons": [
             {
               "title": "Fractional Knapsack Complexity",
-              "headers": ["Operation", "Complexity"],
+              "headers": [
+                "Operation",
+                "Complexity"
+              ],
               "rows": [
-                ["Sorting", "O(n log n)"],
-                ["Item Traversal", "O(n)"],
-                ["Total", "O(n log n)"]
+                [
+                  "Sorting",
+                  "O(n log n)"
+                ],
+                [
+                  "Item Traversal",
+                  "O(n)"
+                ],
+                [
+                  "মোট (Total)",
+                  "O(n log n)"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-9-1",
-              "statement": "Does every problem have a valid Greedy solution?",
-              "explanation": "No. Greedy algorithms work only when the problem has properties that guarantee local optimal choices lead to a global optimum.",
+              "statement": "সব problem-এর কি valid Greedy solution থাকে?",
+              "explanation": "না। Greedy algorithm কেবল তখনই কাজ করে যখন problem-এ এমন properties থাকে যা নিশ্চিত করে যে local optimal choices মিলে global optimum দেবে।",
               "category": "conceptual"
             },
             {
               "id": "trap-9-2",
-              "statement": "Can the same Greedy approach solve 0/1 Knapsack?",
-              "explanation": "No. In 0/1 Knapsack, an item must be taken completely or not taken at all. Dynamic Programming is commonly used.",
+              "statement": "একই Greedy approach দিয়ে কি 0/1 Knapsack solve করা যাবে?",
+              "explanation": "না। 0/1 Knapsack-এ একটি item পুরোপুরি নিতে হবে অথবা একদমই নেওয়া যাবে না। এর জন্য সাধারণত Dynamic Programming ব্যবহার করা হয়।",
               "category": "interview-gotcha"
             }
           ]
@@ -474,13 +637,37 @@
           "comparisons": [
             {
               "title": "Kruskal vs Prim",
-              "headers": ["Feature", "Kruskal", "Prim"],
+              "headers": [
+                "Feature",
+                "Kruskal",
+                "Prim"
+              ],
               "rows": [
-                ["Focus", "Edges", "Vertices"],
-                ["Main Data Structure", "DSU", "Min-Heap"],
-                ["Strategy", "Global edge selection", "Grow one tree"],
-                ["Good For", "Sparse graphs", "Dense graphs"],
-                ["Time Complexity", "O(E log E)", "O(E log V)"],
+                [
+                  "Focus",
+                  "Edges",
+                  "Vertices"
+                ],
+                [
+                  "Main Data Structure",
+                  "DSU",
+                  "Min-Heap"
+                ],
+                [
+                  "Strategy",
+                  "Global edge selection",
+                  "Grow one tree"
+                ],
+                [
+                  "Good For",
+                  "Sparse graphs",
+                  "Dense graphs"
+                ],
+                [
+                  "Time Complexity",
+                  "O(E log E)",
+                  "O(E log V)"
+                ],
                 [
                   "Cycle Detection",
                   "Explicit using DSU",
@@ -501,22 +688,22 @@
         {
           "id": "topic-13",
           "title": "Dijkstra's Shortest Path Algorithm",
-          "explanation": "-Dijkstra's Algorithm: Dijkstra's Algorithm finds the shortest path from a source vertex to all other vertices in a weighted graph.\nRequirement: All edge weights must be non-negative.\nHow It Works: Start from the source vertex. Set source distance to 0, all others to infinity. Select unvisited vertex with smallest known distance, relax its neighboring edges, and repeat.",
+          "explanation": "-Dijkstra's Algorithm: Dijkstra's Algorithm একটি weighted graph-এ একটি source vertex থেকে বাকি সব vertices-এর shortest path বের করে।\nশর্ত (Requirement): সব edge-এর weight অবশ্যই non-negative (শূন্য বা ধনাত্মক) হতে হবে।\nকীভাবে কাজ করে: Source vertex থেকে শুরু করো। Source-এর distance 0 এবং বাকি সবার distance infinity ধরো। সবচেয়ে কম known distance থাকা unvisited vertex-টি নাও, এর পাশের (neighboring) edges relax করো এবং এই ধাপ repeat করতে থাকো।",
           "tldr": "Source থেকে সবচেয়ে কম distance-এর node আগে নিয়ে পাশের distance update করে।",
           "keyPoints": [
-            "Complexity using a priority queue: O((V + E) log V), commonly simplified to O(E log V)."
+            "Priority queue ব্যবহার করলে complexity হয় O((V + E) log V), যা সাধারণত O(E log V) হিসেবে লেখা হয়।"
           ],
           "traps": [
             {
               "id": "trap-13-1",
-              "statement": "Why does Dijkstra fail with negative edge weights?",
-              "explanation": "Dijkstra assumes that once a shortest distance is finalized, it cannot become smaller later. Negative edges can violate this assumption.",
+              "statement": "Negative edge weights থাকলে Dijkstra কেন fail করে?",
+              "explanation": "Dijkstra ধরে নেয় যে কোনো node-এর shortest distance একবার finalize হয়ে গেলে তা আর কমতে পারে না। কিন্তু negative edge থাকলে পরে আরও ছোট path পাওয়া যেতে পারে, যা এই assumption ভেঙে দেয়।",
               "category": "common-mistake"
             },
             {
               "id": "trap-13-2",
-              "statement": "What algorithm can handle negative weights?",
-              "explanation": "Bellman-Ford can handle negative edge weights and can also detect negative cycles.",
+              "statement": "কোন algorithm negative weights handle করতে পারে?",
+              "explanation": "Bellman-Ford algorithm negative edge weights handle করতে পারে এবং negative cycles-ও detect করতে পারে।",
               "category": "interview-gotcha"
             }
           ]
@@ -525,15 +712,15 @@
     },
     {
       "id": "section-5",
-      "title": "Dynamic Programming",
+      "title": "Dynamic Programming (ডায়নামিক প্রোগ্রামিং)",
       "topics": [
         {
           "id": "topic-14",
           "title": "Dynamic Programming Concepts",
-          "explanation": "-Dynamic Programming: DP solves complex problems by breaking them into smaller subproblems, solving subproblems, storing results, and reusing previous results.\nTwo Key Properties:\n 1. Overlapping Subproblems (same subproblem appears multiple times).\n2. Optimal Substructure (optimal solution can be built from optimal solutions to smaller subproblems).\nTwo Main Approaches: Memoization — Top Down (uses recursion, stores computed results, computes only required states) and Tabulation — Bottom Up (uses iteration, starts from smaller states, builds toward final answer).",
+          "explanation": "-Dynamic Programming: DP জটিল problem-কে ছোট ছোট subproblems-এ ভাগ করে, সেই subproblems solve করে, ফলাফল store করে রাখে এবং আগের ফলাফলগুলো reuse করে।\nদুটি মূল বৈশিষ্ট্য (Two Key Properties):\n 1. Overlapping Subproblems (একই subproblem বারবার আসে)।\n2. Optimal Substructure (ছোট subproblems-এর optimal solution থেকে বড় problem-এর optimal solution তৈরি করা যায়)।\nদুটি প্রধান পদ্ধতি (Two Main Approaches): Memoization — Top Down (recursion ব্যবহার করে, computed results store করে, এবং শুধু প্রয়োজনীয় states compute করে) এবং Tabulation — Bottom Up (iteration ব্যবহার করে, ছোট state থেকে শুরু করে ধাপে ধাপে final answer তৈরি করে)।",
           "tldr": "একই problem বারবার solve না করে আগের answer store করে reuse করে। Greedy এখনকার best নেয়, DP আগের result মনে রেখে overall best বের করে।",
           "keyPoints": [
-            "Easy Memory Trick: Greedy = Best choice NOW, DP = Best answer using remembered results."
+            "সহজ মনে রাখার কৌশল: Greedy = এখনকার সেরা পছন্দ (Best choice NOW), আর DP = মনে রাখা ফলাফল ব্যবহার করে সেরা উত্তর (Best answer using remembered results)।"
           ],
           "codeSnippets": [
             {
@@ -544,37 +731,61 @@
             {
               "language": "cpp",
               "code": "vector<int> dp;\nint fib(int n) {\n    if (n <= 1) {\n        return n;\n    }\n    if (dp[n] != -1) {\n        return dp[n];\n    }\n    return dp[n] = fib(n - 1) + fib(n - 2);\n}",
-              "explanation": "Memoization (Time: O(n), Space: O(n))"
+              "explanation": "Memoization পদ্ধতি (Time: O(n), Space: O(n))"
             },
             {
               "language": "cpp",
               "code": "int fib(int n) {\n    if (n <= 1) {\n        return n;\n    }\n    vector<int> dp(n + 1);\n    dp[0] = 0;\n    dp[1] = 1;\n    for (int i = 2; i <= n; i++) {\n        dp[i] = dp[i - 1] + dp[i - 2];\n    }\n    return dp[n];\n}",
-              "explanation": "Tabulation (Bottom Up)"
+              "explanation": "Tabulation পদ্ধতি (Bottom Up)"
             }
           ],
           "comparisons": [
             {
               "title": "Greedy vs Dynamic Programming",
-              "headers": ["Feature", "Greedy", "Dynamic Programming"],
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "Greedy",
+                "Dynamic Programming"
+              ],
               "rows": [
-                ["Decision", "Local optimum", "Considers subproblems"],
-                ["Revisits Decisions", "Usually No", "Uses previous states"],
-                ["Speed", "Usually Faster", "Can be slower"],
-                ["Memory", "Usually Less", "Often More"],
+                [
+                  "সিদ্ধান্ত (Decision)",
+                  "Local optimum",
+                  "Subproblems বিবেচনা করে"
+                ],
+                [
+                  "আগের সিদ্ধান্ত দেখা (Revisits Decisions)",
+                  "সাধারণত না",
+                  "আগের states ব্যবহার করে"
+                ],
+                [
+                  "গতি (Speed)",
+                  "সাধারণত দ্রুত",
+                  "তুলনামূলক ধীর হতে পারে"
+                ],
+                [
+                  "Memory",
+                  "সাধারণত কম",
+                  "প্রায়ই বেশি লাগে"
+                ],
                 [
                   "Global Optimality",
-                  "Not Always",
-                  "Can guarantee optimal solution"
+                  "সবসময় নিশ্চিত নয়",
+                  "Optimal solution নিশ্চিত করতে পারে"
                 ],
-                ["Example", "Fractional Knapsack", "0/1 Knapsack"]
+                [
+                  "উদাহরণ (Example)",
+                  "Fractional Knapsack",
+                  "0/1 Knapsack"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-14-1",
-              "statement": "When should you use DP?",
-              "explanation": "Use DP when a problem has overlapping subproblems and optimal substructure.",
+              "statement": "কখন DP ব্যবহার করা উচিত?",
+              "explanation": "যখন কোনো problem-এ overlapping subproblems এবং optimal substructure — এই দুটি বৈশিষ্ট্য থাকে, তখন DP ব্যবহার করবে।",
               "category": "conceptual"
             }
           ]
@@ -584,23 +795,23 @@
     {
       "id": "section-6",
       "title": "Interview Q&A & Rapid Revision",
-      "description": "High-frequency interview questions, pitfalls, revision flashcards, and algorithm memory map.",
+      "description": "সবচেয়ে বেশি আসা interview প্রশ্ন, সাধারণ ভুল (pitfalls) এবং algorithm memory map।",
       "topics": [
         {
           "id": "topic-15",
-          "title": "HIGH-FREQUENCY INTERVIEW Q&A",
+          "title": "HIGH-FREQUENCY INTERVIEW Q&A (গুরুত্বপূর্ণ ইন্টারভিউ প্রশ্নোত্তর)",
           "questions": [
             {
               "question": "When does Quick Sort degrade to O(n²), and how can it be prevented?",
-              "answer": "Quick Sort degrades to O(n²) when the chosen pivot consistently divides the array unevenly (e.g., choosing the first or last element on already sorted data). It is mitigated using Randomized Pivot selection or the Median-of-Three strategy."
+              "answer": "যখন বেছে নেওয়া pivot বারবার array-কে অসমানভাবে ভাগ করে (যেমন আগে থেকেই sorted data-তে প্রথম বা শেষ element-কে pivot নিলে), তখন Quick Sort-এর complexity O(n²) হয়ে যায়। Randomized Pivot selection অথবা Median-of-Three strategy ব্যবহার করে এটি এড়ানো যায়।"
             },
             {
               "question": "What is the difference between Stable and Unstable sorting algorithms?",
-              "answer": "A stable sort preserves the original relative order of elements with equal keys (e.g., Merge Sort, Insertion Sort). An unstable sort does not guarantee this order (e.g., Quick Sort, Selection Sort, Heap Sort)."
+              "answer": "Stable sort সমান key থাকা elements-এর মূল relative order বজায় রাখে (যেমন Merge Sort, Insertion Sort)। অন্যদিকে, unstable sort এই order বজায় রাখার নিশ্চয়তা দেয় না (যেমন Quick Sort, Selection Sort, Heap Sort)।"
             },
             {
               "question": "Why does Dijkstra's algorithm fail with negative edge weights?",
-              "answer": "Dijkstra relies on a greedy premise: once a vertex is extracted from the priority queue, its shortest distance is finalized. A negative edge encountered later can produce a shorter path to an already processed node, violating this assumption. Use Bellman-Ford instead."
+              "answer": "Dijkstra একটি greedy ধারণার ওপর কাজ করে: কোনো vertex একবার priority queue থেকে বের হলে তার shortest distance চূড়ান্ত হয়ে গেছে। কিন্তু পরে কোনো negative edge এলে আগে process করা node-এ যাওয়ার আরও ছোট path তৈরি হতে পারে, যা এই assumption ভেঙে দেয়। এমন ক্ষেত্রে Bellman-Ford ব্যবহার করতে হয়।"
             },
             {
               "question": "Kruskal's vs Prim's algorithm: Which one should you choose?",
@@ -612,21 +823,21 @@
             },
             {
               "question": "Greedy vs Dynamic Programming: When does Greedy fail?",
-              "answer": "Greedy makes the immediate locally optimal choice without backtracking. It fails when a locally suboptimal step is required to achieve a globally optimal solution (e.g., 0/1 Knapsack fails with Greedy but succeeds with DP)."
+              "answer": "Greedy কোনো backtracking ছাড়াই তাৎক্ষণিক locally optimal choice নেয়। যখন globally optimal solution পাওয়ার জন্য একটি locally suboptimal ধাপ নেওয়া দরকার হয়, তখন Greedy fail করে (যেমন 0/1 Knapsack-এ Greedy fail করে, কিন্তু DP সফল হয়)।"
             },
             {
               "question": "What are the two prerequisites for solving a problem with Dynamic Programming?",
-              "answer": "1. Overlapping Subproblems (the same subproblems are solved repeatedly). 2. Optimal Substructure (the optimal solution to the problem contains optimal solutions to its subproblems)."
+              "answer": "১. Overlapping Subproblems (একই subproblems বারবার solve করতে হয়)। ২. Optimal Substructure (মূল problem-এর optimal solution তার subproblems-এর optimal solutions-এর সমন্বয়ে গঠিত হয়)।"
             }
           ]
         },
         {
           "id": "topic-16",
-          "title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
-          "explanation": "Quick revision flashcards, common algorithmic traps, interview answering strategy, and complete visual memory map.",
+          "title": "FINAL TRAPS (শেষ মুহূর্তের সতর্কতা)",
+          "explanation": "সাধারণ algorithmic traps, interview-তে উত্তর দেওয়ার কৌশল এবং সম্পূর্ণ visual memory map।",
           "keyPoints": [
-            "Interview Golden Rule Order: 1. Problem Solved -> 2. Core Intuition -> 3. Data Structure Used -> 4. Time & Space Complexity -> 5. Use Cases -> 6. Edge Cases & Constraints.",
-            "Answering Formula: Definition -> Approach -> Complexity -> Trade-off"
+            "Interview Golden Rule ক্রম: ১. কোন Problem Solve করে -> ২. মূল ধারণা (Core Intuition) -> ৩. কোন Data Structure ব্যবহৃত হয় -> ৪. Time & Space Complexity -> ৫. Use Cases -> ৬. Edge Cases ও Constraints।",
+            "উত্তর দেওয়ার সূত্র: Definition -> Approach -> Complexity -> Trade-off"
           ],
           "flashcards": [
             {
@@ -723,32 +934,32 @@
           "traps": [
             {
               "id": "trap-final-1",
-              "statement": "Binary Search works directly on any collection.",
-              "explanation": "Binary search requires sorted data and random index access (e.g., Arrays, not standard Linked Lists).",
+              "statement": "Binary Search সরাসরি যেকোনো collection-এ কাজ করে।",
+              "explanation": "Binary Search-এর জন্য sorted data এবং random index access দরকার হয় (যেমন Arrays; standard Linked Lists-এ সরাসরি কাজ করে না)।",
               "category": "common-mistake"
             },
             {
               "id": "trap-final-2",
-              "statement": "Quick Sort is always O(n log n).",
-              "explanation": "Worst-case time complexity is O(n²) if partitions are unbalanced.",
+              "statement": "Quick Sort সবসময় O(n log n) সময় নেয়।",
+              "explanation": "Partitions unbalanced হলে Quick Sort-এর worst-case time complexity O(n²) হয়।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-final-3",
-              "statement": "Standard Merge Sort is an in-place sort.",
-              "explanation": "Standard Merge Sort requires O(n) auxiliary space for merging arrays.",
+              "statement": "Standard Merge Sort একটি in-place sort।",
+              "explanation": "Standard Merge Sort-এ arrays merge করার জন্য O(n) অতিরিক্ত (auxiliary) space লাগে।",
               "category": "conceptual"
             },
             {
               "id": "trap-final-4",
-              "statement": "Dijkstra works with negative edges as long as there are no negative cycles.",
-              "explanation": "Dijkstra fails on any negative edge weight because its greedy distance finalization is broken.",
+              "statement": "Negative cycle না থাকলে Dijkstra negative edges নিয়েও কাজ করে।",
+              "explanation": "যেকোনো negative edge weight থাকলেই Dijkstra fail করে, কারণ এর greedy distance finalization ধারণাটি ভেঙে যায়।",
               "category": "common-mistake"
             },
             {
               "id": "trap-final-5",
-              "statement": "Greedy algorithms always yield the optimal solution.",
-              "explanation": "Greedy only guarantees optimality when the problem exhibits the greedy choice property and optimal substructure.",
+              "statement": "Greedy algorithms সবসময় optimal solution দেয়।",
+              "explanation": "Greedy কেবল তখনই optimal solution নিশ্চিত করে যখন problem-এ greedy choice property এবং optimal substructure থাকে।",
               "category": "conceptual"
             },
             {
@@ -759,32 +970,41 @@
             },
             {
               "id": "trap-final-7",
-              "statement": "Divide & Conquer and Dynamic Programming are identical.",
-              "explanation": "Divide & Conquer solves independent subproblems; DP is specifically used when subproblems overlap.",
+              "statement": "Divide & Conquer এবং Dynamic Programming একই জিনিস।",
+              "explanation": "Divide & Conquer স্বাধীন (independent) subproblems solve করে; আর DP মূলত তখনই ব্যবহৃত হয় যখন subproblems একে অপরের সাথে overlap করে।",
               "category": "conceptual"
             },
             {
               "id": "trap-final-8",
-              "statement": "Bubble Sort is faster than Selection Sort because it can terminate early.",
-              "explanation": "While optimized Bubble Sort can terminate early in O(n), both are O(n²) average/worst case, and Selection Sort minimizes memory writes (O(n) swaps).",
+              "statement": "Early terminate করতে পারে বলে Bubble Sort, Selection Sort-এর চেয়ে দ্রুত।",
+              "explanation": "Optimized Bubble Sort best case-এ O(n)-এ থামতে পারলেও, দুটোরই average/worst case O(n²); তাছাড়া Selection Sort memory writes কমায় (মাত্র O(n) swaps করে)।",
               "category": "common-mistake"
             }
           ],
           "memoryMap": {
             "nodes": [
-              { "id": "algos", "label": "ALGORITHMS" },
-              { "id": "search", "label": "Searching" },
+              {
+                "id": "algos",
+                "label": "ALGORITHMS"
+              },
+              {
+                "id": "search",
+                "label": "Searching (সার্চিং)"
+              },
               {
                 "id": "l-search",
                 "label": "Linear Search",
-                "description": "O(n), works on unsorted data"
+                "description": "O(n), unsorted data-তেও কাজ করে"
               },
               {
                 "id": "b-search",
                 "label": "Binary Search",
-                "description": "O(log n), requires sorted random-access data"
+                "description": "O(log n), sorted ও random-access data লাগে"
               },
-              { "id": "sort", "label": "Sorting" },
+              {
+                "id": "sort",
+                "label": "Sorting (সর্টিং)"
+              },
               {
                 "id": "quad-sort",
                 "label": "O(n²) Sorts",
@@ -793,14 +1013,17 @@
               {
                 "id": "merge-sort",
                 "label": "Merge Sort",
-                "description": "O(n log n) guaranteed, Stable, O(n) space"
+                "description": "নিশ্চিত O(n log n), Stable, O(n) space"
               },
               {
                 "id": "quick-sort",
                 "label": "Quick Sort",
                 "description": "Avg O(n log n), Worst O(n²), In-place, Cache-friendly"
               },
-              { "id": "paradigm", "label": "Design Paradigms" },
+              {
+                "id": "paradigm",
+                "label": "Design Paradigms"
+              },
               {
                 "id": "greedy",
                 "label": "Greedy",
@@ -811,7 +1034,10 @@
                 "label": "Dynamic Programming",
                 "description": "Overlapping Subproblems + Memoization/Tabulation"
               },
-              { "id": "graph-algos", "label": "Graph Algorithms" },
+              {
+                "id": "graph-algos",
+                "label": "Graph Algorithms"
+              },
               {
                 "id": "mst",
                 "label": "MST",
@@ -824,19 +1050,58 @@
               }
             ],
             "connections": [
-              { "from": "algos", "to": "search" },
-              { "from": "search", "to": "l-search" },
-              { "from": "search", "to": "b-search" },
-              { "from": "algos", "to": "sort" },
-              { "from": "sort", "to": "quad-sort" },
-              { "from": "sort", "to": "merge-sort" },
-              { "from": "sort", "to": "quick-sort" },
-              { "from": "algos", "to": "paradigm" },
-              { "from": "paradigm", "to": "greedy" },
-              { "from": "paradigm", "to": "dp" },
-              { "from": "algos", "to": "graph-algos" },
-              { "from": "graph-algos", "to": "mst" },
-              { "from": "graph-algos", "to": "shortest-path" }
+              {
+                "from": "algos",
+                "to": "search"
+              },
+              {
+                "from": "search",
+                "to": "l-search"
+              },
+              {
+                "from": "search",
+                "to": "b-search"
+              },
+              {
+                "from": "algos",
+                "to": "sort"
+              },
+              {
+                "from": "sort",
+                "to": "quad-sort"
+              },
+              {
+                "from": "sort",
+                "to": "merge-sort"
+              },
+              {
+                "from": "sort",
+                "to": "quick-sort"
+              },
+              {
+                "from": "algos",
+                "to": "paradigm"
+              },
+              {
+                "from": "paradigm",
+                "to": "greedy"
+              },
+              {
+                "from": "paradigm",
+                "to": "dp"
+              },
+              {
+                "from": "algos",
+                "to": "graph-algos"
+              },
+              {
+                "from": "graph-algos",
+                "to": "mst"
+              },
+              {
+                "from": "graph-algos",
+                "to": "shortest-path"
+              }
             ]
           }
         }

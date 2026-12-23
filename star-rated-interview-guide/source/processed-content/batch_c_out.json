@@ -1,0 +1,1295 @@
+[
+  {
+    "question": "Is React a framework or a library?",
+    "answer": "না। React মূলত user interface তৈরির একটি JavaScript library। আর Next.js-এর মতো framework-গুলো routing এবং server-side rendering-এর মতো অতিরিক্ত feature দেয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React Basics",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-react-intro-spa:q1",
+    "merged_source_ids": [
+      "ch6:top-react-intro-spa:q1",
+      "ch6:top-react-intro-spa:trap-react-framework",
+      "ch6:top-flashcards-and-traps:trap-react-framework"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does React automatically make every application a Single Page Application (SPA)?",
+    "answer": "না। React শুধু একটি UI library। Application-টি SPA হবে কি না, তা নির্ভর করে এর structure এবং routing-এর ওপর। Routing-এর জন্য React Router-এর মতো library বা Next.js-এর মতো framework ব্যবহার করা হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React & SPA",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-react-intro-spa:q2",
+    "merged_source_ids": [
+      "ch6:top-react-intro-spa:q2",
+      "ch6:top-react-intro-spa:trap-spa-automatic",
+      "ch6:top-flashcards-and-traps:trap-spa-automatic"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between a React component and a normal JavaScript function?",
+    "answer": "একটি React component UI (সাধারণত JSX) return করে এবং React-এর rendering system-এর অংশ হিসেবে কাজ করে। কিন্তু একটি সাধারণ JavaScript function-এর UI return করার বাধ্যবাধকতা নেই।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React Components",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-react-architectural-pillars:q1",
+    "merged_source_ids": [
+      "ch6:top-react-architectural-pillars:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can you embed JavaScript expressions directly inside JSX?",
+    "answer": "হ্যাঁ। Curly braces `{}`-এর ভেতর যেকোনো JavaScript expression লেখা যায় (যেমন: `<p>{user.name}</p>`)।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React JSX",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-react-architectural-pillars:q2",
+    "merged_source_ids": [
+      "ch6:top-react-architectural-pillars:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does React always update only a single DOM element when state changes?",
+    "answer": "সবসময় তা নয়। React reconciliation এবং component-এর পরিবর্তনের ওপর ভিত্তি করে যতটুকু ন্যূনতম UI update প্রয়োজন, তা নির্ধারণ করে।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Virtual DOM",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-react-architectural-pillars:q3",
+    "merged_source_ids": [
+      "ch6:top-react-architectural-pillars:q3",
+      "ch6:top-react-architectural-pillars:trap-vdom-update-one",
+      "ch6:top-flashcards-and-traps:trap-vdom-update-one"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why should you not mutate React state directly (e.g., count = count + 1)?",
+    "answer": "সরাসরি value assign করলে React বুঝতে পারে না যে state পরিবর্তন হয়েছে। Setter function ব্যবহার করলে React UI update-টি সঠিকভাবে schedule করতে পারে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React State",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-state-vs-props:q1",
+    "merged_source_ids": [
+      "ch6:top-state-vs-props:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can React state be updated safely by direct variable assignment like count = count + 1?",
+    "answer": "না, React-এ state কখনোই সরাসরি assign করে (যেমন `count = count + 1`) update করা উচিত নয়। এতে React বুঝতে পারে না যে data পরিবর্তিত হয়েছে, ফলে component re-render হয় না। তাই সবসময় `setCount` বা সংশ্লিষ্ট updater function ব্যবহার করে immutable উপায়ে state update করতে হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React State",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch6:top-state-vs-props:trap-state-direct-mutation",
+    "merged_source_ids": [
+      "ch6:top-state-vs-props:trap-state-direct-mutation",
+      "ch6:top-flashcards-and-traps:trap-state-direct-mutation"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why might setCount(count + 1) be risky when the next state depends on the previous state?",
+    "answer": "এর চেয়ে নিরাপদ উপায় হলো `setCount((previousCount) => previousCount + 1)` ব্যবহার করা, বিশেষ করে যখন পরপর একাধিক update আগের value-এর ওপর নির্ভর করে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React Hooks",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-react-hooks:q1",
+    "merged_source_ids": [
+      "ch6:top-react-hooks:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What happens if you fetch data and update state inside useEffect without a dependency array?",
+    "answer": "প্রতিটি render-এর পর effect-টি আবার চলবে। আর প্রতিবার state update হলে নতুন render trigger হবে, যার ফলে বারবার API call হতে থাকবে এবং একটি infinite render loop তৈরি হতে পারে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React useEffect",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-react-hooks:q2",
+    "merged_source_ids": [
+      "ch6:top-react-hooks:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is using the array index as a React key always wrong?",
+    "answer": "না। যদি list-টি পুরোপুরি static হয়—অর্থাৎ কখনো order পরিবর্তন না হয় এবং কোনো item যোগ বা বাদ না পড়ে—তবে index ব্যবহার করা যেতে পারে। তবে dynamic list-এর ক্ষেত্রে stable unique ID ব্যবহার করাই নিরাপদ।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React Keys",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-react-hooks:q3",
+    "merged_source_ids": [
+      "ch6:top-react-hooks:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is it safe to fetch data and call setState inside useEffect with no dependency array?",
+    "answer": "না, এটি একেবারেই নিরাপদ নয়। Dependency array না দিলে প্রতিটি render-এর পরে `useEffect` আবার চলে এবং তার ভেতরে state update হলে component পুনরায় render হয়ে infinite loop তৈরি করে। তাই সাধারণত component mount-এর সময় একবার data fetch করতে empty dependency array `[]` ব্যবহার করতে হয়।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React useEffect",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch6:top-react-hooks:trap-useeffect-render-loop",
+    "merged_source_ids": [
+      "ch6:top-react-hooks:trap-useeffect-render-loop",
+      "ch6:top-flashcards-and-traps:trap-useeffect-render-loop"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is using the array index as a key safe for dynamic lists in React?",
+    "answer": "না, যেসব list-এ items যোগ, বাদ বা reorder করা হয়, সেখানে array index-কে key হিসেবে ব্যবহার করা ঝুঁকিপূর্ণ। Item-এর অবস্থান বদলে গেলে React ভুল element-এর সাথে state ও DOM মিলিয়ে ফেলতে পারে, ফলে subtle UI bug দেখা দেয়। তাই প্রতিটি item-এর জন্য একটি unique ও stable ID (যেমন database ID) ব্যবহার করাই best practice।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React Keys",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch6:top-react-hooks:trap-index-as-key",
+    "merged_source_ids": [
+      "ch6:top-react-hooks:trap-index-as-key",
+      "ch6:top-flashcards-and-traps:trap-index-as-key"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is Node.js well-suited for CPU-intensive synchronous calculations?",
+    "answer": "CPU-heavy synchronous কাজ main JavaScript thread-কে block করে ফেলতে পারে। CPU-intensive কাজের জন্য worker threads, background processing বা আলাদা service ব্যবহার করা বেশি উপযুক্ত।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Node.js Runtime",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-nodejs-fundamentals:q1",
+    "merged_source_ids": [
+      "ch6:top-nodejs-fundamentals:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is Node.js generally avoided for heavy CPU-bound tasks on the main thread?",
+    "answer": "Node.js একটি single-threaded event loop-এ চলে, যা I/O-intensive (যেমন API call, file read, database query) কাজের জন্য দারুণ efficient। কিন্তু ভারী CPU-intensive হিসাব মূল thread-কে block করে ফেলে, ফলে অন্য user-দের request অপেক্ষা করতে বাধ্য হয় এবং পুরো server slow হয়ে যায়। এ ধরনের কাজের জন্য Worker Threads, child process বা আলাদা microservice ব্যবহার করা ভালো।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Node.js Event Loop",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch6:top-nodejs-fundamentals:trap-nodejs-cpu-intensive",
+    "merged_source_ids": [
+      "ch6:top-nodejs-fundamentals:trap-nodejs-cpu-intensive",
+      "ch6:top-flashcards-and-traps:trap-nodejs-cpu-intensive"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between GET and POST routes in Express.js?",
+    "answer": "GET সাধারণত data retrieve (পড়া) করার জন্য ব্যবহার হয়, আর POST সাধারণত নতুন data create বা submit করার জন্য ব্যবহার হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Express Routing",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-express-routing-middleware:q1",
+    "merged_source_ids": [
+      "ch6:top-express-routing-middleware:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What happens if an Express middleware neither calls next() nor sends a response?",
+    "answer": "Request-টি ঝুলে থাকবে (unresolved থাকবে), কারণ execution পরবর্তী middleware বা route handler-এ যেতে পারবে না।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Express Middleware",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-express-routing-middleware:q2",
+    "merged_source_ids": [
+      "ch6:top-express-routing-middleware:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does Express middleware automatically pass control to the next handler without calling next() or sending a response?",
+    "answer": "না, Express middleware নিজে থেকে কখনোই পরবর্তী ধাপে যায় না। প্রতিটি middleware-কে হয় `next()` call করে control পরবর্তী handler-এ দিতে হবে, নতুবা `res.send()` / `res.json()` দিয়ে response শেষ করতে হবে। তা না করলে client request অনির্দিষ্টকাল ঝুলে থাকে (hang হয়ে যায়) এবং শেষে timeout হয়।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Express Middleware",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch6:top-express-routing-middleware:trap-middleware-hanging",
+    "merged_source_ids": [
+      "ch6:top-express-routing-middleware:trap-middleware-hanging",
+      "ch6:top-flashcards-and-traps:trap-middleware-hanging"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can documents inside the same MongoDB collection have different fields?",
+    "answer": "হ্যাঁ। MongoDB flexible document structure সাপোর্ট করে, যদিও consistency বজায় রাখার জন্য application-এ validation rule ব্যবহার করা হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Database Management Systems (DBMS)",
+    "topic": "MongoDB Basics",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-mongodb-mongoose-async-npm:q1",
+    "merged_source_ids": [
+      "ch6:top-mongodb-mongoose-async-npm:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does Mongoose replace MongoDB, or how do they work together?",
+    "answer": "না। MongoDB হলো database। আর Mongoose হলো একটি ODM library, যা Node.js application-কে MongoDB-এর সাথে সহজে কাজ করতে সাহায্য করে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "MongoDB & Mongoose",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-mongodb-mongoose-async-npm:q2",
+    "merged_source_ids": [
+      "ch6:top-mongodb-mongoose-async-npm:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is async/await a replacement for Promises in JavaScript and Node.js?",
+    "answer": "না। `async/await` হলো Promises-এর ওপর তৈরি একটি syntax, যা asynchronous code লেখা এবং পড়া সহজ করে তোলে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Async JavaScript",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-mongodb-mongoose-async-npm:q3",
+    "merged_source_ids": [
+      "ch6:top-mongodb-mongoose-async-npm:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between package.json and package-lock.json?",
+    "answer": "`package.json` প্রজেক্টের dependency এবং script-গুলো define করে। আর `package-lock.json` ইনস্টল হওয়া dependency-গুলোর exact version রেকর্ড করে রাখে, যাতে সব মেশিনে একই version ইনস্টল হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "npm & Dependencies",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-mongodb-mongoose-async-npm:q4",
+    "merged_source_ids": [
+      "ch6:top-mongodb-mongoose-async-npm:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does Next.js replace React, or how do they complement each other?",
+    "answer": "না। Next.js নিজেই React-এর ওপর তৈরি। এখানেও আপনি React component-ই লিখবেন, তবে Next.js আপনাকে অতিরিক্ত framework feature দেয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Next.js Basics",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-nextjs-rendering-strategies:q1",
+    "merged_source_ids": [
+      "ch6:top-nextjs-rendering-strategies:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the main difference between SSG and ISR in Next.js?",
+    "answer": "SSG আগে থেকেই (build-এর সময়) content তৈরি করে এবং update-এর জন্য সাধারণত নতুন build লাগে। অন্যদিকে, ISR deployment-এর পরেও static content নতুন করে regenerate করার সুযোগ দেয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Next.js Rendering",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-nextjs-rendering-strategies:q2",
+    "merged_source_ids": [
+      "ch6:top-nextjs-rendering-strategies:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What happens if you use useState inside a default Next.js App Router Server Component?",
+    "answer": "এতে error দেখাবে, কারণ `useState`-এর জন্য Client Component দরকার হয়। Client-side interactivity লাগলে ফাইলের শুরুতে `\"use client\"` যোগ করতে হবে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Next.js App Router",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-server-client-components-hydration:q1",
+    "merged_source_ids": [
+      "ch6:top-server-client-components-hydration:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What causes hydration mismatch errors in React and Next.js?",
+    "answer": "হ্যাঁ। Server থেকে render হওয়া HTML-এর সাথে client-এ React যা render করতে চায় তা না মিললে hydration error হতে পারে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Hydration",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-server-client-components-hydration:q2",
+    "merged_source_ids": [
+      "ch6:top-server-client-components-hydration:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can you use useState or onClick handlers in a Next.js App Router component without adding 'use client'?",
+    "answer": "না, Next.js App Router-এ সব component default-ভাবে Server Component হিসেবে কাজ করে। Server Component-এ React state (`useState`), lifecycle hooks (`useEffect`), বা browser event handler (`onClick`) ব্যবহার করা যায় না। এগুলো ব্যবহার করতে হলে ফাইলের একদম শুরুতে `'use client'` directive লিখে সেটিকে Client Component হিসেবে চিহ্নিত করতে হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Server Components",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch6:top-server-client-components-hydration:trap-rsc-usestate",
+    "merged_source_ids": [
+      "ch6:top-server-client-components-hydration:trap-rsc-usestate",
+      "ch6:top-flashcards-and-traps:trap-rsc-usestate"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Do you need React Router in a standard Next.js application?",
+    "answer": "সাধারণত না। Next.js-এর নিজস্ব built-in routing system আছে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Next.js Routing",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-nextjs-routing:q1",
+    "merged_source_ids": [
+      "ch6:top-nextjs-routing:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is the HTTP POST method used exclusively for inserting data into a database?",
+    "answer": "না। POST সাধারণত resource create করার জন্য ব্যবহৃত হয়, তবে HTTP method মূলত request-এর ধরন বোঝায় এবং API design অনুযায়ী অন্যান্য action-এর জন্যও POST ব্যবহার করা যেতে পারে।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "REST API",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-rest-api-http-methods:q1",
+    "merged_source_ids": [
+      "ch6:top-rest-api-http-methods:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between HTTP status codes 401 and 403?",
+    "answer": "401 মানে authentication নেই বা invalid, আর 403 মানে user authenticated কিন্তু তার এই কাজ করার permission নেই।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "HTTP Status Codes",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch6:top-rest-api-http-methods:trap-401-vs-403",
+    "merged_source_ids": [
+      "ch6:top-rest-api-http-methods:trap-401-vs-403",
+      "ch6:top-flashcards-and-traps:trap-401-vs-403",
+      "ch7:topic-16:trap-401-vs-403"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can Next.js be used alongside a separate Express.js backend?",
+    "answer": "হ্যাঁ, তবে অনেক কাজের জন্য Next.js নিজেই server-side সুবিধা এবং Route Handlers দেয়। Express লাগবে কি না, তা নির্ভর করে application architecture-এর ওপর।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Next.js Backend",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-nextjs-route-handlers:q1",
+    "merged_source_ids": [
+      "ch6:top-nextjs-route-handlers:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is React and why is it widely used for frontend development?",
+    "answer": "React হলো একটি JavaScript library, যা component ব্যবহার করে reusable এবং interactive user interface তৈরি করতে সাহায্য করে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React Basics",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q1",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between State and Props in React?",
+    "answer": "State হলো component-এর নিজস্ব internal data, যা state setter দিয়ে পরিবর্তন করা যায়। আর Props হলো read-only input, যা parent থেকে child component-এ পাঠানো হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "State vs Props",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q2",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the Virtual DOM and how does it improve React performance?",
+    "answer": "React reconciliation-এর সময় Virtual DOM ব্যবহার করে ঠিক করে যে Real DOM-এ কোন ন্যূনতম update-গুলো করতে হবে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Virtual DOM",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q3",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the purpose of the useEffect hook in React?",
+    "answer": "এটি API calls, timers, subscriptions এবং browser interaction-এর মতো side effects handle করে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React Hooks",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q4",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why are keys important when rendering lists in React?",
+    "answer": "List-এ কোনো item যোগ, বিয়োগ বা update হলে প্রতিটি item-কে সঠিকভাবে চিনতে Keys React-কে সাহায্য করে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "React Keys",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q5",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What does non-blocking I/O mean in Node.js?",
+    "answer": "এর মানে হলো asynchronous operation-গুলো এমনভাবে handle করা হয়, যাতে I/O operation শেষ হওয়া পর্যন্ত মূল JavaScript execution flow-কে বসে থাকতে না হয়।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Node.js Runtime",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q6",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is middleware in Express.js and what are common use cases?",
+    "answer": "Middleware হলো এমন একটি function যা request-response lifecycle-এর মাঝখানে চলে এবং final handler-এ পৌঁছানোর আগে request প্রসেস, validate, modify বা reject করতে পারে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Express Middleware",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q7",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q7"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is MongoDB and how does it differ from relational databases?",
+    "answer": "MongoDB হলো একটি NoSQL document database, যা flexible BSON document আকারে data store করে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Database Management Systems (DBMS)",
+    "topic": "MongoDB Basics",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q8",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q8"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is Mongoose and why do developers use it with MongoDB?",
+    "answer": "Mongoose হলো একটি ODM library, যা Node.js-এ MongoDB-এর সাথে কাজ করার জন্য schema, model, validation এবং সহজ interface দেয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "MongoDB & Mongoose",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q9",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q9"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between React and Next.js?",
+    "answer": "React হলো একটি UI library, আর Next.js হলো React framework যা routing, server rendering, static generation এবং অন্যান্য server-side সুবিধা দেয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Next.js Basics",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q10",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q10"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is Server-Side Rendering (SSR) in Next.js?",
+    "answer": "SSR (Server-Side Rendering) প্রতিটি request-এর জন্য server-এ dynamically HTML তৈরি করে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Next.js Rendering",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q11",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q11"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is Static Site Generation (SSG) in Next.js?",
+    "answer": "SSG (Static Site Generation) আগে থেকেই, সাধারণত build process-এর সময় page-গুলো তৈরি করে রাখে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Next.js Rendering",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q12",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q12"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is Incremental Static Regeneration (ISR) in Next.js?",
+    "answer": "ISR (Incremental Static Regeneration) পুরো application আবার build না করেই deployment-এর পর static content নতুন করে regenerate করার সুবিধা দেয়।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Next.js Rendering",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q13",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q13"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is hydration in React and Next.js?",
+    "answer": "Hydration হলো সেই প্রক্রিয়া, যেখানে React pre-rendered HTML-এর সাথে client-side behavior এবং interactivity যুক্ত করে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Hydration",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q14",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q14"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is a REST API?",
+    "answer": "REST API হলো এমন একটি ব্যবস্থা, যা HTTP request এবং resource-based endpoint ব্যবহার করে client ও server-এর মধ্যে যোগাযোগ ঘটায়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "REST API",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch6:top-interview-qa:q15",
+    "merged_source_ids": [
+      "ch6:top-interview-qa:q15"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What happens step by step when you type a URL into a browser and press Enter?",
+    "answer": "User যখন একটি URL দেয়, browser প্রথমে সেটি parse করে এবং server-এর IP address খুঁজতে DNS lookup চালায়। এরপর এটি সাধারণত TCP ব্যবহার করে connection তৈরি করে এবং HTTPS হলে TLS handshake সম্পন্ন করে। তারপর browser HTTP request পাঠায়, server সেটি process করে response ফেরত দেয়। শেষে browser HTML, CSS এবং JavaScript process করে webpage-টি render করে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Computer Networks",
+    "topic": "Web Request Flow",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch7:topic-1-1:q1",
+    "merged_source_ids": [
+      "ch7:topic-1-1:q1",
+      "ch7:topic-14:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does a browser always send a query to an external DNS server when you visit a URL?",
+    "answer": "না। Browser-এর cache-এ আগে থেকেই IP address সংরক্ষিত থাকতে পারে। Cache-এ প্রয়োজনীয় DNS তথ্য না থাকলেই কেবল এটি network DNS lookup করে।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Computer Networks",
+    "topic": "DNS & Caching",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-1-1:trap-1-1",
+    "merged_source_ids": [
+      "ch7:topic-1-1:trap-1-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "For HTTPS, is completing the TCP handshake the entire connection setup?",
+    "answer": "HTTPS-এর ক্ষেত্রে শুধু TCP connection তৈরি হওয়াই সম্পূর্ণ প্রক্রিয়া নয়। TCP connection তৈরি হওয়ার পর client এবং server একটি TLS Handshake-ও সম্পন্ন করে, যার মাধ্যমে encryption, certificate verification এবং নিরাপদ session key নির্ধারিত হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Computer Networks",
+    "topic": "HTTPS & TLS",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-1-1:trap-1-2",
+    "merged_source_ids": [
+      "ch7:topic-1-1:trap-1-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is the OSI model or the TCP/IP model directly implemented on the modern Internet?",
+    "answer": "বাস্তব Internet protocol-গুলো সাধারণত TCP/IP model দিয়ে ব্যাখ্যা করা হয়, আর OSI model মূলত শেখা এবং troubleshooting-এর জন্য conceptual reference হিসেবে ব্যবহৃত হয়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "Network Models",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-2-3:trap-2-1",
+    "merged_source_ids": [
+      "ch7:topic-2-3:trap-2-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between TCP and UDP?",
+    "answer": "TCP হলো connection-oriented এবং acknowledgment ও retransmission-এর মাধ্যমে reliable ও ordered delivery নিশ্চিত করে। অন্যদিকে, UDP connectionless এবং এর overhead কম, কিন্তু এটি delivery বা ordering-এর নিশ্চয়তা দেয় না। যেখানে data-র নির্ভুলতা জরুরি সেখানে TCP, আর যেখানে কম latency বেশি গুরুত্বপূর্ণ (যেমন real-time application) সেখানে UDP ব্যবহার করা হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "Transport Layer",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch7:topic-3-1:q1",
+    "merged_source_ids": [
+      "ch7:topic-3-1:q1",
+      "ch7:topic-14:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is UDP always faster than TCP in every scenario?",
+    "answer": "UDP-তে protocol overhead কম থাকে এবং TCP-এর মতো reliability mechanism লাগে না, যা latency কমাতে পারে। তবে বাস্তব performance নির্ভর করে application এবং network অবস্থার ওপর।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Computer Networks",
+    "topic": "Transport Layer",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-3-1:trap-3-1",
+    "merged_source_ids": [
+      "ch7:topic-3-1:trap-3-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can IPv4 and IPv6 devices communicate directly with each other natively?",
+    "answer": "এগুলো দুটি আলাদা protocol, তাই network architecture অনুযায়ী যোগাযোগের জন্য dual-stack, tunneling বা translation-এর মতো transition mechanism ব্যবহার করতে হয়।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Computer Networks",
+    "topic": "IP Addressing",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-4-1:trap-4-1",
+    "merged_source_ids": [
+      "ch7:topic-4-1:trap-4-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "If DNS goes down completely, is it still possible to communicate with a remote server?",
+    "answer": "User-রা domain name থেকে IP address resolve করতে পারবে না। তবে IP address যদি আগে থেকেই জানা থাকে বা cache-এ থাকে, তবে service configuration অনুযায়ী সরাসরি যোগাযোগ করা প্রযুক্তিগতভাবে এখনো সম্ভব হতে পারে।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Computer Networks",
+    "topic": "DNS",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-4-2:trap-4-2",
+    "merged_source_ids": [
+      "ch7:topic-4-2:trap-4-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does HTTPS guarantee that a website is trustworthy or free from malware?",
+    "answer": "না। HTTPS শুধু client এবং server-এর মধ্যকার যোগাযোগকে নিরাপদ করে। এটি ওয়েবসাইটটি নিজে নিরাপদ বা বিশ্বস্ত কিনা তার নিশ্চয়তা দেয় না।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "HTTPS Security",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-4-3:trap-4-3",
+    "merged_source_ids": [
+      "ch7:topic-4-3:trap-4-3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does HTTP status code 401 mean you lack permission to view a resource?",
+    "answer": "'Unauthorized' নাম হওয়া সত্ত্বেও HTTP 401 সাধারণত বোঝায় authentication প্রয়োজন বা ভুল ('আপনি কে?')। আর 403 Forbidden মানে server জানে আপনি কে, কিন্তু আপনার অনুমতি নেই ('Permission denied')।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "HTTP Status Codes",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-5-1:trap-5-1",
+    "merged_source_ids": [
+      "ch7:topic-5-1:trap-5-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between a MAC address and an IP address?",
+    "answer": "MAC address মূলত data link layer-এ local network যোগাযোগের জন্য ব্যবহৃত হয়, আর IP address হলো একটি logical address যা বিভিন্ন network-এর মধ্যে data route করার জন্য ব্যবহৃত হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "Addressing",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch7:topic-6-1:q1",
+    "merged_source_ids": [
+      "ch7:topic-6-1:q1",
+      "ch7:topic-14:q5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is a MAC address permanently fixed and impossible to change?",
+    "answer": "আধুনিক সিস্টেমে MAC randomization, software-configured MAC address এবং virtual network interface ব্যবহার করা যায়।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "Addressing",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-6-1:trap-6-1",
+    "merged_source_ids": [
+      "ch7:topic-6-1:trap-6-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is LocalStorage safe for storing JWT authentication tokens?",
+    "answer": "LocalStorage ব্যবহার করা সহজ, কিন্তু JavaScript এটি access করতে পারে; তাই XSS vulnerability থাকলে token চুরি হতে পারে। HttpOnly cookie JavaScript-কে সরাসরি token পড়তে বাধা দেয়, তবে cookie-based auth-এর ক্ষেত্রে সতর্ক CSRF protection এবং সঠিক cookie configuration দরকার।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Browser Storage",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-7-1:trap-7-1",
+    "merged_source_ids": [
+      "ch7:topic-7-1:trap-7-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is an HTTP POST request automatically secure because data is placed in the request body?",
+    "answer": "GET বা POST কোনোটিই স্বয়ংক্রিয়ভাবে encryption দেয় না। Data পাঠানোর সময় request ও response encrypt করার দায়িত্ব সম্পূর্ণভাবে HTTPS-এর।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "HTTP Methods",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-9-1:trap-9-1",
+    "merged_source_ids": [
+      "ch7:topic-9-1:trap-9-1",
+      "ch7:topic-16:trap-post-secure-by-default"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does the HTTP specification define a strict fixed size limit for GET request URLs?",
+    "answer": "URL দৈর্ঘ্যের জন্য কোনো সর্বজনীন HTTP specification limit নেই। বাস্তব সীমা নির্ভর করে browser, server, proxy এবং infrastructure-এর ওপর।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Computer Networks",
+    "topic": "HTTP Methods",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-9-1:trap-9-2",
+    "merged_source_ids": [
+      "ch7:topic-9-1:trap-9-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does using JWT automatically make an application more secure than session-based authentication?",
+    "answer": "না। নিরাপত্তা নির্ভর করে implementation-এর ওপর। Token storage, expiration, revocation, CSRF, XSS এবং server-side state—এসব ক্ষেত্রে JWT ও session-এর নিজস্ব সুবিধা-অসুবিধা আছে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Computer Networks",
+    "topic": "Authentication",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch7:topic-10-1:trap-10-1",
+    "merged_source_ids": [
+      "ch7:topic-10-1:trap-10-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is DNS and why is it essential for the Internet?",
+    "answer": "DNS মানুষের পড়ার উপযোগী domain name-কে IP address-এ রূপান্তর করে, যাতে client-রা network-এ server-এর অবস্থান খুঁজে পেতে পারে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "DNS",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch7:topic-14:q3",
+    "merged_source_ids": [
+      "ch7:topic-14:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between HTTP and HTTPS?",
+    "answer": "HTTP কোনো TLS encryption ছাড়াই application data পাঠায়। আর HTTPS হলো TLS-এর ওপর HTTP, যা encryption, integrity এবং server authentication প্রদান করে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "HTTP & HTTPS",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch7:topic-14:q4",
+    "merged_source_ids": [
+      "ch7:topic-14:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between Cookies and LocalStorage?",
+    "answer": "Configuration অনুযায়ী Cookies স্বয়ংক্রিয়ভাবে HTTP request-এর সাথে server-এ যেতে পারে, অন্যদিকে LocalStorage JavaScript দিয়ে access করা হয় এবং এটি স্বয়ংক্রিয়ভাবে server-এ যায় না। Cookie সাধারণত authentication ও session identifier-এর জন্য, আর LocalStorage application preference-এর জন্য ব্যবহৃত হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Browser Storage",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch7:topic-14:q6",
+    "merged_source_ids": [
+      "ch7:topic-14:q6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between Session-based and JWT-based authentication?",
+    "answer": "Session authentication সাধারণত server-এ session state জমা রাখে এবং browser একটি session identifier রাখে। আর JWT authentication একটি signed token ব্যবহার করে, যা server প্রতিটি request-এ verify করে—অনেক ক্ষেত্রে server-side session state ছাড়াই।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Computer Networks",
+    "topic": "Authentication",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch7:topic-14:q7",
+    "merged_source_ids": [
+      "ch7:topic-14:q7"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between HTTP GET and POST methods?",
+    "answer": "GET মূলত data retrieve করতে ব্যবহৃত হয় এবং সাধারণত query parameter ব্যবহার করে। POST সাধারণত request body ব্যবহার করে data submit বা create করতে ব্যবহৃত হয়। কোনো method-ই স্বয়ংক্রিয়ভাবে encryption দেয় না; data পাঠানোর সময় encryption নিশ্চিত করে HTTPS।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Computer Networks",
+    "topic": "HTTP Methods",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch7:topic-14:q8",
+    "merged_source_ids": [
+      "ch7:topic-14:q8"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does encryption automatically protect data integrity and authenticity?",
+    "answer": "না। Encryption শুধু data গোপন রাখে (confidentiality)। Data পরিবর্তন হয়নি তা যাচাই করতে এখনো hashing বা digital signatures প্রয়োজন।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Security Fundamentals",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-1:trap-1-1",
+    "merged_source_ids": [
+      "ch10:topic-1:trap-1-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is input validation alone sufficient to prevent SQL Injection attacks?",
+    "answer": "না। Parameterized queries হলো মূল প্রতিরক্ষা। Input validation শুধুমাত্র দ্বিতীয় স্তরের (secondary) প্রতিরক্ষা।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Database Management Systems (DBMS)",
+    "topic": "SQL Injection",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-3:trap-3-1",
+    "merged_source_ids": [
+      "ch10:topic-3:trap-3-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does setting the HttpOnly cookie flag completely prevent XSS attacks?",
+    "answer": "না। HttpOnly শুধু cookie-কে JavaScript দিয়ে পড়া থেকে রক্ষা করে। Attacker এখনো পেজ manipulate করতে বা user-এর হয়ে অন্য action চালাতে পারে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Web Security",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-4:trap-4-1",
+    "merged_source_ids": [
+      "ch10:topic-4:trap-4-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are Bearer token Authorization headers as vulnerable to CSRF as cookies?",
+    "answer": "না। Browser-গুলো স্বয়ংক্রিয়ভাবে cookies পাঠায়, কিন্তু cross-site request-এ custom authorization headers স্বয়ংক্রিয়ভাবে যুক্ত করে না।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSRF Protection",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-5:trap-5-1",
+    "merged_source_ids": [
+      "ch10:topic-5:trap-5-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Once a user is authenticated, are they automatically authorized to perform any action?",
+    "answer": "না। একজন সাধারণ logged-in user-এর admin features বা অন্য user-এর private data access করার permission থাকা উচিত নয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Auth & Access Control",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-6:trap-6-1",
+    "merged_source_ids": [
+      "ch10:topic-6:trap-6-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is hiding an edit or delete button on the frontend sufficient for authorization security?",
+    "answer": "না। Attacker-রা Postman বা cURL ব্যবহার করে সরাসরি API call করতে পারে। তাই server-এ অবশ্যই permission যাচাই করতে হবে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Auth & Access Control",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-6:trap-6-2",
+    "merged_source_ids": [
+      "ch10:topic-6:trap-6-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does a password salt need to be kept secret like a private encryption key?",
+    "answer": "না। Salt database-এ hash-এর পাশেই store করা থাকে। এর কাজ হলো rainbow table attack আটকাতে uniqueness দেওয়া, গোপনীয়তা নয়।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Password Security",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-7:trap-7-1",
+    "merged_source_ids": [
+      "ch10:topic-7:trap-7-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Should user passwords be encrypted so administrators can decrypt and recover them later?",
+    "answer": "না। Password অবশ্যই one-way hashed হতে হবে। User password ভুলে গেলে password reset flow দিতে হবে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Password Security",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-7:trap-7-2",
+    "merged_source_ids": [
+      "ch10:topic-7:trap-7-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does HTTPS protect sensitive data stored at rest inside your database?",
+    "answer": "না। HTTPS শুধু network দিয়ে যাওয়া data (data in transit) রক্ষা করে। Disk-এ save থাকা data-র জন্য আলাদা encryption (data at rest) লাগে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Data Security",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-8:trap-8-1",
+    "merged_source_ids": [
+      "ch10:topic-8:trap-8-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does application-level rate limiting completely prevent large-scale DDoS attacks?",
+    "answer": "না। Rate limiting ব্যক্তিগত brute-force চেষ্টা ও সাধারণ abuse আটকায়, কিন্তু বড় distributed DDoS attack-এর জন্য CDN এবং infrastructure scrubber প্রয়োজন।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Rate Limiting",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-8:trap-8-2",
+    "merged_source_ids": [
+      "ch10:topic-8:trap-8-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between Authentication and Authorization?",
+    "answer": "Authentication প্রমাণ করে তুমি কে (যেমন email এবং password দিয়ে login)। আর login-এর পর তুমি কোন resource access বা modify করতে পারবে তা ঠিক করে Authorization।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Auth & Access Control",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch10:topic-9:q1",
+    "merged_source_ids": [
+      "ch10:topic-9:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "How do you protect a web application against SQL Injection?",
+    "answer": "Parameterized Queries বা Prepared Statements ব্যবহার করতে হবে। কখনোই raw user input সরাসরি SQL query string-এর সাথে concatenate করা যাবে না।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Database Management Systems (DBMS)",
+    "topic": "SQL Injection",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch10:topic-9:q2",
+    "merged_source_ids": [
+      "ch10:topic-9:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between Hashing and Encryption?",
+    "answer": "Hashing হলো একটি একমুখী (one-way) mathematical function যা password verification-এর জন্য ব্যবহৃত হয়। আর Encryption হলো দ্বিমুখী (two-way) প্রক্রিয়া যা secret key দিয়ে আবার আগের অবস্থায় ফিরিয়ে আনা যায়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Cryptography Basics",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch10:topic-9:q3",
+    "merged_source_ids": [
+      "ch10:topic-9:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why do we add a salt when hashing passwords?",
+    "answer": "Salt hash করার আগে password-এর সাথে random data যোগ করে। এতে একই password-এর জন্যও আলাদা আলাদা hash তৈরি হয়, ফলে rainbow tables অকার্যকর হয়ে পড়ে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Password Security",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch10:topic-9:q4",
+    "merged_source_ids": [
+      "ch10:topic-9:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is rate limiting important on authentication routes like login?",
+    "answer": "এটি আসা request-এর হার সীমিত করে, ফলে attacker-রা login endpoint-এ brute-force script বা credential stuffing tool ব্যবহার করতে পারে না।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Rate Limiting",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch10:topic-9:q5",
+    "merged_source_ids": [
+      "ch10:topic-9:q5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does client-side (frontend) form validation eliminate the need for backend validation?",
+    "answer": "না। API tools ব্যবহার করে frontend check সহজেই bypass করা যায়। তাই server-side validation বাধ্যতামূলক।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Input Validation",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-11:trap-11-1",
+    "merged_source_ids": [
+      "ch10:topic-11:trap-11-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is it safe to use fast hash algorithms like MD5 or SHA-256 for storing passwords?",
+    "answer": "না। এগুলো দ্রুতগতির general-purpose algorithm। Password-এর জন্য bcrypt বা Argon2-এর মতো slow, adaptive hashing দরকার।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Password Security",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-11:trap-11-2",
+    "merged_source_ids": [
+      "ch10:topic-11:trap-11-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does the HttpOnly cookie flag stop attackers from injecting malicious JavaScript via XSS?",
+    "answer": "না। এটি শুধু JavaScript দিয়ে cookie চুরি হওয়া আটকায়, কিন্তু attacker এখনো পেজের কনটেন্ট বদলাতে বা অ্যাকশন ট্রিগার করতে পারে।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Web Security",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-11:trap-11-3",
+    "merged_source_ids": [
+      "ch10:topic-11:trap-11-3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does enabling HTTPS automatically encrypt database tables on the server?",
+    "answer": "না। HTTPS শুধু client এবং server-এর মধ্যকার connection নিরাপদ করে। Database storage-এর জন্য encryption at rest দরকার।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Advanced Concepts & Practical Technical Scenarios",
+    "topic": "Data Security",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch10:topic-11:trap-11-4",
+    "merged_source_ids": [
+      "ch10:topic-11:trap-11-4"
+    ],
+    "improved": true
+  }
+]

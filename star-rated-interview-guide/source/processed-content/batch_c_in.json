@@ -1,0 +1,1295 @@
+[
+  {
+    "orig_id": "ch6:top-react-intro-spa:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-react-intro-spa",
+    "orig_topic_title": "React & Single Page Application (SPA)",
+    "kind": "question",
+    "q_en": "Is React a framework?",
+    "a_en": "No. React is primarily a JavaScript library for building user interfaces. Frameworks such as Next.js provide additional features like routing and server-side rendering.",
+    "q_bn": "React কি একটি framework?",
+    "a_bn": "না। React মূলত user interface তৈরির একটি JavaScript library। আর Next.js-এর মতো framework-গুলো routing এবং server-side rendering-এর মতো অতিরিক্ত feature দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-react-intro-spa:q1",
+      "ch6:top-react-intro-spa:trap-react-framework",
+      "ch6:top-flashcards-and-traps:trap-react-framework"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-react-intro-spa:q2",
+    "orig_ch": 6,
+    "orig_topic": "top-react-intro-spa",
+    "orig_topic_title": "React & Single Page Application (SPA)",
+    "kind": "question",
+    "q_en": "Does React automatically make every application a SPA?",
+    "a_en": "No. React is a UI library. SPA behavior depends on how the application is structured and routed. Libraries such as React Router or frameworks such as Next.js can provide routing solutions.",
+    "q_bn": "React ব্যবহার করলেই কি প্রতিটি application অটোমেটিক SPA হয়ে যায়?",
+    "a_bn": "না। React শুধু একটি UI library। Application-টি SPA হবে কি না, তা নির্ভর করে এর structure এবং routing-এর ওপর। Routing-এর জন্য React Router-এর মতো library বা Next.js-এর মতো framework ব্যবহার করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-react-intro-spa:q2",
+      "ch6:top-react-intro-spa:trap-spa-automatic",
+      "ch6:top-flashcards-and-traps:trap-spa-automatic"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-react-architectural-pillars:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-react-architectural-pillars",
+    "orig_topic_title": "Core Architectural Pillars of React",
+    "kind": "question",
+    "q_en": "What is the difference between a component and a normal JavaScript function?",
+    "a_en": "A React component returns UI, usually JSX, and participates in React's rendering system. A normal JavaScript function does not necessarily represent UI.",
+    "q_bn": "একটি React component এবং সাধারণ JavaScript function-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "একটি React component UI (সাধারণত JSX) return করে এবং React-এর rendering system-এর অংশ হিসেবে কাজ করে। কিন্তু একটি সাধারণ JavaScript function-এর UI return করার বাধ্যবাধকতা নেই।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-react-architectural-pillars:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-react-architectural-pillars:q2",
+    "orig_ch": 6,
+    "orig_topic": "top-react-architectural-pillars",
+    "orig_topic_title": "Core Architectural Pillars of React",
+    "kind": "question",
+    "q_en": "Can you use JavaScript inside JSX?",
+    "a_en": "Yes. JavaScript expressions can be written inside curly braces {} (e.g., <p>{user.name}</p>).",
+    "q_bn": "JSX-এর ভেতর কি JavaScript ব্যবহার করা যায়?",
+    "a_bn": "হ্যাঁ। Curly braces `{}`-এর ভেতর যেকোনো JavaScript expression লেখা যায় (যেমন: `<p>{user.name}</p>`)।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-react-architectural-pillars:q2"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-react-architectural-pillars:q3",
+    "orig_ch": 6,
+    "orig_topic": "top-react-architectural-pillars",
+    "orig_topic_title": "Core Architectural Pillars of React",
+    "kind": "question",
+    "q_en": "Does React always update only one DOM element?",
+    "a_en": "Not necessarily. React determines the minimum necessary UI updates based on reconciliation and component changes.",
+    "q_bn": "React কি সবসময় শুধুমাত্র একটি DOM element update করে?",
+    "a_bn": "সবসময় তা নয়। React reconciliation এবং component-এর পরিবর্তনের ওপর ভিত্তি করে যতটুকু ন্যূনতম UI update প্রয়োজন, তা নির্ধারণ করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-react-architectural-pillars:q3",
+      "ch6:top-react-architectural-pillars:trap-vdom-update-one",
+      "ch6:top-flashcards-and-traps:trap-vdom-update-one"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-state-vs-props:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-state-vs-props",
+    "orig_topic_title": "State vs Props",
+    "kind": "question",
+    "q_en": "Why should we not update state directly (e.g., count = count + 1)?",
+    "a_en": "Direct assignment does not properly notify React about the state update. Using the setter allows React to schedule the UI update.",
+    "q_bn": "আমরা কেন সরাসরি state update করি না (যেমন: `count = count + 1`)?",
+    "a_bn": "সরাসরি value assign করলে React বুঝতে পারে না যে state পরিবর্তন হয়েছে। Setter function ব্যবহার করলে React UI update-টি সঠিকভাবে schedule করতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-state-vs-props:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-state-vs-props:trap-state-direct-mutation",
+    "orig_ch": 6,
+    "orig_topic": "top-state-vs-props",
+    "orig_topic_title": "State vs Props",
+    "kind": "trap",
+    "q_en": "State can be updated directly via assignment like count = count + 1.",
+    "a_en": "Direct assignment does not properly notify React about the state update. Using the setter allows React to schedule the UI update.",
+    "q_bn": "`count = count + 1`-এর মতো সরাসরি assignment দিয়ে state update করা যায়।",
+    "a_bn": "সরাসরি assignment React-কে state update সম্পর্কে জানায় না। Setter function ব্যবহার করলেই React UI update schedule করতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch6:top-state-vs-props:trap-state-direct-mutation",
+      "ch6:top-flashcards-and-traps:trap-state-direct-mutation"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-react-hooks:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-react-hooks",
+    "orig_topic_title": "React Hooks",
+    "kind": "question",
+    "q_en": "Why might setCount(count + 1) be risky when the next state depends on the previous state?",
+    "a_en": "A safer approach is setCount((previousCount) => previousCount + 1), especially when multiple updates depend on the previous value.",
+    "q_bn": "পরবর্তী state যদি আগের state-এর ওপর নির্ভর করে, তবে `setCount(count + 1)` ব্যবহার করা ঝুঁকিপূর্ণ হতে পারে কেন?",
+    "a_bn": "এর চেয়ে নিরাপদ উপায় হলো `setCount((previousCount) => previousCount + 1)` ব্যবহার করা, বিশেষ করে যখন পরপর একাধিক update আগের value-এর ওপর নির্ভর করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-react-hooks:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-react-hooks:q2",
+    "orig_ch": 6,
+    "orig_topic": "top-react-hooks",
+    "orig_topic_title": "React Hooks",
+    "kind": "question",
+    "q_en": "What happens if you fetch data inside useEffect without a dependency array and update state?",
+    "a_en": "The effect runs after every render. If it updates state, that triggers another render, which can create repeated API calls and a render loop.",
+    "q_bn": "`useEffect`-এর ভেতর dependency array ছাড়া data fetch করে state update করলে কী হবে?",
+    "a_bn": "প্রতিটি render-এর পর effect-টি আবার চলবে। আর প্রতিবার state update হলে নতুন render trigger হবে, যার ফলে বারবার API call হতে থাকবে এবং একটি infinite render loop তৈরি হতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-react-hooks:q2"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-react-hooks:q3",
+    "orig_ch": 6,
+    "orig_topic": "top-react-hooks",
+    "orig_topic_title": "React Hooks",
+    "kind": "question",
+    "q_en": "Is using array index as key always wrong?",
+    "a_en": "No. It can be acceptable for static lists that never change order and do not have items added or removed. However, stable unique IDs are generally safer for dynamic lists.",
+    "q_bn": "Array-এর index-কে key হিসেবে ব্যবহার করা কি সবসময়ই ভুল?",
+    "a_bn": "না। যদি list-টি পুরোপুরি static হয়—অর্থাৎ কখনো order পরিবর্তন না হয় এবং কোনো item যোগ বা বাদ না পড়ে—তবে index ব্যবহার করা যেতে পারে। তবে dynamic list-এর ক্ষেত্রে stable unique ID ব্যবহার করাই নিরাপদ।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-react-hooks:q3"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-react-hooks:trap-useeffect-render-loop",
+    "orig_ch": 6,
+    "orig_topic": "top-react-hooks",
+    "orig_topic_title": "React Hooks",
+    "kind": "trap",
+    "q_en": "Fetching data inside useEffect without dependencies is fine.",
+    "a_en": "If it updates state, that triggers another render, which creates repeated API calls and an infinite render loop.",
+    "q_bn": "Dependency array ছাড়াই `useEffect`-এর ভেতর data fetch করা ঠিক আছে।",
+    "a_bn": "এটি state update করলে আবার নতুন render trigger হয়, যার ফলে বারবার API call হয় এবং infinite render loop তৈরি হয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch6:top-react-hooks:trap-useeffect-render-loop",
+      "ch6:top-flashcards-and-traps:trap-useeffect-render-loop"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-react-hooks:trap-index-as-key",
+    "orig_ch": 6,
+    "orig_topic": "top-react-hooks",
+    "orig_topic_title": "React Hooks",
+    "kind": "trap",
+    "q_en": "Using array index as key is always safe for dynamic lists.",
+    "a_en": "If items are reordered, inserted, or deleted, indexes change, which may cause React to associate component state with the wrong item.",
+    "q_bn": "Dynamic list-এর জন্য array index-কে key হিসেবে ব্যবহার করা সবসময় নিরাপদ।",
+    "a_bn": "List-এর item-গুলো reorder, insert বা delete হলে index পরিবর্তন হয়ে যায়, যার ফলে React ভুল item-এর সাথে component state যুক্ত করে ফেলতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch6:top-react-hooks:trap-index-as-key",
+      "ch6:top-flashcards-and-traps:trap-index-as-key"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-nodejs-fundamentals:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-nodejs-fundamentals",
+    "orig_topic_title": "Node.js",
+    "kind": "question",
+    "q_en": "Is Node.js good for CPU-intensive tasks?",
+    "a_en": "CPU-heavy synchronous work can block the main JavaScript thread. For CPU-intensive workloads, approaches such as worker threads, background processing, or separate services may be more appropriate.",
+    "q_bn": "CPU-intensive কাজের জন্য কি Node.js ভালো?",
+    "a_bn": "CPU-heavy synchronous কাজ main JavaScript thread-কে block করে ফেলতে পারে। CPU-intensive কাজের জন্য worker threads, background processing বা আলাদা service ব্যবহার করা বেশি উপযুক্ত।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-nodejs-fundamentals:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-nodejs-fundamentals:trap-nodejs-cpu-intensive",
+    "orig_ch": 6,
+    "orig_topic": "top-nodejs-fundamentals",
+    "orig_topic_title": "Node.js",
+    "kind": "trap",
+    "q_en": "Node.js is ideal for CPU-intensive synchronous calculations.",
+    "a_en": "CPU-heavy synchronous work can block the main JavaScript thread. Approaches like worker threads or background processing are more appropriate.",
+    "q_bn": "CPU-intensive synchronous calculation-এর জন্য Node.js সবচেয়ে ভালো।",
+    "a_bn": "CPU-heavy synchronous কাজ main JavaScript thread-কে block করে দেয়। এসব কাজের জন্য worker threads বা background processing বেশি উপযুক্ত।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch6:top-nodejs-fundamentals:trap-nodejs-cpu-intensive",
+      "ch6:top-flashcards-and-traps:trap-nodejs-cpu-intensive"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-express-routing-middleware:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-express-routing-middleware",
+    "orig_topic_title": "Express.js, Routing & Middleware",
+    "kind": "question",
+    "q_en": "What is the difference between GET and POST routes?",
+    "a_en": "GET is generally used to retrieve data, while POST is generally used to create or submit new data.",
+    "q_bn": "GET এবং POST route-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "GET সাধারণত data retrieve (পড়া) করার জন্য ব্যবহার হয়, আর POST সাধারণত নতুন data create বা submit করার জন্য ব্যবহার হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-express-routing-middleware:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-express-routing-middleware:q2",
+    "orig_ch": 6,
+    "orig_topic": "top-express-routing-middleware",
+    "orig_topic_title": "Express.js, Routing & Middleware",
+    "kind": "question",
+    "q_en": "What happens if middleware neither calls next() nor sends a response?",
+    "a_en": "The request can remain unresolved because execution does not continue to the next middleware or route handler.",
+    "q_bn": "কোনো middleware যদি `next()` কল না করে এবং কোনো response-ও না পাঠায়, তবে কী হবে?",
+    "a_bn": "Request-টি ঝুলে থাকবে (unresolved থাকবে), কারণ execution পরবর্তী middleware বা route handler-এ যেতে পারবে না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-express-routing-middleware:q2"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-express-routing-middleware:trap-middleware-hanging",
+    "orig_ch": 6,
+    "orig_topic": "top-express-routing-middleware",
+    "orig_topic_title": "Express.js, Routing & Middleware",
+    "kind": "trap",
+    "q_en": "Middleware executes and passes execution automatically without next() or res.",
+    "a_en": "If middleware neither calls next() nor sends a response, the request will hang indefinitely and remain unresolved.",
+    "q_bn": "`next()` বা `res` ছাড়াই middleware নিজে থেকে পরবর্তী ধাপে চলে যায়।",
+    "a_bn": "Middleware যদি `next()` কল না করে বা response না পাঠায়, তবে request-টি অনির্দিষ্টকালের জন্য hang হয়ে থাকবে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch6:top-express-routing-middleware:trap-middleware-hanging",
+      "ch6:top-flashcards-and-traps:trap-middleware-hanging"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-mongodb-mongoose-async-npm:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-mongodb-mongoose-async-npm",
+    "orig_topic_title": "MongoDB, SQL vs NoSQL, Mongoose",
+    "kind": "question",
+    "q_en": "Can MongoDB documents in the same collection have different fields?",
+    "a_en": "Yes. MongoDB supports flexible document structures, although applications may enforce validation rules for consistency.",
+    "q_bn": "MongoDB-তে একই collection-এর ভেতর থাকা document-গুলোর field কি আলাদা হতে পারে?",
+    "a_bn": "হ্যাঁ। MongoDB flexible document structure সাপোর্ট করে, যদিও consistency বজায় রাখার জন্য application-এ validation rule ব্যবহার করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-mongodb-mongoose-async-npm:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-mongodb-mongoose-async-npm:q2",
+    "orig_ch": 6,
+    "orig_topic": "top-mongodb-mongoose-async-npm",
+    "orig_topic_title": "MongoDB, SQL vs NoSQL, Mongoose",
+    "kind": "question",
+    "q_en": "Does Mongoose replace MongoDB?",
+    "a_en": "No. MongoDB is the database. Mongoose is an ODM library that helps Node.js applications interact with MongoDB.",
+    "q_bn": "Mongoose কি MongoDB-এর বিকল্প?",
+    "a_bn": "না। MongoDB হলো database। আর Mongoose হলো একটি ODM library, যা Node.js application-কে MongoDB-এর সাথে সহজে কাজ করতে সাহায্য করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-mongodb-mongoose-async-npm:q2"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-mongodb-mongoose-async-npm:q3",
+    "orig_ch": 6,
+    "orig_topic": "top-mongodb-mongoose-async-npm",
+    "orig_topic_title": "MongoDB, SQL vs NoSQL, Mongoose",
+    "kind": "question",
+    "q_en": "Is async/await a replacement for Promises?",
+    "a_en": "No. async/await is syntax built on top of Promises that makes asynchronous code easier to read and write.",
+    "q_bn": "`async/await` কি Promises-এর বিকল্প?",
+    "a_bn": "না। `async/await` হলো Promises-এর ওপর তৈরি একটি syntax, যা asynchronous code লেখা এবং পড়া সহজ করে তোলে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-mongodb-mongoose-async-npm:q3"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-mongodb-mongoose-async-npm:q4",
+    "orig_ch": 6,
+    "orig_topic": "top-mongodb-mongoose-async-npm",
+    "orig_topic_title": "MongoDB, SQL vs NoSQL, Mongoose",
+    "kind": "question",
+    "q_en": "What is the difference between package.json and package-lock.json?",
+    "a_en": "package.json defines project dependencies and scripts. The lock file records the resolved dependency versions to help ensure consistent installations.",
+    "q_bn": "`package.json` এবং `package-lock.json`-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "`package.json` প্রজেক্টের dependency এবং script-গুলো define করে। আর `package-lock.json` ইনস্টল হওয়া dependency-গুলোর exact version রেকর্ড করে রাখে, যাতে সব মেশিনে একই version ইনস্টল হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-mongodb-mongoose-async-npm:q4"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-nextjs-rendering-strategies:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-nextjs-rendering-strategies",
+    "orig_topic_title": "Next.js & Rendering Strategies",
+    "kind": "question",
+    "q_en": "Does Next.js replace React?",
+    "a_en": "No. Next.js is built on React. You still write React components, but Next.js provides additional framework features.",
+    "q_bn": "Next.js কি React-এর জায়গা নিয়ে নেয়?",
+    "a_bn": "না। Next.js নিজেই React-এর ওপর তৈরি। এখানেও আপনি React component-ই লিখবেন, তবে Next.js আপনাকে অতিরিক্ত framework feature দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-nextjs-rendering-strategies:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-nextjs-rendering-strategies:q2",
+    "orig_ch": 6,
+    "orig_topic": "top-nextjs-rendering-strategies",
+    "orig_topic_title": "Next.js & Rendering Strategies",
+    "kind": "question",
+    "q_en": "What is the main difference between SSG and ISR?",
+    "a_en": "SSG generates content ahead of time and normally requires a new build for updates. ISR allows static content to be regenerated after deployment.",
+    "q_bn": "SSG এবং ISR-এর মধ্যে মূল পার্থক্য কী?",
+    "a_bn": "SSG আগে থেকেই (build-এর সময়) content তৈরি করে এবং update-এর জন্য সাধারণত নতুন build লাগে। অন্যদিকে, ISR deployment-এর পরেও static content নতুন করে regenerate করার সুযোগ দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-nextjs-rendering-strategies:q2"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-server-client-components-hydration:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-server-client-components-hydration",
+    "orig_topic_title": "Server Components & Client Components",
+    "kind": "question",
+    "q_en": "What happens if you use useState in a default App Router Server Component?",
+    "a_en": "It results in an error because useState requires a Client Component. Add \"use client\" when client-side interactivity is required.",
+    "q_bn": "App Router-এর default Server Component-এ `useState` ব্যবহার করলে কী হয়?",
+    "a_bn": "এতে error দেখাবে, কারণ `useState`-এর জন্য Client Component দরকার হয়। Client-side interactivity লাগলে ফাইলের শুরুতে `\"use client\"` যোগ করতে হবে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-server-client-components-hydration:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-server-client-components-hydration:q2",
+    "orig_ch": 6,
+    "orig_topic": "top-server-client-components-hydration",
+    "orig_topic_title": "Server Components & Client Components",
+    "kind": "question",
+    "q_en": "Can hydration problems happen?",
+    "a_en": "Yes. Hydration issues can occur when the server-rendered output does not match what React expects to render on the client.",
+    "q_bn": "Hydration-এ কি কোনো সমস্যা হতে পারে?",
+    "a_bn": "হ্যাঁ। Server থেকে render হওয়া HTML-এর সাথে client-এ React যা render করতে চায় তা না মিললে hydration error হতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-server-client-components-hydration:q2"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-server-client-components-hydration:trap-rsc-usestate",
+    "orig_ch": 6,
+    "orig_topic": "top-server-client-components-hydration",
+    "orig_topic_title": "Server Components & Client Components",
+    "kind": "trap",
+    "q_en": "You can use useState and onClick handlers in default App Router components without 'use client'.",
+    "a_en": "Components in App Router are Server Components by default. Using useState or onClick without 'use client' throws a build/runtime error.",
+    "q_bn": "App Router-এর default component-এ `'use client'` ছাড়াই `useState` এবং `onClick` handler ব্যবহার করা যায়।",
+    "a_bn": "App Router-এ component ডিফল্টভাবে Server Component হয়। `'use client'` ছাড়া `useState` বা `onClick` ব্যবহার করলে build বা runtime error হয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch6:top-server-client-components-hydration:trap-rsc-usestate",
+      "ch6:top-flashcards-and-traps:trap-rsc-usestate"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-nextjs-routing:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-nextjs-routing",
+    "orig_topic_title": "File-Based Routing & Dynamic Routes",
+    "kind": "question",
+    "q_en": "Do you need React Router in a typical Next.js application?",
+    "a_en": "Usually no. Next.js provides its own built-in routing system.",
+    "q_bn": "সাধারণ Next.js application-এ কি React Router লাগে?",
+    "a_bn": "সাধারণত না। Next.js-এর নিজস্ব built-in routing system আছে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-nextjs-routing:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-rest-api-http-methods:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-rest-api-http-methods",
+    "orig_topic_title": "REST API & HTTP Status Codes",
+    "kind": "question",
+    "q_en": "Is POST only used for database insertion?",
+    "a_en": "No. POST is commonly used for resource creation, but HTTP methods describe request semantics and APIs may use them for other actions depending on design.",
+    "q_bn": "POST কি শুধুমাত্র database-এ data insert করার জন্যই ব্যবহৃত হয়?",
+    "a_bn": "না। POST সাধারণত resource create করার জন্য ব্যবহৃত হয়, তবে HTTP method মূলত request-এর ধরন বোঝায় এবং API design অনুযায়ী অন্যান্য action-এর জন্যও POST ব্যবহার করা যেতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-rest-api-http-methods:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-rest-api-http-methods:trap-401-vs-403",
+    "orig_ch": 6,
+    "orig_topic": "top-rest-api-http-methods",
+    "orig_topic_title": "REST API & HTTP Status Codes",
+    "kind": "trap",
+    "q_en": "401 and 403 status codes mean the exact same thing.",
+    "a_en": "401 means authentication is missing or invalid, whereas 403 means the user is authenticated but lacks permission.",
+    "q_bn": "401 এবং 403 status code-এর অর্থ একদম একই।",
+    "a_bn": "401 মানে authentication নেই বা invalid, আর 403 মানে user authenticated কিন্তু তার এই কাজ করার permission নেই।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch6:top-rest-api-http-methods:trap-401-vs-403",
+      "ch6:top-flashcards-and-traps:trap-401-vs-403",
+      "ch7:topic-16:trap-401-vs-403"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-nextjs-route-handlers:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-nextjs-route-handlers",
+    "orig_topic_title": "Next.js Route Handlers",
+    "kind": "question",
+    "q_en": "Can Next.js be used with Express?",
+    "a_en": "Yes, but Next.js already provides server-side capabilities and Route Handlers for many use cases. Whether Express is needed depends on the application architecture.",
+    "q_bn": "Next.js-এর সাথে কি Express ব্যবহার করা যায়?",
+    "a_bn": "হ্যাঁ, তবে অনেক কাজের জন্য Next.js নিজেই server-side সুবিধা এবং Route Handlers দেয়। Express লাগবে কি না, তা নির্ভর করে application architecture-এর ওপর।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-nextjs-route-handlers:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q1",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is React?",
+    "a_en": "React is a JavaScript library for building reusable and interactive user interfaces using components.",
+    "q_bn": "React কী?",
+    "a_bn": "React হলো একটি JavaScript library, যা component ব্যবহার করে reusable এবং interactive user interface তৈরি করতে সাহায্য করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q1"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q2",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is the difference between State and Props?",
+    "a_en": "State is internally managed data that can change through a state setter. Props are read-only inputs passed from parent to child.",
+    "q_bn": "State এবং Props-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "State হলো component-এর নিজস্ব internal data, যা state setter দিয়ে পরিবর্তন করা যায়। আর Props হলো read-only input, যা parent থেকে child component-এ পাঠানো হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q2"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q3",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What does the Virtual DOM do?",
+    "a_en": "React uses the Virtual DOM during reconciliation to determine the necessary updates to the Real DOM.",
+    "q_bn": "Virtual DOM কী কাজ করে?",
+    "a_bn": "React reconciliation-এর সময় Virtual DOM ব্যবহার করে ঠিক করে যে Real DOM-এ কোন ন্যূনতম update-গুলো করতে হবে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q3"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q4",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What does useEffect do?",
+    "a_en": "It handles side effects such as API calls, timers, subscriptions, and browser interactions.",
+    "q_bn": "`useEffect` কী কাজ করে?",
+    "a_bn": "এটি API calls, timers, subscriptions এবং browser interaction-এর মতো side effects handle করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q4"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q5",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Why are React keys important?",
+    "a_en": "Keys help React identify list items correctly across additions, removals, and updates.",
+    "q_bn": "React keys কেন গুরুত্বপূর্ণ?",
+    "a_bn": "List-এ কোনো item যোগ, বিয়োগ বা update হলে প্রতিটি item-কে সঠিকভাবে চিনতে Keys React-কে সাহায্য করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q5"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q6",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What does non-blocking mean in Node.js?",
+    "a_en": "It means asynchronous operations can be handled without forcing the main JavaScript execution flow to wait for I/O operations to finish.",
+    "q_bn": "Node.js-এ non-blocking বলতে কী বোঝায়?",
+    "a_bn": "এর মানে হলো asynchronous operation-গুলো এমনভাবে handle করা হয়, যাতে I/O operation শেষ হওয়া পর্যন্ত মূল JavaScript execution flow-কে বসে থাকতে না হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q6"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q7",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is middleware?",
+    "a_en": "Middleware is a function that runs during the request-response lifecycle and can process, validate, modify, or reject requests before the final handler.",
+    "q_bn": "Middleware কী?",
+    "a_bn": "Middleware হলো এমন একটি function যা request-response lifecycle-এর মাঝখানে চলে এবং final handler-এ পৌঁছানোর আগে request প্রসেস, validate, modify বা reject করতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q7"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q8",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is MongoDB?",
+    "a_en": "MongoDB is a NoSQL document database that stores data as flexible BSON documents.",
+    "q_bn": "MongoDB কী?",
+    "a_bn": "MongoDB হলো একটি NoSQL document database, যা flexible BSON document আকারে data store করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q8"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q9",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is Mongoose?",
+    "a_en": "Mongoose is an ODM library that provides schemas, models, validation, and an easier interface for working with MongoDB in Node.js.",
+    "q_bn": "Mongoose কী?",
+    "a_bn": "Mongoose হলো একটি ODM library, যা Node.js-এ MongoDB-এর সাথে কাজ করার জন্য schema, model, validation এবং সহজ interface দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q9"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q10",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is the difference between React and Next.js?",
+    "a_en": "React is a UI library, while Next.js is a React framework that provides features such as routing, server rendering, static generation, and server-side capabilities.",
+    "q_bn": "React এবং Next.js-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "React হলো একটি UI library, আর Next.js হলো React framework যা routing, server rendering, static generation এবং অন্যান্য server-side সুবিধা দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q10"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q11",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is SSR?",
+    "a_en": "SSR generates HTML dynamically on the server for requests.",
+    "q_bn": "SSR কী?",
+    "a_bn": "SSR (Server-Side Rendering) প্রতিটি request-এর জন্য server-এ dynamically HTML তৈরি করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q11"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q12",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is SSG?",
+    "a_en": "SSG generates pages ahead of time, typically during the build process.",
+    "q_bn": "SSG কী?",
+    "a_bn": "SSG (Static Site Generation) আগে থেকেই, সাধারণত build process-এর সময় page-গুলো তৈরি করে রাখে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q12"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q13",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is ISR?",
+    "a_en": "ISR allows static content to be regenerated after deployment without rebuilding the entire application.",
+    "q_bn": "ISR কী?",
+    "a_bn": "ISR (Incremental Static Regeneration) পুরো application আবার build না করেই deployment-এর পর static content নতুন করে regenerate করার সুবিধা দেয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q13"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q14",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is hydration?",
+    "a_en": "Hydration is the process where React attaches client-side behavior and interactivity to pre-rendered HTML.",
+    "q_bn": "Hydration কী?",
+    "a_bn": "Hydration হলো সেই প্রক্রিয়া, যেখানে React pre-rendered HTML-এর সাথে client-side behavior এবং interactivity যুক্ত করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q14"
+    ]
+  },
+  {
+    "orig_id": "ch6:top-interview-qa:q15",
+    "orig_ch": 6,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is a REST API?",
+    "a_en": "A REST API allows clients and servers to communicate using HTTP requests and resource-based endpoints.",
+    "q_bn": "REST API কী?",
+    "a_bn": "REST API হলো এমন একটি ব্যবস্থা, যা HTTP request এবং resource-based endpoint ব্যবহার করে client ও server-এর মধ্যে যোগাযোগ ঘটায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch6:top-interview-qa:q15"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-1-1:q1",
+    "orig_ch": 7,
+    "orig_topic": "topic-1-1",
+    "orig_topic_title": "What Happens When You Type a URL Into a Browser?",
+    "kind": "question",
+    "q_en": "What happens when you type a URL into a browser?",
+    "a_en": "When a user enters a URL, the browser first parses it and performs a DNS lookup to find the server's IP address. It then establishes a connection, typically using TCP, and for HTTPS performs a TLS handshake. The browser sends an HTTP request, the server processes it and returns a response. Finally, the browser processes HTML, CSS, and JavaScript and renders the webpage.",
+    "q_bn": "Browser-এ একটি URL টাইপ করলে কী ঘটে?",
+    "a_bn": "User যখন একটি URL দেয়, browser প্রথমে সেটি parse করে এবং server-এর IP address খুঁজতে DNS lookup চালায়। এরপর এটি সাধারণত TCP ব্যবহার করে connection তৈরি করে এবং HTTPS হলে TLS handshake সম্পন্ন করে। তারপর browser HTTP request পাঠায়, server সেটি process করে response ফেরত দেয়। শেষে browser HTML, CSS এবং JavaScript process করে webpage-টি render করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch7:topic-1-1:q1",
+      "ch7:topic-14:q1"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-1-1:trap-1-1",
+    "orig_ch": 7,
+    "orig_topic": "topic-1-1",
+    "orig_topic_title": "What Happens When You Type a URL Into a Browser?",
+    "kind": "trap",
+    "q_en": "The browser always contacts a DNS server.",
+    "a_en": "No. The browser may already have the IP address cached. It only performs a network DNS lookup if the required DNS information is not available in cache.",
+    "q_bn": "Browser সবসময় DNS server-এর সাথে যোগাযোগ করে।",
+    "a_bn": "না। Browser-এর cache-এ আগে থেকেই IP address সংরক্ষিত থাকতে পারে। Cache-এ প্রয়োজনীয় DNS তথ্য না থাকলেই কেবল এটি network DNS lookup করে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch7:topic-1-1:trap-1-1"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-1-1:trap-1-2",
+    "orig_ch": 7,
+    "orig_topic": "topic-1-1",
+    "orig_topic_title": "What Happens When You Type a URL Into a Browser?",
+    "kind": "trap",
+    "q_en": "For HTTPS, establishing a TCP connection is the complete connection process.",
+    "a_en": "For HTTPS, establishing a TCP connection is not the complete process. After TCP connection establishment, the client and server also perform a TLS Handshake to establish encryption, certificate verification, and secure session keys.",
+    "q_bn": "HTTPS-এর ক্ষেত্রে TCP connection তৈরি হওয়াই সম্পূর্ণ connection প্রক্রিয়া।",
+    "a_bn": "HTTPS-এর ক্ষেত্রে শুধু TCP connection তৈরি হওয়াই সম্পূর্ণ প্রক্রিয়া নয়। TCP connection তৈরি হওয়ার পর client এবং server একটি TLS Handshake-ও সম্পন্ন করে, যার মাধ্যমে encryption, certificate verification এবং নিরাপদ session key নির্ধারিত হয়।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch7:topic-1-1:trap-1-2"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-2-3:trap-2-1",
+    "orig_ch": 7,
+    "orig_topic": "topic-2-3",
+    "orig_topic_title": "TCP/IP Model — 4 Layers & Model Comparison",
+    "kind": "trap",
+    "q_en": "The OSI model is what is directly implemented on the modern Internet.",
+    "a_en": "Real-world Internet protocols are generally described using the TCP/IP model, while the OSI model is mainly used as a conceptual reference for learning and troubleshooting.",
+    "q_bn": "আধুনিক Internet-এ সরাসরি OSI model implement করা হয়।",
+    "a_bn": "বাস্তব Internet protocol-গুলো সাধারণত TCP/IP model দিয়ে ব্যাখ্যা করা হয়, আর OSI model মূলত শেখা এবং troubleshooting-এর জন্য conceptual reference হিসেবে ব্যবহৃত হয়।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch7:topic-2-3:trap-2-1"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-3-1:q1",
+    "orig_ch": 7,
+    "orig_topic": "topic-3-1",
+    "orig_topic_title": "TCP vs UDP",
+    "kind": "question",
+    "q_en": "What is the difference between TCP and UDP?",
+    "a_en": "TCP is connection-oriented and provides reliable, ordered delivery using mechanisms such as acknowledgments and retransmissions. UDP is connectionless and has lower overhead but does not guarantee delivery or ordering. TCP is commonly used when accuracy matters, while UDP is often preferred for real-time applications where low latency is more important.",
+    "q_bn": "TCP এবং UDP-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "TCP হলো connection-oriented এবং acknowledgment ও retransmission-এর মাধ্যমে reliable ও ordered delivery নিশ্চিত করে। অন্যদিকে, UDP connectionless এবং এর overhead কম, কিন্তু এটি delivery বা ordering-এর নিশ্চয়তা দেয় না। যেখানে data-র নির্ভুলতা জরুরি সেখানে TCP, আর যেখানে কম latency বেশি গুরুত্বপূর্ণ (যেমন real-time application) সেখানে UDP ব্যবহার করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch7:topic-3-1:q1",
+      "ch7:topic-14:q2"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-3-1:trap-3-1",
+    "orig_ch": 7,
+    "orig_topic": "topic-3-1",
+    "orig_topic_title": "TCP vs UDP",
+    "kind": "trap",
+    "q_en": "UDP is always faster than TCP.",
+    "a_en": "UDP has less protocol overhead and does not require TCP-style reliability mechanisms, which can reduce latency. However, real-world performance depends on the application and network conditions.",
+    "q_bn": "UDP সবসময় TCP-এর চেয়ে দ্রুত (faster) হয়।",
+    "a_bn": "UDP-তে protocol overhead কম থাকে এবং TCP-এর মতো reliability mechanism লাগে না, যা latency কমাতে পারে। তবে বাস্তব performance নির্ভর করে application এবং network অবস্থার ওপর।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch7:topic-3-1:trap-3-1"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-4-1:trap-4-1",
+    "orig_ch": 7,
+    "orig_topic": "topic-4-1",
+    "orig_topic_title": "IP Address (IPv4 vs IPv6)",
+    "kind": "trap",
+    "q_en": "IPv4 and IPv6 can communicate directly with each other natively.",
+    "a_en": "They are different protocols, so transition mechanisms such as dual-stack, tunneling, or translation may be used depending on the network architecture.",
+    "q_bn": "IPv4 এবং IPv6 সরাসরি (natively) একে অপরের সাথে যোগাযোগ করতে পারে।",
+    "a_bn": "এগুলো দুটি আলাদা protocol, তাই network architecture অনুযায়ী যোগাযোগের জন্য dual-stack, tunneling বা translation-এর মতো transition mechanism ব্যবহার করতে হয়।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch7:topic-4-1:trap-4-1"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-4-2:trap-4-2",
+    "orig_ch": 7,
+    "orig_topic": "topic-4-2",
+    "orig_topic_title": "DNS — Domain Name System",
+    "kind": "trap",
+    "q_en": "If DNS is completely down, communication to a remote server is entirely impossible.",
+    "a_en": "Users may be unable to resolve domain names to IP addresses. However, if the IP address is already known or cached, direct communication may still be technically possible depending on the service configuration.",
+    "q_bn": "DNS পুরোপুরি down হয়ে গেলে remote server-এর সাথে কোনোভাবেই যোগাযোগ করা সম্ভব নয়।",
+    "a_bn": "User-রা domain name থেকে IP address resolve করতে পারবে না। তবে IP address যদি আগে থেকেই জানা থাকে বা cache-এ থাকে, তবে service configuration অনুযায়ী সরাসরি যোগাযোগ করা প্রযুক্তিগতভাবে এখনো সম্ভব হতে পারে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch7:topic-4-2:trap-4-2"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-4-3:trap-4-3",
+    "orig_ch": 7,
+    "orig_topic": "topic-4-3",
+    "orig_topic_title": "HTTP vs HTTPS",
+    "kind": "trap",
+    "q_en": "HTTPS means a website is automatically trustworthy or malware-free.",
+    "a_en": "No. HTTPS secures communication between the client and server. It does not guarantee that the website itself is safe or trustworthy.",
+    "q_bn": "HTTPS থাকলেই কোনো ওয়েবসাইট স্বয়ংক্রিয়ভাবে বিশ্বস্ত বা malware-মুক্ত।",
+    "a_bn": "না। HTTPS শুধু client এবং server-এর মধ্যকার যোগাযোগকে নিরাপদ করে। এটি ওয়েবসাইটটি নিজে নিরাপদ বা বিশ্বস্ত কিনা তার নিশ্চয়তা দেয় না।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch7:topic-4-3:trap-4-3"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-5-1:trap-5-1",
+    "orig_ch": 7,
+    "orig_topic": "topic-5-1",
+    "orig_topic_title": "HTTP Status Code Categories & Critical Codes",
+    "kind": "trap",
+    "q_en": "HTTP 401 means you are not permitted to view the resource.",
+    "a_en": "Despite the name 'Unauthorized', HTTP 401 generally means authentication is required or invalid ('Who are you?'). 403 Forbidden means the server knows who you are, but you do not have permission ('Permission denied').",
+    "q_bn": "HTTP 401 মানে হলো আপনার resource দেখার permission নেই।",
+    "a_bn": "'Unauthorized' নাম হওয়া সত্ত্বেও HTTP 401 সাধারণত বোঝায় authentication প্রয়োজন বা ভুল ('আপনি কে?')। আর 403 Forbidden মানে server জানে আপনি কে, কিন্তু আপনার অনুমতি নেই ('Permission denied')।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch7:topic-5-1:trap-5-1"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-6-1:q1",
+    "orig_ch": 7,
+    "orig_topic": "topic-6-1",
+    "orig_topic_title": "MAC Address vs IP Address",
+    "kind": "question",
+    "q_en": "What is the difference between a MAC address and an IP address?",
+    "a_en": "A MAC address is mainly used for local network communication at the data link layer, while an IP address is a logical address used for routing data across different networks.",
+    "q_bn": "MAC address এবং IP address-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "MAC address মূলত data link layer-এ local network যোগাযোগের জন্য ব্যবহৃত হয়, আর IP address হলো একটি logical address যা বিভিন্ন network-এর মধ্যে data route করার জন্য ব্যবহৃত হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch7:topic-6-1:q1",
+      "ch7:topic-14:q5"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-6-1:trap-6-1",
+    "orig_ch": 7,
+    "orig_topic": "topic-6-1",
+    "orig_topic_title": "MAC Address vs IP Address",
+    "kind": "trap",
+    "q_en": "A MAC address is always permanently assigned and can never change.",
+    "a_en": "Modern systems can use MAC randomization, software-configured MAC addresses, and virtual network interfaces.",
+    "q_bn": "MAC address সবসময় স্থায়ীভাবে নির্ধারিত থাকে এবং কখনো পরিবর্তন করা যায় না।",
+    "a_bn": "আধুনিক সিস্টেমে MAC randomization, software-configured MAC address এবং virtual network interface ব্যবহার করা যায়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch7:topic-6-1:trap-6-1"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-7-1:trap-7-1",
+    "orig_ch": 7,
+    "orig_topic": "topic-7-1",
+    "orig_topic_title": "Cookies, LocalStorage, and Sessions",
+    "kind": "trap",
+    "q_en": "LocalStorage is completely safe for storing JWT authentication tokens.",
+    "a_en": "LocalStorage is easy to use but JavaScript can access it, so an XSS vulnerability may expose tokens. HTTP-only cookies prevent JavaScript from directly reading the token, but cookie-based authentication requires careful CSRF protection and cookie configuration.",
+    "q_bn": "JWT authentication token রাখার জন্য LocalStorage সম্পূর্ণ নিরাপদ।",
+    "a_bn": "LocalStorage ব্যবহার করা সহজ, কিন্তু JavaScript এটি access করতে পারে; তাই XSS vulnerability থাকলে token চুরি হতে পারে। HttpOnly cookie JavaScript-কে সরাসরি token পড়তে বাধা দেয়, তবে cookie-based auth-এর ক্ষেত্রে সতর্ক CSRF protection এবং সঠিক cookie configuration দরকার।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch7:topic-7-1:trap-7-1"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-9-1:trap-9-1",
+    "orig_ch": 7,
+    "orig_topic": "topic-9-1",
+    "orig_topic_title": "GET vs POST",
+    "kind": "trap",
+    "q_en": "POST is automatically secure because data is hidden in the request body.",
+    "a_en": "Neither GET nor POST automatically provides encryption. HTTPS is strictly responsible for encrypting request and response data in transit.",
+    "q_bn": "Request body-তে data লুকানো থাকে বলে POST স্বয়ংক্রিয়ভাবে নিরাপদ।",
+    "a_bn": "GET বা POST কোনোটিই স্বয়ংক্রিয়ভাবে encryption দেয় না। Data পাঠানোর সময় request ও response encrypt করার দায়িত্ব সম্পূর্ণভাবে HTTPS-এর।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch7:topic-9-1:trap-9-1",
+      "ch7:topic-16:trap-post-secure-by-default"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-9-1:trap-9-2",
+    "orig_ch": 7,
+    "orig_topic": "topic-9-1",
+    "orig_topic_title": "GET vs POST",
+    "kind": "trap",
+    "q_en": "The HTTP specification defines a strict fixed size limit for GET URLs.",
+    "a_en": "There is no universal HTTP specification limit for URL length. Practical limits depend on browsers, servers, proxies, and infrastructure.",
+    "q_bn": "HTTP specification GET URL-এর জন্য একটি নির্দিষ্ট fixed size limit নির্ধারণ করে।",
+    "a_bn": "URL দৈর্ঘ্যের জন্য কোনো সর্বজনীন HTTP specification limit নেই। বাস্তব সীমা নির্ভর করে browser, server, proxy এবং infrastructure-এর ওপর।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch7:topic-9-1:trap-9-2"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-10-1:trap-10-1",
+    "orig_ch": 7,
+    "orig_topic": "topic-10-1",
+    "orig_topic_title": "Session-Based vs JWT-Based Authentication",
+    "kind": "trap",
+    "q_en": "JWT automatically makes an application more secure than sessions.",
+    "a_en": "No. Security depends on the implementation. JWT and sessions have different trade-offs involving token storage, expiration, revocation, CSRF, XSS, and server-side state.",
+    "q_bn": "JWT স্বয়ংক্রিয়ভাবে একটি application-কে session-এর চেয়ে বেশি নিরাপদ করে।",
+    "a_bn": "না। নিরাপত্তা নির্ভর করে implementation-এর ওপর। Token storage, expiration, revocation, CSRF, XSS এবং server-side state—এসব ক্ষেত্রে JWT ও session-এর নিজস্ব সুবিধা-অসুবিধা আছে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch7:topic-10-1:trap-10-1"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-14:q3",
+    "orig_ch": 7,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is DNS?",
+    "a_en": "DNS translates human-readable domain names into IP addresses so clients can locate servers on a network.",
+    "q_bn": "DNS কী?",
+    "a_bn": "DNS মানুষের পড়ার উপযোগী domain name-কে IP address-এ রূপান্তর করে, যাতে client-রা network-এ server-এর অবস্থান খুঁজে পেতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch7:topic-14:q3"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-14:q4",
+    "orig_ch": 7,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is the difference between HTTP and HTTPS?",
+    "a_en": "HTTP transfers application data without TLS encryption. HTTPS uses HTTP over TLS to provide encryption, integrity, and server authentication.",
+    "q_bn": "HTTP এবং HTTPS-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "HTTP কোনো TLS encryption ছাড়াই application data পাঠায়। আর HTTPS হলো TLS-এর ওপর HTTP, যা encryption, integrity এবং server authentication প্রদান করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch7:topic-14:q4"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-14:q6",
+    "orig_ch": 7,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is the difference between Cookies and LocalStorage?",
+    "a_en": "Cookies can be automatically sent with HTTP requests depending on their configuration, while LocalStorage is accessed through JavaScript and is not automatically sent to the server. Cookies are commonly used for authentication and session identifiers, while LocalStorage is often used for application preferences.",
+    "q_bn": "Cookies এবং LocalStorage-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Configuration অনুযায়ী Cookies স্বয়ংক্রিয়ভাবে HTTP request-এর সাথে server-এ যেতে পারে, অন্যদিকে LocalStorage JavaScript দিয়ে access করা হয় এবং এটি স্বয়ংক্রিয়ভাবে server-এ যায় না। Cookie সাধারণত authentication ও session identifier-এর জন্য, আর LocalStorage application preference-এর জন্য ব্যবহৃত হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch7:topic-14:q6"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-14:q7",
+    "orig_ch": 7,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is the difference between Session and JWT authentication?",
+    "a_en": "Session authentication usually stores session state on the server and the browser keeps a session identifier. JWT authentication uses a signed token that the server verifies on each request, often without requiring server-side session state.",
+    "q_bn": "Session এবং JWT authentication-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Session authentication সাধারণত server-এ session state জমা রাখে এবং browser একটি session identifier রাখে। আর JWT authentication একটি signed token ব্যবহার করে, যা server প্রতিটি request-এ verify করে—অনেক ক্ষেত্রে server-side session state ছাড়াই।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch7:topic-14:q7"
+    ]
+  },
+  {
+    "orig_id": "ch7:topic-14:q8",
+    "orig_ch": 7,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is the difference between GET and POST?",
+    "a_en": "GET is primarily used to retrieve data and commonly uses query parameters. POST is commonly used to submit or create data using the request body. Neither method automatically provides encryption; HTTPS is responsible for encrypting data in transit.",
+    "q_bn": "GET এবং POST-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "GET মূলত data retrieve করতে ব্যবহৃত হয় এবং সাধারণত query parameter ব্যবহার করে। POST সাধারণত request body ব্যবহার করে data submit বা create করতে ব্যবহৃত হয়। কোনো method-ই স্বয়ংক্রিয়ভাবে encryption দেয় না; data পাঠানোর সময় encryption নিশ্চিত করে HTTPS।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch7:topic-14:q8"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-1:trap-1-1",
+    "orig_ch": 10,
+    "orig_topic": "topic-1",
+    "orig_topic_title": "THE CIA TRIAD (CONFIDENTIALITY, INTEGRITY, AVAILABILITY)",
+    "kind": "trap",
+    "q_en": "Does encryption automatically protect integrity and authenticity?",
+    "a_en": "No. Encryption only keeps data secret (confidentiality). You still need hashing or digital signatures to verify that data was not changed.",
+    "q_bn": "Encryption কি স্বয়ংক্রিয়ভাবে integrity এবং authenticity রক্ষা করে?",
+    "a_bn": "না। Encryption শুধু data গোপন রাখে (confidentiality)। Data পরিবর্তন হয়নি তা যাচাই করতে এখনো hashing বা digital signatures প্রয়োজন।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch10:topic-1:trap-1-1"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-3:trap-3-1",
+    "orig_ch": 10,
+    "orig_topic": "topic-3",
+    "orig_topic_title": "SQL INJECTION (SQLI) & PARAMETERIZED QUERIES",
+    "kind": "trap",
+    "q_en": "Is input validation alone sufficient to stop SQL Injection?",
+    "a_en": "No. Parameterized queries are the primary defense. Input validation is only a secondary defense layer.",
+    "q_bn": "SQL Injection আটকাতে কি শুধু input validation-ই যথেষ্ট?",
+    "a_bn": "না। Parameterized queries হলো মূল প্রতিরক্ষা। Input validation শুধুমাত্র দ্বিতীয় স্তরের (secondary) প্রতিরক্ষা।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch10:topic-3:trap-3-1"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-4:trap-4-1",
+    "orig_ch": 10,
+    "orig_topic": "topic-4",
+    "orig_topic_title": "CROSS-SITE SCRIPTING (XSS) & PREVENTION",
+    "kind": "trap",
+    "q_en": "Does the HttpOnly cookie flag completely stop XSS attacks?",
+    "a_en": "No. HttpOnly only protects the cookie from being read by JavaScript. The attacker can still manipulate the page or perform actions as the user.",
+    "q_bn": "HttpOnly cookie flag কি XSS attack পুরোপুরি বন্ধ করে?",
+    "a_bn": "না। HttpOnly শুধু cookie-কে JavaScript দিয়ে পড়া থেকে রক্ষা করে। Attacker এখনো পেজ manipulate করতে বা user-এর হয়ে অন্য action চালাতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch10:topic-4:trap-4-1"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-5:trap-5-1",
+    "orig_ch": 10,
+    "orig_topic": "topic-5",
+    "orig_topic_title": "CROSS-SITE REQUEST FORGERY (CSRF) & PREVENTION",
+    "kind": "trap",
+    "q_en": "Are token-based headers (like Authorization: Bearer) equally vulnerable to CSRF as cookies?",
+    "a_en": "No. Browsers automatically send cookies, but they do not automatically attach custom authorization headers to cross-site requests.",
+    "q_bn": "Token-based headers (যেমন Authorization: Bearer) কি cookies-এর মতোই CSRF-এর জন্য ঝুঁকিপূর্ণ?",
+    "a_bn": "না। Browser-গুলো স্বয়ংক্রিয়ভাবে cookies পাঠায়, কিন্তু cross-site request-এ custom authorization headers স্বয়ংক্রিয়ভাবে যুক্ত করে না।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch10:topic-5:trap-5-1"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-6:trap-6-1",
+    "orig_ch": 10,
+    "orig_topic": "topic-6",
+    "orig_topic_title": "AUTHENTICATION VS AUTHORIZATION & LEAST PRIVILEGE",
+    "kind": "trap",
+    "q_en": "If a user is successfully authenticated, are they automatically authorized to perform actions?",
+    "a_en": "No. A logged-in regular user should not have permission to access admin features or another user's private data.",
+    "q_bn": "একজন user সফলভাবে authenticated হলেই কি সে স্বয়ংক্রিয়ভাবে সব action করার জন্য authorized হয়ে যায়?",
+    "a_bn": "না। একজন সাধারণ logged-in user-এর admin features বা অন্য user-এর private data access করার permission থাকা উচিত নয়।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch10:topic-6:trap-6-1"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-6:trap-6-2",
+    "orig_ch": 10,
+    "orig_topic": "topic-6",
+    "orig_topic_title": "AUTHENTICATION VS AUTHORIZATION & LEAST PRIVILEGE",
+    "kind": "trap",
+    "q_en": "Is hiding an edit or delete button on the frontend enough for security?",
+    "a_en": "No. Attackers can call the API directly using Postman or cURL. You must verify permissions on the server.",
+    "q_bn": "Security-র জন্য frontend-এ edit বা delete button লুকিয়ে রাখাই কি যথেষ্ট?",
+    "a_bn": "না। Attacker-রা Postman বা cURL ব্যবহার করে সরাসরি API call করতে পারে। তাই server-এ অবশ্যই permission যাচাই করতে হবে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch10:topic-6:trap-6-2"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-7:trap-7-1",
+    "orig_ch": 10,
+    "orig_topic": "topic-7",
+    "orig_topic_title": "PASSWORD HASHING, SALTS & HASHING VS ENCRYPTION",
+    "kind": "trap",
+    "q_en": "Must salt values be kept as secret as private keys?",
+    "a_en": "No. Salts are stored alongside the hash in the database. Their role is uniqueness to stop rainbow table attacks, not secrecy.",
+    "q_bn": "Salt value-গুলো কি private key-র মতো গোপন রাখতে হয়?",
+    "a_bn": "না। Salt database-এ hash-এর পাশেই store করা থাকে। এর কাজ হলো rainbow table attack আটকাতে uniqueness দেওয়া, গোপনীয়তা নয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch10:topic-7:trap-7-1"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-7:trap-7-2",
+    "orig_ch": 10,
+    "orig_topic": "topic-7",
+    "orig_topic_title": "PASSWORD HASHING, SALTS & HASHING VS ENCRYPTION",
+    "kind": "trap",
+    "q_en": "Should passwords be encrypted so administrators can recover them?",
+    "a_en": "No. Passwords must be one-way hashed. If a user forgets a password, provide a password reset flow instead.",
+    "q_bn": "Admin-রা যেন recover করতে পারে সেজন্য কি password encrypt করে রাখা উচিত?",
+    "a_bn": "না। Password অবশ্যই one-way hashed হতে হবে। User password ভুলে গেলে password reset flow দিতে হবে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch10:topic-7:trap-7-2"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-8:trap-8-1",
+    "orig_ch": 10,
+    "orig_topic": "topic-8",
+    "orig_topic_title": "COOKIES, RATE LIMITING, BRUTE FORCE & INPUT VALIDATION",
+    "kind": "trap",
+    "q_en": "Does HTTPS protect data stored inside your database?",
+    "a_en": "No. HTTPS only protects data moving across the network (data in transit). Data saved on disks needs separate encryption (data at rest).",
+    "q_bn": "HTTPS কি তোমার database-এর ভেতরে store থাকা data রক্ষা করে?",
+    "a_bn": "না। HTTPS শুধু network দিয়ে যাওয়া data (data in transit) রক্ষা করে। Disk-এ save থাকা data-র জন্য আলাদা encryption (data at rest) লাগে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch10:topic-8:trap-8-1"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-8:trap-8-2",
+    "orig_ch": 10,
+    "orig_topic": "topic-8",
+    "orig_topic_title": "COOKIES, RATE LIMITING, BRUTE FORCE & INPUT VALIDATION",
+    "kind": "trap",
+    "q_en": "Does rate limiting completely solve large-scale DDoS attacks?",
+    "a_en": "No. Rate limiting stops individual brute-force attempts and simple abuse, but massive distributed DDoS attacks require CDNs and infrastructure scrubbers.",
+    "q_bn": "Rate limiting কি বড় ধরনের DDoS attack পুরোপুরি সমাধান করতে পারে?",
+    "a_bn": "না। Rate limiting ব্যক্তিগত brute-force চেষ্টা ও সাধারণ abuse আটকায়, কিন্তু বড় distributed DDoS attack-এর জন্য CDN এবং infrastructure scrubber প্রয়োজন।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch10:topic-8:trap-8-2"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-9:q1",
+    "orig_ch": 10,
+    "orig_topic": "topic-9",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is the difference between Authentication and Authorization?",
+    "a_en": "Authentication proves who you are (e.g., login with email and password). Authorization determines what resources you can access or modify after login.",
+    "q_bn": "Authentication এবং Authorization-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Authentication প্রমাণ করে তুমি কে (যেমন email এবং password দিয়ে login)। আর login-এর পর তুমি কোন resource access বা modify করতে পারবে তা ঠিক করে Authorization।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch10:topic-9:q1"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-9:q2",
+    "orig_ch": 10,
+    "orig_topic": "topic-9",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "How do you protect a web application against SQL Injection?",
+    "a_en": "Use Parameterized Queries or Prepared Statements. Never concatenate raw user input into an SQL query string.",
+    "q_bn": "একটি web application-কে SQL Injection থেকে কীভাবে রক্ষা করবে?",
+    "a_bn": "Parameterized Queries বা Prepared Statements ব্যবহার করতে হবে। কখনোই raw user input সরাসরি SQL query string-এর সাথে concatenate করা যাবে না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch10:topic-9:q2"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-9:q3",
+    "orig_ch": 10,
+    "orig_topic": "topic-9",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "What is the difference between Hashing and Encryption?",
+    "a_en": "Hashing is a one-way mathematical function used for password verification. Encryption is a two-way process that can be reversed with a secret key.",
+    "q_bn": "Hashing এবং Encryption-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Hashing হলো একটি একমুখী (one-way) mathematical function যা password verification-এর জন্য ব্যবহৃত হয়। আর Encryption হলো দ্বিমুখী (two-way) প্রক্রিয়া যা secret key দিয়ে আবার আগের অবস্থায় ফিরিয়ে আনা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch10:topic-9:q3"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-9:q4",
+    "orig_ch": 10,
+    "orig_topic": "topic-9",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Why do we add a Salt when hashing passwords?",
+    "a_en": "A salt adds random data to the password before hashing. This ensures identical passwords produce different hashes, rendering rainbow tables ineffective.",
+    "q_bn": "Password hash করার সময় আমরা Salt কেন যোগ করি?",
+    "a_bn": "Salt hash করার আগে password-এর সাথে random data যোগ করে। এতে একই password-এর জন্যও আলাদা আলাদা hash তৈরি হয়, ফলে rainbow tables অকার্যকর হয়ে পড়ে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch10:topic-9:q4"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-9:q5",
+    "orig_ch": 10,
+    "orig_topic": "topic-9",
+    "orig_topic_title": "COMMON INTERVIEW QUESTIONS",
+    "kind": "question",
+    "q_en": "Why is Rate Limiting important on authentication routes?",
+    "a_en": "It limits the frequency of incoming requests, stopping attackers from using brute-force scripts or credential stuffing tools on login endpoints.",
+    "q_bn": "Authentication routes-এ Rate Limiting কেন গুরুত্বপূর্ণ?",
+    "a_bn": "এটি আসা request-এর হার সীমিত করে, ফলে attacker-রা login endpoint-এ brute-force script বা credential stuffing tool ব্যবহার করতে পারে না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch10:topic-9:q5"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-11:trap-11-1",
+    "orig_ch": 10,
+    "orig_topic": "topic-11",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & MEMORY MAP",
+    "kind": "trap",
+    "q_en": "Does frontend validation make backend validation unnecessary?",
+    "a_en": "No. Frontend checks are easily bypassed using API tools. Server-side validation is mandatory.",
+    "q_bn": "Frontend validation থাকলে কি backend validation-এর আর দরকার নেই?",
+    "a_bn": "না। API tools ব্যবহার করে frontend check সহজেই bypass করা যায়। তাই server-side validation বাধ্যতামূলক।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch10:topic-11:trap-11-1"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-11:trap-11-2",
+    "orig_ch": 10,
+    "orig_topic": "topic-11",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & MEMORY MAP",
+    "kind": "trap",
+    "q_en": "Can you use MD5 or SHA-256 for password storage?",
+    "a_en": "No. They are fast general-purpose algorithms. Passwords need slow, adaptive hashing like bcrypt or Argon2.",
+    "q_bn": "Password store করার জন্য কি MD5 বা SHA-256 ব্যবহার করা যায়?",
+    "a_bn": "না। এগুলো দ্রুতগতির general-purpose algorithm। Password-এর জন্য bcrypt বা Argon2-এর মতো slow, adaptive hashing দরকার।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch10:topic-11:trap-11-2"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-11:trap-11-3",
+    "orig_ch": 10,
+    "orig_topic": "topic-11",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & MEMORY MAP",
+    "kind": "trap",
+    "q_en": "Does the HttpOnly flag remove XSS vulnerabilities?",
+    "a_en": "No. It prevents cookie theft via JavaScript, but the attacker can still alter page content or trigger actions.",
+    "q_bn": "HttpOnly flag কি XSS vulnerability দূর করে দেয়?",
+    "a_bn": "না। এটি শুধু JavaScript দিয়ে cookie চুরি হওয়া আটকায়, কিন্তু attacker এখনো পেজের কনটেন্ট বদলাতে বা অ্যাকশন ট্রিগার করতে পারে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch10:topic-11:trap-11-3"
+    ]
+  },
+  {
+    "orig_id": "ch10:topic-11:trap-11-4",
+    "orig_ch": 10,
+    "orig_topic": "topic-11",
+    "orig_topic_title": "FINAL INTERVIEW TRAP CHECKLIST & MEMORY MAP",
+    "kind": "trap",
+    "q_en": "Does HTTPS encrypt the database tables?",
+    "a_en": "No. HTTPS secures the connection between client and server. Database storage requires encryption at rest.",
+    "q_bn": "HTTPS কি database-এর table-গুলো encrypt করে?",
+    "a_bn": "না। HTTPS শুধু client এবং server-এর মধ্যকার connection নিরাপদ করে। Database storage-এর জন্য encryption at rest দরকার।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch10:topic-11:trap-11-4"
+    ]
+  }
+]

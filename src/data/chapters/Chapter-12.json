@@ -1,42 +1,54 @@
 {
   "id": "ch-12",
   "chapterNumber": 12,
-  "title": "🗄️ Database Management Systems (DBMS) & SQL",
-  "description": "Interview revision cheat sheet for DBMS, SQL, database design, queries, joins, transactions, indexing, normalization, and common interview questions.",
+  "title": "🗄️ Database Management Systems (DBMS) ও SQL",
+  "description": "DBMS, SQL, database design, queries, joins, transactions, indexing, normalization এবং common interview question-গুলোর ওপর interview revision cheat sheet।",
   "estimatedMinutes": 75,
   "sections": [
     {
       "id": "sec-dbms-fundamentals",
-      "title": "PART 1: DBMS FUNDAMENTALS",
-      "description": "Basic database concepts needed for software engineering interviews.",
+      "title": "PART 1: DBMS-এর মূল ধারণা (FUNDAMENTALS)",
+      "description": "Software engineering interview-এর জন্য দরকারি database-এর মৌলিক ধারণা।",
       "topics": [
         {
           "id": "top-database-dbms",
-          "title": "Database & DBMS",
-          "explanation": "-Database: A Database is an organized collection of data. Example: users, products, orders, and payments.\n\n-Database Management System: DBMS is software that stores, manages, updates, and retrieves data.\n\nExamples of DBMS: MySQL, PostgreSQL, SQL Server, and Oracle.\n\nEasy Memory: Database = The Data and DBMS = The Software That Manages Data",
+          "title": "Database এবং DBMS",
+          "explanation": "-Database: Database হলো data-এর একটি সুশৃঙ্খল (organized) সংগ্রহ। উদাহরণ: users, products, orders এবং payments।\n\n-Database Management System: DBMS হলো এমন একটি software, যা data store, manage, update এবং retrieve করে।\n\nDBMS-এর উদাহরণ: MySQL, PostgreSQL, SQL Server এবং Oracle।\n\nসহজভাবে মনে রাখার উপায়: Database = মূল Data, আর DBMS = যে Software সেই Data manage করে।",
           "tldr": "Database data store করে, আর DBMS সেই data manage করে।",
           "comparisons": [
             {
-              "title": "Database vs DBMS",
-              "headers": ["Database", "DBMS"],
+              "title": "Database বনাম DBMS",
+              "headers": [
+                "Database",
+                "DBMS"
+              ],
               "rows": [
-                ["Collection of data", "Software that manages data"],
-                ["Stores information", "Creates and manages databases"],
-                ["Example: User records", "Example: MySQL"]
+                [
+                  "Data-এর সংগ্রহ",
+                  "Data manage করার software"
+                ],
+                [
+                  "তথ্য (information) store করে",
+                  "Database তৈরি ও manage করে"
+                ],
+                [
+                  "উদাহরণ: User records",
+                  "উদাহরণ: MySQL"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "Is MySQL a database or a DBMS?",
-              "answer": "MySQL is a DBMS. It is software used to create and manage databases."
+              "answer": "MySQL একটি DBMS। এটি এমন একটি software যা দিয়ে database তৈরি এবং manage করা হয়।"
             }
           ],
           "traps": [
             {
               "id": "trap-dbms",
-              "statement": "MySQL is just a database.",
-              "explanation": "MySQL is a Database Management System that manages databases.",
+              "statement": "MySQL শুধুমাত্র একটি database।",
+              "explanation": "MySQL হলো একটি Database Management System (DBMS), যা database-গুলো manage করে।",
               "category": "conceptual"
             }
           ]
@@ -50,42 +62,60 @@
     },
     {
       "id": "sec-sql-nosql",
-      "title": "PART 2: SQL VS NoSQL",
-      "description": "Relational and non-relational database differences.",
+      "title": "PART 2: SQL বনাম NoSQL",
+      "description": "Relational এবং non-relational database-এর পার্থক্য।",
       "topics": [
         {
           "id": "top-sql-vs-nosql",
-          "title": "SQL vs NoSQL",
-          "explanation": "-SQL: SQL databases are relational databases. They store data in tables with rows and columns. They support relationships and JOIN operations.\n\n-NoSQL: NoSQL databases use flexible data models. They can be useful when the data structure changes often or when a document-based model fits the application.\n\nNote:Use SQL when you need strong relationships, complex queries, transactions, and structured data.\n\nNote: Use NoSQL when you need a flexible data model and the data naturally fits a non-relational structure.\n\nImportant: SQL and NoSQL are not competitors where one is always better. The choice depends on the application.",
+          "title": "SQL বনাম NoSQL",
+          "explanation": "-SQL: SQL database হলো relational database। এগুলো rows এবং columns যুক্ত table-এ data store করে। এগুলো relationships এবং JOIN operation সাপোর্ট করে।\n\n-NoSQL: NoSQL database flexible data model ব্যবহার করে। যখন data structure ঘন ঘন পরিবর্তন হয় বা document-based model application-এর সাথে ভালো মানায়, তখন এটি খুবই উপযোগী।\n\nNote: যখন strong relationships, complex queries, transactions এবং structured data দরকার, তখন SQL ব্যবহার করো।\n\nNote: যখন flexible data model দরকার এবং data স্বাভাবিকভাবেই non-relational structure-এ মানায়, তখন NoSQL ব্যবহার করো।\n\nগুরুত্বপূর্ণ: SQL এবং NoSQL এমন কোনো প্রতিদ্বন্দ্বী নয় যে একটা সবসময় ভালো হবে। কোনটা বেছে নেবে তা নির্ভর করে application-এর চাহিদার ওপর।",
           "tldr": "SQL structured relational data-এর জন্য ভালো, আর NoSQL flexible data-এর জন্য useful।",
           "comparisons": [
             {
-              "title": "SQL vs NoSQL",
-              "headers": ["SQL", "NoSQL"],
+              "title": "SQL বনাম NoSQL",
+              "headers": [
+                "SQL",
+                "NoSQL"
+              ],
               "rows": [
-                ["Relational", "Non-relational"],
-                ["Tables", "Flexible data models"],
-                ["Structured schema", "Flexible schema"],
-                ["Supports JOINs", "Different relationship approaches"],
-                ["Good for transactions", "Good for flexible data"]
+                [
+                  "Relational",
+                  "Non-relational"
+                ],
+                [
+                  "Tables",
+                  "Flexible data models"
+                ],
+                [
+                  "Structured schema",
+                  "Flexible schema"
+                ],
+                [
+                  "JOINs সাপোর্ট করে",
+                  "Relationship-এর ভিন্ন পদ্ধতি"
+                ],
+                [
+                  "Transactions-এর জন্য ভালো",
+                  "Flexible data-এর জন্য ভালো"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is the main difference between SQL and NoSQL?",
-              "answer": "SQL databases use relational tables and relationships. NoSQL databases use flexible non-relational data models."
+              "answer": "SQL database relational table এবং relationship ব্যবহার করে। অন্যদিকে NoSQL database flexible non-relational data model ব্যবহার করে।"
             },
             {
               "question": "Is NoSQL always better for large applications?",
-              "answer": "No. Both SQL and NoSQL can scale. The choice depends on the data model, queries, relationships, and system needs."
+              "answer": "না। SQL এবং NoSQL দুইটাই scale করতে পারে। কোনটা ভালো হবে তা নির্ভর করে data model, query, relationship এবং system-এর চাহিদার ওপর।"
             }
           ],
           "traps": [
             {
               "id": "trap-sql-nosql",
-              "statement": "NoSQL is always better for large applications.",
-              "explanation": "Wrong. Both SQL and NoSQL can support large systems.",
+              "statement": "বড় application-এর জন্য NoSQL সবসময়ই ভালো।",
+              "explanation": "ভুল। SQL এবং NoSQL দুইটাই বড় system সাপোর্ট করতে পারে।",
               "category": "conceptual"
             }
           ]
@@ -94,59 +124,59 @@
     },
     {
       "id": "sec-keys-relationships",
-      "title": "PART 3: KEYS, RELATIONSHIPS & CONSTRAINTS",
-      "description": "Primary keys, foreign keys, relationships, and database rules.",
+      "title": "PART 3: KEYS, RELATIONSHIPS ও CONSTRAINTS",
+      "description": "Primary keys, foreign keys, relationships এবং database rules।",
       "topics": [
         {
           "id": "top-table-keys",
-          "title": "Tables, Rows, Columns & Keys",
-          "explanation": "-Table: Collection of related data.\n-Row: One record.\n-Column: One attribute.\n\n-Primary Key: Uniquely identifies each row.\n-Foreign Key: Creates a relationship with another table.",
+          "title": "Tables, Rows, Columns এবং Keys",
+          "explanation": "-Table: সম্পর্কযুক্ত (related) data-এর সংগ্রহ।\n-Row: একটি record।\n-Column: একটি attribute।\n\n-Primary Key: প্রতিটি row-কে uniquely identify করে।\n-Foreign Key: অন্য একটি table-এর সাথে relationship তৈরি করে।",
           "tldr": "Primary Key একটি row uniquely identify করে, আর Foreign Key দুইটি table-এর মধ্যে relationship তৈরি করে।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "CREATE TABLE users (\n  id INT PRIMARY KEY,\n  name VARCHAR(100),\n  email VARCHAR(100)\n);",
-              "explanation": "The id column is the Primary Key."
+              "explanation": "এখানে `id` column-টি হলো Primary Key।"
             }
           ],
           "questions": [
             {
               "question": "What is a Primary Key?",
-              "answer": "A Primary Key uniquely identifies each row in a table. It must be unique and cannot be NULL."
+              "answer": "Primary Key একটি table-এর প্রতিটি row-কে uniquely identify করে। এটি অবশ্যই unique হতে হবে এবং NULL হতে পারবে না।"
             },
             {
               "question": "What is a Foreign Key?",
-              "answer": "A Foreign Key references a key in another table to create a relationship."
+              "answer": "Foreign Key অন্য একটি table-এর key-কে reference করে দুই table-এর মধ্যে relationship তৈরি করে।"
             }
           ]
         },
         {
           "id": "top-relationships",
           "title": "Database Relationships",
-          "explanation": "-One-to-One: One user has one profile.\n\n-One-to-Many: One user has many orders.\n\n-Many-to-Many: Many students can join many courses. This usually needs a junction table.",
-          "tldr": "Database relationship 3 types: One-to-One (1:1), One-to-Many (1), আর Many-to-Many (N)।",
+          "explanation": "-One-to-One: একজন user-এর একটি profile থাকে।\n\n-One-to-Many: একজন user-এর অনেকগুলো order থাকতে পারে।\n\n-Many-to-Many: অনেক student অনেকগুলো course-এ join করতে পারে। এর জন্য সাধারণত একটি junction table লাগে।",
+          "tldr": "Database relationship ৩ ধরনের: One-to-One (1:1), One-to-Many (1:N), আর Many-to-Many (M:N)।",
           "questions": [
             {
               "question": "How do you create a Many-to-Many relationship?",
-              "answer": "Usually by creating a junction table with foreign keys from both tables."
+              "answer": "সাধারণত একটি junction table তৈরি করে, যেখানে উভয় table-এর foreign key থাকে।"
             }
           ]
         },
         {
           "id": "top-constraints",
           "title": "Database Constraints",
-          "explanation": "Constraints are rules that protect data quality.\n\n-PRIMARY KEY: Unique and NOT NULL.\n-Foreign Key: Maintains relationships.\n-UNIQUE: Prevents duplicate values.\n-NOT NULL: Requires a value.\n-CHECK: Validates a condition.\n-DEFAULT: Provides a default value.",
+          "explanation": "Constraints হলো কিছু নিয়ম (rules), যা data-এর quality রক্ষা করে।\n\n-PRIMARY KEY: Unique এবং NOT NULL।\n-Foreign Key: Table-গুলোর মধ্যে relationship বজায় রাখে।\n-UNIQUE: Duplicate value ঢুকতে দেয় না।\n-NOT NULL: অবশ্যই কোনো না কোনো value দিতে হয়।\n-CHECK: একটি নির্দিষ্ট condition validate করে।\n-DEFAULT: কোনো value না দিলে একটি default value বসিয়ে দেয়।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "CREATE TABLE users (\n  id INT PRIMARY KEY,\n  email VARCHAR(100) UNIQUE,\n  name VARCHAR(100) NOT NULL,\n  age INT CHECK (age >= 18),\n  status VARCHAR(20) DEFAULT 'active'\n);",
-              "explanation": "Example of common SQL constraints."
+              "explanation": "সাধারণ SQL constraints-এর উদাহরণ।"
             }
           ],
           "questions": [
             {
               "question": "What is the difference between Primary Key and UNIQUE?",
-              "answer": "Both prevent duplicates. A Primary Key uniquely identifies a row and cannot be NULL."
+              "answer": "উভয়ই duplicate value আটকায়। তবে Primary Key একটি row-কে uniquely identify করে এবং কখনো NULL হতে পারে না।"
             }
           ]
         }
@@ -154,50 +184,62 @@
     },
     {
       "id": "sec-sql-crud",
-      "title": "PART 4: CRUD & SQL COMMANDS",
-      "description": "Basic SQL commands used in applications and interviews.",
+      "title": "PART 4: CRUD ও SQL COMMANDS",
+      "description": "Application এবং interview-এ ব্যবহৃত মৌলিক SQL command-গুলো।",
       "topics": [
         {
           "id": "top-sql-crud",
           "title": "CRUD Operations",
-          "explanation": "-CRUD: CRUD means Create, Read, Update, and Delete.\n\n-INSERT: Creates data.\n-SELECT: Reads data.\n-UPDATE: Changes data.\n-DELETE: Removes data.",
-          "tldr": "CRUD = Create, Read, Update, Delete.",
+          "explanation": "-CRUD: CRUD মানে Create, Read, Update এবং Delete।\n\n-INSERT: নতুন data create করে।\n-SELECT: Data read করে।\n-UPDATE: Data পরিবর্তন করে।\n-DELETE: Data মুছে ফেলে।",
+          "tldr": "CRUD মানে Create, Read, Update এবং Delete।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "INSERT INTO users (name, email)\nVALUES ('John', 'john@email.com');\n\nSELECT * FROM users;\n\nUPDATE users\nSET name = 'John Doe'\nWHERE id = 1;\n\nDELETE FROM users\nWHERE id = 1;",
-              "explanation": "Basic CRUD operations."
+              "explanation": "মৌলিক CRUD operation-গুলোর উদাহরণ।"
             }
           ],
           "traps": [
             {
               "id": "trap-update-delete",
-              "statement": "UPDATE and DELETE are safe without WHERE.",
-              "explanation": "Without WHERE, all matching rows can be changed or deleted.",
+              "statement": "WHERE ছাড়া UPDATE এবং DELETE চালানো নিরাপদ।",
+              "explanation": "WHERE ছাড়া চালালে table-এর সব matching row পরিবর্তন বা ডিলিট হয়ে যেতে পারে।",
               "category": "common-mistake"
             }
           ]
         },
         {
           "id": "top-delete-truncate-drop",
-          "title": "DELETE vs TRUNCATE vs DROP",
-          "explanation": "-DELETE: Removes rows and can use WHERE.\n\n-TRUNCATE: Removes all rows from a table.\n\n-DROP: Removes the table itself.",
+          "title": "DELETE বনাম TRUNCATE বনাম DROP",
+          "explanation": "-DELETE: Row মুছে ফেলে এবং এতে WHERE ব্যবহার করা যায়।\n\n-TRUNCATE: Table-এর সব row একসাথে মুছে ফেলে।\n\n-DROP: পুরো table-টাই মুছে ফেলে।",
           "tldr": "DELETE = rows remove করে, TRUNCATE = সব rows remove করে, DROP = পুরো table remove করে।",
           "comparisons": [
             {
-              "title": "DELETE vs TRUNCATE vs DROP",
-              "headers": ["Command", "Result"],
+              "title": "DELETE বনাম TRUNCATE বনাম DROP",
+              "headers": [
+                "Command",
+                "ফলাফল (Result)"
+              ],
               "rows": [
-                ["DELETE", "Removes selected rows"],
-                ["TRUNCATE", "Removes all rows"],
-                ["DROP", "Removes the table"]
+                [
+                  "DELETE",
+                  "নির্বাচিত row-গুলো মুছে ফেলে"
+                ],
+                [
+                  "TRUNCATE",
+                  "সব row মুছে ফেলে"
+                ],
+                [
+                  "DROP",
+                  "পুরো table মুছে ফেলে"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is the difference between DELETE, TRUNCATE, and DROP?",
-              "answer": "DELETE removes rows. TRUNCATE removes all rows. DROP removes the table."
+              "answer": "DELETE নির্দিষ্ট row মুছে ফেলে। TRUNCATE table-এর সব row মুছে ফেলে। আর DROP পুরো table-টাই মুছে ফেলে।"
             }
           ]
         }
@@ -205,49 +247,49 @@
     },
     {
       "id": "sec-filtering-null",
-      "title": "PART 5: FILTERING, SORTING & NULL",
-      "description": "WHERE, operators, sorting, and NULL handling.",
+      "title": "PART 5: FILTERING, SORTING ও NULL",
+      "description": "WHERE, operators, sorting এবং NULL handling।",
       "topics": [
         {
           "id": "top-filtering",
-          "title": "WHERE & Filtering",
-          "explanation": "-WHERE: Filters rows.\n\nCommon operators: = Equal, > Greater than, < Less than, >= Greater than or equal, <= Less than or equal, <> Not equal\n\nUseful keywords:AND, OR, IN, BETWEEN, LIKE",
+          "title": "WHERE এবং Filtering",
+          "explanation": "-WHERE: শর্ত অনুযায়ী row filter করে।\n\nসাধারণ operators: `=` সমান, `>` বড়, `<` ছোট, `>=` বড় বা সমান, `<=` ছোট বা সমান, `<>` অসমান।\n\nপ্রয়োজনীয় keywords: `AND`, `OR`, `IN`, `BETWEEN`, `LIKE`।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "SELECT * FROM users\nWHERE age >= 18\nAND city = 'Dhaka';",
-              "explanation": "Filters users by age and city."
+              "explanation": "বয়স এবং শহর অনুযায়ী users filter করার উদাহরণ।"
             }
           ]
         },
         {
           "id": "top-sorting-limit",
-          "title": "ORDER BY & LIMIT",
-          "explanation": "-ORDER BY: Sorts query results.\n-ASC: Means ascending.\n-DESC: Means descending.\n\n-LIMIT: Restricts the number of returned rows.",
+          "title": "ORDER BY এবং LIMIT",
+          "explanation": "-ORDER BY: Query-র ফলাফল sort (সাজানো) করে।\n-ASC: Ascending (ছোট থেকে বড়)।\n-DESC: Descending (বড় থেকে ছোট)।\n\n-LIMIT: কতগুলো row return হবে তার সংখ্যা সীমিত করে।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "SELECT * FROM users\nORDER BY age DESC\nLIMIT 10;",
-              "explanation": "Returns the first 10 users sorted by age."
+              "explanation": "বয়স অনুযায়ী সাজিয়ে প্রথম ১০ জন user return করে।"
             }
           ]
         },
         {
           "id": "top-null",
           "title": "NULL Values",
-          "explanation": "-NULL: Null means the value is missing or unknown.\n\nNote: NULL is not zero.NULL is not an empty string. Use \"IS NULL\" or \"IS NOT NULL\" to check NULL values.",
+          "explanation": "-NULL: NULL মানে হলো value-টি missing বা unknown (অজানা)।\n\nNote: NULL মানে শূন্য (zero) নয়। NULL মানে খালি string-ও নয়। NULL value চেক করতে `IS NULL` বা `IS NOT NULL` ব্যবহার করতে হয়।",
           "tldr": "NULL মানে কোনো data missing বা unknown।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "SELECT * FROM users\nWHERE phone IS NULL;",
-              "explanation": "Finds users with no phone value."
+              "explanation": "যাদের phone নম্বর নেই, সেই user-দের খুঁজে বের করে।"
             }
           ],
           "questions": [
             {
               "question": "Is NULL the same as zero or an empty string?",
-              "answer": "No. NULL means the value is missing or unknown."
+              "answer": "না। NULL মানে হলো value-টি missing বা unknown।"
             }
           ]
         }
@@ -255,55 +297,67 @@
     },
     {
       "id": "sec-aggregation",
-      "title": "PART 6: AGGREGATION, GROUP BY & HAVING",
-      "description": "Aggregate functions and grouped query results.",
+      "title": "PART 6: AGGREGATION, GROUP BY ও HAVING",
+      "description": "Aggregate functions এবং grouped query-র ফলাফল।",
       "topics": [
         {
           "id": "top-aggregation",
           "title": "Aggregate Functions",
-          "explanation": "-Aggregate Functions: Aggregate functions calculate values from multiple rows.\n\n-COUNT(): Counts rows.\n-SUM(): Adds values.\n-AVG(): Finds the average.\n-MAX(): Finds the highest value.\n-MIN(): Finds the lowest value.",
+          "explanation": "-Aggregate Functions: Aggregate function-গুলো একাধিক row থেকে হিসাব করে একটি value বের করে।\n\n-COUNT(): Row-এর সংখ্যা গোনে।\n-SUM(): Value-গুলো যোগ করে।\n-AVG(): গড় (average) বের করে।\n-MAX(): সবচেয়ে বড় value বের করে।\n-MIN(): সবচেয়ে ছোট value বের করে।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "SELECT COUNT(*) AS total_users,\nAVG(age) AS average_age\nFROM users;",
-              "explanation": "Counts users and calculates average age."
+              "explanation": "মোট user সংখ্যা গোনে এবং গড় বয়স হিসাব করে।"
             }
           ]
         },
         {
           "id": "top-groupby-having",
-          "title": "GROUP BY & HAVING",
-          "explanation": "-GROUP BY: Groups rows with the same value.\n\n-HAVING: Filters grouped results.\n\n-WHERE: Filters rows before grouping.\n-HAVING: Filters groups after grouping.",
+          "title": "GROUP BY এবং HAVING",
+          "explanation": "-GROUP BY: একই value যুক্ত row-গুলোকে একসাথে group করে।\n\n-HAVING: Group করা ফলাফল filter করে।\n\n-WHERE: Group করার আগে row filter করে।\n-HAVING: Group করার পর group-গুলো filter করে।",
           "tldr": "WHERE individual rows filter করে, আর HAVING grouped data filter করে।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "SELECT city, COUNT(*)\nFROM users\nWHERE age >= 18\nGROUP BY city\nHAVING COUNT(*) > 5;",
-              "explanation": "Filters rows, groups by city, and filters groups."
+              "explanation": "আগে row filter করে, তারপর city অনুযায়ী group করে এবং শেষে group-গুলো filter করে।"
             }
           ],
           "comparisons": [
             {
-              "title": "WHERE vs HAVING",
-              "headers": ["WHERE", "HAVING"],
+              "title": "WHERE বনাম HAVING",
+              "headers": [
+                "WHERE",
+                "HAVING"
+              ],
               "rows": [
-                ["Filters rows", "Filters groups"],
-                ["Before GROUP BY", "After GROUP BY"],
-                ["Used for row conditions", "Used for aggregate conditions"]
+                [
+                  "Row filter করে",
+                  "Group filter করে"
+                ],
+                [
+                  "GROUP BY-এর আগে চলে",
+                  "GROUP BY-এর পরে চলে"
+                ],
+                [
+                  "Row condition-এর জন্য ব্যবহৃত হয়",
+                  "Aggregate condition-এর জন্য ব্যবহৃত হয়"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is the difference between WHERE and HAVING?",
-              "answer": "WHERE filters rows before grouping. HAVING filters grouped results."
+              "answer": "WHERE group করার আগে row filter করে। আর HAVING group করা ফলাফল filter করে।"
             }
           ],
           "traps": [
             {
               "id": "trap-where-having",
-              "statement": "WHERE and HAVING are the same.",
-              "explanation": "WHERE filters rows. HAVING filters groups and aggregate results.",
+              "statement": "WHERE এবং HAVING একই জিনিস।",
+              "explanation": "WHERE row filter করে। আর HAVING group এবং aggregate ফলাফল filter করে।",
               "category": "common-mistake"
             }
           ]
@@ -313,58 +367,73 @@
     {
       "id": "sec-joins",
       "title": "PART 7: SQL JOINS",
-      "description": "Combining related data from multiple tables.",
+      "description": "একাধিক table থেকে সম্পর্কযুক্ত data একত্রিত করা।",
       "topics": [
         {
           "id": "top-joins",
-          "title": "INNER JOIN, LEFT JOIN & Other JOINs",
-          "explanation": "-JOIN: Combines related data from multiple tables.\n\n-INNER JOIN: Returns matching rows from both tables.\n\n-LEFT JOIN: Returns all rows from the left table and matching rows from the right table.\n\n-RIGHT JOIN: Returns all rows from the right table and matching rows from the left table.\n\n-FULL JOIN: Returns matching and unmatched rows from both tables.",
+          "title": "INNER JOIN, LEFT JOIN এবং অন্যান্য JOINs",
+          "explanation": "-JOIN: একাধিক table থেকে সম্পর্কযুক্ত (related) data একত্রিত করে।\n\n-INNER JOIN: উভয় table থেকে শুধুমাত্র matching row-গুলো return করে।\n\n-LEFT JOIN: Left table-এর সব row এবং right table-এর matching row-গুলো return করে।\n\n-RIGHT JOIN: Right table-এর সব row এবং left table-এর matching row-গুলো return করে।\n\n-FULL JOIN: উভয় table-এর matching এবং unmatched সব row return করে।",
           "tldr": "INNER = শুধু matching data, LEFT = left table-এর সব data, FULL = দুই table-এর সব data।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "SELECT users.name, orders.product\nFROM users\nINNER JOIN orders\nON users.id = orders.user_id;",
-              "explanation": "Returns users with matching orders."
+              "explanation": "যাদের matching order আছে, সেই user-দের return করে।"
             }
           ],
           "comparisons": [
             {
-              "title": "JOIN Comparison",
-              "headers": ["JOIN", "Returns"],
+              "title": "JOIN তুলনা",
+              "headers": [
+                "JOIN",
+                "যা Return করে"
+              ],
               "rows": [
-                ["INNER JOIN", "Only matching rows"],
-                ["LEFT JOIN", "All left and matching right"],
-                ["RIGHT JOIN", "All right and matching left"],
-                ["FULL JOIN", "All rows from both"]
+                [
+                  "INNER JOIN",
+                  "শুধুমাত্র matching rows"
+                ],
+                [
+                  "LEFT JOIN",
+                  "Left-এর সব এবং right-এর matching rows"
+                ],
+                [
+                  "RIGHT JOIN",
+                  "Right-এর সব এবং left-এর matching rows"
+                ],
+                [
+                  "FULL JOIN",
+                  "উভয় table-এর সব rows"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is the difference between INNER JOIN and LEFT JOIN?",
-              "answer": "INNER JOIN returns only matching rows. LEFT JOIN returns all rows from the left table and matching rows from the right table."
+              "answer": "INNER JOIN শুধুমাত্র matching row-গুলো return করে। আর LEFT JOIN left table-এর সব row এবং right table-এর matching row-গুলো return করে।"
             },
             {
               "question": "What happens when there is no match in a LEFT JOIN?",
-              "answer": "The left table row is returned and the right table values are NULL."
+              "answer": "Left table-এর row-টি ঠিকই return হয়, আর right table-এর column-গুলোর মান NULL আসে।"
             }
           ]
         },
         {
           "id": "top-self-join",
           "title": "SELF JOIN",
-          "explanation": "-SELF JOIN: Joins a table with itself. It is useful for hierarchical data such as employee and manager relationships.",
+          "explanation": "-SELF JOIN: একটি table-কে তার নিজের সাথেই join করে। Employee এবং manager-এর সম্পর্কের মতো hierarchical data-র জন্য এটি খুবই কাজে লাগে।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "SELECT employee.name, manager.name\nFROM employees employee\nLEFT JOIN employees manager\nON employee.manager_id = manager.id;",
-              "explanation": "Connects each employee with a manager from the same table."
+              "explanation": "একই table থেকে প্রতিটি employee-কে তার manager-এর সাথে যুক্ত করে।"
             }
           ],
           "questions": [
             {
               "question": "What is a Self JOIN?",
-              "answer": "A Self JOIN joins a table with itself. It is useful for hierarchical relationships."
+              "answer": "Self JOIN হলো একটি table-কে নিজের সাথেই join করা। Hierarchical relationship-এর ক্ষেত্রে এটি খুবই কার্যকর।"
             }
           ]
         }
@@ -372,46 +441,46 @@
     },
     {
       "id": "sec-subquery-cte",
-      "title": "PART 8: SUBQUERY & CTE",
-      "description": "Breaking complex SQL queries into smaller logical parts.",
+      "title": "PART 8: SUBQUERY ও CTE",
+      "description": "জটিল SQL query-কে ছোট ছোট logical অংশে ভাগ করা।",
       "topics": [
         {
           "id": "top-subquery",
           "title": "Subquery",
-          "explanation": "-Subquery: A query inside another query. It can be used in SELECT, FROM, or WHERE.",
+          "explanation": "-Subquery: একটি query-র ভেতরে থাকা আরেকটি query। এটি `SELECT`, `FROM` বা `WHERE`-এ ব্যবহার করা যায়।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "SELECT name, salary\nFROM employees\nWHERE salary > (\n  SELECT AVG(salary)\n  FROM employees\n);",
-              "explanation": "Finds employees with salary above the average."
+              "explanation": "যাদের বেতন গড় (average) বেতনের চেয়ে বেশি, সেই employee-দের খুঁজে বের করে।"
             }
           ],
           "questions": [
             {
               "question": "What is a Subquery?",
-              "answer": "A Subquery is a SQL query inside another SQL query."
+              "answer": "Subquery হলো একটি SQL query-র ভেতরে লেখা আরেকটি SQL query।"
             }
           ]
         },
         {
           "id": "top-cte",
           "title": "Common Table Expression (CTE)",
-          "explanation": "-CTE: Creates a temporary named result for a query. It can make complex SQL easier to read and organize.",
+          "explanation": "-CTE: কোনো query-র জন্য একটি temporary named result তৈরি করে। এটি জটিল SQL query পড়া এবং গোছানো সহজ করে।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "WITH high_salary AS (\n  SELECT *\n  FROM employees\n  WHERE salary > 50000\n)\nSELECT * FROM high_salary;",
-              "explanation": "Creates a temporary named result and queries it."
+              "explanation": "একটি temporary named result তৈরি করে এবং তার ওপর query চালায়।"
             }
           ],
           "questions": [
             {
               "question": "What is a CTE?",
-              "answer": "A CTE is a temporary named result used inside a SQL query."
+              "answer": "CTE হলো একটি temporary named result, যা কোনো SQL query-র ভেতরে ব্যবহার করা হয়।"
             },
             {
               "question": "What is the difference between a Subquery and a CTE?",
-              "answer": "A Subquery is written inside another query. A CTE gives a temporary result a name and can make complex queries easier to read."
+              "answer": "Subquery আরেকটি query-র সরাসরি ভেতরে লেখা হয়। আর CTE একটি temporary result-কে নাম দেয়, ফলে জটিল query পড়া অনেক সহজ হয়।"
             }
           ]
         }
@@ -419,56 +488,71 @@
     },
     {
       "id": "sec-transactions-acid",
-      "title": "PART 9: TRANSACTIONS & ACID",
-      "description": "Reliable database operations and transaction properties.",
+      "title": "PART 9: TRANSACTIONS ও ACID",
+      "description": "নির্ভরযোগ্য database operation এবং transaction-এর বৈশিষ্ট্য।",
       "topics": [
         {
           "id": "top-transactions",
           "title": "Database Transactions",
-          "explanation": "-Transaction: A Transaction is a group of database operations treated as one unit of work.\n\n-BEGIN: Starts a transaction.\n-COMMIT: Saves changes.\n-ROLLBACK: Cancels changes after an error.\n\nExample: Money should not leave one account without reaching the other account.",
+          "explanation": "-Transaction: Transaction হলো একগুচ্ছ database operation, যাকে একটি একক কাজের ইউনিট (one unit of work) হিসেবে ধরা হয়।\n\n-BEGIN: একটি transaction শুরু করে।\n-COMMIT: পরিবর্তনগুলো স্থায়ীভাবে save করে।\n-ROLLBACK: কোনো error হলে পরিবর্তনগুলো বাতিল করে দেয়।\n\nউদাহরণ: এক অ্যাকাউন্ট থেকে টাকা কাটলে তা অন্য অ্যাকাউন্টে না পৌঁছে হারিয়ে যাওয়া উচিত নয়।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "BEGIN;\n\nUPDATE accounts\nSET balance = balance - 100\nWHERE id = 1;\n\nUPDATE accounts\nSET balance = balance + 100\nWHERE id = 2;\n\nCOMMIT;",
-              "explanation": "A simple bank transfer transaction."
+              "explanation": "একটি সাধারণ bank transfer transaction।"
             }
           ],
           "questions": [
             {
               "question": "What is a Transaction?",
-              "answer": "A Transaction is a group of database operations treated as one unit of work."
+              "answer": "Transaction হলো একগুচ্ছ database operation, যা একটি একক unit of work হিসেবে পরিচালিত হয়।"
             },
             {
               "question": "What is the difference between COMMIT and ROLLBACK?",
-              "answer": "COMMIT saves changes permanently. ROLLBACK cancels transaction changes."
+              "answer": "COMMIT পরিবর্তনগুলো স্থায়ীভাবে save করে। আর ROLLBACK transaction-এর পরিবর্তনগুলো বাতিল করে দেয়।"
             }
           ]
         },
         {
           "id": "top-acid",
           "title": "ACID Properties",
-          "explanation": "-Atomicity: All operations succeed together or fail together.\n\n-Consistency: Data follows database rules and stays valid.\n\n-Isolation: Concurrent transactions should not incorrectly affect each other.\n\n-Durability: Committed data should survive crashes or restarts.",
-          "tldr": "ACID = Atomicity, Consistency, Isolation, Durability.",
+          "explanation": "-Atomicity: সবগুলো operation একসাথে সফল হবে অথবা একসাথে ব্যর্থ হবে (all or nothing)।\n\n-Consistency: Data সবসময় database-এর নিয়ম মেনে চলে এবং valid থাকে।\n\n-Isolation: একসাথে চলা (concurrent) transaction-গুলো যেন একে অপরের ওপর ভুল প্রভাব না ফেলে।\n\n-Durability: একবার commit করা data সিস্টেম crash বা restart হলেও টিকে থাকবে।",
+          "tldr": "ACID হলো Atomicity, Consistency, Isolation এবং Durability-এর সংক্ষিপ্ত রূপ।",
           "comparisons": [
             {
-              "title": "ACID Summary",
-              "headers": ["Property", "Simple Meaning"],
+              "title": "ACID সংক্ষিপ্তসার",
+              "headers": [
+                "Property",
+                "সহজ অর্থ"
+              ],
               "rows": [
-                ["Atomicity", "All or nothing"],
-                ["Consistency", "Data stays valid"],
-                ["Isolation", "Transactions do not conflict incorrectly"],
-                ["Durability", "Committed data stays saved"]
+                [
+                  "Atomicity",
+                  "সব হবে অথবা কিছুই হবে না (All or nothing)"
+                ],
+                [
+                  "Consistency",
+                  "Data সবসময় valid থাকে"
+                ],
+                [
+                  "Isolation",
+                  "Transaction-গুলো একে অপরের সাথে conflict করে না"
+                ],
+                [
+                  "Durability",
+                  "Commit করা data স্থায়ীভাবে save থাকে"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What does ACID stand for?",
-              "answer": "Atomicity, Consistency, Isolation, and Durability."
+              "answer": "ACID-এর পূর্ণরূপ হলো Atomicity, Consistency, Isolation এবং Durability।"
             },
             {
               "question": "What is the difference between Atomicity and Durability?",
-              "answer": "Atomicity means all operations succeed or fail together. Durability means committed data remains saved."
+              "answer": "Atomicity মানে সব operation একসাথে সফল বা ব্যর্থ হবে। আর Durability মানে commit করা data স্থায়ীভাবে সংরক্ষিত থাকবে।"
             }
           ]
         }
@@ -477,35 +561,35 @@
     {
       "id": "sec-indexing",
       "title": "PART 10: DATABASE INDEXING",
-      "description": "Improving database query performance.",
+      "description": "Database query-র performance বাড়ানো।",
       "topics": [
         {
           "id": "top-indexing",
           "title": "Database Index",
-          "explanation": "-Database Index: A data structure that helps the database find data faster without checking every row.\n\nNote:Indexes can improve WHERE, JOIN, ORDER BY, and other queries.\n\n-Highlight: However, indexes use extra storage and add extra work during INSERT, UPDATE, and DELETE.",
+          "explanation": "-Database Index: এমন একটি data structure যা প্রতিটি row চেক না করেই database-কে দ্রুত data খুঁজে পেতে সাহায্য করে।\n\nNote: Index ব্যবহার করলে `WHERE`, `JOIN`, `ORDER BY` এবং অন্যান্য query-র গতি বাড়ে।\n\n-Highlight: তবে, index অতিরিক্ত storage নেয় এবং `INSERT`, `UPDATE`, `DELETE`-এর সময় বাড়তি কাজ যোগ করে।",
           "tldr": "Index data খোঁজা faster করে, কিন্তু INSERT/UPDATE/DELETE একটু slower করতে পারে।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "CREATE INDEX idx_users_email\nON users(email);",
-              "explanation": "Creates an index on the email column."
+              "explanation": "`email` column-এর ওপর একটি index তৈরি করে।"
             }
           ],
           "questions": [
             {
               "question": "What is an Index?",
-              "answer": "An Index is a data structure that helps the database find data faster."
+              "answer": "Index হলো একটি data structure, যা database-কে দ্রুত data খুঁজে পেতে সাহায্য করে।"
             },
             {
               "question": "Why not create an Index on every column?",
-              "answer": "Indexes use storage and add extra work during INSERT, UPDATE, and DELETE."
+              "answer": "Index অতিরিক্ত storage নেয় এবং `INSERT`, `UPDATE` ও `DELETE`-এর সময় বাড়তি কাজ তৈরি করে।"
             }
           ],
           "traps": [
             {
               "id": "trap-index",
-              "statement": "More indexes always make a database faster.",
-              "explanation": "Indexes improve many read operations but can slow down write operations.",
+              "statement": "বেশি index থাকলে database সবসময় দ্রুত হয়।",
+              "explanation": "Index অনেক read operation দ্রুত করে ঠিকই, কিন্তু write operation ধীর করে দিতে পারে।",
               "category": "common-mistake"
             }
           ]
@@ -513,11 +597,11 @@
         {
           "id": "top-btree",
           "title": "B-Tree Index",
-          "explanation": "-B-Tree: A balanced tree structure commonly used for database indexes. It helps search data efficiently and supports ordered and range queries.",
+          "explanation": "-B-Tree: এটি একটি balanced tree structure, যা সাধারণত database index-এর জন্য ব্যবহৃত হয়। এটি দ্রুত data খুঁজতে সাহায্য করে এবং ordered ও range query সাপোর্ট করে।",
           "questions": [
             {
               "question": "Why is B-Tree useful for database indexes?",
-              "answer": "It supports efficient searching, ordered data, and range queries."
+              "answer": "এটি দ্রুত searching, ordered data এবং range query সাপোর্ট করে।"
             }
           ]
         }
@@ -526,56 +610,68 @@
     {
       "id": "sec-normalization",
       "title": "PART 11: NORMALIZATION",
-      "description": "Reducing duplicate data and improving database design.",
+      "description": "Duplicate data কমানো এবং database design উন্নত করা।",
       "topics": [
         {
           "id": "top-normalization",
-          "title": "Normalization & Database Anomalies",
-          "explanation": "-Normalization: Organizes database data to reduce duplication and improve consistency.\n\n-Update Anomaly: The same data must be updated in many places.\n\n-Insert Anomaly: Data cannot be added without other unrelated data.\n\n-Delete Anomaly: Deleting data accidentally removes useful related data.",
+          "title": "Normalization এবং Database Anomalies",
+          "explanation": "-Normalization: Duplicate data কমাতে এবং consistency বাড়াতে database-এর data গুছিয়ে সাজানোর প্রক্রিয়া।\n\n-Update Anomaly: একই data অনেক জায়গায় update করতে হয়।\n\n-Insert Anomaly: অন্য অপ্রাসঙ্গিক data ছাড়া নতুন data যোগ করা যায় না।\n\n-Delete Anomaly: কোনো data ডিলিট করলে ভুলবশত দরকারি সম্পর্কযুক্ত data-ও মুছে যায়।",
           "tldr": "Normalization duplicate data কমায় এবং database-এর data সমস্যা (anomalies) prevent করে।"
         },
         {
           "id": "top-normal-forms",
-          "title": "1NF, 2NF & 3NF",
-          "explanation": "-1NF: Each field should contain atomic values.\n\n-2NF: The table must be in 1NF and should not have partial dependency.\n\n-3NF: The table must be in 2NF and should not have transitive dependency.\n\nFor most software engineering interviews, clearly understanding 1NF, 2NF, and 3NF is enough.",
+          "title": "1NF, 2NF এবং 3NF",
+          "explanation": "-1NF: প্রতিটি field-এ atomic (একক) value থাকতে হবে।\n\n-2NF: Table-টি 1NF-এ থাকতে হবে এবং কোনো partial dependency থাকা যাবে না।\n\n-3NF: Table-টি 2NF-এ থাকতে হবে এবং কোনো transitive dependency থাকা যাবে না।\n\nবেশিরভাগ software engineering interview-এর জন্য 1NF, 2NF এবং 3NF পরিষ্কারভাবে বোঝাই যথেষ্ট।",
           "tldr": "1NF = প্রতিটি cell-এ single value, 2NF = partial dependency নেই, 3NF = transitive dependency নেই।",
           "comparisons": [
             {
               "title": "Normal Forms",
-              "headers": ["Normal Form", "Main Rule"],
+              "headers": [
+                "Normal Form",
+                "মূল নিয়ম (Main Rule)"
+              ],
               "rows": [
-                ["1NF", "Atomic values"],
-                ["2NF", "No partial dependency"],
-                ["3NF", "No transitive dependency"]
+                [
+                  "1NF",
+                  "Atomic values"
+                ],
+                [
+                  "2NF",
+                  "কোনো partial dependency থাকবে না"
+                ],
+                [
+                  "3NF",
+                  "কোনো transitive dependency থাকবে না"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is Normalization?",
-              "answer": "Normalization organizes data to reduce duplication and improve consistency."
+              "answer": "Normalization হলো duplicate data কমানো এবং consistency বাড়ানোর জন্য data গুছিয়ে রাখার প্রক্রিয়া।"
             },
             {
               "question": "What is the difference between 1NF, 2NF, and 3NF?",
-              "answer": "1NF uses atomic values. 2NF removes partial dependency. 3NF removes transitive dependency."
+              "answer": "1NF atomic value নিশ্চিত করে। 2NF partial dependency দূর করে। আর 3NF transitive dependency দূর করে।"
             }
           ]
         },
         {
           "id": "top-denormalization",
           "title": "Denormalization",
-          "explanation": "-Denormalization: Intentionally adds some duplicate data to improve read performance and reduce expensive JOIN operations.\n\n-It can improve speed but may increase data duplication.",
+          "explanation": "-Denormalization: Read performance বাড়াতে এবং ব্যয়বহুল JOIN operation কমাতে ইচ্ছাকৃতভাবে কিছু duplicate data যোগ করা।\n\n-এটি গতি বাড়াতে পারে, তবে data duplication বেড়ে যেতে পারে।",
           "questions": [
             {
               "question": "What is Denormalization?",
-              "answer": "Denormalization intentionally adds some duplicate data to improve read performance."
+              "answer": "Denormalization হলো read performance বাড়ানোর জন্য ইচ্ছাকৃতভাবে কিছু duplicate data যোগ করা।"
             }
           ],
           "traps": [
             {
               "id": "trap-normalization",
-              "statement": "Normalization always makes queries faster.",
-              "explanation": "Normalization improves data organization, but highly normalized data may require more JOIN operations.",
+              "statement": "Normalization সবসময় query দ্রুত করে।",
+              "explanation": "Normalization data organization ভালো করে, তবে অতিরিক্ত normalized data-র ক্ষেত্রে বেশি JOIN operation লাগতে পারে।",
               "category": "conceptual"
             }
           ]
@@ -585,41 +681,41 @@
     {
       "id": "sec-sql-interview-practice",
       "title": "PART 12: SQL INTERVIEW PRACTICE",
-      "description": "Common SQL query patterns asked in software engineering interviews.",
+      "description": "Software engineering interview-এ প্রায়ই জিজ্ঞাসা করা হয় এমন SQL query patterns।",
       "topics": [
         {
           "id": "top-sql-common-patterns",
-          "title": "Common SQL Query Patterns",
-          "explanation": "Software engineering interviews often test SQL problem solving. Learn common query patterns instead of memorizing only syntax.",
+          "title": "সাধারণ SQL Query Patterns",
+          "explanation": "Software engineering interview-এ প্রায়ই SQL problem solving যাচাই করা হয়। শুধু syntax মুখস্থ না করে সাধারণ query pattern-গুলো ভালোভাবে শিখে রাখো।",
           "codeSnippets": [
             {
               "language": "sql",
               "code": "-- Find duplicate emails\nSELECT email, COUNT(*)\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;",
-              "explanation": "Groups emails and returns duplicates."
+              "explanation": "Email-গুলো group করে duplicate email-গুলো return করে।"
             },
             {
               "language": "sql",
               "code": "-- Find users without orders\nSELECT users.name\nFROM users\nLEFT JOIN orders\nON users.id = orders.user_id\nWHERE orders.id IS NULL;",
-              "explanation": "Uses LEFT JOIN and NULL to find unmatched users."
+              "explanation": "যাদের কোনো order নেই, সেই unmatched user-দের খুঁজতে `LEFT JOIN` এবং `IS NULL` ব্যবহার করে।"
             },
             {
               "language": "sql",
               "code": "-- Find second highest salary\nSELECT MAX(salary)\nFROM employees\nWHERE salary < (\n  SELECT MAX(salary)\n  FROM employees\n);",
-              "explanation": "Uses a Subquery to find the second highest salary."
+              "explanation": "দ্বিতীয় সর্বোচ্চ salary খুঁজে বের করতে Subquery ব্যবহার করে।"
             }
           ],
           "questions": [
             {
               "question": "How do you find duplicate records?",
-              "answer": "Usually use GROUP BY with COUNT and HAVING COUNT greater than 1."
+              "answer": "সাধারণত `GROUP BY`-এর সাথে `COUNT` এবং `HAVING COUNT(*) > 1` ব্যবহার করে।"
             },
             {
               "question": "How do you find records without a matching record?",
-              "answer": "A common solution is LEFT JOIN with IS NULL."
+              "answer": "এর একটি সাধারণ সমাধান হলো `LEFT JOIN`-এর সাথে `IS NULL` ব্যবহার করা।"
             },
             {
               "question": "How do you find the second highest salary?",
-              "answer": "You can use a Subquery, LIMIT and OFFSET, or a window function depending on the database."
+              "answer": "Database অনুযায়ী Subquery, `LIMIT` ও `OFFSET`, অথবা window function ব্যবহার করে বের করা যায়।"
             }
           ]
         }
@@ -628,84 +724,84 @@
     {
       "id": "sec-dbms-interview-qa",
       "title": "PART 13: INTERVIEW Q&A & FLASHCARDS",
-      "description": "High-yield database questions for software engineering interviews.",
+      "description": "Software engineering interview-এর জন্য গুরুত্বপূর্ণ database প্রশ্নোত্তর।",
       "topics": [
         {
           "id": "topic-dbms-interview-qa",
-          "title": "High-Yield Interview Questions",
-          "explanation": "Common database and SQL questions asked in software engineering interviews.",
+          "title": "গুরুত্বপূর্ণ Interview Questions",
+          "explanation": "Software engineering interview-এ প্রায়ই জিজ্ঞাসা করা হয় এমন database ও SQL প্রশ্নোত্তর।",
           "questions": [
             {
               "question": "Q1: What is the difference between DBMS and RDBMS?",
-              "answer": "A DBMS manages database data. An RDBMS stores data in related tables and supports relationships."
+              "answer": "DBMS database-এর data manage করে। আর RDBMS সম্পর্কযুক্ত table-এ data store করে এবং table-গুলোর মধ্যে relationship সাপোর্ট করে।"
             },
             {
               "question": "Q2: What is the difference between SQL and NoSQL?",
-              "answer": "SQL databases use relational tables. NoSQL databases use flexible non-relational data models."
+              "answer": "SQL database relational table ব্যবহার করে। আর NoSQL database flexible non-relational data model ব্যবহার করে।"
             },
             {
               "question": "Q3: What is a Primary Key?",
-              "answer": "A Primary Key uniquely identifies each row and cannot be NULL."
+              "answer": "Primary Key প্রতিটি row-কে uniquely identify করে এবং এটি NULL হতে পারে না।"
             },
             {
               "question": "Q4: What is a Foreign Key?",
-              "answer": "A Foreign Key creates a relationship by referencing a key from another table."
+              "answer": "Foreign Key অন্য একটি table-এর key-কে reference করে relationship তৈরি করে।"
             },
             {
               "question": "Q5: What is NULL?",
-              "answer": "NULL means a value is missing or unknown. It is not zero or an empty string."
+              "answer": "NULL মানে কোনো value missing বা unknown। এটি শূন্য (zero) বা empty string নয়।"
             },
             {
               "question": "Q6: What is the difference between WHERE and HAVING?",
-              "answer": "WHERE filters rows before grouping. HAVING filters grouped results."
+              "answer": "WHERE group করার আগে row filter করে। আর HAVING group করা ফলাফল filter করে।"
             },
             {
               "question": "Q7: What is the difference between DELETE, TRUNCATE, and DROP?",
-              "answer": "DELETE removes rows. TRUNCATE removes all rows. DROP removes the table."
+              "answer": "DELETE row মুছে ফেলে। TRUNCATE সব row মুছে ফেলে। আর DROP পুরো table-টাই মুছে ফেলে।"
             },
             {
               "question": "Q8: What is the difference between INNER JOIN and LEFT JOIN?",
-              "answer": "INNER JOIN returns matching rows. LEFT JOIN returns all left rows and matching right rows."
+              "answer": "INNER JOIN শুধুমাত্র matching row return করে। আর LEFT JOIN left table-এর সব row এবং right table-এর matching row return করে।"
             },
             {
               "question": "Q9: What is a Subquery?",
-              "answer": "A Subquery is a query inside another SQL query."
+              "answer": "Subquery হলো একটি SQL query-র ভেতরে থাকা আরেকটি SQL query।"
             },
             {
               "question": "Q10: What is a CTE?",
-              "answer": "A CTE is a temporary named result used inside a SQL query."
+              "answer": "CTE হলো একটি temporary named result, যা SQL query-র ভেতরে ব্যবহার করা হয়।"
             },
             {
               "question": "Q11: What is a Transaction?",
-              "answer": "A Transaction is a group of database operations treated as one unit."
+              "answer": "Transaction হলো একগুচ্ছ database operation, যাকে একটি একক unit হিসেবে গণ্য করা হয়।"
             },
             {
               "question": "Q12: What does ACID stand for?",
-              "answer": "Atomicity, Consistency, Isolation, and Durability."
+              "answer": "ACID-এর পূর্ণরূপ হলো Atomicity, Consistency, Isolation এবং Durability।"
             },
             {
               "question": "Q13: What is an Index?",
-              "answer": "An Index helps the database find data faster."
+              "answer": "Index database-কে দ্রুত data খুঁজে পেতে সাহায্য করে।"
             },
             {
               "question": "Q14: Why not index every column?",
-              "answer": "Indexes use storage and can slow down INSERT, UPDATE, and DELETE."
+              "answer": "Index অতিরিক্ত storage নেয় এবং `INSERT`, `UPDATE` ও `DELETE` ধীর করে দিতে পারে।"
             },
             {
               "question": "Q15: What is Normalization?",
-              "answer": "Normalization reduces duplicate data and improves consistency."
+              "answer": "Normalization duplicate data কমায় এবং data-র consistency বাড়ায়।"
             },
             {
               "question": "Q16: What is Denormalization?",
-              "answer": "Denormalization adds some duplicate data to improve read performance."
+              "answer": "Denormalization read performance বাড়ানোর জন্য কিছুটা duplicate data যোগ করে।"
             },
             {
               "question": "Q17: How do you implement Many-to-Many relationships?",
-              "answer": "Usually with a junction table containing foreign keys from both tables."
+              "answer": "সাধারণত একটি junction table তৈরি করে, যেখানে উভয় table-এর foreign key থাকে।"
             },
             {
               "question": "Q18: Can SQL databases scale?",
-              "answer": "Yes. SQL databases can scale. The choice depends on application requirements."
+              "answer": "হ্যাঁ। SQL database-ও scale করতে পারে। কোন database বেছে নেবে তা application-এর requirement-এর ওপর নির্ভর করে।"
             }
           ]
         },
@@ -777,32 +873,32 @@
           "traps": [
             {
               "id": "trap-final-1",
-              "statement": "NULL means zero.",
-              "explanation": "NULL means missing or unknown data.",
+              "statement": "NULL মানে শূন্য (zero)।",
+              "explanation": "NULL মানে missing বা unknown data।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-final-2",
-              "statement": "HAVING and WHERE do the same job.",
-              "explanation": "WHERE filters rows. HAVING filters grouped results.",
+              "statement": "HAVING এবং WHERE একই কাজ করে।",
+              "explanation": "WHERE row filter করে। আর HAVING group করা ফলাফল filter করে।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-final-3",
-              "statement": "More indexes always improve performance.",
-              "explanation": "Too many indexes can slow down write operations.",
+              "statement": "বেশি index থাকলে সবসময় performance বাড়ে।",
+              "explanation": "অতিরিক্ত index write operation ধীর করে দিতে পারে।",
               "category": "common-mistake"
             },
             {
               "id": "trap-final-4",
-              "statement": "SQL cannot scale.",
-              "explanation": "SQL databases can scale. Database choice depends on system requirements.",
+              "statement": "SQL scale করতে পারে না।",
+              "explanation": "SQL database-ও scale করতে পারে। Database নির্বাচন system-এর requirement-এর ওপর নির্ভর করে।",
               "category": "conceptual"
             },
             {
               "id": "trap-final-5",
-              "statement": "Normalization always makes queries faster.",
-              "explanation": "Normalization improves data design but may require more JOIN operations.",
+              "statement": "Normalization সবসময় query দ্রুত করে।",
+              "explanation": "Normalization data design ভালো করে, তবে বেশি JOIN operation-এর প্রয়োজন হতে পারে।",
               "category": "conceptual"
             }
           ]

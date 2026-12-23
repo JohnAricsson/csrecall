@@ -1,0 +1,689 @@
+{
+  "id": "chapter-8",
+  "chapterNumber": 8,
+  "title": "AI, Data Science & Machine Learning",
+  "description": "Interactive Interview Revision Cheat Sheet",
+  "estimatedMinutes": 70,
+  "sections": [
+    {
+      "id": "sec-core-concepts",
+      "title": "Core AI, ML & Learning Paradigms",
+      "topics": [
+        {
+          "id": "topic-ai-ml-dl",
+          "title": "AI vs Machine Learning vs Deep Learning",
+          "explanation": "• Artificial Intelligence (AI): The broad field of building machines or software that can perform tasks that normally require human intelligence.\n• Machine Learning (ML): A subset of AI where computers learn patterns from data instead of being explicitly programmed with every rule.\n• Deep Learning (DL): A specialized subset of Machine Learning that uses neural networks with multiple layers to learn complex patterns.",
+          "tldr": "AI হলো এমন প্রযুক্তি যেখানে কম্পিউটার মানুষের বুদ্ধিমত্তার মতো কাজ করার চেষ্টা করে। ML-এ প্রতিটি rule লিখে দিতে হয় না, data থেকে computer নিজেই pattern শেখে। Deep Learning হলো ML-এর advanced অংশ যেখানে অনেক layer-এর neural network ব্যবহার করা হয়।",
+          "examples": [
+            "AI Examples: Chatbots, Recommendation systems, Voice assistants, Self-driving systems, Image recognition",
+            "ML Example: Providing a model with examples of Email → Spam and Email → Not Spam so it learns the pattern automatically instead of explicit IF-THEN rules",
+            "DL Applications: Image recognition, Speech recognition, Natural language processing, Large Language Models (LLMs), Autonomous vehicles"
+          ],
+          "comparisons": [
+            {
+              "title": "Quick Comparison",
+              "headers": [
+                "Concept",
+                "Meaning",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "AI",
+                  "Broad field of intelligent machines",
+                  "ChatGPT"
+                ],
+                [
+                  "ML",
+                  "Learns patterns from data",
+                  "Spam detection"
+                ],
+                [
+                  "DL",
+                  "Uses multi-layer neural networks",
+                  "Image recognition"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-ai-ml-subset",
+              "statement": "Is every AI system based on Machine Learning?",
+              "explanation": "No. Traditional rule-based systems can also be AI without using Machine Learning.",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-supervised-unsupervised",
+          "title": "Supervised vs Unsupervised Learning",
+          "explanation": "-Supervised Learning: Model is trained using labeled data where the dataset contains the correct answers (labels or targets) to learn the relationship between input features and correct output.\n-Unsupervised Learning: Dataset does not contain labels; the model tries to discover hidden patterns, structures, or groups by itself (such as clustering).",
+          "tldr": "Supervised Learning-এ input-এর সাথে correct answer আগে থেকেই থাকে। Unsupervised Learning-এ correct answer থাকে না, model নিজে pattern বা group খুঁজে বের করে।",
+          "keyPoints": [
+            "Supervised Learning main types: Classification and Regression",
+            "Unsupervised Learning common technique: Clustering (e.g., K-Means algorithm)"
+          ],
+          "examples": [
+            "Supervised: Hours Studied + Attendance → Pass / Fail",
+            "Unsupervised: Customer Data → Group Similar Customers Together"
+          ],
+          "comparisons": [
+            {
+              "title": "Comparison",
+              "headers": [
+                "Feature",
+                "Supervised Learning",
+                "Unsupervised Learning"
+              ],
+              "rows": [
+                [
+                  "Labels",
+                  "Available",
+                  "Not available"
+                ],
+                [
+                  "Goal",
+                  "Predict output",
+                  "Find patterns"
+                ],
+                [
+                  "Example",
+                  "Spam detection",
+                  "Customer segmentation"
+                ],
+                [
+                  "Common Algorithms",
+                  "Linear Regression, Decision Tree",
+                  "K-Means"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-clustering-supervised",
+              "statement": "Is clustering supervised learning?",
+              "explanation": "No. Clustering is usually an unsupervised learning technique because the data does not have predefined labels.",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-features-targets",
+          "title": "Features vs Label / Target",
+          "explanation": "• Features: The input data or columns (X) used to make predictions (e.g., Study Hours, Attendance).\n• Label / Target: The final output or answer (y) that the model tries to predict (e.g., Pass / Fail).",
+          "tldr": "Feature হলো input, আর Label/Target হলো যেটা predict করতে হবে।",
+          "examples": [
+            "Features: Hours Studied, Attendance, Age, Salary, Experience",
+            "Target: Pass / Fail"
+          ],
+          "traps": [
+            {
+              "id": "trap-multiple-features",
+              "statement": "Can a dataset have multiple features?",
+              "explanation": "Yes. A model can use multiple input features to predict one or more target values.",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "topic-regression-classification",
+          "title": "Regression vs Classification",
+          "explanation": "• Regression: Predicts a continuous numerical number or quantity (e.g., House Price, Salary, Temperature).\n• Classification: Predicts a discrete group, class, or category (e.g., Spam / Not Spam, Cat / Dog).",
+          "tldr": "Number predict করলে Regression, Category predict করলে Classification।",
+          "examples": [
+            "Regression Examples: House Price → $350,000, Temperature → 28.5°C, Salary → $40,000",
+            "Classification Examples: Email → Spam / Not Spam, Transaction → Fraud / Safe, Image → Cat / Dog"
+          ],
+          "comparisons": [
+            {
+              "title": "Regression vs Classification",
+              "headers": [
+                "Regression",
+                "Classification"
+              ],
+              "rows": [
+                [
+                  "Predicts a number",
+                  "Predicts a category"
+                ],
+                [
+                  "House price",
+                  "Spam detection"
+                ],
+                [
+                  "Temperature",
+                  "Cat vs Dog"
+                ],
+                [
+                  "Salary prediction",
+                  "Fraud detection"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-logistic-regression",
+              "statement": "Is Logistic Regression used for regression problems?",
+              "explanation": "Despite its name, Logistic Regression is mainly used for classification, especially binary classification.",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "sec-training-and-algorithms",
+      "title": "Data Splitting, Fitting & Algorithms",
+      "topics": [
+        {
+          "id": "topic-dataset-splits",
+          "title": "Training, Validation, and Test Data",
+          "explanation": "• Training Data: Used to train the model and learn patterns.\n• Validation Data: Used during development to tune hyperparameters, compare models, improve performance, and detect overfitting.\n• Test Data: Used to evaluate the final model on unseen data.",
+          "tldr": "Train = শেখানো, Validation = ঠিকঠাক করা, Test = Final exam।",
+          "keyPoints": [
+            "The test set should ideally be used only after the final model is selected.",
+            "Typical Split: 70% Training / 15% Validation / 15% Test, or 80% Training / 20% Test depending on dataset size and problem.",
+            "For classification problems with imbalanced classes, stratified splitting can help maintain similar class distributions."
+          ],
+          "traps": [
+            {
+              "id": "trap-repeated-test-tuning",
+              "statement": "Why should we not repeatedly tune the model using the test dataset?",
+              "explanation": "Because the model can indirectly become optimized for the test data, making the final evaluation less reliable.",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-separate-train-test",
+              "statement": "Why should training and test data be separated?",
+              "explanation": "Because evaluating the model on the same data it learned from does not reliably measure its ability to generalize to unseen data.",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-overfitting-underfitting",
+          "title": "Overfitting vs Underfitting",
+          "explanation": "-Overfitting: Overfitting happens when a model learns the training data too well, including noise and unnecessary details, leading to very good training performance but poor testing performance.\n-Underfitting: Underfitting happens when the model is too simple to learn the important patterns, resulting in poor training and testing performance.",
+          "tldr": "Training data মুখস্থ করে ফেলে, কিন্তু নতুন problem solve করতে পারে না (Overfitting)। Model ঠিকমতো শেখেইনি (Underfitting)।",
+          "keyPoints": [
+            "Techniques to reduce overfitting: Use more training data, Simplify the model, Regularization, Cross-validation, Early stopping, Dropout for neural networks, Remove irrelevant features."
+          ],
+          "comparisons": [
+            {
+              "title": "Overfitting vs Underfitting",
+              "headers": [
+                "Overfitting",
+                "Underfitting"
+              ],
+              "rows": [
+                [
+                  "Model too complex",
+                  "Model too simple"
+                ],
+                [
+                  "Training score high",
+                  "Training score low"
+                ],
+                [
+                  "Test score poor",
+                  "Test score poor"
+                ],
+                [
+                  "Learns noise",
+                  "Misses important patterns"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-high-training-acc",
+              "statement": "Is higher training accuracy always good?",
+              "explanation": "No. Very high training accuracy with poor validation/test accuracy may indicate overfitting.",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-common-algorithms",
+          "title": "Common Machine Learning Algorithms",
+          "explanation": "Overview of foundational supervised and unsupervised algorithms used across industry applications.",
+          "tldr": "কাছাকাছি similar data দেখে prediction দেয় (KNN)। Many Trees + Combined Predictions = More Robust Model (Random Forest)।",
+          "keyPoints": [
+            "Linear Regression: Supervised, predicts continuous numerical values (price, salary, temperature).",
+            "Logistic Regression: Supervised, commonly used for classification and predicting class probabilities.",
+            "Decision Tree: Supervised, makes predictions using a sequence of condition-based questions.",
+            "Random Forest: Supervised, combines multiple Decision Trees using voting to make more robust and reliable predictions.",
+            "K-Means: Unsupervised, groups similar data points into clusters.",
+            "K-Nearest Neighbors (KNN): Supervised, predicts a new data point based on the closest or most similar data points."
+          ],
+          "comparisons": [
+            {
+              "title": "Algorithm Summary",
+              "headers": [
+                "Algorithm",
+                "Type",
+                "Main Use"
+              ],
+              "rows": [
+                [
+                  "Linear Regression",
+                  "Supervised",
+                  "Predict numbers"
+                ],
+                [
+                  "Logistic Regression",
+                  "Supervised",
+                  "Classification"
+                ],
+                [
+                  "Decision Tree",
+                  "Supervised",
+                  "Rule-based decisions"
+                ],
+                [
+                  "Random Forest",
+                  "Supervised",
+                  "Robust predictions"
+                ],
+                [
+                  "K-Means",
+                  "Unsupervised",
+                  "Clustering"
+                ],
+                [
+                  "KNN",
+                  "Supervised",
+                  "Similarity-based prediction"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-random-forest-trees",
+              "statement": "Does Random Forest always use just one Decision Tree?",
+              "explanation": "No. Random Forest combines predictions from multiple Decision Trees.",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "sec-evaluation-preprocessing",
+      "title": "Model Evaluation, Preprocessing & Feature Scaling",
+      "topics": [
+        {
+          "id": "topic-model-evaluation",
+          "title": "Model Evaluation & Confusion Matrix",
+          "explanation": "• Model Evaluation: Checks how accurately a trained model predicts new, unseen data.\n• Accuracy: The percentage of total correct predictions out of all predictions.\n• Precision: Out of all positive predictions made, how many were actually correct.\n• Recall: Out of all real positive cases, how many the model successfully found.\n• F1-Score: The balance between Precision and Recall using their harmonic mean.",
+          "tldr": "Precision = যা ধরেছে তার মধ্যে কতটা ঠিক, Recall = আসলগুলোর মধ্যে কতটা ধরতে পেরেছে। শুধু Accuracy দেখে খুশি হওয়া যাবে না, especially data imbalance থাকলে।",
+          "keyPoints": [
+            "Confusion Matrix: A simple table comparing actual answers with predicted answers (TP, TN, FP, FN).",
+            "Accuracy: Total correct predictions divided by all predictions.",
+            "Precision: Correct positive predictions divided by all positive guesses made.",
+            "Recall: Correct positive predictions divided by all actual positive cases.",
+            "F1-Score: A balanced metric combining Precision and Recall, ideal for imbalanced data."
+          ],
+          "comparisons": [
+            {
+              "title": "Confusion Matrix for Binary Classification",
+              "headers": [
+                "Actual / Predicted",
+                "Predicted Positive",
+                "Predicted Negative"
+              ],
+              "rows": [
+                [
+                  "Actual Positive",
+                  "True Positive (TP)",
+                  "False Negative (FN)"
+                ],
+                [
+                  "Actual Negative",
+                  "False Positive (FP)",
+                  "True Negative (TN)"
+                ]
+              ]
+            }
+          ],
+          "examples": [
+            "Spam Detection: 100 emails (80 Normal, 20 Spam). 75 Normal correctly predicted, 15 Spam correctly predicted, 5 Normal predicted as Spam, 5 Spam predicted as Normal. Accuracy = 90/100 = 90%. Precision = 15/20 = 75%.",
+            "Imbalanced Data: 990 Normal, 10 Fraud transactions. Predicting everything as Normal gives 99% accuracy but 0 detected frauds, rendering the model useless."
+          ],
+          "traps": [
+            {
+              "id": "trap-precision-vs-recall",
+              "statement": "When is Recall more important than Precision, and vice versa?",
+              "explanation": "Recall is important when missing a positive case is costly (e.g., disease detection or fraud detection). Precision is important when false positives are costly (e.g., incorrectly flagging legitimate transactions or emails).",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "topic-data-preprocessing",
+          "title": "Data Preprocessing",
+          "explanation": "-Data Preprocessing: Raw data usually needs to be prepared before training a Machine Learning model by handling missing values, removing duplicate records, fixing formats, encoding categorical values, scaling numerical features, removing irrelevant features, and handling outliers.",
+          "tldr": "Raw data সাধারণত সরাসরি model-এ দেওয়া যায় না, আগে clean এবং prepare করতে হয়।",
+          "keyPoints": [
+            "Missing Values: Can remove rows, fill with mean, median, mode, or use advanced imputation. Mean is sensitive to outliers, while median is more robust.",
+            "Duplicate Data: Can bias the model, distort statistics, and create misleading patterns.",
+            "Categorical Encoding: Converted using Label Encoding or One-Hot Encoding."
+          ],
+          "examples": [
+            "One-Hot Encoding Example: Color (Red → [1, 0, 0], Blue → [0, 1, 0], Green → [0, 0, 1])"
+          ],
+          "traps": [
+            {
+              "id": "trap-label-encoding",
+              "statement": "Should we always use Label Encoding for categories?",
+              "explanation": "No. Label Encoding may introduce an artificial order. For categories without natural order, One-Hot Encoding is often safer.",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 3
+        }
+      ]
+    },
+    {
+      "id": "sec-nlp-pipeline-review",
+      "title": "Interview Guide, Pipeline",
+      "topics": [
+        {
+          "id": "topic-nlp",
+          "title": "NLP — Natural Language Processing",
+          "explanation": "-Natural Language Processing: NLP is a branch of AI that helps computers understand, process, interpret, and generate human language.",
+          "tldr": "NLP হলো computer দিয়ে মানুষের ভাষা বোঝা এবং generate করানো।",
+          "examples": [
+            "ChatGPT, Language translation, Spam detection, Sentiment analysis, Voice assistants, Text summarization, Chatbots",
+            "Sentiment Analysis: 'I love this product!' → Positive"
+          ],
+          "traps": [
+            {
+              "id": "trap-nlp-text-only",
+              "statement": "Is NLP only used for text?",
+              "explanation": "No. NLP can also work with spoken language when combined with technologies such as speech recognition and speech synthesis.",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "topic-ml-pipeline",
+          "title": "Basic Machine Learning Pipeline",
+          "explanation": "Understanding the end-to-end ML workflow from data collection to continuous production monitoring.",
+          "tldr": "Model deploy করলেই কাজ শেষ না—real-world data change হলে model-এর performance কমে যেতে পারে।",
+          "keyPoints": [
+            "1. Collect Data: Gather raw data from databases, files, APIs, or websites.",
+            "2. Clean Data: Remove duplicate rows, fix wrong values, and handle missing data.",
+            "3. Preprocess Data: Convert text or categories to numbers and scale values to a similar range.",
+            "4. Explore Data: Check charts and summary numbers to understand patterns, outliers, and relationships.",
+            "5. Split Data: Divide records into training, validation, and test sets.",
+            "6. Train Model: Feed training data into the chosen algorithm to learn patterns.",
+            "7. Tune Model: Adjust settings (hyperparameters) to get the best performance and avoid overfitting.",
+            "8. Evaluate Model: Test on new data using metrics like Accuracy, F1-score, or error rates.",
+            "9. Deploy Model: Launch the model live via an API or website so users can get real-time predictions.",
+            "10. Monitor & Retrain: Track accuracy over time and update the model when user behavior or data changes (data drift)."
+          ],
+          "traps": [
+            {
+              "id": "trap-deployment-final-step",
+              "statement": "Is deploying a model the final step of Machine Learning?",
+              "explanation": "No. After deployment, the model should be monitored and potentially retrained as data and real-world behavior change.",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 3
+        },
+        {
+          "id": "topic-interview-qa",
+          "title": "COMMON INTERVIEW QUESTIONS",
+          "explanation": "Frequently asked interview questions covering core AI, ML, evaluation metrics, and practical pipelines.",
+          "questions": [
+            {
+              "question": "What is the difference between AI, ML, and Deep Learning?",
+              "answer": "AI is the broad discipline of creating intelligent agents. ML is a subset of AI where systems learn representations from data. Deep Learning is a specialized branch of ML utilizing multi-layered artificial neural networks."
+            },
+            {
+              "question": "Why is Accuracy often insufficient for evaluating classification models?",
+              "answer": "Accuracy can be heavily distorted on imbalanced datasets where a naive model predicting only the majority class achieves high accuracy while entirely failing to identify minority instances."
+            },
+            {
+              "question": "How do you detect and prevent Overfitting in Machine Learning?",
+              "answer": "Overfitting is identified by high training performance paired with poor validation/test performance. It is mitigated using regularization (L1/L2), cross-validation, pruning, dropout, or collecting more training data."
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "topic-flashcards-and-summary",
+          "title": "FINAL TRAPS",
+          "explanation": "Common runtime traps, interview answering strategy, and complete visual memory map.",
+          "keyPoints": [
+            "Golden Interview Rule: Understand when and why each concept is used (Imbalanced Dataset → Don't rely only on Accuracy; Distance-Based Algorithm → Consider Feature Scaling; High Train + Low Test → Overfitting; No Labels → Unsupervised Learning; Number → Regression; Category → Classification)"
+          ],
+          "comparisons": [
+            {
+              "title": "Final Interview Cheat Sheet",
+              "headers": [
+                "Topic",
+                "Remember This"
+              ],
+              "rows": [
+                [
+                  "AI",
+                  "Broad field of intelligent systems"
+                ],
+                [
+                  "ML",
+                  "Learns patterns from data"
+                ],
+                [
+                  "Deep Learning",
+                  "Uses multi-layer neural networks"
+                ],
+                [
+                  "Supervised",
+                  "Labeled data"
+                ],
+                [
+                  "Unsupervised",
+                  "Unlabeled data"
+                ],
+                [
+                  "Regression",
+                  "Predicts numbers"
+                ],
+                [
+                  "Classification",
+                  "Predicts categories"
+                ],
+                [
+                  "Overfitting",
+                  "Good train, poor test"
+                ],
+                [
+                  "Underfitting",
+                  "Poor train, poor test"
+                ],
+                [
+                  "Precision",
+                  "Predicted positives that are correct"
+                ],
+                [
+                  "Recall",
+                  "Actual positives successfully found"
+                ],
+                [
+                  "F1",
+                  "Balance between Precision and Recall"
+                ],
+                [
+                  "K-Means",
+                  "Clustering algorithm"
+                ],
+                [
+                  "KNN",
+                  "Uses nearest neighbors"
+                ],
+                [
+                  "Random Forest",
+                  "Multiple Decision Trees"
+                ],
+                [
+                  "Normalization",
+                  "Brings features to similar scale"
+                ],
+                [
+                  "Correlation",
+                  "Measures statistical relationship"
+                ],
+                [
+                  "NLP",
+                  "AI for human language"
+                ],
+                [
+                  "Tokenization",
+                  "Splitting text into words"
+                ],
+                [
+                  "Lemmatization",
+                  "Dictionary-based root word extraction"
+                ],
+                [
+                  "TF-IDF",
+                  "Term Frequency × Inverse Document Frequency"
+                ],
+                [
+                  "IQR",
+                  "Q3 - Q1 (Middle 50% spread)"
+                ],
+                [
+                  "Violin Plot",
+                  "Box plot + Kernel density distribution"
+                ],
+                [
+                  "CRISP-DM",
+                  "Standard 6-phase data mining framework"
+                ],
+                [
+                  "Data Drift",
+                  "Real-world data changes over time"
+                ],
+                [
+                  "ML Deployment",
+                  "Not the end — monitor and retrain"
+                ]
+              ]
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-final-1",
+              "statement": "High training accuracy guarantees high model quality.",
+              "explanation": "High training accuracy coupled with weak validation/test performance indicates overfitting.",
+              "category": "interview-gotcha"
+            }
+          ],
+          "memoryMap": {
+            "nodes": [
+              {
+                "id": "mm-collect",
+                "label": "Collect Data",
+                "description": "Gather data from sources"
+              },
+              {
+                "id": "mm-clean",
+                "label": "Clean Data",
+                "description": "Fix issues and duplicates"
+              },
+              {
+                "id": "mm-preprocess",
+                "label": "Preprocess Data",
+                "description": "Encode and scale features"
+              },
+              {
+                "id": "mm-split",
+                "label": "Split Data",
+                "description": "Train, validation, test sets"
+              },
+              {
+                "id": "mm-train",
+                "label": "Train Model",
+                "description": "Learn patterns"
+              },
+              {
+                "id": "mm-validate",
+                "label": "Validate Model",
+                "description": "Tune hyperparameters"
+              },
+              {
+                "id": "mm-evaluate",
+                "label": "Evaluate Model",
+                "description": "Test using metrics"
+              },
+              {
+                "id": "mm-deploy",
+                "label": "Deploy Model",
+                "description": "Put into application"
+              },
+              {
+                "id": "mm-monitor",
+                "label": "Monitor Model",
+                "description": "Track data drift"
+              }
+            ],
+            "connections": [
+              {
+                "from": "mm-collect",
+                "to": "mm-clean"
+              },
+              {
+                "from": "mm-clean",
+                "to": "mm-preprocess"
+              },
+              {
+                "from": "mm-preprocess",
+                "to": "mm-split"
+              },
+              {
+                "from": "mm-split",
+                "to": "mm-train"
+              },
+              {
+                "from": "mm-train",
+                "to": "mm-validate"
+              },
+              {
+                "from": "mm-validate",
+                "to": "mm-evaluate"
+              },
+              {
+                "from": "mm-evaluate",
+                "to": "mm-deploy"
+              },
+              {
+                "from": "mm-deploy",
+                "to": "mm-monitor"
+              }
+            ]
+          },
+          "_star_rating": 3
+        }
+      ]
+    }
+  ],
+  "_source_file": "Chapter-8.json"
+}

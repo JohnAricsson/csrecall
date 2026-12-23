@@ -1,55 +1,64 @@
 {
   "id": "chapter-1",
   "chapterNumber": 1,
-  "title": "Programming Concepts & OOP",
-  "description": "Interactive Revision Cheat Sheet & Interview Guide",
+  "title": "Programming Concepts ও OOP",
+  "description": "Interactive Revision Cheat Sheet ও Interview Guide",
   "estimatedMinutes": 60,
   "sections": [
     {
       "id": "section-1",
-      "title": "Core Programming Concepts",
+      "title": "মূল Programming Concepts",
       "topics": [
         {
           "id": "topic-1",
-          "title": "VARIABLES, REFERENCES & POINTERS",
-          "explanation": "-Variable: Variable is a named storage location used to store data that can be accessed and modified during program execution. There are 2 types of Variables: \n -1. Primitive types: Premitive types generally store the actual value directly. \n-2. Reference types: Reference types represent or refer to objects stored elsewhere in memory. \n- Pointer: Pointer is a variable that stores the memory address of another variable.",
+          "title": "VARIABLES, REFERENCES ও POINTERS",
+          "explanation": "-Variable: Variable হলো নাম দেওয়া একটি storage location, যেখানে data store করা হয় এবং program চলাকালীন তা access ও modify করা যায়। Variable ২ ধরনের হয়:\n -1. Primitive types: Primitive types সাধারণত সরাসরি আসল value store করে।\n-2. Reference types: Reference types memory-র অন্য কোথাও store করা object-কে নির্দেশ (refer) করে।\n- Pointer: Pointer হলো এমন একটি variable যা অন্য আরেকটি variable-এর memory address store করে।",
           "tldr": "Variable হলো data রাখার জন্য নাম দেওয়া একটি memory location। Pointer variable-এর value না, তার memory address ধরে রাখে।",
           "keyPoints": [
-            "Primitive types store the actual value directly (e.g., int, char, float, double, bool).",
-            "Reference types represent or refer to objects stored elsewhere in memory (e.g., Objects, Arrays, Classes, Strings in many languages).",
-            "The exact memory size of data types depends on the programming language, compiler, and platform. Avoid memorizing sizes as universal facts.",
-            "Address: The memory location of a variable.",
-            "Dereferencing: Accessing the value stored at the memory address held by a pointer.",
-            "Pointer to Pointer: A pointer that stores the address of another pointer."
+            "Primitive types সরাসরি আসল value store করে (যেমন int, char, float, double, bool)।",
+            "Reference types memory-র অন্য কোথাও store থাকা object-কে নির্দেশ করে (যেমন অনেক language-এ Objects, Arrays, Classes, Strings)।",
+            "Data types-এর সঠিক memory size programming language, compiler এবং platform-এর ওপর নির্ভর করে। তাই size-গুলো চিরন্তন সত্য হিসেবে মুখস্থ করা এড়িয়ে চলো।",
+            "Address: কোনো variable-এর memory location।",
+            "Dereferencing: কোনো pointer যে memory address ধরে রেখেছে, সেই address-এ থাকা value access করা।",
+            "Pointer to Pointer: এমন একটি pointer যা অন্য একটি pointer-এর address store করে।"
           ],
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "int a = 10;\nint* p = &a;\ncout << p << endl;   // Prints address of a\ncout << *p << endl;  // Prints value: 10\n\nint** q = &p; //pointer to pointer",
-              "explanation": "Example of pointer and dereferencing in C++."
+              "explanation": "C++-এ pointer এবং dereferencing-এর উদাহরণ।"
             }
           ],
           "comparisons": [
             {
-              "title": "Important C++ Operators",
-              "headers": ["Operator", "Meaning"],
+              "title": "গুরুত্বপূর্ণ C++ Operators",
+              "headers": [
+                "Operator",
+                "অর্থ"
+              ],
               "rows": [
-                ["&variable", "Gets the memory address of a variable"],
-                ["*pointer", "Dereferences a pointer to access the value"]
+                [
+                  "&variable",
+                  "কোনো variable-এর memory address বের করে"
+                ],
+                [
+                  "*pointer",
+                  "Value access করতে pointer-কে dereference করে"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-1-1",
-              "statement": "Does every variable directly store the actual data?",
-              "explanation": "No. Value types typically store the value directly, while reference types store or use a reference to access an object.",
+              "statement": "প্রতিটি variable কি সরাসরি আসল data store করে?",
+              "explanation": "না। Value types সাধারণত সরাসরি value store করে, আর reference types কোনো object access করার জন্য তার reference store বা ব্যবহার করে।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-1-2",
-              "statement": "What happens if you dereference a null or invalid pointer?",
-              "explanation": "It results in undefined behavior and may crash the program. Never dereference an uninitialized pointer or nullptr.",
+              "statement": "Null বা invalid pointer dereference করলে কী হয়?",
+              "explanation": "এতে undefined behavior তৈরি হয় এবং program crash করতে পারে। কখনোই uninitialized pointer বা nullptr dereference করবে না।",
               "category": "common-mistake"
             }
           ]
@@ -57,31 +66,31 @@
         {
           "id": "topic-2",
           "title": "VALUE VS REFERENCE",
-          "explanation": "-Value: Primitive values (like numbers, strings, booleans) are copied by value, meaning each variable holds its own copy of the data.\n-Reference: Objects (including arrays and functions) are copied by reference, meaning multiple variables can refer to the same object in memory.",
+          "explanation": "-Value: Primitive values (যেমন numbers, strings, booleans) by value copy হয়, অর্থাৎ প্রতিটি variable-এর কাছে data-র নিজস্ব আলাদা copy থাকে।\n-Reference: Objects (arrays এবং functions সহ) by reference copy হয়, অর্থাৎ একাধিক variable memory-র একই object-কে নির্দেশ করতে পারে।",
           "tldr": "Primitive copy করলে আলাদা value হয়, কিন্তু Object assign করলে সাধারণত একই object-এর reference share হয়।",
           "codeSnippets": [
             {
               "language": "javascript",
               "code": "let a = 10;\nlet b = a;\nb = 20;\nconsole.log(a); // 10\nconsole.log(b); // 20",
-              "explanation": "Primitive Value Copy"
+              "explanation": "Primitive Value Copy-র উদাহরণ"
             },
             {
               "language": "javascript",
               "code": "let userA = { name: \"Bob\" };\nlet userB = userA;\nuserB.name = \"Alice\";\nconsole.log(userA.name); // Alice",
-              "explanation": "Object Reference Copy"
+              "explanation": "Object Reference Copy-র উদাহরণ"
             }
           ],
           "traps": [
             {
               "id": "trap-2-1",
-              "statement": "const prevents object mutation",
-              "explanation": "const prevents reassignment of the variable. It does not automatically make the object immutable. `user.name = \"Alice\";` is valid, but `user = {};` throws an error.",
+              "statement": "const কি object-এর mutation আটকায়?",
+              "explanation": "const শুধু variable-এর reassignment আটকায়। এটি স্বয়ংক্রিয়ভাবে object-কে immutable করে না। `user.name = \"Alice\";` বৈধ, কিন্তু `user = {};` error দেয়।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-2-2",
-              "statement": "How can you create a shallow copy of an object?",
-              "explanation": "Use the spread syntax: `const userCopy = { ...user };` or `const copy = [...array];`. Important: Spread syntax creates a shallow copy. Nested objects may still share references.",
+              "statement": "একটি object-এর shallow copy কীভাবে তৈরি করবে?",
+              "explanation": "Spread syntax ব্যবহার করো: `const userCopy = { ...user };` অথবা `const copy = [...array];`। মনে রাখবে: Spread syntax shallow copy তৈরি করে। Nested object-গুলো এখনো reference share করতে পারে।",
               "category": "conceptual"
             }
           ]
@@ -89,22 +98,28 @@
         {
           "id": "topic-18",
           "title": "PASS BY VALUE VS PASS BY REFERENCE",
-          "explanation": "-Pass by value: A copy of the argument is passed to the function, so changes do not affect the original value.\n-Pass by reference: The function can access and modify the original object or variable through a reference.",
+          "explanation": "-Pass by value: Function-এ argument-এর একটি copy পাঠানো হয়, তাই function-এর ভেতরে পরিবর্তন করলে আসল value বদলায় না।\n-Pass by reference: Function একটি reference-এর মাধ্যমে আসল object বা variable access ও modify করতে পারে।",
           "tldr": "Pass by value-তে copy যায়, pass by reference-এ original data modify করা সম্ভব।",
           "comparisons": [
             {
-              "title": "Pass by Value vs Pass by Reference",
-              "headers": ["Pass by Value", "Pass by Reference"],
+              "title": "Pass by Value বনাম Pass by Reference",
+              "headers": [
+                "Pass by Value",
+                "Pass by Reference"
+              ],
               "rows": [
                 [
-                  "A copy of the value is passed",
-                  "Reference or alias to the original is passed"
+                  "Value-র একটি copy পাঠানো হয়",
+                  "আসলটির reference বা alias পাঠানো হয়"
                 ],
                 [
-                  "Changes usually do not affect the original variable",
-                  "Changes can affect the original variable"
+                  "পরিবর্তন সাধারণত আসল variable-কে প্রভাবিত করে না",
+                  "পরিবর্তন আসল variable-কে প্রভাবিত করতে পারে"
                 ],
-                ["May require copying", "Can avoid copying large objects"]
+                [
+                  "Copy করার প্রয়োজন হতে পারে",
+                  "বড় object copy করা এড়ানো যায়"
+                ]
               ]
             }
           ],
@@ -112,43 +127,43 @@
             {
               "language": "cpp",
               "code": "void change(int x) {\n    x = 20;\n}\n\nint a = 10;\nchange(a);\ncout << a; // 10",
-              "explanation": "Pass by value example."
+              "explanation": "Pass by value-এর উদাহরণ।"
             },
             {
               "language": "cpp",
               "code": "void change(int& x) {\n    x = 20;\n}\n\nint a = 10;\nchange(a);\ncout << a; // 20",
-              "explanation": "Pass by reference example."
+              "explanation": "Pass by reference-এর উদাহরণ।"
             }
           ],
           "questions": [
             {
               "question": "What is the difference between pass by value and pass by reference?",
-              "answer": "Pass by value passes a copy, while pass by reference allows the function to operate on the original variable through a reference."
+              "answer": "Pass by value একটি copy পাঠায়, আর pass by reference function-কে reference-এর মাধ্যমে আসল variable-এর ওপর কাজ করার সুযোগ দেয়।"
             }
           ]
         },
         {
           "id": "topic-3",
           "title": "DIRECT MEMORY MANAGEMENT",
-          "explanation": "Languages like C, C++, Go, and Rust grant developers control to allocate, access, and free raw memory explicitly using pointers.",
+          "explanation": "C, C++, Go এবং Rust-এর মতো language-গুলো developer-দের pointer ব্যবহার করে সরাসরি raw memory allocate, access এবং free করার নিয়ন্ত্রণ দেয়।",
           "tldr": "Array-এর elementগুলো sequential memory-তে থাকে, তাই pointer দিয়ে next element access করা যায়।",
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "#include <iostream>\nusing namespace std;\nint main() {\n    int a = 10;\n    int* p = &a;\n    cout << p << endl;    // Address of a\n    cout << *p << endl;   // Value of a: 10\n    cout << &p << endl;   // Address of pointer p itself\n    int x = a;\n    x = 40;\n    cout << a << endl;    // Still 10\n    *p = 50;\n    cout << a << endl;    // 50\n    return 0;\n}",
-              "explanation": "Basic Pointer Example"
+              "explanation": "বেসিক Pointer-এর উদাহরণ"
             },
             {
               "language": "cpp",
               "code": "int arr[3] = {1, 2, 3};\nint* p = arr;\ncout << *p << endl;       // 1\ncout << *(p + 1) << endl; // 2\ncout << *(p + 2) << endl; // 3",
-              "explanation": "Pointer Arithmetic"
+              "explanation": "Pointer Arithmetic-এর উদাহরণ"
             }
           ],
           "traps": [
             {
               "id": "trap-3-1",
-              "statement": "Is pointer arithmetic safe everywhere?",
-              "explanation": "No. Pointer arithmetic should remain within the bounds of the same array or valid memory region.",
+              "statement": "Pointer arithmetic কি সব জায়গায় নিরাপদ?",
+              "explanation": "না। Pointer arithmetic অবশ্যই একই array বা valid memory region-এর সীমার (bounds) মধ্যে থাকতে হবে।",
               "category": "common-mistake"
             }
           ]
@@ -156,41 +171,50 @@
         {
           "id": "topic-17",
           "title": "STACK VS HEAP MEMORY",
-          "explanation": "Stack and heap are two important areas of memory commonly discussed in programming interviews.\n-Stack: Stack memory is typically associated with function calls and local variables.\n-Heap: Heap memory is commonly used for dynamically allocated objects and data.",
+          "explanation": "Stack এবং heap হলো memory-র দুটি গুরুত্বপূর্ণ অংশ, যেগুলো programming interview-এ প্রায়ই আলোচনা হয়।\n-Stack: Stack memory সাধারণত function calls এবং local variables-এর সাথে সম্পর্কিত।\n-Heap: Heap memory সাধারণত dynamically allocated objects এবং data-র জন্য ব্যবহৃত হয়।",
           "tldr": "Stack সাধারণত function call ও local data-এর জন্য, Heap সাধারণত dynamically allocated data-এর জন্য ব্যবহৃত হয়।",
           "comparisons": [
             {
-              "title": "Stack vs Heap",
-              "headers": ["Stack", "Heap"],
+              "title": "Stack বনাম Heap",
+              "headers": [
+                "Stack",
+                "Heap"
+              ],
               "rows": [
-                ["Function call related", "Dynamic allocation related"],
                 [
-                  "Usually automatically managed",
-                  "Managed manually or by garbage collection depending on language"
+                  "Function call-এর সাথে সম্পর্কিত",
+                  "Dynamic allocation-এর সাথে সম্পর্কিত"
                 ],
                 [
-                  "Typically faster access",
-                  "Typically more flexible allocation"
+                  "সাধারণত স্বয়ংক্রিয়ভাবে manage হয়",
+                  "Language অনুযায়ী manually বা garbage collection দিয়ে manage হয়"
                 ],
-                ["Limited in size", "Generally larger and more flexible"]
+                [
+                  "সাধারণত দ্রুত access করা যায়",
+                  "সাধারণত বেশি flexible allocation দেয়"
+                ],
+                [
+                  "Size সীমিত",
+                  "সাধারণত বড় এবং বেশি flexible"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is the difference between stack and heap memory?",
-              "answer": "Stack memory is primarily used for function-call frames and local data, while heap memory is used for dynamically allocated data and objects."
+              "answer": "Stack memory মূলত function-call frames এবং local data-র জন্য ব্যবহৃত হয়, আর heap memory dynamically allocated data এবং objects-এর জন্য ব্যবহৃত হয়।"
             },
             {
               "question": "Why can stack overflow happen?",
-              "answer": "It can happen when the call stack grows beyond its available limit, commonly because of excessive recursion or deeply nested function calls."
+              "answer": "যখন call stack তার নির্ধারিত সীমা ছাড়িয়ে যায়, তখন stack overflow হয়—সাধারণত অতিরিক্ত recursion বা গভীরভাবে nested function calls-এর কারণে এটি ঘটে।"
             }
           ],
           "traps": [
             {
               "id": "trap-17-1",
-              "statement": "All objects are always stored entirely on the heap.",
-              "explanation": "This is language- and implementation-dependent. Avoid treating simplified memory models as universal rules.",
+              "statement": "সব object সবসময় সম্পূর্ণভাবে heap-এ store হয়।",
+              "explanation": "এটি language এবং implementation-এর ওপর নির্ভর করে। সহজ memory model-গুলোকে চিরন্তন নিয়ম হিসেবে ধরা ঠিক নয়।",
               "category": "conceptual"
             }
           ]
@@ -198,52 +222,67 @@
         {
           "id": "topic-19",
           "title": "MUTABLE VS IMMUTABLE",
-          "explanation": "-Mutable: A mutable object can be modified after it is created, such as a list.\n-Immutable: An immutable object cannot be changed after it is created, such as a string or number",
+          "explanation": "-Mutable: একটি mutable object তৈরি হওয়ার পরও পরিবর্তন করা যায়, যেমন list।\n-Immutable: একটি immutable object তৈরি হওয়ার পর সরাসরি পরিবর্তন করা যায় না, যেমন string বা number।",
           "tldr": "Mutable data change করা যায়, immutable data directly change করা যায় না।",
           "comparisons": [
             {
-              "title": "Mutable vs Immutable",
-              "headers": ["Mutable", "Immutable"],
+              "title": "Mutable বনাম Immutable",
+              "headers": [
+                "Mutable",
+                "Immutable"
+              ],
               "rows": [
                 [
-                  "Can be modified after creation",
-                  "Cannot be directly modified after creation"
+                  "তৈরি হওয়ার পর modify করা যায়",
+                  "তৈরি হওয়ার পর সরাসরি modify করা যায় না"
                 ],
                 [
-                  "Changes may affect shared references",
-                  "Changes generally require creating a new value"
+                  "পরিবর্তন shared references-কে প্রভাবিত করতে পারে",
+                  "পরিবর্তন করতে সাধারণত নতুন value তৈরি করতে হয়"
                 ],
-                ["Examples depend on language", "Examples depend on language"]
+                [
+                  "উদাহরণ language অনুযায়ী ভিন্ন হয়",
+                  "উদাহরণ language অনুযায়ী ভিন্ন হয়"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "Why is immutability useful?",
-              "answer": "Immutable values are easier to reason about and can reduce unexpected side effects when data is shared."
+              "answer": "Immutable values বোঝা সহজ হয় এবং data share করা হলে অপ্রত্যাশিত side effects কমাতে সাহায্য করে।"
             },
             {
               "question": "Is const the same as immutable in JavaScript?",
-              "answer": "No. const prevents reassignment of the variable, but an object referenced by const can still be mutated."
+              "answer": "না। const শুধু variable-এর reassignment আটকায়, কিন্তু const দিয়ে reference করা object-কে এখনো mutate করা যায়।"
             }
           ]
         },
         {
           "id": "topic-20",
           "title": "SHALLOW COPY VS DEEP COPY",
-          "explanation": "-Shallow copy: Makes a new copy of the main object, but shares the items inside it.\n-Deep copy: Makes a completely new copy of the object and all the items inside it.",
+          "explanation": "-Shallow copy: মূল object-এর একটি নতুন copy তৈরি করে, কিন্তু এর ভেতরের nested item-গুলোর reference share করে।\n-Deep copy: মূল object এবং এর ভেতরের সব nested item-এর সম্পূর্ণ নতুন ও আলাদা copy তৈরি করে।",
           "tldr": "Shallow copy-তে nested reference share হতে পারে, Deep copy-তে nested data-ও আলাদা হয়।",
           "comparisons": [
             {
-              "title": "Shallow Copy vs Deep Copy",
-              "headers": ["Shallow Copy", "Deep Copy"],
+              "title": "Shallow Copy বনাম Deep Copy",
+              "headers": [
+                "Shallow Copy",
+                "Deep Copy"
+              ],
               "rows": [
-                ["Copies the outer structure", "Copies nested structures too"],
                 [
-                  "Nested references may be shared",
-                  "Nested objects are independently copied"
+                  "বাইরের (outer) structure copy করে",
+                  "Nested structure-গুলোও copy করে"
                 ],
-                ["Usually cheaper", "Usually more expensive"]
+                [
+                  "Nested references share হতে পারে",
+                  "Nested object-গুলো স্বাধীনভাবে copy হয়"
+                ],
+                [
+                  "সাধারণত কম খরচ (cheaper)",
+                  "সাধারণত বেশি খরচ (more expensive)"
+                ]
               ]
             }
           ],
@@ -251,33 +290,42 @@
             {
               "language": "javascript",
               "code": "const original = { user: { name: \"Bob\" } };\nconst copy = { ...original };\ncopy.user.name = \"Alice\";\nconsole.log(original.user.name); // Alice",
-              "explanation": "Spread syntax creates a shallow copy."
+              "explanation": "Spread syntax একটি shallow copy তৈরি করে।"
             },
             {
               "language": "javascript",
               "code": "const original = { user: { name: \"Bob\" } };\nconst copy = structuredClone(original);\ncopy.user.name = \"Alice\";\nconsole.log(original.user.name); // Bob",
-              "explanation": "structuredClone creates a deep copy for supported values."
+              "explanation": "Supported values-এর জন্য structuredClone একটি deep copy তৈরি করে।"
             }
           ],
           "questions": [
             {
               "question": "What is the difference between shallow copy and deep copy?",
-              "answer": "A shallow copy may share nested references, while a deep copy creates independent copies of nested data."
+              "answer": "Shallow copy-তে nested references share হতে পারে, আর deep copy nested data-র স্বাধীন copy তৈরি করে।"
             }
           ]
         },
         {
           "id": "topic-9",
           "title": "PRE-INCREMENT VS POST-INCREMENT",
-          "explanation": "-Post-Increment (x++): Use the current value first, then increment.\n-Pre-Increment (++x): Increment first, then use the updated value.",
+          "explanation": "-Post-Increment (x++): আগে বর্তমান value ব্যবহার করে, তারপর মান বাড়ায়।\n-Pre-Increment (++x): আগে মান বাড়ায়, তারপর updated value ব্যবহার করে।",
           "tldr": "x++ আগে use পরে বাড়ে, ++x আগে বাড়ে পরে use হয়।",
           "comparisons": [
             {
-              "title": "Quick Comparison",
-              "headers": ["Expression", "Action"],
+              "title": "দ্রুত তুলনা",
+              "headers": [
+                "Expression",
+                "কাজ"
+              ],
               "rows": [
-                ["x++", "Use first, increment later"],
-                ["++x", "Increment first, then use"]
+                [
+                  "x++",
+                  "আগে ব্যবহার, পরে increment"
+                ],
+                [
+                  "++x",
+                  "আগে increment, তারপর ব্যবহার"
+                ]
               ]
             }
           ],
@@ -285,67 +333,85 @@
             {
               "language": "cpp",
               "code": "int x = 2;\nint value = x++;\ncout << value; // 2\ncout << x;     // 3",
-              "explanation": "Post-Increment Example"
+              "explanation": "Post-Increment-এর উদাহরণ"
             },
             {
               "language": "cpp",
               "code": "int x = 2;\nint value = ++x;\ncout << value; // 3\ncout << x;     // 3",
-              "explanation": "Pre-Increment Example"
+              "explanation": "Pre-Increment-এর উদাহরণ"
             }
           ],
           "questions": [
             {
               "question": "Are x++ and ++x always interchangeable?",
-              "answer": "No. They produce different results when the expression's value is used."
+              "answer": "না। যখন expression-এর value ব্যবহার করা হয়, তখন এগুলো আলাদা ফলাফল দেয়।"
             }
           ]
         },
         {
           "id": "topic-21",
-          "title": "FUNCTIONS, PARAMETERS & ARGUMENTS",
-          "explanation": "-Function: A reusable block of code that performs a specific task.\n-Parameters and arguments: Parameters are variables in a function, while arguments are the actual values given to the function.",
+          "title": "FUNCTIONS, PARAMETERS ও ARGUMENTS",
+          "explanation": "-Function: Code-এর একটি reusable block যা একটি নির্দিষ্ট কাজ করে।\n-Parameters and arguments: Parameters হলো function-এর ভেতরের variables, আর arguments হলো function call করার সময় দেওয়া আসল values।",
           "tldr": "Parameter function definition-এ থাকে, argument function call-এর সময় দেওয়া actual value।",
           "comparisons": [
             {
-              "title": "Parameter vs Argument",
-              "headers": ["Parameter", "Argument"],
+              "title": "Parameter বনাম Argument",
+              "headers": [
+                "Parameter",
+                "Argument"
+              ],
               "rows": [
                 [
-                  "Defined in the function declaration",
-                  "Passed during the function call"
+                  "Function declaration-এ define করা হয়",
+                  "Function call-এর সময় pass করা হয়"
                 ],
-                ["Acts as a local variable", "Provides the actual value"]
+                [
+                  "Local variable হিসেবে কাজ করে",
+                  "আসল value সরবরাহ করে"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is a function?",
-              "answer": "A reusable block of code designed to perform a specific task."
+              "answer": "একটি নির্দিষ্ট কাজ করার জন্য তৈরি code-এর reusable block।"
             },
             {
               "question": "What is the difference between a parameter and an argument?",
-              "answer": "A parameter is defined in a function declaration, while an argument is the actual value passed during a function call."
+              "answer": "Parameter function declaration-এ define করা হয়, আর argument হলো function call-এর সময় pass করা আসল value।"
             }
           ]
         },
         {
           "id": "topic-5",
-          "title": "CONTROL FLOW & LOOPS",
-          "explanation": "-Loops: Loops repeat a block of code multiple times. Types of Loops:for, while, do...while.",
+          "title": "CONTROL FLOW ও LOOPS",
+          "explanation": "-Loops: Loops একটি code block-কে একাধিকবার repeat করে। Loop-এর ধরন: for, while, do...while।",
           "tldr": "do...while condition false হলেও অন্তত একবার execute হবেই।",
           "comparisons": [
             {
-              "title": "Types of Loops",
-              "headers": ["Loop", "Best Use Case", "Condition Check"],
+              "title": "Loop-এর ধরন",
+              "headers": [
+                "Loop",
+                "সেরা ব্যবহার",
+                "Condition যাচাই"
+              ],
               "rows": [
-                ["for", "Number of iterations is known", "Before execution"],
+                [
+                  "for",
+                  "কতবার চলবে (iterations) তা জানা থাকলে",
+                  "Execute করার আগে"
+                ],
                 [
                   "while",
-                  "Iterations depend on a condition",
-                  "Before execution"
+                  "Iteration কোনো condition-এর ওপর নির্ভর করলে",
+                  "Execute করার আগে"
                 ],
-                ["do...while", "Must execute at least once", "After execution"]
+                [
+                  "do...while",
+                  "অন্তত একবার execute হতেই হবে এমন ক্ষেত্রে",
+                  "Execute করার পরে"
+                ]
               ]
             }
           ],
@@ -353,88 +419,133 @@
             {
               "language": "cpp",
               "code": "for (int i = 0; i < 5; i++) {\n    cout << i << endl;\n}",
-              "explanation": "Use when the number of iterations is known."
+              "explanation": "যখন iteration-এর সংখ্যা জানা থাকে তখন ব্যবহার করো।"
             },
             {
               "language": "cpp",
               "code": "int i = 0;\nwhile (i < 5) {\n    cout << i << endl;\n    i++;\n}",
-              "explanation": "Use when the number of iterations is unknown."
+              "explanation": "যখন iteration-এর সংখ্যা অজানা থাকে তখন ব্যবহার করো।"
             },
             {
               "language": "cpp",
               "code": "int i = 10;\ndo {\n    cout << i << endl;\n} while (i < 5);",
-              "explanation": "Runs the code block before checking the condition. The loop runs once even though the condition is false (Output: 10)."
+              "explanation": "Condition যাচাই করার আগেই code block চালায়। Condition false হওয়া সত্ত্বেও loop-টি একবার চলে (Output: 10)।"
             }
           ],
           "questions": [
             {
               "question": "Which loop guarantees at least one execution?",
-              "answer": "do...while."
+              "answer": "do...while loop অন্তত একবার execute হওয়ার নিশ্চয়তা দেয়।"
             }
           ]
         },
         {
           "id": "topic-4",
-          "title": "COMMON STRING & ARRAY OPERATIONS",
-          "explanation": "Essential Operations: Length, Character Access, Uppercase, Lowercase, Find, Search, Contains, Substring, Replace, Split, Join, Trim, Concatenate, Compare, Repeat.",
+          "title": "সাধারণ STRING ও ARRAY OPERATIONS",
+          "explanation": "প্রয়োজনীয় Operations: Length, Character Access, Uppercase, Lowercase, Find, Search, Contains, Substring, Replace, Split, Join, Trim, Concatenate, Compare, Repeat।",
           "tldr": "Built-in function use করার আগে complexity আর original data change হয় কিনা দেখে নাও।",
           "comparisons": [
             {
-              "title": "Common String Operations",
+              "title": "সাধারণ String Operations",
               "headers": [
                 "Operation",
                 "Time Complexity",
-                "New Memory",
-                "Behavior"
+                "নতুন Memory",
+                "আচরণ (Behavior)"
               ],
               "rows": [
-                ["Length", "O(1)", "No", "Returns the length"],
-                ["Character Access", "O(1)", "No", "Accesses a character"],
+                [
+                  "Length",
+                  "O(1)",
+                  "না",
+                  "Length return করে"
+                ],
+                [
+                  "Character Access",
+                  "O(1)",
+                  "না",
+                  "একটি character access করে"
+                ],
                 [
                   "Find / Contains",
                   "O(n)",
-                  "No",
-                  "Returns -1, false, or an error if the item is missing"
+                  "না",
+                  "Item না পাওয়া গেলে -1, false বা error return করে"
                 ],
-                ["Replace", "O(n)", "Yes", "Returns a new copy"],
-                ["Trim", "O(n)", "Yes", "Returns a new copy"],
-                ["Substring", "O(n)", "Yes", "Returns a new copy"]
+                [
+                  "Replace",
+                  "O(n)",
+                  "হ্যাঁ",
+                  "একটি নতুন copy return করে"
+                ],
+                [
+                  "Trim",
+                  "O(n)",
+                  "হ্যাঁ",
+                  "একটি নতুন copy return করে"
+                ],
+                [
+                  "Substring",
+                  "O(n)",
+                  "হ্যাঁ",
+                  "একটি নতুন copy return করে"
+                ]
               ]
             }
           ],
           "traps": [
             {
               "id": "trap-4-1",
-              "statement": "Is every built-in operation O(1)?",
-              "explanation": "No. Searching, copying, replacing, sorting, and creating substrings may require O(n) or more operations.",
+              "statement": "প্রতিটি built-in operation কি O(1)?",
+              "explanation": "না। Searching, copying, replacing, sorting এবং substring তৈরি করতে O(n) বা তার বেশি operation লাগতে পারে।",
               "category": "interview-gotcha"
             }
           ]
         },
         {
           "id": "topic-12",
-          "title": "COMMON COLLECTION DATA STRUCTURES",
-          "explanation": "Comparison of List, Set, and Tuple-like collection data structures across programming languages.",
+          "title": "সাধারণ COLLECTION DATA STRUCTURES",
+          "explanation": "বিভিন্ন programming language-এ List, Set এবং Tuple-এর মতো collection data structures-এর তুলনা।",
           "tldr": "List সাধারণত ordered ও mutable collection, Set unique elements রাখে, আর Tuple সাধারণত ordered ও immutable collection হিসেবে ব্যবহৃত হয়। Exact behavior language অনুযায়ী ভিন্ন হতে পারে।",
           "comparisons": [
             {
-              "title": "List, Set & Tuple Comparison",
-              "headers": ["Feature", "List", "Set", "Tuple"],
+              "title": "List, Set ও Tuple-এর তুলনা",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "List",
+                "Set",
+                "Tuple"
+              ],
               "rows": [
                 [
                   "Ordered",
-                  "Usually Yes",
-                  "Usually No positional indexing",
-                  "Usually Yes"
+                  "সাধারণত হ্যাঁ",
+                  "সাধারণত positional indexing নেই",
+                  "সাধারণত হ্যাঁ"
                 ],
-                ["Mutable", "Usually Yes", "Usually Yes", "Usually No"],
-                ["Duplicates", "Usually Yes", "No", "Usually Yes"],
-                ["Indexing", "Usually Yes", "Usually No", "Usually Yes"],
                 [
-                  "Primary Use",
-                  "Ordered collection of elements",
-                  "Unique elements and membership checking",
-                  "Fixed or immutable collection of elements"
+                  "Mutable",
+                  "সাধারণত হ্যাঁ",
+                  "সাধারণত হ্যাঁ",
+                  "সাধারণত না"
+                ],
+                [
+                  "Duplicates",
+                  "সাধারণত হ্যাঁ",
+                  "না",
+                  "সাধারণত হ্যাঁ"
+                ],
+                [
+                  "Indexing",
+                  "সাধারণত হ্যাঁ",
+                  "সাধারণত না",
+                  "সাধারণত হ্যাঁ"
+                ],
+                [
+                  "প্রধান ব্যবহার",
+                  "Element-গুলোর ordered collection",
+                  "Unique elements এবং membership checking",
+                  "Element-গুলোর fixed বা immutable collection"
                 ]
               ]
             }
@@ -442,106 +553,138 @@
           "questions": [
             {
               "question": "Why are sets useful in algorithms?",
-              "answer": "Sets provide efficient average-case membership checking in many languages and are useful for duplicate detection and lookup problems."
+              "answer": "অনেক language-এ sets গড়ে (average-case) দ্রুত membership checking দেয় এবং duplicate খোঁজা ও lookup সমস্যার জন্য খুবই কাজের।"
             }
           ]
         },
         {
           "id": "topic-6",
-          "title": "CALLBACK FUNCTIONS & forEach()",
-          "explanation": "-Callback:A callback function is a function passed as an argument to another function and executed by that function. \nforEach(): Executes a callback function once for each element of an array.",
+          "title": "CALLBACK FUNCTIONS ও forEach()",
+          "explanation": "-Callback: Callback function হলো এমন একটি function যা অন্য একটি function-এ argument হিসেবে pass করা হয় এবং সেই function-টি এটি execute করে।\nforEach(): Array-র প্রতিটি element-এর জন্য একটি callback function একবার করে execute করে।",
           "tldr": "forEach() দিয়ে loop করা সহজ, কিন্তু মাঝপথে break করা যায় না।",
           "codeSnippets": [
             {
               "language": "javascript",
               "code": "const numbers = [10, 20, 30];\nfunction logItem(item) {\n    console.log(item);\n}\nnumbers.forEach(logItem);\n\n// Arrow Function Version\nnumbers.forEach((item) => {\n    console.log(item);\n});",
-              "explanation": "Callback and forEach() example"
+              "explanation": "Callback এবং forEach()-এর উদাহরণ"
             },
             {
               "language": "javascript",
               "code": "const numbers = [1, 2, 3];\nconst result = numbers.map((x) => x * 2);\nconsole.log(result); // [2, 4, 6]",
-              "explanation": "Difference between forEach() and map()"
+              "explanation": "forEach() এবং map()-এর মধ্যে পার্থক্য"
             }
           ],
           "traps": [
             {
               "id": "trap-6-1",
-              "statement": "You can use break or continue inside forEach().",
-              "explanation": "You generally cannot use break or continue inside a normal forEach() callback. If you need early termination, consider: for, for...of, .some(), .every(), .find().",
+              "statement": "forEach()-এর ভেতরে break বা continue ব্যবহার করা যায়।",
+              "explanation": "সাধারণ forEach() callback-এর ভেতরে break বা continue ব্যবহার করা যায় না। মাঝপথে থামাতে হলে for, for...of, .some(), .every() বা .find() ব্যবহার করো।",
               "category": "common-mistake"
             }
           ],
           "questions": [
             {
               "question": "What is the difference between forEach() and map()?",
-              "answer": "forEach() is mainly used for side effects. map() transforms elements and returns a new array."
+              "answer": "forEach() মূলত side effects-এর জন্য ব্যবহৃত হয়। আর map() element-গুলো transform করে একটি নতুন array return করে।"
             }
           ]
         },
         {
           "id": "topic-22",
-          "title": "HIGHER-ORDER FUNCTIONS & ARRAY METHODS",
-          "explanation": "-Higher-order function: A function that takes another function as an argument or returns a function.\nCommon examples: JavaScript methods like map, filter, reduce, find, some, and every use callback functions.",
+          "title": "HIGHER-ORDER FUNCTIONS ও ARRAY METHODS",
+          "explanation": "-Higher-order function: এমন একটি function যা অন্য একটি function-কে argument হিসেবে নেয় অথবা একটি function return করে।\nসাধারণ উদাহরণ: JavaScript-এর map, filter, reduce, find, some এবং every method-গুলো callback function ব্যবহার করে।",
           "tldr": "Callback function হলো অন্য function-এ argument হিসেবে দেওয়া function; Higher-order function হলো যে function অন্য function গ্রহণ করে বা return করে।",
           "comparisons": [
             {
-              "title": "Common JavaScript Array Methods",
-              "headers": ["Method", "Purpose", "Returns"],
+              "title": "সাধারণ JavaScript Array Methods",
+              "headers": [
+                "Method",
+                "উদ্দেশ্য",
+                "কী Return করে"
+              ],
               "rows": [
                 [
                   "forEach",
-                  "Perform an action for each element",
-                  "Usually undefined"
+                  "প্রতিটি element-এর জন্য একটি কাজ করা",
+                  "সাধারণত undefined"
                 ],
-                ["map", "Transform each element", "New array"],
-                ["filter", "Keep matching elements", "New array"],
+                [
+                  "map",
+                  "প্রতিটি element-কে transform করা",
+                  "নতুন array"
+                ],
+                [
+                  "filter",
+                  "শর্ত মেলে এমন element-গুলো রাখা",
+                  "নতুন array"
+                ],
                 [
                   "reduce",
-                  "Combine elements into one result",
+                  "Element-গুলোকে মিলিয়ে একটি ফলাফলে আনা",
                   "Accumulated value"
                 ],
                 [
                   "find",
-                  "Find the first matching element",
-                  "Element or undefined"
+                  "প্রথম যে element-টি মেলে তা খোঁজা",
+                  "Element অথবা undefined"
                 ],
-                ["some", "Check whether at least one matches", "Boolean"],
-                ["every", "Check whether all match", "Boolean"]
+                [
+                  "some",
+                  "অন্তত একটি মেলে কিনা যাচাই করা",
+                  "Boolean"
+                ],
+                [
+                  "every",
+                  "সবগুলো মেলে কিনা যাচাই করা",
+                  "Boolean"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is a higher-order function?",
-              "answer": "A function that accepts another function as an argument, returns a function, or both."
+              "answer": "এমন একটি function যা অন্য function-কে argument হিসেবে গ্রহণ করে, অথবা একটি function return করে, কিংবা দুটোই করে।"
             },
             {
               "question": "What is the difference between map() and filter()?",
-              "answer": "map() transforms every element and returns a new array, while filter() returns a new array containing only elements that satisfy a condition."
+              "answer": "map() প্রতিটি element-এর ওপর operation চালিয়ে নতুন array return করে। অন্যদিকে, filter() নির্দিষ্ট condition অনুযায়ী element নির্বাচন করে নতুন array return করে।"
             },
             {
               "question": "What is the difference between find() and filter()?",
-              "answer": "find() returns the first matching element, while filter() returns all matching elements in a new array."
+              "answer": "find() প্রথম যে element-টি মেলে শুধু সেটিই return করে, আর filter() শর্ত মেলে এমন সব element নিয়ে একটি নতুন array return করে।"
             }
           ]
         },
         {
           "id": "topic-13",
           "title": "RECURSION",
-          "explanation": "-Recursion: Recursion is a programming technique where a function calls itself to solve smaller versions of the same problem.\n Note: Every recursive solution requires a Base Case and a Recursive Case.",
+          "explanation": "-Recursion: Recursion হলো এমন একটি programming কৌশল, যেখানে একটি function একই সমস্যার ছোট সংস্করণ সমাধান করতে নিজেকেই call করে।\n নোট: প্রতিটি recursive সমাধানে একটি Base Case এবং একটি Recursive Case থাকতে হয়।",
           "tldr": "Function নিজেকে ছোট problem নিয়ে বারবার call করে, Base Case এ গিয়ে থামে।",
           "comparisons": [
             {
-              "title": "Recursion vs Iteration",
-              "headers": ["Recursion", "Iteration"],
+              "title": "Recursion বনাম Iteration",
+              "headers": [
+                "Recursion",
+                "Iteration"
+              ],
               "rows": [
-                ["Function calls itself", "Uses loops"],
-                ["Uses call stack", "Usually uses less stack memory"],
                 [
-                  "Often easier for tree problems",
-                  "Often efficient for simple repetition"
+                  "Function নিজেকেই call করে",
+                  "Loops ব্যবহার করে"
                 ],
-                ["Risk of stack overflow", "No recursive stack growth"]
+                [
+                  "Call stack ব্যবহার করে",
+                  "সাধারণত কম stack memory ব্যবহার করে"
+                ],
+                [
+                  "Tree-সংক্রান্ত সমস্যার জন্য প্রায়ই সহজ",
+                  "সাধারণ পুনরাবৃত্তির জন্য প্রায়ই বেশি দক্ষ"
+                ],
+                [
+                  "Stack overflow-এর ঝুঁকি থাকে",
+                  "Recursive stack বাড়ে না"
+                ]
               ]
             }
           ],
@@ -549,14 +692,14 @@
             {
               "language": "python",
               "code": "def factorial(n):\n    if n == 0:\n        return 1\n    return n * factorial(n - 1)",
-              "explanation": "Factorial Example"
+              "explanation": "Factorial-এর উদাহরণ"
             }
           ],
           "traps": [
             {
               "id": "trap-13-1",
-              "statement": "What happens if recursion has no base case?",
-              "explanation": "The function may continue calling itself until the call stack limit is exceeded, causing a stack overflow or recursion error.",
+              "statement": "Recursion-এ base case না থাকলে কী হয়?",
+              "explanation": "Function-টি call stack-এর সীমা ছাড়িয়ে যাওয়া পর্যন্ত নিজেকে call করতেই থাকে, ফলে stack overflow বা recursion error ঘটে।",
               "category": "common-mistake"
             }
           ]
@@ -564,18 +707,42 @@
         {
           "id": "topic-7",
           "title": "TIME COMPLEXITY",
-          "explanation": "-Time Complexity: Describes how the number of operations performed by an algorithm grows as the input size n increases. It does not measure actual execution time in seconds.",
+          "explanation": "-Time Complexity: Input size n বাড়ার সাথে সাথে কোনো algorithm-এর operation সংখ্যা কীভাবে বাড়ে তা বোঝায়। এটি সেকেন্ডে আসল execution time মাপে না।",
           "tldr": "Input বাড়লে algorithm-এর কাজ কত দ্রুত বাড়ে, সেটাই Time Complexity।",
           "comparisons": [
             {
-              "title": "Common Complexities",
-              "headers": ["Complexity", "Meaning", "Example"],
+              "title": "সাধারণ Complexities",
+              "headers": [
+                "Complexity",
+                "অর্থ",
+                "উদাহরণ"
+              ],
               "rows": [
-                ["O(1)", "Constant", "Array index access"],
-                ["O(log n)", "Logarithmic", "Binary search"],
-                ["O(n)", "Linear", "Linear search"],
-                ["O(n log n)", "Linearithmic", "Merge sort"],
-                ["O(n²)", "Quadratic", "Nested loops"]
+                [
+                  "O(1)",
+                  "Constant",
+                  "Array index access"
+                ],
+                [
+                  "O(log n)",
+                  "Logarithmic",
+                  "Binary search"
+                ],
+                [
+                  "O(n)",
+                  "Linear",
+                  "Linear search"
+                ],
+                [
+                  "O(n log n)",
+                  "Linearithmic",
+                  "Merge sort"
+                ],
+                [
+                  "O(n²)",
+                  "Quadratic",
+                  "Nested loops"
+                ]
               ]
             }
           ],
@@ -583,19 +750,19 @@
             {
               "language": "cpp",
               "code": "for (int i = 0; i < n; i++) {\n    cout << i;\n}",
-              "explanation": "Example: O(n) - The loop runs n times."
+              "explanation": "উদাহরণ: O(n) - Loop-টি n বার চলে।"
             },
             {
               "language": "cpp",
               "code": "for (int i = 0; i < n; i++) {\n    for (int j = 0; j < n; j++) {\n        cout << i << j;\n    }\n}",
-              "explanation": "Example: O(n²) - Time Complexity is quadratic."
+              "explanation": "উদাহরণ: O(n²) - Time Complexity হলো quadratic।"
             }
           ],
           "traps": [
             {
               "id": "trap-7-1",
-              "statement": "Do two loops always mean O(n²)?",
-              "explanation": "No. Consecutive loops result in O(n) + O(n) = O(2n) = O(n). Nested loops may produce O(n²).",
+              "statement": "দুটি loop থাকলেই কি সবসময় O(n²) হয়?",
+              "explanation": "না। পরপর (consecutive) দুটি loop থাকলে O(n) + O(n) = O(2n) = O(n) হয়। Nested loop থাকলে O(n²) হতে পারে।",
               "category": "interview-gotcha"
             }
           ]
@@ -603,7 +770,7 @@
         {
           "id": "topic-8",
           "title": "SPACE COMPLEXITY",
-          "explanation": "-Space Complexity: Measures how an algorithm's memory usage grows as input size increases.",
+          "explanation": "-Space Complexity: Input size বাড়ার সাথে সাথে কোনো algorithm-এর memory ব্যবহার কীভাবে বাড়ে তা পরিমাপ করে।",
           "tldr": "Input বাড়লে algorithm-এর extra memory কত বাড়ে, সেটাই Space Complexity।",
           "codeSnippets": [
             {
@@ -614,57 +781,99 @@
             {
               "language": "cpp",
               "code": "vector<int> result(n);",
-              "explanation": "Example with Extra Array. Extra space: O(n)"
+              "explanation": "Extra Array-র উদাহরণ। Extra space: O(n)"
             }
           ],
           "questions": [
             {
               "question": "Does input memory always count as extra space?",
-              "answer": "Usually, interviewers distinguish between input space and auxiliary space. Always clarify whether you are discussing total space or extra space used by the algorithm."
+              "answer": "সাধারণত interviewer-রা input space এবং auxiliary space-এর মধ্যে পার্থক্য করেন। তুমি total space নাকি algorithm-এর extra space নিয়ে কথা বলছ, তা সবসময় পরিষ্কার করে বলবে।"
             }
           ]
         },
         {
           "id": "topic-10",
           "title": "OBJECT-ORIENTED PROGRAMMING CONCEPTS",
-          "explanation": "-Object-Oriented Programming (OOP): OOP is a programming design that organizes software around objects. An object combines data (attributes) and behavior (methods).\nThe four pillars are: Encapsulation, Inheritance, Abstraction, Polymorphism.",
+          "explanation": "-Object-Oriented Programming (OOP): OOP হলো এমন একটি programming design যা software-কে object-কে কেন্দ্র করে সাজায়। একটি object data (attributes) এবং behavior (methods)-কে একসাথে রাখে।\nএর চারটি স্তম্ভ হলো: Encapsulation, Inheritance, Abstraction, Polymorphism।",
           "tldr": "Class হলো blueprint, Object হলো blueprint থেকে তৈরি real instance। Procedural-এ function main, OOP-তে object main।",
           "comparisons": [
             {
-              "title": "Class vs Object",
-              "headers": ["Class", "Object"],
+              "title": "Class বনাম Object",
+              "headers": [
+                "Class",
+                "Object"
+              ],
               "rows": [
-                ["Blueprint", "Instance"],
-                ["Defines structure", "Contains actual state"],
-                ["Used to create objects", "Created from a class"],
-                ["Logical design", "Runtime entity"]
+                [
+                  "Blueprint (নকশা)",
+                  "Instance (বাস্তব রূপ)"
+                ],
+                [
+                  "Structure define করে",
+                  "আসল state ধারণ করে"
+                ],
+                [
+                  "Object তৈরিতে ব্যবহৃত হয়",
+                  "Class থেকে তৈরি হয়"
+                ],
+                [
+                  "Logical design",
+                  "Runtime entity"
+                ]
               ]
             },
             {
-              "title": "Procedural Programming vs OOP",
-              "headers": ["Procedural Programming", "OOP"],
+              "title": "Procedural Programming বনাম OOP",
+              "headers": [
+                "Procedural Programming",
+                "OOP"
+              ],
               "rows": [
-                ["Focuses on functions", "Focuses on objects"],
                 [
-                  "Data and functions are separate",
-                  "Data and methods are grouped"
+                  "Function-এর ওপর গুরুত্ব দেয়",
+                  "Object-এর ওপর গুরুত্ব দেয়"
                 ],
-                ["Good for small programs", "Good for complex applications"],
-                ["Less abstraction", "Supports abstraction"],
-                ["Less data protection", "Supports encapsulation"]
+                [
+                  "Data এবং function আলাদা থাকে",
+                  "Data এবং method একসাথে থাকে"
+                ],
+                [
+                  "ছোট program-এর জন্য ভালো",
+                  "জটিল application-এর জন্য ভালো"
+                ],
+                [
+                  "কম abstraction",
+                  "Abstraction সমর্থন করে"
+                ],
+                [
+                  "কম data সুরক্ষা",
+                  "Encapsulation সমর্থন করে"
+                ]
               ]
             },
             {
-              "title": "Overloading vs Overriding",
-              "headers": ["Overloading", "Overriding"],
+              "title": "Overloading বনাম Overriding",
+              "headers": [
+                "Overloading",
+                "Overriding"
+              ],
               "rows": [
-                ["Same function name", "Same method signature"],
                 [
-                  "Different parameters",
-                  "Derived class changes inherited behavior"
+                  "একই function নাম",
+                  "একই method signature"
                 ],
-                ["Usually compile-time", "Runtime polymorphism"],
-                ["Same class/scope", "Base and derived classes"]
+                [
+                  "ভিন্ন parameter তালিকা",
+                  "Derived class inherited behavior পরিবর্তন করে"
+                ],
+                [
+                  "সাধারণত compile-time",
+                  "Runtime polymorphism"
+                ],
+                [
+                  "একই class/scope-এ",
+                  "Base এবং derived class-এ"
+                ]
               ]
             }
           ],
@@ -672,80 +881,89 @@
             {
               "language": "cpp",
               "code": "class Car {\npublic:\n    string brand;\n    void drive() {\n        cout << \"Driving\";\n    }\n};\n\n int main(){\n    Car myCar;\n    return 0;\n}",
-              "explanation": "Class and Object example. Car is the class, myCar is the object."
+              "explanation": "Class এবং Object-এর উদাহরণ। এখানে Car হলো class, আর myCar হলো object।"
             },
             {
               "language": "cpp",
               "code": "class Car {\npublic:\n    string brand;\n    string model;\n    Car() {\n        brand = \"Unknown\";\n        model = \"Unknown\";\n    }\n    Car(string b, string m) {\n        brand = b;\n        model = m;\n    }\n};",
-              "explanation": "Constructor Overloading: Default and Parameterized Constructors."
+              "explanation": "Constructor Overloading: Default এবং Parameterized Constructors।"
             },
             {
               "language": "cpp",
               "code": "class Employee {\nprivate:\n    int salary;\npublic:\n    void setSalary(int s) {\n        if (s >= 0) salary = s;\n    }\n    int getSalary() {\n        return salary;\n    }\n};",
-              "explanation": "Encapsulation with Getters and Setters."
+              "explanation": "Getters এবং Setters-এর মাধ্যমে Encapsulation।"
             },
             {
               "language": "cpp",
               "code": "class Animal {\npublic:\n    void eat() { cout << \"Eating\"; }\n};\nclass Dog : public Animal {\npublic:\n    void bark() { cout << \"Barking\"; }\n};",
-              "explanation": "Inheritance Example"
+              "explanation": "Inheritance-এর উদাহরণ"
             },
             {
               "language": "cpp",
               "code": "class Appliance {\npublic:\n    virtual void turnOn() = 0; // Pure Virtual Function\n};\nclass Fan : public Appliance {\npublic:\n    void turnOn() override {\n        cout << \"Fan is spinning.\" << endl;\n    }\n};",
-              "explanation": "Abstraction Example"
+              "explanation": "Abstraction-এর উদাহরণ"
             },
             {
               "language": "cpp",
               "code": "class Animal {\npublic:\n    virtual void makeSound() {\n        cout << \"Generic sound\" << endl;\n    }\n};\nclass Dog : public Animal {\npublic:\n    void makeSound() override {\n        cout << \"Woof!\" << endl;\n    }\n};\n\nAnimal* animal = new Dog();\nanimal->makeSound(); // Woof!",
-              "explanation": "Runtime Polymorphism Example"
+              "explanation": "Runtime Polymorphism-এর উদাহরণ"
             }
           ],
           "traps": [
             {
               "id": "trap-10-1",
-              "statement": "Does a class always consume no memory?",
-              "explanation": "That statement is oversimplified. Objects consume memory for instance data. Static members and implementation details may also require memory.",
+              "statement": "একটি class কি কখনোই কোনো memory নেয় না?",
+              "explanation": "এই কথাটি অতি সরলীকরণ। Object-গুলো instance data-র জন্য memory নেয়। এছাড়া static members এবং implementation details-এর জন্যও memory লাগতে পারে।",
               "category": "conceptual"
             },
             {
               "id": "trap-10-2",
-              "statement": "Can a constructor have a return type?",
-              "explanation": "No. A constructor does not have a return type, including void.",
+              "statement": "Constructor-এর কি কোনো return type থাকতে পারে?",
+              "explanation": "না। Constructor-এর কোনো return type থাকে না, এমনকি void-ও না।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-10-3",
-              "statement": "Is encapsulation simply making every variable private?",
-              "explanation": "No. The main goal is to control access and protect the object's valid state. Getters and setters should provide meaningful control when necessary.",
+              "statement": "Encapsulation মানে কি শুধু সব variable-কে private করে দেওয়া?",
+              "explanation": "না। এর মূল লক্ষ্য হলো access নিয়ন্ত্রণ করা এবং object-এর valid state রক্ষা করা। প্রয়োজন অনুযায়ী getters ও setters অর্থবহ নিয়ন্ত্রণ দেবে।",
               "category": "conceptual"
             },
             {
               "id": "trap-10-4",
-              "statement": "What problem can multiple inheritance cause?",
-              "explanation": "It can cause ambiguity, including the Diamond Problem. C++ can handle this using techniques such as virtual inheritance.",
+              "statement": "Multiple inheritance কী সমস্যা তৈরি করতে পারে?",
+              "explanation": "এটি ambiguity তৈরি করতে পারে, যার মধ্যে Diamond Problem অন্যতম। C++-এ virtual inheritance-এর মতো কৌশল দিয়ে এটি সমাধান করা যায়।",
               "category": "common-mistake"
             }
           ]
         },
         {
           "id": "topic-23",
-          "title": "CONSTRUCTOR & DESTRUCTOR",
-          "explanation": "-Constructor: A constructor initializes an object when it is created.\n-Destructor: A destructor performs cleanup when an object is destroyed in languages such as C++ that provide deterministic object destruction.",
+          "title": "CONSTRUCTOR ও DESTRUCTOR",
+          "explanation": "-Constructor: Object তৈরি হওয়ার সময় constructor সেটিকে initialize করে।\n-Destructor: C++-এর মতো deterministic object destruction দেয় এমন language-এ object destroy হওয়ার সময় destructor cleanup কাজ করে।",
           "tldr": "Constructor object তৈরি হওয়ার সময় initialize করে; Destructor object destroy হওয়ার সময় cleanup করে।",
           "comparisons": [
             {
-              "title": "Constructor vs Destructor",
-              "headers": ["Constructor", "Destructor"],
+              "title": "Constructor বনাম Destructor",
+              "headers": [
+                "Constructor",
+                "Destructor"
+              ],
               "rows": [
-                ["Initializes an object", "Performs cleanup"],
                 [
-                  "Called during object creation",
-                  "Called when object lifetime ends in C++"
+                  "Object initialize করে",
+                  "Cleanup কাজ করে"
                 ],
-                ["Can be overloaded in C++", "Cannot be overloaded in C++"],
                 [
-                  "Has the same name as the class",
-                  "Uses ~ClassName syntax in C++"
+                  "Object তৈরির সময় call হয়",
+                  "C++-এ object-এর lifetime শেষ হলে call হয়"
+                ],
+                [
+                  "C++-এ overload করা যায়",
+                  "C++-এ overload করা যায় না"
+                ],
+                [
+                  "Class-এর নামের মতোই নাম হয়",
+                  "C++-এ ~ClassName syntax ব্যবহার করে"
                 ]
               ]
             }
@@ -753,85 +971,100 @@
           "questions": [
             {
               "question": "Can a constructor have a return type?",
-              "answer": "No. A constructor does not have a return type, including void."
+              "answer": "না। Constructor-এর কোনো return type থাকে না, এমনকি void-ও না।"
             },
             {
               "question": "Can a destructor be overloaded?",
-              "answer": "No. A class can have only one destructor."
+              "answer": "না। একটি class-এ মাত্র একটিই destructor থাকতে পারে।"
             },
             {
               "question": "What is a copy constructor?",
-              "answer": "A constructor that creates an object from another object of the same class, commonly used to copy its state."
+              "answer": "এমন একটি constructor যা একই class-এর আরেকটি object থেকে নতুন object তৈরি করে—সাধারণত তার state copy করার জন্য ব্যবহৃত হয়।"
             }
           ]
         },
         {
           "id": "topic-24",
           "title": "ACCESS MODIFIERS",
-          "explanation": "Access modifiers control where class members can be accessed.\n-> Common C++ access modifiers are public, private, and protected.",
+          "explanation": "Access modifiers নিয়ন্ত্রণ করে class-এর member-গুলো কোথা থেকে access করা যাবে।\n-> সাধারণ C++ access modifiers হলো public, private এবং protected।",
           "tldr": "public everywhere accessible, private class-এর ভিতরে controlled access, protected class ও derived class-এর জন্য accessible।",
           "comparisons": [
             {
               "title": "C++ Access Modifiers",
-              "headers": ["Modifier", "Typical Access"],
+              "headers": [
+                "Modifier",
+                "সাধারণ Access"
+              ],
               "rows": [
-                ["public", "Accessible from outside the class"],
-                ["private", "Accessible within the class"],
-                ["protected", "Accessible within the class and derived classes"]
+                [
+                  "public",
+                  "Class-এর বাইরে থেকেও access করা যায়"
+                ],
+                [
+                  "private",
+                  "শুধু class-এর ভেতর থেকেই access করা যায়"
+                ],
+                [
+                  "protected",
+                  "Class এবং derived class-গুলোর ভেতর থেকে access করা যায়"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "What is the purpose of access modifiers?",
-              "answer": "They control access to class members and help enforce encapsulation."
+              "answer": "এগুলো class member-গুলোর access নিয়ন্ত্রণ করে এবং encapsulation নিশ্চিত করতে সাহায্য করে।"
             }
           ]
         },
         {
           "id": "topic-25",
-          "title": "VIRTUAL FUNCTIONS & DYNAMIC BINDING",
-          "explanation": "A virtual function allows a derived class implementation to be selected through a base-class pointer or reference at runtime. This enables runtime polymorphism in C++.",
+          "title": "VIRTUAL FUNCTIONS ও DYNAMIC BINDING",
+          "explanation": "Virtual function runtime-এ একটি base-class pointer বা reference-এর মাধ্যমে derived class-এর implementation নির্বাচন করার সুযোগ দেয়। এর মাধ্যমেই C++-এ runtime polymorphism সম্ভব হয়।",
           "tldr": "virtual function runtime-এ actual object-এর overridden method select করতে সাহায্য করে।",
           "codeSnippets": [
             {
               "language": "cpp",
               "code": "class Animal {\npublic:\n    virtual void sound() { cout << \"Animal\"; }\n};\n\nclass Dog : public Animal {\npublic:\n    void sound() override { cout << \"Dog\"; }\n};\n\nAnimal* a = new Dog();\na->sound(); // Dog",
-              "explanation": "Runtime dispatch through a virtual function."
+              "explanation": "Virtual function-এর মাধ্যমে runtime dispatch।"
             }
           ],
           "questions": [
             {
               "question": "Why is the virtual keyword used in C++?",
-              "answer": "It enables dynamic dispatch so an overridden derived-class method can be selected at runtime through a base-class pointer or reference."
+              "answer": "এটি dynamic dispatch চালু করে, যাতে base-class pointer বা reference-এর মাধ্যমে runtime-এ overridden derived-class method নির্বাচন করা যায়।"
             },
             {
               "question": "What is dynamic binding?",
-              "answer": "Dynamic binding means the method implementation to execute is determined at runtime based on the actual object type."
+              "answer": "Dynamic binding মানে হলো কোন method implementation execute হবে তা runtime-এ আসল object type-এর ওপর ভিত্তি করে ঠিক করা হয়।"
             }
           ]
         },
         {
           "id": "topic-26",
           "title": "ABSTRACT CLASS VS INTERFACE",
-          "explanation": "-Abstract class: A class that provides common features and can have both complete and incomplete methods.\n-Interface: A set of rules that a class must follow by providing its own implementation.",
+          "explanation": "-Abstract class: এমন একটি class যা common বৈশিষ্ট্য দেয় এবং এতে সম্পূর্ণ (complete) ও অসম্পূর্ণ (incomplete) উভয় ধরনের method থাকতে পারে।\n-Interface: এমন কিছু নিয়মের সমষ্টি যা কোনো class-কে নিজের implementation দিয়ে মেনে চলতে হয়।",
           "tldr": "Abstract class shared implementation রাখতে পারে; Interface মূলত behavior-এর contract define করে।",
           "comparisons": [
             {
-              "title": "Abstract Class vs Interface",
-              "headers": ["Abstract Class", "Interface"],
+              "title": "Abstract Class বনাম Interface",
+              "headers": [
+                "Abstract Class",
+                "Interface"
+              ],
               "rows": [
                 [
-                  "Can contain implemented behavior",
-                  "Primarily defines a contract"
+                  "Implemented behavior থাকতে পারে",
+                  "মূলত একটি contract define করে"
                 ],
                 [
-                  "Can contain state depending on language",
-                  "Usually focuses on required behavior"
+                  "Language অনুযায়ী state থাকতে পারে",
+                  "সাধারণত প্রয়োজনীয় behavior-এর ওপর গুরুত্ব দেয়"
                 ],
                 [
-                  "Represents a shared base abstraction",
-                  "Represents a capability or contract"
+                  "একটি shared base abstraction বোঝায়",
+                  "একটি capability বা contract বোঝায়"
                 ]
               ]
             }
@@ -839,39 +1072,54 @@
           "questions": [
             {
               "question": "What is an abstract class?",
-              "answer": "A class intended to serve as a base abstraction and generally cannot be instantiated directly when it contains abstract operations."
+              "answer": "এমন একটি class যা base abstraction হিসেবে কাজ করার জন্য তৈরি এবং এতে abstract operation থাকলে সাধারণত সরাসরি instantiate করা যায় না।"
             },
             {
               "question": "What is an interface?",
-              "answer": "An interface defines a contract of behavior that implementing classes must provide; exact syntax and capabilities depend on the language."
+              "answer": "Interface হলো behavior-এর একটি contract যা implement করা class-গুলোকে প্রদান করতে হয়; এর সঠিক syntax ও সুবিধা language অনুযায়ী ভিন্ন হয়।"
             }
           ]
         },
         {
           "id": "topic-27",
-          "title": "ERROR & EXCEPTION HANDLING",
-          "explanation": "Error handling allows a program to detect, handle, or propagate abnormal situations instead of failing unexpectedly. Exception mechanisms vary between programming languages.",
+          "title": "ERROR ও EXCEPTION HANDLING",
+          "explanation": "Error handling program-কে অপ্রত্যাশিতভাবে crash না করে অস্বাভাবিক পরিস্থিতি শনাক্ত, handle বা propagate করার সুযোগ দেয়। Exception-এর পদ্ধতি বিভিন্ন programming language-এ ভিন্ন হতে পারে।",
           "tldr": "Exception handling unexpected runtime situations safely handle বা propagate করতে সাহায্য করে।",
           "comparisons": [
             {
-              "title": "Common Exception Handling Concepts",
-              "headers": ["Concept", "Purpose"],
+              "title": "সাধারণ Exception Handling ধারণা",
+              "headers": [
+                "ধারণা",
+                "উদ্দেশ্য"
+              ],
               "rows": [
-                ["try", "Contains code that may produce an exception"],
-                ["catch", "Handles a matching exception"],
-                ["finally", "Runs cleanup code in languages that support it"],
-                ["throw", "Explicitly raises an exception"]
+                [
+                  "try",
+                  "যে code-এ exception হতে পারে তা এর ভেতর থাকে"
+                ],
+                [
+                  "catch",
+                  "মিলে যাওয়া exception handle করে"
+                ],
+                [
+                  "finally",
+                  "যেসব language সমর্থন করে, সেখানে cleanup code চালায়"
+                ],
+                [
+                  "throw",
+                  "সরাসরি একটি exception ছুঁড়ে (raise) দেয়"
+                ]
               ]
             }
           ],
           "questions": [
             {
               "question": "Why is exception handling important?",
-              "answer": "It allows programs to handle abnormal situations gracefully and separate error-handling logic from normal program flow."
+              "answer": "এটি program-কে অস্বাভাবিক পরিস্থিতি সুন্দরভাবে handle করতে সাহায্য করে এবং error-handling logic-কে স্বাভাবিক program flow থেকে আলাদা রাখে।"
             },
             {
               "question": "What is the purpose of try-catch?",
-              "answer": "try contains potentially failing code, while catch handles an exception raised from that code."
+              "answer": "try-এর ভেতরে সম্ভাব্য error তৈরি হতে পারে এমন code থাকে, আর catch সেই code থেকে আসা exception handle করে।"
             }
           ]
         },
@@ -883,11 +1131,23 @@
           "comparisons": [
             {
               "title": "Library vs Namespace",
-              "headers": ["Library", "Namespace"],
+              "headers": [
+                "Library",
+                "Namespace"
+              ],
               "rows": [
-                ["Collection of reusable code", "Logical naming scope"],
-                ["Provides functionality", "Prevents naming conflicts"],
-                ["Usually imported or linked", "Used for organization"]
+                [
+                  "Collection of reusable code",
+                  "Logical naming scope"
+                ],
+                [
+                  "Provides functionality",
+                  "Prevents naming conflicts"
+                ],
+                [
+                  "Usually imported or linked",
+                  "Used for organization"
+                ]
               ]
             }
           ],
@@ -900,26 +1160,26 @@
         },
         {
           "id": "topic-28",
-          "title": "COMMON PROGRAMMING PITFALLS",
-          "explanation": "Programming interviews often test awareness of common mistakes involving memory, references, loops, object state, and function behavior.",
+          "title": "সাধারণ PROGRAMMING PITFALLS",
+          "explanation": "Programming interview-এ প্রায়ই memory, references, loops, object state এবং function behavior-সংক্রান্ত সাধারণ ভুলগুলো সম্পর্কে সচেতনতা যাচাই করা হয়।",
           "tldr": "Interview-এ শুধু syntax না, common bugs এবং edge cases চিনতে পারাও important।",
           "keyPoints": [
-            "Null or invalid pointer dereferencing can cause undefined behavior.",
-            "Infinite loops can occur when loop conditions never become false.",
-            "Stack overflow can occur because of excessive recursion or deeply nested calls.",
-            "Shared object references can cause unexpected mutations.",
-            "Using a shallow copy does not necessarily isolate nested objects.",
-            "Incorrect boundary conditions can cause off-by-one errors.",
-            "Resource management should be handled appropriately for the language and runtime."
+            "Null বা invalid pointer dereference করলে undefined behavior হতে পারে।",
+            "Loop condition কখনো false না হলে infinite loop তৈরি হতে পারে।",
+            "অতিরিক্ত recursion বা গভীরভাবে nested call-এর কারণে stack overflow হতে পারে।",
+            "Shared object references অপ্রত্যাশিত mutation ঘটাতে পারে।",
+            "Shallow copy ব্যবহার করলে nested object-গুলো আলাদা নাও হতে পারে।",
+            "ভুল boundary condition-এর কারণে off-by-one error হতে পারে।",
+            "Language এবং runtime অনুযায়ী সঠিকভাবে resource management করা উচিত।"
           ],
           "questions": [
             {
               "question": "What is an off-by-one error?",
-              "answer": "An off-by-one error occurs when a loop or index boundary is one position too high or too low."
+              "answer": "যখন কোনো loop বা index boundary এক ঘর বেশি বা এক ঘর কম হয়ে যায়, তখন off-by-one error ঘটে।"
             },
             {
               "question": "What is an infinite loop?",
-              "answer": "A loop that never reaches its termination condition and continues executing indefinitely."
+              "answer": "এমন একটি loop যা কখনোই তার থামার শর্তে (termination condition) পৌঁছায় না এবং অনির্দিষ্টকাল ধরে চলতেই থাকে।"
             }
           ]
         }
@@ -931,68 +1191,68 @@
       "topics": [
         {
           "id": "topic-14",
-          "title": "COMMON INTERVIEW QUESTIONS",
-          "explanation": "Frequently asked interview questions covering core OOP concepts and logic.",
+          "title": "সাধারণ INTERVIEW QUESTIONS",
+          "explanation": "মূল OOP ধারণা এবং logic নিয়ে বারবার জিজ্ঞাসা করা interview প্রশ্নগুলো।",
           "questions": [
             {
               "question": "Q1. What is the difference between a Class and an Object?",
-              "answer": "A class is a blueprint that defines properties and behavior. An object is an instance created from that class and contains actual runtime state."
+              "answer": "Class হলো একটি blueprint যা properties এবং behavior define করে। আর Object হলো সেই class থেকে তৈরি একটি instance, যাতে আসল runtime state থাকে।"
             },
             {
               "question": "Q2. What is a Constructor?",
-              "answer": "A constructor is a special member function that automatically executes when an object is created. It initializes the object's state and performs setup."
+              "answer": "Constructor হলো একটি বিশেষ member function যা object তৈরি হওয়ার সাথে সাথে স্বয়ংক্রিয়ভাবে execute হয়। এটি object-এর state initialize করে এবং প্রয়োজনীয় setup সম্পন্ন করে।"
             },
             {
               "question": "Q3. What is the difference between Overloading and Overriding?",
-              "answer": "Overloading uses the same function name with different parameter lists and is generally resolved at compile time. Overriding occurs when a derived class provides its own implementation of an inherited method and supports runtime polymorphism."
+              "answer": "Overloading-এ একই function নাম কিন্তু ভিন্ন parameter list থাকে এবং এটি সাধারণত compile time-এ ঠিক হয়। আর Overriding ঘটে যখন derived class কোনো inherited method-এর নিজের implementation দেয় এবং এটি runtime polymorphism সমর্থন করে।"
             },
             {
               "question": "Q4. Why do we use Getters and Setters?",
-              "answer": "Getters and setters provide controlled access to object data. They allow: Validation, Data protection, Controlled modification, Better maintainability."
+              "answer": "Getters এবং setters object data-তে নিয়ন্ত্রিত access দেয়। এর মাধ্যমে Validation, Data protection, নিয়ন্ত্রিত modification এবং আরও ভালো maintainability পাওয়া যায়।"
             },
             {
               "question": "Q5. What are the Four Pillars of OOP?",
-              "answer": "Encapsulation, Inheritance, Abstraction, Polymorphism."
+              "answer": "OOP-এর চারটি স্তম্ভ হলো: Encapsulation, Inheritance, Abstraction এবং Polymorphism।"
             },
             {
               "question": "Q6. What is the difference between Abstraction and Encapsulation?",
-              "answer": "Abstraction hides unnecessary implementation details and exposes essential functionality. Encapsulation controls access to data and groups data with related methods."
+              "answer": "Abstraction অপ্রয়োজনীয় implementation details লুকিয়ে রেখে শুধু প্রয়োজনীয় functionality দেখায়। আর Encapsulation data-র access নিয়ন্ত্রণ করে এবং data-কে সংশ্লিষ্ট method-গুলোর সাথে একসাথে রাখে।"
             },
             {
               "question": "Q7. What is Runtime Polymorphism?",
-              "answer": "Runtime polymorphism occurs when the method to execute is determined during program execution based on the object's actual runtime type. In C++, it is commonly achieved using: virtual, Method overriding, Base class pointers or references."
+              "answer": "যখন program চলাকালীন object-এর আসল runtime type-এর ওপর ভিত্তি করে কোন method execute হবে তা ঠিক হয়, তখন তাকে runtime polymorphism বলে। C++-এ এটি সাধারণত virtual, method overriding এবং base class pointers বা references ব্যবহার করে অর্জন করা হয়।"
             },
             {
               "question": "Q8. What is the difference between Stack and Heap?",
-              "answer": "Stack memory is primarily associated with function calls and local data, while heap memory is commonly used for dynamically allocated data and objects."
+              "answer": "Stack memory মূলত function calls এবং local data-র সাথে সম্পর্কিত, আর heap memory সাধারণত dynamically allocated data এবং objects-এর জন্য ব্যবহৃত হয়।"
             },
             {
               "question": "Q9. What is Pass by Value vs Pass by Reference?",
-              "answer": "Pass by value passes a copy, while pass by reference allows access to the original variable through a reference mechanism."
+              "answer": "Pass by value-তে একটি copy পাঠানো হয়, আর pass by reference-এ reference-এর মাধ্যমে আসল variable access করা যায়।"
             },
             {
               "question": "Q10. What is Shallow Copy vs Deep Copy?",
-              "answer": "A shallow copy may share nested references, while a deep copy creates independent copies of nested data."
+              "answer": "Shallow copy-তে nested references share হতে পারে, আর deep copy nested data-র স্বাধীন copy তৈরি করে।"
             },
             {
               "question": "Q11. What is the difference between map() and filter()?",
-              "answer": "map() transforms every element and returns a new array, while filter() returns elements that satisfy a condition."
+              "answer": "map() প্রতিটি element-এর ওপর operation চালিয়ে নতুন array return করে। অন্যদিকে, filter() নির্দিষ্ট condition অনুযায়ী element নির্বাচন করে নতুন array return করে।"
             },
             {
               "question": "Q12. What is a Higher-Order Function?",
-              "answer": "A function that accepts another function as an argument, returns a function, or both."
+              "answer": "এমন একটি function যা অন্য function-কে argument হিসেবে নেয়, অথবা একটি function return করে, কিংবা দুটোই করে।"
             },
             {
               "question": "Q13. What is a Virtual Function?",
-              "answer": "A virtual function enables runtime method dispatch through a base-class pointer or reference in C++."
+              "answer": "C++-এ virtual function base-class pointer বা reference-এর মাধ্যমে runtime method dispatch চালু করে।"
             },
             {
               "question": "Q14. What is an Abstract Class?",
-              "answer": "An abstract class provides a base abstraction and generally cannot be instantiated directly when it contains abstract operations."
+              "answer": "Abstract class একটি base abstraction প্রদান করে এবং এতে abstract operation থাকলে সাধারণত সরাসরি instantiate করা যায় না।"
             },
             {
               "question": "Q15. What is Exception Handling?",
-              "answer": "Exception handling is a mechanism for detecting and handling abnormal situations without allowing the program to fail unexpectedly."
+              "answer": "Exception handling হলো এমন একটি ব্যবস্থা যার মাধ্যমে program-কে অপ্রত্যাশিতভাবে crash হতে না দিয়ে অস্বাভাবিক পরিস্থিতি শনাক্ত ও handle করা যায়।"
             }
           ]
         },
@@ -1155,82 +1415,82 @@
         },
         {
           "id": "topic-16",
-          "title": "FINAL INTERVIEW TRAP CHECKLIST & STRATEGY",
-          "explanation": "A checklist of common interview traps and an answering strategy using a One-Line Memory Map.",
+          "title": "চূড়ান্ত INTERVIEW TRAP CHECKLIST ও কৌশল",
+          "explanation": "সাধারণ interview traps-এর একটি চেকলিস্ট এবং One-Line Memory Map ব্যবহার করে উত্তর দেওয়ার কৌশল।",
           "keyPoints": [
-            "For most Computer Science interview questions, use this structure: 1. Definition 2. Key Mechanism 3. Example 4. Edge Case or Difference."
+            "বেশিরভাগ Computer Science interview প্রশ্নের জন্য এই কাঠামোটি অনুসরণ করো: ১. সংজ্ঞা (Definition) ২. মূল প্রক্রিয়া (Key Mechanism) ৩. উদাহরণ (Example) ৪. Edge Case বা পার্থক্য।"
           ],
           "traps": [
             {
               "id": "trap-16-1",
-              "statement": "\"Nested loops always mean O(n²).\"",
-              "explanation": "Consecutive loops can still be O(n).",
+              "statement": "\"Nested loops মানেই সবসময় O(n²)।\"",
+              "explanation": "পরপর (consecutive) loop-গুলো এখনো O(n) হতে পারে।",
               "category": "common-mistake"
             },
             {
               "id": "trap-16-2",
-              "statement": "\"const makes JavaScript objects immutable.\"",
-              "explanation": "const prevents reassignment but object properties may still change.",
+              "statement": "\"const JavaScript object-কে immutable করে দেয়।\"",
+              "explanation": "const শুধু reassignment আটকায়, কিন্তু object-এর properties এখনো পরিবর্তন করা যায়।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-16-3",
-              "statement": "\"A class never uses memory.\"",
-              "explanation": "This statement is oversimplified. Objects clearly occupy memory, and static members or implementation details may also require memory.",
+              "statement": "\"একটি class কখনোই memory ব্যবহার করে না।\"",
+              "explanation": "এই কথাটি অতি সরলীকরণ। Object-গুলো অবশ্যই memory নেয়, এছাড়া static members বা implementation details-এর জন্যও memory লাগতে পারে।",
               "category": "conceptual"
             },
             {
               "id": "trap-16-4",
-              "statement": "\"Primitive types always have the same size.\"",
-              "explanation": "Memory size can depend on language, compiler, architecture, and platform.",
+              "statement": "\"Primitive types-এর size সবসময় একই থাকে।\"",
+              "explanation": "Memory size language, compiler, architecture এবং platform-এর ওপর নির্ভর করতে পারে।",
               "category": "common-mistake"
             },
             {
               "id": "trap-16-5",
-              "statement": "\"forEach() supports break.\"",
-              "explanation": "Use for, for...of, .some(), or .find() when early termination is needed.",
+              "statement": "\"forEach() break সমর্থন করে।\"",
+              "explanation": "মাঝপথে থামাতে হলে for, for...of, .some() বা .find() ব্যবহার করো।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-16-6",
-              "statement": "\"Recursion only needs a recursive call.\"",
-              "explanation": "Recursion must have a proper base case.",
+              "statement": "\"Recursion-এ শুধু recursive call থাকলেই হয়।\"",
+              "explanation": "Recursion-এ অবশ্যই একটি সঠিক base case থাকতে হবে।",
               "category": "conceptual"
             },
             {
               "id": "trap-16-7",
-              "statement": "\"Overloading and Overriding are the same.\"",
-              "explanation": "Overloading is based on different parameters. Overriding replaces inherited behavior in a derived class.",
+              "statement": "\"Overloading এবং Overriding একই জিনিস।\"",
+              "explanation": "Overloading ভিন্ন parameter-এর ওপর ভিত্তি করে হয়। আর Overriding derived class-এ inherited behavior প্রতিস্থাপন করে।",
               "category": "common-mistake"
             },
             {
               "id": "trap-16-8",
-              "statement": "\"Making all variables private automatically means good encapsulation.\"",
-              "explanation": "Good encapsulation means meaningful control over access and object state.",
+              "statement": "\"সব variable private করে দিলেই ভালো encapsulation হয়ে যায়।\"",
+              "explanation": "ভালো encapsulation মানে হলো access এবং object state-এর ওপর অর্থবহ নিয়ন্ত্রণ রাখা।",
               "category": "conceptual"
             },
             {
               "id": "trap-16-9",
-              "statement": "\"Pass by value always means the original object can never be affected.\"",
-              "explanation": "The exact behavior depends on the language and the value being passed. In JavaScript, an object reference itself is passed by value, so object mutation can affect the original object.",
+              "statement": "\"Pass by value মানেই আসল object কখনোই প্রভাবিত হবে না।\"",
+              "explanation": "সঠিক আচরণ language এবং কী value pass করা হচ্ছে তার ওপর নির্ভর করে। JavaScript-এ object reference নিজেই by value pass হয়, তাই object mutate করলে আসল object-ও বদলে যেতে পারে।",
               "category": "interview-gotcha"
             },
             {
               "id": "trap-16-10",
-              "statement": "\"Shallow copy always creates a completely independent object.\"",
-              "explanation": "No. Nested objects can still share references after a shallow copy.",
+              "statement": "\"Shallow copy সবসময় সম্পূর্ণ স্বাধীন একটি object তৈরি করে।\"",
+              "explanation": "না। Shallow copy-র পরেও nested object-গুলো reference share করতে পারে।",
               "category": "common-mistake"
             },
             {
               "id": "trap-16-11",
-              "statement": "\"Stack and heap behavior is identical in every programming language.\"",
-              "explanation": "No. Memory management and object placement are language- and implementation-dependent.",
+              "statement": "\"প্রতিটি programming language-এ stack এবং heap-এর আচরণ হুবহু এক।\"",
+              "explanation": "না। Memory management এবং object কোথায় থাকবে তা language এবং implementation-এর ওপর নির্ভর করে।",
               "category": "conceptual"
             },
             {
               "id": "trap-16-12",
-              "statement": "\"A higher-order function is the same thing as a callback.\"",
-              "explanation": "A callback is a function passed to another function, while a higher-order function is a function that accepts or returns functions. A callback is often used with a higher-order function.",
+              "statement": "\"Higher-order function এবং callback একই জিনিস।\"",
+              "explanation": "Callback হলো অন্য function-এ pass করা function, আর higher-order function হলো যে function অন্য function গ্রহণ করে বা return করে। Callback প্রায়ই higher-order function-এর সাথে ব্যবহৃত হয়।",
               "category": "interview-gotcha"
             }
           ],
@@ -1239,67 +1499,67 @@
               {
                 "id": "node-1",
                 "label": "Variable",
-                "description": "Stores data"
+                "description": "Data store করে"
               },
               {
                 "id": "node-2",
                 "label": "Pointer",
-                "description": "Stores address"
+                "description": "Memory address store করে"
               },
               {
                 "id": "node-3",
                 "label": "Reference",
-                "description": "Refers to existing object"
+                "description": "বিদ্যমান object-কে নির্দেশ করে"
               },
               {
                 "id": "node-4",
                 "label": "Time Complexity",
-                "description": "How operations grow"
+                "description": "Operation সংখ্যা কীভাবে বাড়ে"
               },
               {
                 "id": "node-5",
                 "label": "Space Complexity",
-                "description": "How memory grows"
+                "description": "Memory ব্যবহার কীভাবে বাড়ে"
               },
               {
                 "id": "node-6",
                 "label": "Class",
-                "description": "Blueprint"
+                "description": "Blueprint (নকশা)"
               },
               {
                 "id": "node-7",
                 "label": "Object",
-                "description": "Instance"
+                "description": "Instance (বাস্তব রূপ)"
               },
               {
                 "id": "node-8",
                 "label": "Constructor",
-                "description": "Initializes object"
+                "description": "Object initialize করে"
               },
               {
                 "id": "node-9",
                 "label": "Encapsulation",
-                "description": "Controls data access"
+                "description": "Data access নিয়ন্ত্রণ করে"
               },
               {
                 "id": "node-10",
                 "label": "Inheritance",
-                "description": "Reuses parent features"
+                "description": "Parent-এর বৈশিষ্ট্য পুনর্ব্যবহার করে"
               },
               {
                 "id": "node-11",
                 "label": "Abstraction",
-                "description": "Hides complexity"
+                "description": "জটিলতা লুকিয়ে রাখে"
               },
               {
                 "id": "node-12",
                 "label": "Polymorphism",
-                "description": "Same interface, different behavior"
+                "description": "একই interface, ভিন্ন আচরণ"
               },
               {
                 "id": "node-13",
                 "label": "Recursion",
-                "description": "Function calls itself"
+                "description": "Function নিজেকেই call করে"
               },
               {
                 "id": "node-14",
@@ -1314,22 +1574,22 @@
               {
                 "id": "node-16",
                 "label": "Mutable",
-                "description": "Can change"
+                "description": "পরিবর্তন করা যায়"
               },
               {
                 "id": "node-17",
                 "label": "Immutable",
-                "description": "Cannot directly change"
+                "description": "সরাসরি পরিবর্তন করা যায় না"
               },
               {
                 "id": "node-18",
                 "label": "Shallow Copy",
-                "description": "Nested references may share"
+                "description": "Nested references share হতে পারে"
               },
               {
                 "id": "node-19",
                 "label": "Deep Copy",
-                "description": "Nested data is copied"
+                "description": "Nested data-ও আলাদা copy হয়"
               },
               {
                 "id": "node-20",
@@ -1339,17 +1599,17 @@
               {
                 "id": "node-21",
                 "label": "Callback",
-                "description": "Function passed to another function"
+                "description": "অন্য function-এ pass করা function"
               },
               {
                 "id": "node-22",
                 "label": "Virtual Function",
-                "description": "Enables runtime dispatch"
+                "description": "Runtime dispatch চালু করে"
               },
               {
                 "id": "node-23",
                 "label": "Exception",
-                "description": "Abnormal program situation"
+                "description": "Program-এর অস্বাভাবিক পরিস্থিতি"
               }
             ],
             "connections": []

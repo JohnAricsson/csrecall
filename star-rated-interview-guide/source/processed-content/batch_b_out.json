@@ -1,0 +1,1595 @@
+[
+  {
+    "question": "When is Linear Search better than Binary Search?",
+    "answer": "যখন data unsorted থাকে, dataset খুব ছোট হয়, অথবা data linked list-এর মতো structure-এ থাকে যেখানে random access পাওয়া যায় না, তখন Linear Search বেশি কার্যকর। Binary Search-এর জন্য আগে data sort করতে হয়, যা ছোট বা একবার খোঁজার (single lookup) ক্ষেত্রে অপ্রয়োজনীয় সময় নষ্ট করে। তাই এমন পরিস্থিতিতে সরাসরি শুরু থেকে শেষ পর্যন্ত খুঁজে দেখা (O(n)) সহজ ও দ্রুত হতে পারে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Linear vs Binary Search",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-1:trap-1-1",
+    "merged_source_ids": [
+      "ch3:topic-1:trap-1-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can Binary Search work on an unsorted array?",
+    "answer": "না, standard Binary Search unsorted array-তে কাজ করতে পারে না। Binary Search প্রতিটি step-এ array-এর মাঝের element দেখে অর্ধেক অংশ বাদ দেয়, যা শুধু data আগে থেকে sorted থাকলেই সঠিক ফলাফল দেয়। Unsorted array-তে এটা চালালে target element বাদ পড়ে গিয়ে ভুলভাবে not found দেখাতে পারে। তাই Binary Search চালানোর আগে data sort করে নিতে হয় অথবা Linear Search ব্যবহার করতে হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Binary Search Preconditions",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-2:trap-2-1",
+    "merged_source_ids": [
+      "ch3:topic-2:trap-2-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What happens if duplicate elements exist in Binary Search?",
+    "answer": "Standard Binary Search-এ duplicate elements থাকলে এটি যেকোনো একটি matching index return করতে পারে, তবে সেটি যে প্রথম বা শেষ occurrence হবে তার কোনো নিশ্চয়তা নেই। কারণ `arr[mid] == target` হলেই এটি সাথে সাথে থেমে যায়। যদি first occurrence দরকার হয়, তাহলে match পাওয়ার পরও left half-এ search চালিয়ে যেতে হয়, আর last occurrence-এর জন্য right half-এ যেতে হয়। এই modified Binary Search দিয়েও O(log n) সময়েই কাজটি করা যায়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Binary Search Duplicates",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-2:trap-2-2",
+    "merged_source_ids": [
+      "ch3:topic-2:trap-2-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why can Bubble Sort have O(n) best-case time complexity?",
+    "answer": "একটি `swapped` flag ব্যবহার করে Bubble Sort optimize করলে, কোনো array আগে থেকেই sorted থাকলে প্রথম pass-এ কোনো swap হয় না। তখন algorithm সাথে সাথে বুঝে যায় যে array-টি sorted এবং বাকি pass-গুলো না চালিয়েই থেমে যায়। এই কারণেই optimised Bubble Sort-এর best-case time complexity O(n) হয়। তবে flag ছাড়া সাধারণ implementation সবসময় O(n²) সময় নেয়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Bubble Sort Complexity",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-3:trap-3-1",
+    "merged_source_ids": [
+      "ch3:topic-3:trap-3-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is Selection Sort always O(n²), even if the array is already sorted?",
+    "answer": "Selection Sort প্রতিটি pass-এ বাকি পুরো unsorted অংশ scan করে সবচেয়ে ছোট (minimum) element খোঁজে। Array আগে থেকে sorted হলেও এটি সেই বিষয়টি আলাদাভাবে শনাক্ত করে আগে থেমে যেতে পারে না। তাই best, average ও worst — সব ক্ষেত্রেই এটি প্রায় n(n-1)/2 বার comparison করে এবং এর time complexity সবসময় O(n²) থাকে। তবে এতে swap সংখ্যা তুলনামূলকভাবে কম, সর্বোচ্চ O(n)।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Selection Sort Complexity",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-4:trap-4-1",
+    "merged_source_ids": [
+      "ch3:topic-4:trap-4-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "When is Insertion Sort useful in practice?",
+    "answer": "ছোট array অথবা nearly sorted data sort করার ক্ষেত্রে Insertion Sort বাস্তবে খুবই দ্রুত ও কার্যকর। Nearly sorted data হলে এটি প্রায় O(n) সময়েই কাজ শেষ করতে পারে এবং অতিরিক্ত memory-ও লাগে না। এছাড়া এটি একটি stable ও in-place sorting algorithm, তাই Timsort বা Introsort-এর মতো hybrid sorting algorithm-এ ছোট subarray sort করতে এটি ব্যবহার করা হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Insertion Sort Use Cases",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-5:trap-5-1",
+    "merged_source_ids": [
+      "ch3:topic-5:trap-5-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is Merge Sort preferred over Quick Sort for Linked Lists?",
+    "answer": "Linked List-এ random index access থাকে না বলে Quick Sort-এর partitioning ধীর হয়ে যায় এবং cache locality-ও খারাপ থাকে। অন্যদিকে, Merge Sort-এ শুধু slow ও fast pointer দিয়ে list-কে মাঝখান থেকে split করা যায় এবং pointer বদলেই merge করা যায়। এতে array-এর মতো অতিরিক্ত O(n) data copy করতে হয় না, বরং খুব কম extra space-এ নিশ্চিত O(n log n) performance পাওয়া যায়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Merge Sort Linked Lists",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-6:trap-6-1",
+    "merged_source_ids": [
+      "ch3:topic-6:trap-6-1",
+      "ch3:topic-8:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "When does Quick Sort degrade to O(n²) time complexity?",
+    "answer": "যখন Quick Sort-এ বারবার unbalanced partition তৈরি হয়, তখন এর time complexity O(n²) হয়ে যায়। যেমন, array আগে থেকে sorted বা reverse-sorted থাকা অবস্থায় যদি সবসময় প্রথম বা শেষ element-কে pivot নেওয়া হয়, তাহলে এক পাশে n-1 টি এবং অন্য পাশে 0 টি element পড়ে। ফলে recursion tree-এর গভীরতা log n-এর বদলে n হয়ে যায়। Randomized pivot বা Median-of-Three ব্যবহার করে এই সমস্যা অনেকটাই কমানো যায়।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Quick Sort Worst Case",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-7:trap-7-1",
+    "merged_source_ids": [
+      "ch3:topic-7:trap-7-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is low + (high - low) / 2 preferred over (low + high) / 2 in Binary Search?",
+    "answer": "খুব বড় index হলে `(low + high)` যোগ করার সময় fixed-size integer (যেমন 32-bit int)-এর সর্বোচ্চ সীমা ছাড়িয়ে integer overflow হতে পারে। এতে ভুল বা negative index তৈরি হয়ে bug বা crash হতে পারে। কিন্তু `low + (high - low) / 2` লিখলে গাণিতিকভাবে একই midpoint পাওয়া যায়, অথচ বিয়োগফল কখনো overflow করে না। তাই safe implementation হিসেবে সবসময় এই formula-টি ব্যবহার করা হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Binary Search Midpoint",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch3:topic-8:q1",
+    "merged_source_ids": [
+      "ch3:topic-8:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is a stable sorting algorithm?",
+    "answer": "যে sorting algorithm সমান key বা value থাকা elements-এর মূল relative order বজায় রাখে, তাকে stable sorting algorithm বলে। যেমন, দুজন student-এর score সমান হলে sort করার পরও যে আগে ছিল সে আগেই থাকবে। Merge Sort এবং Insertion Sort হলো stable sort-এর ভালো উদাহরণ, আর Quick Sort সাধারণত unstable।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Sorting Stability",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch3:topic-8:q2",
+    "merged_source_ids": [
+      "ch3:topic-8:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "When should you choose Merge Sort over Quick Sort?",
+    "answer": "যখন stable sorting দরকার, guaranteed O(n log n) performance প্রয়োজন, অথবা predictable worst-case behavior গুরুত্বপূর্ণ (যেমন Linked List বা external sorting), তখন Merge Sort বেছে নেওয়া উচিত। অন্যদিকে, extra memory সীমিত থাকলে এবং array-তে দ্রুত average-case performance ও ভালো cache locality বেশি দরকার হলে Quick Sort ভালো পছন্দ। সহজভাবে বললে, Merge Sort বেশি predictable ও stable, আর Quick Sort সাধারণত বাস্তবে কম memory-তে দ্রুত কাজ করে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Merge Sort vs Quick Sort",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch3:topic-8:q4",
+    "merged_source_ids": [
+      "ch3:topic-8:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why does stability matter in sorting?",
+    "answer": "যখন কোনো records বা objects-কে একাধিক field অনুযায়ী sort করতে হয়, তখন stability খুব গুরুত্বপূর্ণ হয়ে ওঠে। যেমন, প্রথমে নাম অনুযায়ী sort করে তারপর grade অনুযায়ী stable sort করলে একই grade-এর students-দের নামের ক্রম ঠিক থাকে। Unstable sort ব্যবহার করলে আগের sorting-এর order নষ্ট হয়ে যেতে পারে। Database query বা spreadsheet-এ multi-column sorting করার সময় এটি বিশেষভাবে কাজে লাগে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Sorting Stability Importance",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-8:trap-8-1",
+    "merged_source_ids": [
+      "ch3:topic-8:trap-8-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does every optimization problem have a valid Greedy solution?",
+    "answer": "না, সব problem-এর valid Greedy solution থাকে না। Greedy algorithm প্রতিটি ধাপে তাৎক্ষণিকভাবে সবচেয়ে ভালো (locally optimal) সিদ্ধান্ত নেয় এবং পেছনে ফিরে গিয়ে সিদ্ধান্ত বদলায় না। এটি কেবল তখনই globally optimal ফলাফল নিশ্চিত করে যখন problem-এ greedy choice property এবং optimal substructure — এই দুটি বৈশিষ্ট্য থাকে। যেমন, Activity Selection-এ Greedy কাজ করে, কিন্তু সাধারণ coin system বা 0/1 Knapsack-এ এটি fail করতে পারে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Greedy Algorithm Limits",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-9:trap-9-1",
+    "merged_source_ids": [
+      "ch3:topic-9:trap-9-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can the Fractional Knapsack Greedy approach solve 0/1 Knapsack?",
+    "answer": "না, একই Greedy approach দিয়ে 0/1 Knapsack solve করা যায় না। Fractional Knapsack-এ item ভেঙে আংশিক নেওয়া যায়, তাই value/weight ratio অনুযায়ী নেওয়া সবসময় সেরা ফল দেয়। কিন্তু 0/1 Knapsack-এ একটি item পুরোপুরি নিতে হয় অথবা একদমই নেওয়া যায় না, ফলে বেশি ratio-র item নিলে বাকি জায়গা অপচয় হয়ে suboptimal ফল আসতে পারে। তাই 0/1 Knapsack-এর জন্য সাধারণত Dynamic Programming ব্যবহার করা হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Greedy vs 0/1 Knapsack",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-9:trap-9-2",
+    "merged_source_ids": [
+      "ch3:topic-9:trap-9-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can a disconnected graph have a single Minimum Spanning Tree (MST)?",
+    "answer": "না, একটি disconnected graph-এ কখনোই সব vertex-কে যুক্ত করে একটি single Minimum Spanning Tree (MST) তৈরি করা সম্ভব নয়। কারণ MST হতে হলে পুরো graph-এর সব vertex একে অপরের সাথে connected থাকতে হয় এবং কোনো cycle থাকা যাবে না। Disconnected graph-এ প্রতিটি connected component-এর জন্য আলাদা আলাদা MST পাওয়া যায়, আর সবগুলো মিলিয়ে সেটাকে Minimum Spanning Forest বলে।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "MST Disconnected Graphs",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-10:trap-10-1",
+    "merged_source_ids": [
+      "ch3:topic-10:trap-10-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is Disjoint Set Union (DSU) important in Kruskal's Algorithm?",
+    "answer": "Kruskal's Algorithm edge-গুলোকে weight অনুযায়ী ছোট থেকে বড় সাজিয়ে একে একে যোগ করে, তবে শর্ত হলো কোনো cycle তৈরি হওয়া যাবে না। Disjoint Set Union (DSU) বা Union-Find খুব দ্রুত (path compression ও union by rank দিয়ে প্রায় O(α(V)) সময়ে) চেক করে নেয় যে নতুন edge-এর দুই প্রান্ত আগেই একই connected component-এ আছে কি না। যদি থাকে, তাহলে edge-টি নিলে cycle তৈরি হবে বলে বাদ দেওয়া হয়; না থাকলে union করে যোগ করা হয়। এভাবে DSU পুরো Kruskal's Algorithm-কে দ্রুত ও efficient করে তোলে।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "DSU in Kruskal's",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-10:trap-10-2",
+    "merged_source_ids": [
+      "ch3:topic-10:trap-10-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does Prim's Algorithm require a starting vertex, and does the choice change the result?",
+    "answer": "হ্যাঁ, Prim's Algorithm শুরু করার জন্য একটি starting vertex প্রয়োজন হয়, যেখান থেকে এটি ধীরে ধীরে tree-টি বড় করতে থাকে। Connected graph-এ আপনি যে vertex থেকেই শুরু করুন না কেন, এটি সবসময় একটি valid Minimum Spanning Tree (MST) তৈরি করবে এবং মোট weight একই থাকবে। তবে graph-এ একাধিক edge-এর weight সমান হলে বা একাধিক valid MST থাকলে starting vertex ভেদে tree-এর exact structure কিছুটা ভিন্ন হতে পারে।",
+    "stars": 1,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Prim's Starting Vertex",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-12:trap-12-1",
+    "merged_source_ids": [
+      "ch3:topic-12:trap-12-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why does Dijkstra's Algorithm fail with negative edge weights?",
+    "answer": "Dijkstra's Algorithm একটি greedy assumption-এর ওপর চলে: কোনো vertex একবার priority queue থেকে বের হলে তার shortest distance চূড়ান্ত হয়ে গেছে। কিন্তু graph-এ negative edge weight থাকলে পরে এমন একটি পথ পাওয়া যেতে পারে, যা আগে finalize করা কোনো vertex-এর distance আরও কমিয়ে দেয়। Dijkstra আর পেছনে ফিরে সেই node-কে পুনরায় process করে না, তাই ভুল shortest path আসতে পারে। এই কারণে negative edge weight থাকলে Dijkstra-এর বদলে Bellman-Ford ব্যবহার করতে হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Dijkstra Negative Weights",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-13:trap-13-1",
+    "merged_source_ids": [
+      "ch3:topic-13:trap-13-1",
+      "ch3:topic-15:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Which shortest-path algorithm can handle negative edge weights?",
+    "answer": "Bellman-Ford algorithm negative edge weights সফলভাবে handle করতে পারে। এটি প্রতিটি edge-কে V-1 বার relax করে, তাই পরে negative weight এলেও distance সঠিকভাবে update হয়। পাশাপাশি আরও একবার relax করে এটি graph-এ কোনো negative weight cycle আছে কি না সেটাও detect করতে পারে। তবে এর time complexity O(VE), যা Dijkstra-এর চেয়ে ধীর।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Bellman-Ford Algorithm",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-13:trap-13-2",
+    "merged_source_ids": [
+      "ch3:topic-13:trap-13-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "When should you use Dynamic Programming (DP) to solve a problem?",
+    "answer": "যখন কোনো problem-এ overlapping subproblems এবং optimal substructure — এই দুটি বৈশিষ্ট্য থাকে, তখন Dynamic Programming (DP) ব্যবহার করা উচিত। Overlapping subproblems মানে recursion-এর সময় একই ছোট subproblem বারবার solve করতে হয়, যা memoization বা tabulation দিয়ে save করে রাখা যায়। আর optimal substructure মানে মূল problem-এর সেরা সমাধান তার subproblem-গুলোর সেরা সমাধান থেকে তৈরি করা যায়। এই দুই শর্ত পূরণ হলে DP দিয়ে exponential সময়কে অনেক ক্ষেত্রে polynomial সময়ে নামিয়ে আনা যায়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Dynamic Programming Basics",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-14:trap-14-1",
+    "merged_source_ids": [
+      "ch3:topic-14:trap-14-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "When does Quick Sort degrade to O(n²), and how can it be prevented?",
+    "answer": "যখন Quick Sort-এর pivot বারবার array-কে খুব অসমানভাবে ভাগ করে — যেমন আগে থেকে sorted array-তে প্রথম বা শেষ element-কে pivot নেওয়া হলে — তখন এর performance O(n²)-এ নেমে যায়। এটি প্রতিরোধ করার জন্য Randomized Pivot selection ব্যবহার করা যায়, যাতে কোনো নির্দিষ্ট input pattern-এ বারবার খারাপ pivot না পড়ে। আরেকটি কার্যকর কৌশল হলো Median-of-Three, যেখানে প্রথম, মাঝের এবং শেষ element-এর মধ্যমা (median)-কে pivot হিসেবে বেছে নেওয়া হয়। এতে সাধারণত partition অনেক বেশি balanced হয়।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Quick Sort Optimization",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch3:topic-15:q1",
+    "merged_source_ids": [
+      "ch3:topic-15:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between stable and unstable sorting algorithms?",
+    "answer": "Stable sorting algorithm সমান key বা value থাকা elements-এর মূল relative order বজায় রাখে, যেমন Merge Sort, Insertion Sort এবং Bubble Sort। অন্যদিকে, unstable sorting algorithm এই ক্রম ঠিক রাখার কোনো নিশ্চয়তা দেয় না — সমান মানের element-গুলোর অবস্থান swap-এর কারণে বদলে যেতে পারে, যেমন Quick Sort, Selection Sort এবং Heap Sort। Multi-field sorting-এ (যেমন আগে name, পরে marks অনুযায়ী sort করা) stable sort দরকার হয়। আর শুধু primitive number sort করার ক্ষেত্রে সাধারণত stability-র প্রয়োজন হয় না।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Stable vs Unstable Sort",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch3:topic-15:q2",
+    "merged_source_ids": [
+      "ch3:topic-15:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Kruskal's vs Prim's algorithm: Which one should you choose?",
+    "answer": "Kruskal's Algorithm Disjoint Set Union (DSU) ব্যবহার করে O(E log E) সময়ে চলে এবং এটি edge-ভিত্তিক কাজ করে, তাই কম edge থাকা sparse graph-এর জন্য এটি বেশি উপযোগী। অন্যদিকে, Prim's Algorithm Min-Heap (priority queue) ব্যবহার করে O(E log V) সময়ে চলে এবং কোনো একটি vertex থেকে tree বাড়ায়, তাই যেখানে edge সংখ্যা অনেক বেশি (E প্রায় V²-এর কাছাকাছি), সেই dense graph-এ এটি সাধারণত বেশি ভালো কাজ করে। সহজভাবে বললে, sparse graph হলে Kruskal's এবং dense graph হলে Prim's বেছে নেওয়া ভালো।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Kruskal's vs Prim's",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch3:topic-15:q4",
+    "merged_source_ids": [
+      "ch3:topic-15:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the fundamental difference between a Minimum Spanning Tree (MST) and Shortest Path?",
+    "answer": "Minimum Spanning Tree (MST)-এর লক্ষ্য হলো কোনো cycle তৈরি না করে পুরো graph-এর সব vertex-কে যুক্ত করা এমনভাবে যাতে সব edge-এর মোট (total cumulative) weight সর্বনিম্ন হয়। অন্যদিকে, Shortest Path algorithm (যেমন Dijkstra বা Bellman-Ford)-এর লক্ষ্য হলো একটি নির্দিষ্ট source vertex থেকে অন্য কোনো target vertex-এ যাওয়ার পথের দূরত্ব সর্বনিম্ন করা। তাই MST পুরো network-এর wiring বা connection খরচ কমানোর জন্য ব্যবহৃত হয়, আর Shortest Path দুটি স্থানের মধ্যে সবচেয়ে ছোট রাস্তা খুঁজে বের করার জন্য।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "MST vs Shortest Path",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch3:topic-15:q5",
+    "merged_source_ids": [
+      "ch3:topic-15:q5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Greedy vs Dynamic Programming: When does Greedy fail?",
+    "answer": "Greedy algorithm কোনো backtracking ছাড়াই প্রতিটি ধাপে তাৎক্ষণিক সবচেয়ে ভালো (locally optimal) choice নেয়। যখন globally optimal solution পাওয়ার জন্য একটি ধাপে আপাতদৃষ্টিতে খারাপ (locally suboptimal) সিদ্ধান্ত নেওয়া দরকার হয়, তখন Greedy fail করে। যেমন, 0/1 Knapsack বা coin set {1, 3, 4} দিয়ে 6 বানানোর মতো সমস্যায় Greedy ভুল উত্তর দেয়, কিন্তু Dynamic Programming সব সম্ভাব্য subproblem বিবেচনা করে সঠিক optimal ফলাফল বের করে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Greedy vs DP",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch3:topic-15:q6",
+    "merged_source_ids": [
+      "ch3:topic-15:q6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What are the two prerequisites for solving a problem with Dynamic Programming?",
+    "answer": "কোনো problem Dynamic Programming (DP) দিয়ে সমাধান করার দুটি মূল পূর্বশর্ত হলো: প্রথমত Overlapping Subproblems, অর্থাৎ problem-টিকে ভাঙলে একই ছোট subproblem বারবার resolve করতে হয়। দ্বিতীয়ত Optimal Substructure, অর্থাৎ মূল problem-এর optimal solution তার subproblem-গুলোর optimal solution-এর সমন্বয়ে গঠিত হয়। এই দুটি বৈশিষ্ট্য থাকলে আমরা subproblem-এর ফলাফল cache (memoization বা tabulation) করে অপ্রয়োজনীয় পুনরাবৃত্তি এড়াতে পারি।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "DP Prerequisites",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch3:topic-15:q7",
+    "merged_source_ids": [
+      "ch3:topic-15:q7"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can Binary Search work directly on any data collection?",
+    "answer": "না, Binary Search সরাসরি যেকোনো collection-এ কাজ করে না। এটি সঠিকভাবে ও O(log n) সময়ে চলার জন্য দুটি শর্ত দরকার: data অবশ্যই sorted হতে হবে এবং collection-এ O(1) random index access থাকতে হবে (যেমন Array)। Standard Linked List-এ মাঝখানের node-এ সরাসরি যাওয়া যায় না বলে সেখানে Binary Search চালানো efficient নয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Binary Search Requirements",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-16:trap-final-1",
+    "merged_source_ids": [
+      "ch3:topic-16:trap-final-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is Quick Sort always O(n log n)?",
+    "answer": "না, Quick Sort সবসময় O(n log n) সময় নেয় না। এর best ও average case O(n log n) হলেও, প্রতিবার pivot যদি খুব unbalanced partition তৈরি করে, তাহলে worst-case time complexity O(n²) হয়ে যায়। যেমন, sorted array-তে naive pivot selection ব্যবহার করলে এমন হয়, তবে randomized pivot দিলে এটি বাস্তবে প্রায়ই O(n log n)-এ চলে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Quick Sort Complexity",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-16:trap-final-2",
+    "merged_source_ids": [
+      "ch3:topic-16:trap-final-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is standard Merge Sort an in-place sorting algorithm?",
+    "answer": "না, array-এর জন্য standard Merge Sort কোনো in-place sorting algorithm নয়। দুই ভাগ merge করার সময় temporary array রাখার জন্য এতে O(n) অতিরিক্ত (auxiliary) space প্রয়োজন হয়। তবে Linked List-এর ক্ষেত্রে pointer manipulate করে merge করা যায় বলে সেখানে প্রায় O(1) extra space-এ (recursion stack বাদে) কাজ করা সম্ভব।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Merge Sort Space",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-16:trap-final-3",
+    "merged_source_ids": [
+      "ch3:topic-16:trap-final-3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does Dijkstra's Algorithm work with negative edge weights if there are no negative cycles?",
+    "answer": "না, negative cycle না থাকলেও যেকোনো negative edge weight থাকলে Dijkstra's Algorithm fail করতে পারে। কারণ এটি ধরে নেয় যে একবার কোনো node priority queue থেকে বের হলে তার shortest distance আর কখনো কমবে না। কিন্তু পরে কোনো negative edge এলে আগে finalize করা node-এ যাওয়ার আরও ছোট পথ তৈরি হতে পারে, যা এই greedy assumption ভেঙে দেয়। তাই negative edge থাকলে Bellman-Ford ব্যবহার করা উচিত।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Dijkstra Negative Edges",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-16:trap-final-4",
+    "merged_source_ids": [
+      "ch3:topic-16:trap-final-4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Do Greedy algorithms always yield the optimal solution?",
+    "answer": "না, Greedy algorithm সবসময় optimal solution দেয় না। এটি শুধু তখনই সঠিক global optimum নিশ্চিত করে যখন problem-এ greedy choice property এবং optimal substructure দুটোই থাকে। এই শর্তগুলো না থাকলে local সেরা সিদ্ধান্ত নিতে গিয়ে চূড়ান্ত ফলাফল suboptimal হয়ে যেতে পারে, তখন DP বা backtracking-এর মতো পদ্ধতি প্রয়োজন হয়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Greedy Optimality",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-16:trap-final-5",
+    "merged_source_ids": [
+      "ch3:topic-16:trap-final-5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does a Minimum Spanning Tree (MST) guarantee the shortest path between two vertices?",
+    "answer": "না, একটি Minimum Spanning Tree (MST) দুটি নির্দিষ্ট vertex-এর মধ্যে shortest path নিশ্চিত করে না। MST শুধু পুরো graph-এর সব vertex যুক্ত রাখতে ব্যবহৃত সব edge-এর মোট weight সর্বনিম্ন করে। এতে অনেক সময় সরাসরি বড় weight-এর edge বাদ দিয়ে ঘুরে যাওয়ার একাধিক ছোট edge রাখা হয়, ফলে নির্দিষ্ট দুটি node-এর মধ্যকার path লম্বা হয়ে যেতে পারে। দুটি node-এর shortest path বের করতে হলে BFS বা Dijkstra-এর মতো algorithm ব্যবহার করতে হয়।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "MST vs Shortest Path",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-16:trap-final-6",
+    "merged_source_ids": [
+      "ch3:topic-16:trap-final-6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are Divide & Conquer and Dynamic Programming identical?",
+    "answer": "না, Divide & Conquer এবং Dynamic Programming এক জিনিস নয়, যদিও দুটোই বড় problem-কে ছোট subproblem-এ ভাগ করে। Divide & Conquer স্বাধীন (independent) subproblem সমাধান করে যেগুলো একে অপরের সাথে overlap করে না, যেমন Merge Sort বা Quick Sort। অন্যদিকে, Dynamic Programming তখনই ব্যবহৃত হয় যখন subproblem-গুলো বারবার overlap করে, তাই ফলাফল store করে রেখে পুনরাবৃত্তি এড়ানো হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Divide Conquer vs DP",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-16:trap-final-7",
+    "merged_source_ids": [
+      "ch3:topic-16:trap-final-7"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is Bubble Sort always faster than Selection Sort because it can terminate early?",
+    "answer": "না, early terminate করার সুবিধা থাকলেও Bubble Sort সবসময় Selection Sort-এর চেয়ে দ্রুত নয়। Optimized Bubble Sort কেবল already sorted data হলে best case-এ O(n)-এ থামতে পারে, কিন্তু দুটোরই average ও worst case O(n²)। বরং Bubble Sort অনেক বেশি swap করে, যেখানে Selection Sort প্রতি pass-এ মাত্র একবার swap করে (সর্বোচ্চ O(n) memory writes), যা write-expensive memory-তে Selection Sort-কে বেশি সুবিধাজনক করে।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Data Structures & Algorithms",
+    "topic": "Bubble vs Selection Sort",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch3:topic-16:trap-final-8",
+    "merged_source_ids": [
+      "ch3:topic-16:trap-final-8"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is HTML a programming language?",
+    "answer": "না, HTML কোনো programming language নয়; এটি একটি markup language (HyperText Markup Language)। HTML-এ loop, condition বা logical calculation লেখা যায় না, বরং এটি ওয়েবপেজের content এবং structure তৈরি করতে ব্যবহৃত হয়। Webpage-এ logic বা interactivity যোগ করার জন্য JavaScript-এর মতো programming language ব্যবহার করা হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML Basics",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-what-is-html:q1",
+    "merged_source_ids": [
+      "ch4:top-what-is-html:q1",
+      "ch4:top-what-is-html:trap-html-1",
+      "ch4:top-flashcards-and-traps:trap-final-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is content inside <head> visible on the webpage?",
+    "answer": "সাধারণত না, `<head>`-এর ভেতরের content সরাসরি webpage-এ দেখা যায় না। এতে page-এর metadata, `<title>`, `<meta>`, stylesheet link এবং script-এর মতো তথ্য ও resource রাখা হয়। Browser tab-এ `<title>` দেখা গেলেও, user যা মূল পাতায় দেখে সেই সব visible content থাকে `<body>` tag-এর ভেতরে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML Document Structure",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-html-structure:q1",
+    "merged_source_ids": [
+      "ch4:top-html-structure:q1",
+      "ch4:top-html-structure:trap-head-visibility"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can an inline HTML element become a block element?",
+    "answer": "হ্যাঁ, অবশ্যই পারে। CSS-এর `display` property ব্যবহার করে যেকোনো element-এর default rendering behavior পরিবর্তন করা যায়। যেমন, একটি inline `<span>` বা `<a>` element-এ `display: block;` দিলে সেটি block element-এর মতো পুরো width নেবে এবং `width`, `height` ও vertical margin মেনে চলবে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Block vs Inline",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-block-vs-inline:q1",
+    "merged_source_ids": [
+      "ch4:top-block-vs-inline:q1",
+      "ch4:top-block-vs-inline:trap-inline-to-block"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is semantic HTML important?",
+    "answer": "Semantic HTML (যেমন `<header>`, `<nav>`, `<main>`, `<article>`, `<footer>`) ওয়েবপেজের প্রতিটি অংশের স্পষ্ট অর্থ প্রকাশ করে। এটি screen reader ও assistive technology-কে page বুঝতে সাহায্য করে accessibility বাড়ায় এবং search engine-কে content ভালোভাবে index করতে সাহায্য করে SEO উন্নত করে। পাশাপাশি code অনেক বেশি readable ও maintainable হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Semantic HTML",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-semantic-html:q1",
+    "merged_source_ids": [
+      "ch4:top-semantic-html:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why should you use rel=\"noopener noreferrer\" with target=\"_blank\"?",
+    "answer": "যখন `target=\"_blank\"` দিয়ে নতুন tab খোলা হয়, তখন `rel=\"noopener\"` ব্যবহার করলে নতুন page `window.opener` দিয়ে মূল page-এ access করে redirect বা security attack (reverse tabnabbing) করতে পারে না এবং আলাদা process-এ চলায় performance-ও ভালো থাকে। আর `rel=\"noreferrer\"` ব্যবহার করলে নতুন site-এ মূল page-এর referrer তথ্য পাঠানো হয় না। যদিও আধুনিক browser-গুলো এখন default-ভাবে `noopener` আচরণ দেয়, তবুও পুরোনো browser ও স্পষ্ট নিরাপত্তার জন্য এটি লেখা ভালো practice।",
+    "stars": 3,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML Link Security",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-links:q1",
+    "merged_source_ids": [
+      "ch4:top-links:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is target=\"_blank\" safe to use without the rel attribute?",
+    "answer": "না, পুরোনো browser ও security best practice বিবেচনায় শুধু `target=\"_blank\"` ব্যবহার করা নিরাপদ নয়। `rel=\"noopener noreferrer\"` না দিলে নতুন খোলা page `window.opener`-এর মাধ্যমে মূল page-এ access করতে পারে, যা security ঝুঁকি (tabnabbing) ও performance সমস্যা তৈরি করতে পারে। তাই external link নতুন tab-এ খোলার সময় `rel=\"noopener noreferrer\"` ব্যবহার করা উচিত।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML Link Security",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-links:trap-links-blank",
+    "merged_source_ids": [
+      "ch4:top-links:trap-links-blank"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is the alt attribute important for HTML images?",
+    "answer": "Image-এর `alt` attribute-এ সংক্ষিপ্ত text description থাকে, যা কোনো কারণে image load না হলে browser-এ বিকল্প তথ্য হিসেবে দেখায়। এছাড়া screen reader এই text পড়ে দৃষ্টিপ্রতিবন্ধী ব্যবহারকারীদের ছবির বিষয়বস্তু বোঝায়, যা accessibility-র জন্য খুব জরুরি। পাশাপাশি search engine `alt` text পড়ে ছবির context বুঝতে পারে বলে এটি SEO-তেও সাহায্য করে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML Accessibility Alt",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-images:q1",
+    "merged_source_ids": [
+      "ch4:top-images:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can a placeholder attribute replace a <label> in HTML forms?",
+    "answer": "না, placeholder কখনো `<label>`-এর বিকল্প হতে পারে না। User input লেখা শুরু করলেই placeholder অদৃশ্য হয়ে যায়, ফলে কোন ঘরটি কিসের জন্য তা মনে রাখা কঠিন হয়ে পড়ে। তাছাড়া screen reader সবসময় placeholder ঠিকমতো পড়ে না, কিন্তু `<label>` সবসময় accessibility, usability এবং click-to-focus সুবিধা নিশ্চিত করে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML Forms Labels",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-forms:q1",
+    "merged_source_ids": [
+      "ch4:top-forms:q1",
+      "ch4:top-forms:trap-placeholder-label"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why should we use a real <button> instead of a clickable <div>?",
+    "answer": "একটি আসল `<button>` element-এ browser থেকে built-in accessibility, semantic role এবং keyboard support (`Enter` ও `Space` চাপলে trigger হওয়া এবং `Tab` দিয়ে focus পাওয়া) পাওয়া যায়। কিন্তু সাধারণ `<div>` দিয়ে button বানাতে গেলে `role`, `tabindex`, এবং keyboard event আলাদাভাবে লিখতে হয়, যা ভুলে গেলে accessibility নষ্ট হয়। তাই interactive action-এর জন্য সবসময় `<button>` ব্যবহার করা উচিত।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML Button Accessibility",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-accessibility-and-id-class:q1",
+    "merged_source_ids": [
+      "ch4:top-accessibility-and-id-class:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can an HTML id attribute be reused across multiple elements like a class?",
+    "answer": "না, একটি HTML document-এ একই `id` একাধিক element-এ reuse করা bad practice। `id` মূলত একটি নির্দিষ্ট element-কে uniquely identify করার জন্য তৈরি, এবং এটি JavaScript-এর `getElementById()`, `<label for>`, বা URL anchor link-এ সঠিকভাবে কাজ করতে unique থাকা জরুরি। একাধিক element-এ একই style বা behavior দরকার হলে `class` ব্যবহার করা উচিত।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML id vs class",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-accessibility-and-id-class:trap-id-reuse",
+    "merged_source_ids": [
+      "ch4:top-accessibility-and-id-class:trap-id-reuse"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does higher CSS specificity always win?",
+    "answer": "সাধারণত একই origin ও importance-এ থাকলে বেশি specificity-যুক্ত CSS rule-ই জিতে যায়। তবে এটি সবসময় একমাত্র নির্ধারক নয়; `!important` declaration, cascade order (একই specificity হলে পরের rule), inline style, এবং CSS layer বা origin-ও চূড়ান্ত ফলাফল বদলে দিতে পারে। Inheritance-এর তুলনায় সরাসরি যেকোনো matched rule (specificity কম হলেও) প্রাধান্য পায়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Specificity Cascade",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-specificity-and-cascade:q1",
+    "merged_source_ids": [
+      "ch4:top-specificity-and-cascade:q1",
+      "ch4:top-specificity-and-cascade:trap-specificity-win"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between content-box and border-box in CSS?",
+    "answer": "Default `content-box`-এ নির্ধারিত `width` ও `height` শুধু content area-তে apply হয়; ফলে `padding` ও `border` যোগ করলে element-এর মোট size বেড়ে যায়। অন্যদিকে, `border-box`-এ নির্ধারিত `width` ও `height`-এর ভেতরেই content, padding ও border অন্তর্ভুক্ত থাকে। তাই layout হিসাব করা সহজ রাখতে অধিকাংশ project-এ `* { box-sizing: border-box; }` ব্যবহার করা হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Box Model",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-box-model-and-sizing:q1",
+    "merged_source_ids": [
+      "ch4:top-box-model-and-sizing:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are margin and padding the same in CSS?",
+    "answer": "না, margin এবং padding একই জিনিস নয়। Padding হলো একটি element-এর content এবং border-এর ভেতরের ফাঁকা জায়গা, যেখানে background color দেখা যায়। অন্যদিকে, margin হলো border-এর বাইরের জায়গা, যা একটি element থেকে আরেকটি element-এর দূরত্ব তৈরি করে এবং সবসময় transparent থাকে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Margin vs Padding",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-box-model-and-sizing:trap-margin-padding",
+    "merged_source_ids": [
+      "ch4:top-box-model-and-sizing:trap-margin-padding"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Do display: none and visibility: hidden work the same way?",
+    "answer": "না, `display: none` এবং `visibility: hidden` এক কাজ করে না। `display: none` দিলে element-টি layout flow থেকে পুরোপুরি সরে যায় এবং কোনো জায়গা দখল করে না। অন্যদিকে, `visibility: hidden` দিলে element-টি শুধু চোখে অদৃশ্য থাকে, কিন্তু layout-এ তার নির্ধারিত জায়গাটি ফাঁকা হিসেবে ধরে রাখে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Display vs Visibility",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-display-and-none-vs-hidden:trap-display-none-hidden",
+    "merged_source_ids": [
+      "ch4:top-display-and-none-vs-hidden:trap-display-none-hidden"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What does an absolutely positioned element position itself relative to?",
+    "answer": "একটি `position: absolute` element তার সবচেয়ে কাছের সেই ancestor-এর সাপেক্ষে অবস্থান নেয় যার `position` value `static` নয় (যেমন `relative`, `absolute`, `fixed`, বা `sticky`)। যদি এমন কোনো positioned ancestor না থাকে, তাহলে সেটি initial containing block (সাধারণত viewport)-এর সাপেক্ষে position হয়। এতে element-টি স্বাভাবিক document flow থেকেও বেরিয়ে আসে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Position Absolute",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-position-and-z-index:q1",
+    "merged_source_ids": [
+      "ch4:top-position-and-z-index:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why doesn't increasing z-index always solve overlap issues?",
+    "answer": "`z-index` শুধু একই stacking context-এর ভেতরে থাকা elements-এর ওপর-নিচ নির্ধারণ করে। কোনো parent element যদি নতুন stacking context তৈরি করে (যেমন `opacity < 1`, `transform`, বা positioned `z-index` দিয়ে), তাহলে তার ভেতরের child-এ `z-index: 9999` দিলেও সেটি অন্য উচ্চতর stacking context-এর ওপরে উঠতে পারবে না। তাই overlap সমস্যা সমাধানে `z-index` বাড়ানোর পাশাপাশি stacking context কোন element তৈরি করছে তা দেখা জরুরি।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS z-index Stacking",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-position-and-z-index:q2",
+    "merged_source_ids": [
+      "ch4:top-position-and-z-index:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does position: absolute always position an element relative to its immediate parent?",
+    "answer": "না, `position: absolute` সবসময় সরাসরি (immediate) parent-এর সাপেক্ষে অবস্থান নেয় না। যদি immediate parent-এর default `position: static` থাকে, তাহলে এটি উপরের দিকে খুঁজে সবচেয়ে কাছের non-static positioned ancestor-এর সাপেক্ষে position হবে। কোনো ancestor-ই positioned না হলে এটি initial containing block ব্যবহার করবে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Position Absolute",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-position-and-z-index:trap-position-absolute",
+    "merged_source_ids": [
+      "ch4:top-position-and-z-index:trap-position-absolute"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does justify-content in Flexbox always align items horizontally?",
+    "answer": "না, `justify-content` সবসময় horizontally align করে না; এটি Flexbox-এর main axis বরাবর items align করে। Default `flex-direction: row` হলে main axis horizontal থাকে, তাই তখন এটি horizontal alignment করে। কিন্তু `flex-direction: column` হলে main axis vertical হয়ে যায়, ফলে তখন `justify-content` উল্লম্বভাবে (vertically) align করে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Flexbox Alignment",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-flexbox-core:q1",
+    "merged_source_ids": [
+      "ch4:top-flexbox-core:q1",
+      "ch4:top-flexbox-core:trap-justify-content",
+      "ch4:top-flashcards-and-traps:trap-final-6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Should you always use CSS Grid instead of Flexbox because Grid is more powerful?",
+    "answer": "না, Grid শক্তিশালী হলেও সবসময় Flexbox-এর বদলে ব্যবহার করা উচিত নয়। Navbar, button group বা একটি সারির alignment-এর মতো one-dimensional layout-এর জন্য Flexbox অনেক বেশি সহজ ও clean। আর যখন row এবং column দুটোই একসাথে control করতে হয় (two-dimensional layout), তখন CSS Grid সেরা পছন্দ।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Grid vs Flexbox",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-grid-core:q1",
+    "merged_source_ids": [
+      "ch4:top-grid-core:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does CSS Grid completely replace Flexbox?",
+    "answer": "না, CSS Grid পুরোপুরি Flexbox-কে replace করে না; বরং এরা একে অপরের পরিপূরক। Flexbox একসাথে একটি axis (one-dimensional) সাজানোর জন্য তৈরি, আর Grid একই সাথে row ও column (two-dimensional) manage করার জন্য সেরা। বাস্তব project-এ অনেক সময় পুরো page layout-এ Grid এবং ভেতরের ছোট component-এ Flexbox একসাথে ব্যবহার করা হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Grid vs Flexbox",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-grid-core:trap-grid-replaces-flexbox",
+    "merged_source_ids": [
+      "ch4:top-grid-core:trap-grid-replaces-flexbox"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does responsive web design rely only on CSS media queries?",
+    "answer": "না, responsive web design শুধু media query-র ওপর নির্ভর করে না। Media query একটি গুরুত্বপূর্ণ অংশ হলেও, আধুনিক responsive design-এ fluid layout, Flexbox, CSS Grid (`auto-fit`/`minmax`), relative units (`%`, `rem`, `vw`), CSS functions (`min()`, `max()`, `clamp()`) এবং responsive images (`srcset`) ব্যাপকভাবে ব্যবহৃত হয়। অনেক layout তো এখন media query ছাড়াই পুরোপুরি responsive করা সম্ভব।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Responsive Web Design",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-responsive-essentials:trap-responsive-media-queries-only",
+    "merged_source_ids": [
+      "ch4:top-responsive-essentials:trap-responsive-media-queries-only",
+      "ch4:top-flashcards-and-traps:trap-final-10"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between :hover and ::before in CSS?",
+    "answer": "`:hover` হলো একটি pseudo-class (একটি colon), যা কোনো element-এর নির্দিষ্ট state বা অবস্থা — যেমন mouse pointer ওপরে থাকা — ধরে style apply করে। অন্যদিকে, `::before` হলো একটি pseudo-element (দুটি colon), যা মূল HTML পরিবর্তন না করেই element-এর content-এর আগে একটি virtual বা অতিরিক্ত অংশ তৈরি করে style করতে দেয়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Pseudo-classes vs Elements",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-pseudo-elements-classes:q1",
+    "merged_source_ids": [
+      "ch4:top-pseudo-elements-classes:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does Tailwind CSS eliminate the need for writing CSS completely?",
+    "answer": "না, Tailwind CSS-কে পুরোপুরি বাদ দেয় না; এটি নিজেই CSS-এর ওপর ভিত্তি করে তৈরি এবং utility class থেকে standard CSS generate করে। Tailwind ব্যবহার করতে হলে CSS-এর মূল ধারণা (যেমন Flexbox, Grid, Box Model, Specificity) ভালোভাবে জানা থাকতে হয়। এছাড়া complex animation বা বিশেষ custom styling-এর জন্য অনেক সময় এখনো custom CSS লিখতে হয়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Tailwind CSS Basics",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-tailwind-fundamentals:q1",
+    "merged_source_ids": [
+      "ch4:top-tailwind-fundamentals:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is Tailwind CSS the same as writing inline styles?",
+    "answer": "না, Tailwind CSS এবং inline style একই জিনিস নয়। Tailwind utility class-গুলো build time-এ standard CSS class ও stylesheet-এ compile হয়, তাই এগুলোতে media query (`md:`), hover/focus state, pseudo-element এবং CSS variable ব্যবহার করা যায় — যা HTML inline `style` attribute দিয়ে করা যায় না। পাশাপাশি Tailwind একটি consistent design system ও unused CSS purge করার সুবিধা দেয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Tailwind vs Inline CSS",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-tailwind-fundamentals:trap-tailwind-inline",
+    "merged_source_ids": [
+      "ch4:top-tailwind-fundamentals:trap-tailwind-inline",
+      "ch4:top-flashcards-and-traps:trap-final-9"
+    ],
+    "improved": true
+  },
+  {
+    "question": "In Tailwind CSS, does the md: prefix apply only to medium screens?",
+    "answer": "না, Tailwind CSS-এর breakpoints mobile-first এবং `min-width` ভিত্তিক। তাই `md:` prefix মানে শুধু medium screen নয়, বরং medium breakpoint (768px) এবং তার চেয়ে বড় সব screen-এ (`lg:`, `xl:` দিয়ে override না করা পর্যন্ত) সেই style apply হবে। ছোট (mobile) screen-এর জন্য কোনো prefix ছাড়া default class লেখা হয়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Tailwind Breakpoints",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-tailwind-layout-and-states:q1",
+    "merged_source_ids": [
+      "ch4:top-tailwind-layout-and-states:q1",
+      "ch4:top-tailwind-layout-and-states:trap-tailwind-md"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the key difference between semantic HTML tags and non-semantic <div> elements?",
+    "answer": "Semantic HTML tag-গুলো (যেমন `<main>`, `<header>`, `<article>`, `<section>`) content-এর ধরন ও কাঠামো স্পষ্টভাবে বোঝায়, যা screen reader, keyboard navigation ও search engine indexing-এর জন্য খুব উপকারী। অন্যদিকে, `<div>` হলো একটি সাধারণ non-semantic container, যার কোনো নিজস্ব অর্থ নেই এবং মূলত শুধু styling বা layout grouping-এর জন্য ব্যবহৃত হয়। তাই অর্থবহ structure থাকলে আগে semantic tag ব্যবহার করা উচিত।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Semantic HTML vs div",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-interview-qa:q1",
+    "merged_source_ids": [
+      "ch4:top-interview-qa:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "How does box-sizing: border-box change the CSS Box Model?",
+    "answer": "Default `content-box`-এ `width` ও `height` কেবল content অংশকে মাপে, তাই `padding` বা `border` দিলে element-এর মোট মাপ নির্ধারিত width-এর চেয়ে বড় হয়ে যায়। কিন্তু `box-sizing: border-box` ব্যবহার করলে `padding` এবং `border`-এর মাপ সেই নির্ধারিত `width` ও `height`-এর ভেতরেই হিসাব করা হয়। ফলে responsive layout ও grid-এ element-এর মাপ নিয়ন্ত্রণ করা অনেক সহজ ও predictable হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Box Sizing",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-interview-qa:q2",
+    "merged_source_ids": [
+      "ch4:top-interview-qa:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "How does display: none differ from visibility: hidden?",
+    "answer": "`display: none` element-টিকে পুরোপুরি layout flow ও render tree থেকে সরিয়ে দেয়, ফলে সেটি webpage-এ কোনো জায়গা নেয় না এবং পাশের element-গুলো তার জায়গায় সরে আসে। অন্যদিকে, `visibility: hidden` element-টিকে চোখে অদৃশ্য করে, কিন্তু layout-এ তার পুরো জায়গা আগের মতোই দখল করে রাখে। তাই জায়গা মুক্ত করতে চাইলে `display: none`, আর layout shift এড়িয়ে শুধু লুকাতে চাইলে `visibility: hidden` ব্যবহার করা হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Display vs Visibility",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-interview-qa:q3",
+    "merged_source_ids": [
+      "ch4:top-interview-qa:q3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What determines the containing block of an absolutely positioned element?",
+    "answer": "একটি `position: absolute` element-এর containing block নির্ধারিত হয় তার সবচেয়ে কাছের non-static positioned ancestor (যার `position` `relative`, `absolute`, `fixed` বা `sticky`) দ্বারা। এছাড়া কিছু CSS property যেমন `transform` বা `filter` থাকা ancestor-ও containing block তৈরি করতে পারে। এমন কোনো উপযুক্ত ancestor না থাকলে এটি default হিসেবে initial containing block ব্যবহার করে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Containing Block",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-interview-qa:q4",
+    "merged_source_ids": [
+      "ch4:top-interview-qa:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is Tailwind CSS not equivalent to inline styles?",
+    "answer": "Tailwind CSS class-গুলো build step-এ সাধারণ CSS stylesheet-এ compile হয়, HTML-এ inline `style` হিসেবে বসে না। Inline style-এ যেখানে media query, `:hover`/`:focus` pseudo-class, pseudo-element বা reusable CSS variable support পাওয়া যায় না, Tailwind সেগুলো সম্পূর্ণভাবে সমর্থন করে। পাশাপাশি এটি production build-এ অপ্রয়োজনীয় class বাদ দিয়ে (purging) CSS file ছোট রাখে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Tailwind vs Inline CSS",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-interview-qa:q5",
+    "merged_source_ids": [
+      "ch4:top-interview-qa:q5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "When should you choose CSS Grid over Flexbox?",
+    "answer": "যখন layout-টি one-dimensional — অর্থাৎ element-গুলোকে শুধু একটি row অথবা একটি column বরাবর সাজাতে হয় (যেমন navbar, toolbar বা button group) — তখন Flexbox বেছে নেওয়া ভালো। আর যখন two-dimensional layout দরকার, অর্থাৎ row এবং column দুটোই একসাথে align ও control করতে হয় (যেমন full page layout বা dashboard card grid), তখন CSS Grid বেশি উপযোগী।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Grid vs Flexbox",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch4:top-interview-qa:q6",
+    "merged_source_ids": [
+      "ch4:top-interview-qa:q6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are <div> and <section> interchangeable in HTML?",
+    "answer": "না, `<div>` এবং `<section>` সবসময় একে অপরের বদলে ব্যবহার করা উচিত নয়। `<div>` হলো একটি generic non-semantic container যা মূলত styling বা layout-এর জন্য ব্যবহৃত হয়। অন্যদিকে, `<section>` কোনো একটি নির্দিষ্ট বিষয়ের (thematic) related content-কে semantically group করার জন্য ব্যবহৃত হয়, এবং সাধারণত এতে একটি heading থাকে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML div vs section",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-flashcards-and-traps:trap-final-2",
+    "merged_source_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can the same id attribute be reused across multiple HTML elements?",
+    "answer": "না, একটি HTML document-এ প্রতিটি `id` অবশ্যই globally unique হতে হবে। একই `id` একাধিক element-এ দিলে DOM query (`getElementById`), label association এবং accessibility-তে সমস্যা হতে পারে। একাধিক element-এ একই styling বা selector দরকার হলে `class` ব্যবহার করা উচিত।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "HTML id Uniqueness",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-flashcards-and-traps:trap-final-3",
+    "merged_source_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are margin and padding identical CSS spacing properties?",
+    "answer": "না, margin এবং padding ভিন্ন জায়গায় কাজ করে। Padding একটি element-এর border-এর ভেতরে content-এর চারপাশে জায়গা তৈরি করে, আর margin border-এর বাইরে অন্য element-এর সাথে দূরত্ব তৈরি করে। তাই background বা border-এর ভেতরে spacing চাইলে padding, এবং বাইরে দূরত্ব চাইলে margin ব্যবহার করতে হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Margin vs Padding",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-flashcards-and-traps:trap-final-4",
+    "merged_source_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Do display: none and visibility: hidden produce the same layout outcome?",
+    "answer": "না, দুটোর layout outcome আলাদা। `display: none` element-টিকে layout হিসাব থেকে পুরোপুরি বাদ দেয় বলে কোনো ফাঁকা জায়গা থাকে না। কিন্তু `visibility: hidden` element-টিকে অদৃশ্য করলেও সেটি layout-এ নিজের জায়গা ঠিকই ধরে রাখে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Display vs Visibility",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-flashcards-and-traps:trap-final-5",
+    "merged_source_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does position: absolute always position an element relative to its immediate parent?",
+    "answer": "না, এটি সবসময় immediate parent-এর সাপেক্ষে অবস্থান নেয় না। বরং এটি তার সবচেয়ে কাছের non-static positioned ancestor-এর সাপেক্ষে position হয়। তাই immediate parent-এ `position: relative` না দিলে সেটি আরও উপরের কোনো positioned ancestor বা initial containing block ব্যবহার করবে।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Position Absolute",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-flashcards-and-traps:trap-final-7",
+    "merged_source_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-7"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does CSS Grid completely replace Flexbox?",
+    "answer": "না, CSS Grid পুরোপুরি Flexbox-কে replace করে না, কারণ এরা আলাদা ধরনের layout সমস্যা সমাধান করে। Flexbox 1D (একটি axis) alignment-এর জন্য সহজ ও দ্রুত, আর Grid 2D (row ও column) layout control করার জন্য সেরা। আধুনিক ওয়েব ডিজাইনে প্রায়ই দুটো একসাথে ব্যবহার করা হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "CSS Grid vs Flexbox",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch4:top-flashcards-and-traps:trap-final-8",
+    "merged_source_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-8"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the biggest difference between a normal function and an arrow function in JavaScript?",
+    "answer": "সবচেয়ে বড় পার্থক্য হলো arrow function-এর নিজস্ব কোনো `this` থাকে না; এটি বাইরের lexical scope থেকে `this` inherit করে। অন্যদিকে, normal function কীভাবে call করা হচ্ছে তার ওপর ভিত্তি করে নিজের dynamic `this` নির্ধারণ করে। এছাড়া arrow function-এ নিজস্ব `arguments` object থাকে না এবং এটি `new` দিয়ে constructor হিসেবেও call করা যায় না।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Arrow vs Normal Functions",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-functions-syntax:q1",
+    "merged_source_ids": [
+      "ch5:topic-functions-syntax:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Are all JavaScript functions hoisted in the same way?",
+    "answer": "না, সব function একইভাবে hoist হয় না। Function declaration (`function add() {}`) পুরোপুরি hoist হয়, তাই declare করার আগেই এটি call করা যায়। কিন্তু function expression ও arrow function কীভাবে hoist হবে তা নির্ভর করে variable-টি `var`, `let` নাকি `const` দিয়ে declare করা হয়েছে তার ওপর। `var` হলে শুধু declaration `undefined` হিসেবে hoist হয়, আর `let`/`const` হলে সেগুলো Temporal Dead Zone (TDZ)-এ থাকে।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Function Hoisting",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-functions-syntax:trap-func-hoisting",
+    "merged_source_ids": [
+      "ch5:topic-functions-syntax:trap-func-hoisting"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is a function expression declared with var hoisted in JavaScript?",
+    "answer": "আংশিকভাবে হ্যাঁ: শুধু variable declaration-টি hoist হয়ে `undefined` দিয়ে initialize হয়, কিন্তু আসল function assignment ওই লাইনে না পৌঁছানো পর্যন্ত হয় না। তাই declare করার আগে `console.log(add)` করলে `undefined` দেখায়, আর `add()` call করলে `TypeError` (not a function) দেয়। এটি normal function declaration-এর চেয়ে আলাদা, কারণ সেটাকে আগে থেকেই call করা যায়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "var Function Hoisting",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-functions-syntax:trap-var-func-expression",
+    "merged_source_ids": [
+      "ch5:topic-functions-syntax:trap-var-func-expression"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why should you avoid using an arrow function as an object method when you need the object's this?",
+    "answer": "কারণ arrow function-এর নিজস্ব `this` নেই; এটি যে object method-টা call করছে তাকে নির্দেশ না করে বাইরের lexical scope (যেমন global object বা `undefined`) থেকে `this` নেয়। ফলে `user.greet()`-এর ভেতরে `this.name` খুঁজলে অনেক সময় `undefined` পাওয়া যায়। তাই object method-এ dynamic `this` দরকার হলে normal function বা shorthand method syntax (`greet() {}`) ব্যবহার করা উচিত।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Arrow Functions and this",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-functions-syntax:trap-arrow-method",
+    "merged_source_ids": [
+      "ch5:topic-functions-syntax:trap-arrow-method"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What does this refer to inside a JavaScript object method?",
+    "answer": "Normal method call-এ (যেমন `user.greet()`) `this` সাধারণত dot-এর ঠিক আগের object-কে নির্দেশ করে, অর্থাৎ এখানে `user`-কে। তবে method-টি যদি object থেকে আলাদা করে কোনো variable-এ রেখে call করা হয়, অথবা arrow function দিয়ে লেখা হয়, তাহলে `this`-এর মান বদলে যেতে পারে। কারণ JavaScript-এ normal function-এর `this` নির্ভর করে function-টি কীভাবে call করা হয়েছে তার ওপর।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "JavaScript this Keyword",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-objects-methods:q1",
+    "merged_source_ids": [
+      "ch5:topic-objects-methods:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is ES6 a separate programming language from JavaScript?",
+    "answer": "না, ES6 কোনো আলাদা programming language নয়। এটি ECMAScript standard-এর ওপর ভিত্তি করে JavaScript-এর একটি বড় update বা version (ECMAScript 2015)। এই version-এই `let`/`const`, arrow function, Promise, class, destructuring ও spread operator-এর মতো আধুনিক feature যোগ হয়েছিল।",
+    "stars": 2,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "ES6 and ECMAScript",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-es6:trap-es6-identity",
+    "merged_source_ids": [
+      "ch5:topic-es6:trap-es6-identity"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does a JavaScript closure copy the outer variable's value?",
+    "answer": "না, closure outer variable-এর আলাদা কোনো copy তৈরি করে না; এটি ওই variable-এর lexical environment-এর live reference ধরে রাখে। তাই বাইরের variable-টির মান পরে বদলে গেলে, একই closure শেয়ার করা সব function সেই পরিবর্তিত মানই দেখতে পায়। Data encapsulation, factory function বা private state তৈরির সময় JavaScript-এ এই বৈশিষ্ট্যটি খুব কাজে লাগে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "JavaScript Closures",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-closures:q1",
+    "merged_source_ids": [
+      "ch5:topic-closures:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Where does an array's map() method come from in JavaScript?",
+    "answer": "JavaScript-এর প্রতিটি array-এর `map()` method আসে `Array.prototype` থেকে। প্রতিটি array object-এ আলাদা আলাদা করে `map()` কপি না রেখে, prototype chain-এর মাধ্যমে সব array একই method share করে। এতে memory বাঁচে এবং JavaScript-এর prototype-based inheritance কীভাবে কাজ করে তা বোঝা যায়।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "JavaScript Prototypes",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-prototypes:q1",
+    "merged_source_ids": [
+      "ch5:topic-prototypes:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why should you avoid modifying built-in prototypes in production JavaScript?",
+    "answer": "Production code-এ `Array.prototype` বা `Object.prototype`-এর মতো built-in prototype modify করলে পুরো application-এ অপ্রত্যাশিত প্রভাব পড়তে পারে। এতে ভবিষ্যতের JavaScript feature বা third-party library-র সাথে naming conflict হতে পারে এবং `for...in` loop-এর মতো জায়গায় bug তৈরি হতে পারে। তাই খুব বিশেষ কারণ না থাকলে built-in prototype পরিবর্তন না করে আলাদা helper function লেখা নিরাপদ।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Prototype Modification Risks",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-prototypes:trap-prototype-pollution",
+    "merged_source_ids": [
+      "ch5:topic-prototypes:trap-prototype-pollution"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is JavaScript itself multi-threaded?",
+    "answer": "না, JavaScript engine-এর মূল execution সাধারণত single-threaded, অর্থাৎ একবারে একটি call stack-এ একটি কাজই execute হয়। তবে runtime environment (browser বা Node.js) Web APIs/libuv, callback/microtask queue এবং Event Loop ব্যবহার করে asynchronous ও non-blocking কাজগুলো পরিচালনা করে। এই কারণেই network call বা timer চলাকালীন UI আটকে যায় না।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "JavaScript Single-Threaded",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-sync-async:trap-js-threading",
+    "merged_source_ids": [
+      "ch5:topic-sync-async:trap-js-threading"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can a JavaScript Promise change its state from fulfilled to rejected?",
+    "answer": "না, একটি Promise একবার settled (fulfilled অথবা rejected) হয়ে গেলে তার state আর কখনো পরিবর্তন করা যায় না। শুরুতে এটি pending অবস্থায় থাকে এবং কেবল একবারই resolve হয়ে fulfilled অথবা reject হয়ে rejected হতে পারে। এই immutability async code-কে বেশি predictable ও নির্ভরযোগ্য করে তোলে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "JavaScript Promises",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-promises:q1",
+    "merged_source_ids": [
+      "ch5:topic-promises:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does await block the entire JavaScript runtime?",
+    "answer": "না, `await` পুরো JavaScript application বা main thread-কে block করে না। এটি কেবল যে `async` function-এর ভেতরে আছে, সেই function-এর বাকি execution-কে সাময়িকভাবে pause করে Promise resolve হওয়ার জন্য অপেক্ষা করে। এই সময় Event Loop ও single thread অন্য কাজ, UI event বা task অনায়াসে চালিয়ে যেতে পারে।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Async Await Behavior",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-async-await:trap-await-blocking",
+    "merged_source_ids": [
+      "ch5:topic-async-await:trap-await-blocking",
+      "ch5:top-interview-qa:q3",
+      "ch5:top-flashcards-and-traps:trap-hf-3"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does fetch() automatically reject its Promise on a 404 response?",
+    "answer": "না, 404 বা 500-এর মতো HTTP error status এলে `fetch()` নিজে থেকে Promise reject করে না। এটি কেবল network failure বা request সম্পন্ন না হলে reject হয়। তাই HTTP error ধরার জন্য আপনাকে `if (!response.ok) throw new Error(...)` দিয়ে manually check করতে হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Fetch API Errors",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-fetch-api:q1",
+    "merged_source_ids": [
+      "ch5:topic-fetch-api:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does fetch() reject on HTTP error status codes like 404 or 500?",
+    "answer": "না, 404 বা 500-এর মতো HTTP error status code এলেও `fetch()`-এর Promise resolve হয়ে যায়, reject হয় না। কারণ server থেকে একটি HTTP response এসেছে, ফলে `catch` block-এ এটি সরাসরি ধরা পড়ে না। এজন্য response পাওয়ার পর অবশ্যই `response.ok` চেক করে error handle করতে হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Fetch API Errors",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-fetch-api:trap-fetch-status",
+    "merged_source_ids": [
+      "ch5:topic-fetch-api:trap-fetch-status"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does the JavaScript spread operator create a deep copy?",
+    "answer": "না, spread operator (`...`) কেবল shallow copy তৈরি করে। এটি top-level property-গুলোকে নতুন object বা array-তে copy করে, কিন্তু ভেতরের nested object বা array-গুলোর reference-ই copy হয়। ফলে nested কোনো property পরিবর্তন করলে মূল ও copy — দুটোতেই তার প্রভাব পড়ে। Deep copy দরকার হলে `structuredClone()`-এর মতো পদ্ধতি ব্যবহার করা হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Spread Operator Copying",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-spread-operator:q1",
+    "merged_source_ids": [
+      "ch5:topic-spread-operator:q1",
+      "ch5:top-flashcards-and-traps:trap-hf-5",
+      "ch5:topic-spread-operator:trap-spread-shallow"
+    ],
+    "improved": true
+  },
+  {
+    "question": "When should you use Array.prototype.map() in JavaScript?",
+    "answer": "যখন একটি array-এর প্রতিটি element-কে transform করে সমান দৈর্ঘ্যের একটি নতুন array তৈরি করতে হয়, তখন `map()` ব্যবহার করা উচিত। এটি মূল array-কে modify করে না (immutable operation), তাই React বা functional programming-এ খুব জনপ্রিয়। শুধু side-effect (যেমন logging) দরকার হলে `map()`-এর বদলে `forEach()` ব্যবহার করা ভালো।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "JavaScript Array map()",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-array-map:q1",
+    "merged_source_ids": [
+      "ch5:topic-array-map:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between a generator function and a normal function in JavaScript?",
+    "answer": "একটি normal function call করলে সেটি শেষ না হওয়া পর্যন্ত (বা `return` না করা পর্যন্ত) একটানা run করে। অন্যদিকে, generator function (`function*`) প্রতিটি `yield` keyword-এ নিজের execution pause করে একটি value ফিরিয়ে দেয় এবং পরে `.next()` call করলে ঠিক সেই জায়গা থেকে আবার resume করে। এই কারণে lazy evaluation বা বড় sequence প্রয়োজনমতো তৈরি করার ক্ষেত্রে generator কার্যকর হতে পারে।",
+    "stars": 2,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "JavaScript Generators",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-generators:q1",
+    "merged_source_ids": [
+      "ch5:topic-generators:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Between textContent and innerHTML, which one is safer for displaying user-generated text?",
+    "answer": "User-generated text দেখানোর জন্য `textContent` অনেক বেশি নিরাপদ। কারণ `textContent` input-কে সরাসরি সাধারণ text হিসেবে বসায় এবং HTML বা script tag হিসেবে parse করে না। অন্যদিকে, `innerHTML` দিয়ে untrusted text বসালে সেটি HTML হিসেবে execute হয়ে XSS (Cross-Site Scripting) attack ঘটাতে পারে।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "DOM textContent vs innerHTML",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-dom-manipulation:q1",
+    "merged_source_ids": [
+      "ch5:topic-dom-manipulation:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why is classList generally preferred over element.style in DOM manipulation?",
+    "answer": "`classList` ব্যবহার করলে styling-এর দায়িত্ব CSS-এ এবং behavior বা logic-এর দায়িত্ব JavaScript-এ পরিষ্কারভাবে আলাদা থাকে। এতে একসাথে একাধিক style পরিবর্তন করতে সুবিধা হয়, code পড়া ও maintain করা সহজ হয় এবং inline style-এর specificity ঝামেলা এড়ানো যায়। তবে runtime-এ dynamic pixel মান (যেমন mouse position) দেওয়ার ক্ষেত্রে `element.style` কাজে লাগে।",
+    "stars": 3,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "DOM classList vs style",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-dom-manipulation:q2",
+    "merged_source_ids": [
+      "ch5:topic-dom-manipulation:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Why can using innerHTML with untrusted user input be dangerous?",
+    "answer": "Untrusted user input সরাসরি `innerHTML`-এ বসালে browser সেটিকে HTML ও script হিসেবে parse ও execute করতে পারে, যা Cross-Site Scripting (XSS)-এর মতো গুরুতর security vulnerability তৈরি করে। Attackers ক্ষতিকর `<script>` বা event handler inject করে user-এর data বা session cookie চুরি করতে পারে। তাই plain text দেখানোর জন্য সবসময় `textContent` ব্যবহার করা উচিত, আর HTML দরকার হলে আগে sanitize করে নেওয়া জরুরি।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "DOM XSS innerHTML",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-dom-manipulation:trap-xss-innerhtml",
+    "merged_source_ids": [
+      "ch5:topic-dom-manipulation:trap-xss-innerhtml"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between event.target and event.currentTarget in JavaScript?",
+    "answer": "`event.target` হলো সেই নির্দিষ্ট element যেখানে event-টি আসলে ঘটেছে (যেমন click করা আসল child button)। অন্যদিকে, `event.currentTarget` হলো সেই element যার সাথে বর্তমান event listener-টি যুক্ত আছে। Event bubbling-এর কারণে এই দুটি প্রায়ই আলাদা হয়, যা event delegation ব্যবহার করার সময় খুব গুরুত্বপূর্ণ।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "DOM Event Targets",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-dom-manipulation:trap-event-targets",
+    "merged_source_ids": [
+      "ch5:topic-dom-manipulation:trap-event-targets"
+    ],
+    "improved": true
+  },
+  {
+    "question": "How can you convert a DOM NodeList into a JavaScript Array?",
+    "answer": "একটি DOM `NodeList`-কে খুব সহজে `Array.from(nodeList)` অথবা spread operator `[...nodeList]` ব্যবহার করে প্রকৃত Array-তে রূপান্তর করা যায়। Convert করে নিলে এর ওপর `map()`, `filter()`, `reduce()`-এর মতো সব native Array method ব্যবহার করা সম্ভব হয়। Modern browser-এ `NodeList`-এ `forEach()` থাকলেও অন্যান্য Array method সাধারণত থাকে না।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "NodeList to Array",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-nodelist-array:q1",
+    "merged_source_ids": [
+      "ch5:topic-nodelist-array:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is loose equality (==) always bad to use in JavaScript?",
+    "answer": "সবসময় খারাপ নয়, তবে সাধারণত strict equality (`===`) ব্যবহার করাই বেশি নিরাপদ। `==` তুলনা করার আগে type coercion করে, যা কখনো অনাকাঙ্ক্ষিত bug তৈরি করতে পারে (যেমন `0 == \"\"` হলো `true`)। তবে কোনো বিশেষ ক্ষেত্রে, যেমন `x == null` লিখে একসাথে `null` ও `undefined` উভয়ই check করার জন্য কেউ কেউ জেনেশুনে `==` ব্যবহার করেন।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "JS Equality Operators",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:topic-equality:trap-loose-equality",
+    "merged_source_ids": [
+      "ch5:topic-equality:trap-loose-equality"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is an object declared with const completely immutable in JavaScript?",
+    "answer": "না, `const` দিয়ে declare করা object পুরোপুরি immutable নয়। `const` শুধু variable-এ নতুন reference assign (reassign) করা আটকায়, কিন্তু ওই object-এর ভেতরের property বা array-এর element ঠিকই পরিবর্তন করা যায়। Object-কে সত্যিই পরিবর্তন অযোগ্য করতে চাইলে `Object.freeze()` ব্যবহার করতে হয় (তবে সেটিও shallow freeze)।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "const and Immutability",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:topic-variables-hoisting-tdz:q1",
+    "merged_source_ids": [
+      "ch5:topic-variables-hoisting-tdz:q1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Can arrow functions be used as object methods when you need dynamic this?",
+    "answer": "না, dynamic `this` দরকার হলে arrow function object method হিসেবে ব্যবহার করা উচিত নয়। কারণ arrow function-এর নিজের কোনো `this` নেই; এটি বাইরের lexical scope থেকে `this` inherit করে। তাই method-এর ভেতর ওই object-এর property অ্যাক্সেস করতে হলে normal function বা method shorthand syntax ব্যবহার করতে হয়।",
+    "stars": 5,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Arrow Functions and this",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:top-interview-qa:q1",
+    "merged_source_ids": [
+      "ch5:top-interview-qa:q1",
+      "ch5:top-flashcards-and-traps:trap-hf-1"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does declaring a variable with const make its value immutable?",
+    "answer": "না, `const` শুধু variable identifier-এ পুনরায় নতুন মান reassign করা বন্ধ করে; এটি object বা array-এর ভেতরের property-কে freeze করে না। Primitive value (যেমন number বা string) এমনিতেই immutable বলে reassign করা না গেলে বদলানো যায় না, কিন্তু object বা array-এর ভেতরের data mutate করা সম্ভব। যেমন `const user = { name: \"A\" }; user.name = \"B\";` সম্পূর্ণ valid।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "const and Immutability",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:top-interview-qa:q2",
+    "merged_source_ids": [
+      "ch5:top-interview-qa:q2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does the fetch() API reject its Promise on HTTP errors like 404 or 500?",
+    "answer": "না, 404 বা 500-এর মতো HTTP error response এলেও `fetch()`-এর Promise সফলভাবে resolve হয়। এটি শুধু network failure বা request ব্যর্থ হলেই reject করে। তাই HTTP error সঠিকভাবে handle করতে হলে `response.ok` property manually check করে error throw করতে হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Fetch API Errors",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:top-interview-qa:q4",
+    "merged_source_ids": [
+      "ch5:top-interview-qa:q4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does the spread operator create a deep copy of an object or array?",
+    "answer": "না, spread operator (`...`) একটি shallow copy তৈরি করে। Top-level primitive property-গুলো value হিসেবে copy হলেও, ভেতরের nested object বা array-গুলো reference হিসেবেই copy হয়। ফলে nested data বদলালে original ও copy দুটোতেই পরিবর্তন দেখা যায়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Spread Operator Copying",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:top-interview-qa:q5",
+    "merged_source_ids": [
+      "ch5:top-interview-qa:q5"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is a DOM NodeList a true JavaScript Array?",
+    "answer": "না, `NodeList` কোনো true JavaScript Array নয়; এটি একটি array-like DOM collection। এতে `length` ও `forEach()` থাকলেও `map()`, `filter()` বা `reduce()`-এর মতো অনেক native Array method থাকে না। এগুলো ব্যবহার করতে হলে `Array.from(nodeList)` অথবা `[...nodeList]` দিয়ে Array-তে convert করে নিতে হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "NodeList vs Array",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:top-interview-qa:q6",
+    "merged_source_ids": [
+      "ch5:top-interview-qa:q6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between loose equality (==) and strict equality (===) in JavaScript?",
+    "answer": "Loose equality (`==`) তুলনা করার আগে operand-গুলোর type এক করতে type coercion করে, তাই অনেক সময় অপ্রত্যাশিত `true` আসতে পারে (যেমন `'5' == 5` হলো `true`)। অন্যদিকে, strict equality (`===`) কোনো type conversion ছাড়াই value এবং data type দুটোই একসাথে তুলনা করে (তাই `'5' === 5` হলো `false`)। Predictable ও bug-free code লিখতে সাধারণত সবসময় `===` ব্যবহার করা উচিত।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "== vs === in JS",
+    "source": "existing",
+    "original_kind": "question",
+    "original_source_id": "ch5:top-interview-qa:q7",
+    "merged_source_ids": [
+      "ch5:top-interview-qa:q7"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does const in JavaScript make an object or array immutable?",
+    "answer": "না, `const` মানেই object বা array immutable নয়। উদাহরণস্বরূপ `const user = { name: \"John\" }; user.name = \"David\";` সঠিকভাবেই কাজ করে, কারণ `const` কেবল variable-এর reference reassign করা আটকায়, ভেতরের property update করা নয়। Immutable করতে হলে আলাদাভাবে `Object.freeze()` ব্যবহার করতে হয়।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "const and Immutability",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:top-flashcards-and-traps:trap-hf-2",
+    "merged_source_ids": [
+      "ch5:top-flashcards-and-traps:trap-hf-2"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Does the fetch() API reject its Promise on every HTTP error?",
+    "answer": "না, 404 বা 500-এর মতো HTTP error response-এও `fetch()` Promise reject করে না, বরং resolve হয়। Network-সংক্রান্ত ব্যর্থতা ছাড়া এটি reject হয় না বলে HTTP error ধরতে হলে manually `response.ok` check করতে হয়।",
+    "stars": 4,
+    "difficulty": "Intermediate",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "Fetch API Errors",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:top-flashcards-and-traps:trap-hf-4",
+    "merged_source_ids": [
+      "ch5:top-flashcards-and-traps:trap-hf-4"
+    ],
+    "improved": true
+  },
+  {
+    "question": "Is a DOM NodeList the same as a JavaScript Array?",
+    "answer": "না, `NodeList` একটি array-like collection হলেও সাধারণ JavaScript Array নয়। তাই এতে `map()`, `filter()`-এর মতো সব Array-specific method সরাসরি পাওয়া যায় না। এই method-গুলো ব্যবহার করতে চাইলে আগে `Array.from(nodeList)` অথবা `[...nodeList]` দিয়ে Array-তে convert করে নিতে হয়।",
+    "stars": 4,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "NodeList vs Array",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:top-flashcards-and-traps:trap-hf-6",
+    "merged_source_ids": [
+      "ch5:top-flashcards-and-traps:trap-hf-6"
+    ],
+    "improved": true
+  },
+  {
+    "question": "What is the difference between == and === in JavaScript?",
+    "answer": "`==` (loose equality) তুলনা করার আগে type coercion করে দুটো মানকে একই type-এ নিয়ে আসার চেষ্টা করে। আর `===` (strict equality) কোনো type conversion ছাড়াই মান এবং type দুটোই এক কি না তা পরীক্ষা করে। তাই অনাকাঙ্ক্ষিত coercion bug এড়াতে সাধারণত `===` ব্যবহার করা ভালো।",
+    "stars": 5,
+    "difficulty": "Basic",
+    "chapter": "Web Development & Internet Technologies",
+    "topic": "== vs === in JS",
+    "source": "existing",
+    "original_kind": "trap",
+    "original_source_id": "ch5:top-flashcards-and-traps:trap-hf-7",
+    "merged_source_ids": [
+      "ch5:top-flashcards-and-traps:trap-hf-7"
+    ],
+    "improved": true
+  }
+]

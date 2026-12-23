@@ -1,0 +1,838 @@
+{
+  "id": "ch-6",
+  "chapterNumber": 6,
+  "title": "MERN, React, Node.js এবং Next.js",
+  "description": "React frontend architecture, Node.js, Express, MongoDB, Next.js এবং REST API-এর ওপর interactive interview revision cheat sheet।",
+  "estimatedMinutes": 100,
+  "sections": [
+    {
+      "id": "sec-react-frontend",
+      "title": "PART 1: ⚛️ REACT ও FRONTEND ARCHITECTURE",
+      "description": "React-এর মূল ধারণা, SPA, component architecture, JSX, Virtual DOM, state vs props, hooks এবং list keys।",
+      "topics": [
+        {
+          "id": "top-react-intro-spa",
+          "title": "React এবং Single Page Application (SPA)",
+          "explanation": "-React: React হলো একটি open-source JavaScript library, যা দিয়ে দ্রুত, interactive এবং reusable user interface (UI) তৈরি করা হয়। এটি বিশেষভাবে Single Page Applications (SPAs), Interactive dashboards, Modern web applications এবং Component-based user interfaces তৈরির জন্য জনপ্রিয়।\n Note: MERN stack-এর \"R\" হলো React: MongoDB → Express → React → Node.js।\n\n - Single Page Application (SPA): একটি Single Page Application (SPA) পুরো application-টি একবারে load করে এবং পুরো page reload না করেই প্রয়োজন অনুযায়ী page-এর অংশবিশেষ dynamically update করে।",
+          "tldr": "React দিয়ে UI-কে ছোট ছোট reusable component-এ ভাগ করে দ্রুত ও interactive application তৈরি করা যায়। SPA-তে পুরো page reload না করে দরকারি অংশ update হয়।",
+          "examples": [
+            "Home → Profile → Dashboard-এ যাওয়ার সময় traditional website পুরো page reload করে। কিন্তু SPA-তে React শুধু UI-এর দরকারি অংশগুলো update করে।"
+          ],
+          "comparisons": [
+            {
+              "title": "Traditional Website বনাম SPA",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "Traditional Website",
+                "SPA"
+              ],
+              "rows": [
+                [
+                  "Page Navigation",
+                  "পুরো page reload হয়",
+                  "শুধু দরকারি UI update হয়"
+                ],
+                [
+                  "User Experience",
+                  "সাধারণত তুলনামূলক ধীর",
+                  "অনেক বেশি smooth"
+                ],
+                [
+                  "DOM Updates",
+                  "Browser পুরো page আবার load করে",
+                  "React শুধু পরিবর্তিত UI update করে"
+                ],
+                [
+                  "JavaScript",
+                  "কম interactive",
+                  "অনেক বেশি interactive"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "React কি একটি framework?",
+              "answer": "না। React মূলত user interface তৈরির একটি JavaScript library। আর Next.js-এর মতো framework-গুলো routing এবং server-side rendering-এর মতো অতিরিক্ত feature দেয়।"
+            },
+            {
+              "question": "React ব্যবহার করলেই কি প্রতিটি application অটোমেটিক SPA হয়ে যায়?",
+              "answer": "না। React শুধু একটি UI library। Application-টি SPA হবে কি না, তা নির্ভর করে এর structure এবং routing-এর ওপর। Routing-এর জন্য React Router-এর মতো library বা Next.js-এর মতো framework ব্যবহার করা হয়।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-react-framework",
+              "statement": "React একটি framework।",
+              "explanation": "না। React মূলত user interface তৈরির একটি JavaScript library। Next.js-এর মতো framework-গুলো routing এবং server-side rendering-এর মতো অতিরিক্ত feature দেয়।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-spa-automatic",
+              "statement": "React ব্যবহার করলেই প্রতিটি application অটোমেটিক SPA হয়ে যায়।",
+              "explanation": "না। React শুধু একটি UI library। SPA behavior নির্ভর করে application-এর structure ও routing-এর ওপর। React Router বা Next.js-এর মাধ্যমে routing সমাধান করা যায়।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-react-architectural-pillars",
+          "title": "React-এর মূল Architectural Pillars",
+          "explanation": "-Component-Based Architecture: React পুরো user interface-কে ছোট, স্বাধীন এবং reusable অংশে ভাগ করে, যেগুলোকে component বলে (যেমন: Navbar, Button, Sidebar, Product Card, User Profile)।\nসুবিধা: Reusability, সুন্দর organization, সহজ maintenance, সহজ testing এবং separation of concerns।\n\n-JSX (JavaScript XML): JSX হলো একটি syntax extension, যা developer-দের JavaScript-এর ভেতর HTML-এর মতো code লেখার সুবিধা দেয়। UI structure এবং JavaScript logic কাছাকাছি থাকায় JSX code পড়া অনেক সহজ হয়। JSX কিন্তু সরাসরি HTML নয়; এটি JavaScript-এ রূপান্তরিত হয় যা React বুঝতে পারে।\n\n-Virtual DOM: Virtual DOM হলো Real DOM-এর একটি হালকা (lightweight) JavaScript representation।\n\nযখন React state পরিবর্তন হয়:\nসহজ Flow: State পরিবর্তন → Virtual DOM Update → আগের ও নতুন UI-এর তুলনা → প্রয়োজনীয় পরিবর্তন খুঁজে বের করা → Real DOM Update।",
+          "tldr": "বড় UI-কে ছোট ছোট reusable component-এ ভাগ করাই React-এর মূল শক্তি। JSX দেখতে HTML-এর মতো হলেও এটি আসলে JavaScript-এর syntax extension। React আগে Virtual DOM-এ change compare করে, তারপর দরকারি Real DOM update করে।",
+          "codeSnippets": [
+            {
+              "language": "jsx",
+              "code": "const name = \"John\";\nfunction App() {\n  return <h1>Welcome, {name}!</h1>;\n}",
+              "explanation": "JSX syntax-এ curly braces `{}`-এর ভেতর JavaScript expression ব্যবহারের উদাহরণ।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "একটি React component এবং সাধারণ JavaScript function-এর মধ্যে পার্থক্য কী?",
+              "answer": "একটি React component UI (সাধারণত JSX) return করে এবং React-এর rendering system-এর অংশ হিসেবে কাজ করে। কিন্তু একটি সাধারণ JavaScript function-এর UI return করার বাধ্যবাধকতা নেই।"
+            },
+            {
+              "question": "JSX-এর ভেতর কি JavaScript ব্যবহার করা যায়?",
+              "answer": "হ্যাঁ। Curly braces `{}`-এর ভেতর যেকোনো JavaScript expression লেখা যায় (যেমন: `<p>{user.name}</p>`)।"
+            },
+            {
+              "question": "React কি সবসময় শুধুমাত্র একটি DOM element update করে?",
+              "answer": "সবসময় তা নয়। React reconciliation এবং component-এর পরিবর্তনের ওপর ভিত্তি করে যতটুকু ন্যূনতম UI update প্রয়োজন, তা নির্ধারণ করে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-vdom-update-one",
+              "statement": "React সবসময় শুধুমাত্র একটি DOM element update করে।",
+              "explanation": "সবসময় এমন হয় না। Reconciliation এবং component-এর পরিবর্তনের ওপর ভিত্তি করে React ন্যূনতম প্রয়োজনীয় UI update-গুলো নির্ধারণ করে।",
+              "category": "conceptual"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-state-vs-props",
+          "title": "State বনাম Props",
+          "explanation": "Component-এর data manage করার জন্য React দুইটি প্রধান ধারণা ব্যবহার করে: State এবং Props।\n\n-State: State হলো এমন data, যা কোনো component নিজে hold এবং manage করে। এটি সাধারণত `useState` দিয়ে তৈরি করা হয়।\n->Props: Props হলো input, যা parent component থেকে child component-এ পাঠানো হয়। Props হলো Read-only।",
+          "tldr": "State নিজের component-এর data, আর Props parent থেকে child-এ যাওয়া read-only data।",
+          "codeSnippets": [
+            {
+              "language": "jsx",
+              "code": "import { useState } from \"react\";\n// Child Component\nfunction GreetingMessage({ name }) {\n  return <h1>Welcome back, {name}!</h1>;\n}\n// Parent Component\nexport default function App() {\n  const [user, setUser] = useState(\"Ali\");\n  return (\n    <div>\n      <GreetingMessage name={user} />\n      <button onClick={() => setUser(\"John\")}>\n        Switch User\n      </button>\n    </div>\n  );\n}",
+              "explanation": "App component-এ state থাকে → State-টি prop হিসেবে পাঠানো হয় → GreetingMessage সেই prop receive করে → Button ক্লিক করলে state update হয় → React সংশ্লিষ্ট UI re-render করে।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "State বনাম Props তুলনা",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "State",
+                "Props"
+              ],
+              "rows": [
+                [
+                  "মালিকানা (Owned By)",
+                  "Component নিজেই",
+                  "Parent component"
+                ],
+                [
+                  "পরিবর্তন করা যায়?",
+                  "হ্যাঁ, setter function দিয়ে",
+                  "Child component পরিবর্তন করা উচিত নয়"
+                ],
+                [
+                  "উদ্দেশ্য (Purpose)",
+                  "Component-এর নিজস্ব internal data",
+                  "Child-এ data পাঠানো"
+                ],
+                [
+                  "উদাহরণ",
+                  "count",
+                  "userName"
+                ],
+                [
+                  "UI Update ঘটায়?",
+                  "হ্যাঁ",
+                  "নতুন props এলে re-render হতে পারে"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "আমরা কেন সরাসরি state update করি না (যেমন: `count = count + 1`)?",
+              "answer": "সরাসরি value assign করলে React বুঝতে পারে না যে state পরিবর্তন হয়েছে। Setter function ব্যবহার করলে React UI update-টি সঠিকভাবে schedule করতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-state-direct-mutation",
+              "statement": "`count = count + 1`-এর মতো সরাসরি assignment দিয়ে state update করা যায়।",
+              "explanation": "সরাসরি assignment React-কে state update সম্পর্কে জানায় না। Setter function ব্যবহার করলেই React UI update schedule করতে পারে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-react-hooks",
+          "title": "React Hooks",
+          "explanation": "-React Hooks: Hooks হলো React-এর কিছু বিশেষ function, যা function component-কে state এবং side effects-এর মতো React feature ব্যবহার করতে দেয় (যেমন: `useState`, `useEffect`, `useContext`, `useMemo`, `useCallback`, `useRef`)।\n\n-useState: `useState` একটি function component-কে state store এবং update করার সুবিধা দেয়।\nSyntax: `const [data, setData] = useState(initialValue);`\n\n-useEffect: Side effects handle করার জন্য `useEffect` ব্যবহার করা হয় (যেমন: API calls, timers, event listeners, subscriptions)।\n->Dependency Behavior: Effect কখন চলবে তা dependency array-এর ওপর নির্ভর করে।\n->1. কোনো Dependency Array না থাকলে - প্রতিটি render-এর পর চলে।\n->2. খালি Dependency Array `[]` থাকলে - শুধু component mount হওয়ার পর একবার চলে।\n->3. নির্দিষ্ট Dependencies `[dep]` থাকলে - যখন ওই dependency-গুলো পরিবর্তন হয় তখন চলে।\nCleanup: Memory leak এড়াতে timer বা subscription বন্ধ করার জন্য একটি cleanup function return করা হয়।\n\nReact Keys: `.map()` দিয়ে কোনো list render করার সময় প্রতিটি item-কে আলাদাভাবে চেনার জন্য (যোগ, বিয়োগ বা পরিবর্তনের সময়) React-এর একটি stable `key` প্রয়োজন হয়।",
+          "tldr": "useState দিয়ে component-এর পরিবর্তনশীল data store এবং update করা হয়। useEffect API call, timer-এর মতো side effect handle করে। Dynamic list-এর key হিসেবে stable unique ID ব্যবহার করো, index না।",
+          "codeSnippets": [
+            {
+              "language": "jsx",
+              "code": "import { useState, useEffect } from \"react\";\n\nfunction UserDashboard() {\n  const [data, setData] = useState([]);\n\n  useEffect(() => {\n    fetch(\"https://api.example.com/users\")\n      .then((response) => response.json())\n      .then((userData) => setData(userData));\n  }, []);\n\n  return (\n    <ul>\n      {data.map((user) => (\n        <li key={user.id}>\n          {user.name}\n        </li>\n      ))}\n    </ul>\n  );\n}",
+              "explanation": "`useEffect` দিয়ে data fetch করা এবং stable unique key ব্যবহার করে list item render করা।"
+            },
+            {
+              "language": "jsx",
+              "code": "useEffect(() => {\n  const timer = setInterval(() => {\n    console.log(\"Running...\");\n  }, 1000);\n  return () => {\n    clearInterval(timer);\n  };\n}, []);",
+              "explanation": "Interval বন্ধ করার জন্য `useEffect`-এর cleanup function-এর উদাহরণ।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "পরবর্তী state যদি আগের state-এর ওপর নির্ভর করে, তবে `setCount(count + 1)` ব্যবহার করা ঝুঁকিপূর্ণ হতে পারে কেন?",
+              "answer": "এর চেয়ে নিরাপদ উপায় হলো `setCount((previousCount) => previousCount + 1)` ব্যবহার করা, বিশেষ করে যখন পরপর একাধিক update আগের value-এর ওপর নির্ভর করে।"
+            },
+            {
+              "question": "`useEffect`-এর ভেতর dependency array ছাড়া data fetch করে state update করলে কী হবে?",
+              "answer": "প্রতিটি render-এর পর effect-টি আবার চলবে। আর প্রতিবার state update হলে নতুন render trigger হবে, যার ফলে বারবার API call হতে থাকবে এবং একটি infinite render loop তৈরি হতে পারে।"
+            },
+            {
+              "question": "Array-এর index-কে key হিসেবে ব্যবহার করা কি সবসময়ই ভুল?",
+              "answer": "না। যদি list-টি পুরোপুরি static হয়—অর্থাৎ কখনো order পরিবর্তন না হয় এবং কোনো item যোগ বা বাদ না পড়ে—তবে index ব্যবহার করা যেতে পারে। তবে dynamic list-এর ক্ষেত্রে stable unique ID ব্যবহার করাই নিরাপদ।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-useeffect-render-loop",
+              "statement": "Dependency array ছাড়াই `useEffect`-এর ভেতর data fetch করা ঠিক আছে।",
+              "explanation": "এটি state update করলে আবার নতুন render trigger হয়, যার ফলে বারবার API call হয় এবং infinite render loop তৈরি হয়।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-index-as-key",
+              "statement": "Dynamic list-এর জন্য array index-কে key হিসেবে ব্যবহার করা সবসময় নিরাপদ।",
+              "explanation": "List-এর item-গুলো reorder, insert বা delete হলে index পরিবর্তন হয়ে যায়, যার ফলে React ভুল item-এর সাথে component state যুক্ত করে ফেলতে পারে।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-node-express-mongodb",
+      "title": "PART 2: 🟢 NODE.JS, EXPRESS ও MONGODB",
+      "description": "Backend JavaScript runtime, event loop, non-blocking I/O, Express routing, middleware, MongoDB collections এবং Mongoose ODM।",
+      "topics": [
+        {
+          "id": "top-nodejs-fundamentals",
+          "title": "Node.js",
+          "explanation": "-Node.js: Node.js হলো একটি cross-platform JavaScript runtime environment, যা browser-এর বাইরে JavaScript রান করতে দেয়। এটি Google-এর V8 JavaScript Engine-এর ওপর ভিত্তি করে তৈরি।\nসাধারণত ব্যবহৃত হয়: Backend APIs, Web servers, Real-time applications, REST APIs এবং Microservices তৈরিতে।\n\nসহজ Flow: Client Request → Node.js Event Loop → Async Operation শুরু → Node.js অন্যান্য কাজ চালিয়ে যায় → Operation শেষ হয় → Callback / Promise বাকি execution সম্পন্ন করে।\n\n- Single-Threaded: JavaScript code মূলত একটি main JavaScript thread-এ চলে।\n- Non-Blocking: I/O operation-গুলো (database query, file operation, network request) asynchronously handle করা হয়, ফলে main thread ব্লক না হয়ে অন্যান্য request প্রসেস করতে পারে।\n গুরুত্বপূর্ণ Interview Nuance: Single-threaded JavaScript মানে এই নয় যে Node.js পুরো সিস্টেমে একসাথে শুধু একটি কাজই করতে পারে। Runtime এবং OS মূল thread-এর বাইরে asynchronous operation-গুলো handle করে।",
+          "tldr": "Node.js JavaScript-এর main thread block না করে async কাজ handle করতে পারে, তাই অনেক request efficiently manage করা যায়।",
+          "questions": [
+            {
+              "question": "CPU-intensive কাজের জন্য কি Node.js ভালো?",
+              "answer": "CPU-heavy synchronous কাজ main JavaScript thread-কে block করে ফেলতে পারে। CPU-intensive কাজের জন্য worker threads, background processing বা আলাদা service ব্যবহার করা বেশি উপযুক্ত।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-nodejs-cpu-intensive",
+              "statement": "CPU-intensive synchronous calculation-এর জন্য Node.js সবচেয়ে ভালো।",
+              "explanation": "CPU-heavy synchronous কাজ main JavaScript thread-কে block করে দেয়। এসব কাজের জন্য worker threads বা background processing বেশি উপযুক্ত।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-express-routing-middleware",
+          "title": "Express.js, Routing এবং Middleware",
+          "explanation": "-Express.js: Express.js হলো Node.js-এর একটি lightweight web framework, যা web server এবং API তৈরিতে ব্যবহৃত হয় (এটি routes, requests, responses এবং middleware manage করে)।\n\n-Routing: Routing কোনো HTTP request এবং URL-কে সঠিক backend handler-এর সাথে যুক্ত করে।\nRequest Flow: GET /users → Express Router → Route Handler → Controller Logic → Response।\n\n-Express Middleware: Middleware হলো এমন একটি function, যা request-response lifecycle-এর মাঝখানে route handler-এর আগে বা মাঝে চলে।\nMiddleware যা করতে পারে: Request validate করা, user authenticate করা, JSON parse করা, request log করা এবং error handle করা।\nMiddleware Flow: Request → Middleware 1 → Middleware 2 → Authentication → Route Handler → Response।",
+          "tldr": "Routing ঠিক করে কোন URL request কোন backend function handle করবে। Middleware হলো request-এর মাঝখানে থাকা processing layer বা security checkpoint।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "app.get(\"/users\", (req, res) => {\n  res.json({ message: \"Users retrieved\" });\n});\n\nfunction logger(req, res, next) {\n  console.log(req.method, req.url);\n  next();\n}\napp.use(logger);",
+              "explanation": "Express route handler এবং `next()` কল করা একটি custom logger middleware।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "GET এবং POST route-এর মধ্যে পার্থক্য কী?",
+              "answer": "GET সাধারণত data retrieve (পড়া) করার জন্য ব্যবহার হয়, আর POST সাধারণত নতুন data create বা submit করার জন্য ব্যবহার হয়।"
+            },
+            {
+              "question": "কোনো middleware যদি `next()` কল না করে এবং কোনো response-ও না পাঠায়, তবে কী হবে?",
+              "answer": "Request-টি ঝুলে থাকবে (unresolved থাকবে), কারণ execution পরবর্তী middleware বা route handler-এ যেতে পারবে না।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-middleware-hanging",
+              "statement": "`next()` বা `res` ছাড়াই middleware নিজে থেকে পরবর্তী ধাপে চলে যায়।",
+              "explanation": "Middleware যদি `next()` কল না করে বা response না পাঠায়, তবে request-টি অনির্দিষ্টকালের জন্য hang হয়ে থাকবে।",
+              "category": "interview-gotcha"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-mongodb-mongoose-async-npm",
+          "title": "MongoDB, SQL বনাম NoSQL, Mongoose",
+          "explanation": "-MongoDB: এটি একটি NoSQL document database, যা flexible BSON document হিসেবে data store করে। Hierarchy: Database → Collection → Documents।\n\nSQL vs NoSQL: Flexible schema মানে কিন্তু একদম নিয়মহীন (schema-less) design নয়; application পর্যায়ে validation এবং business rules ঠিকই মেনে চলতে হয়।\n\n-Mongoose: MongoDB এবং Node.js-এর জন্য একটি Object Data Modeling (ODM) library, যা schema define করতে, model তৈরি করতে, data validate করতে এবং document query করতে সাহায্য করে।\nSchema vs Model: Schema data-র structure এবং rules define করে; আর Model MongoDB-র document-গুলোর সাথে কাজ করার interface দেয়।\n\n-NPM: Node Package Manager package install করে, dependency manage করে এবং সেগুলো `package.json`-এ ট্র্যাক করে।",
+          "tldr": "MongoDB-তে Table-এর বদলে Collection এবং Row-এর বদলে Document থাকে। Schema data-এর structure define করে, Model দিয়ে database-এর data নিয়ে কাজ করা হয়। NPM দিয়ে package install ও dependency manage করা হয়।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "import mongoose from \"mongoose\";\nconst userSchema = new mongoose.Schema({\n  name: { type: String, required: true },\n  email: { type: String, required: true }\n});\nconst User = mongoose.model(\"User\", userSchema);\n\n// async/await query\nasync function getUsers() {\n  const users = await User.find();\n  console.log(users);\n}",
+              "explanation": "Mongoose schema, model definition এবং `async/await` query-র উদাহরণ।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "MongoDB বনাম SQL",
+              "headers": [
+                "MongoDB",
+                "SQL-এর সমতুল্য"
+              ],
+              "rows": [
+                [
+                  "Database",
+                  "Database"
+                ],
+                [
+                  "Collection",
+                  "Table"
+                ],
+                [
+                  "Document",
+                  "Row / Record"
+                ],
+                [
+                  "Field",
+                  "Column"
+                ]
+              ]
+            },
+            {
+              "title": "SQL বনাম NoSQL",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "SQL",
+                "MongoDB / NoSQL"
+              ],
+              "rows": [
+                [
+                  "Data Structure",
+                  "Tables",
+                  "Documents"
+                ],
+                [
+                  "Schema",
+                  "Structured / আগে থেকে নির্ধারিত",
+                  "Flexible"
+                ],
+                [
+                  "Relationships",
+                  "JOINs",
+                  "Embedding / References"
+                ],
+                [
+                  "উদাহরণ",
+                  "MySQL, PostgreSQL",
+                  "MongoDB"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "MongoDB-তে একই collection-এর ভেতর থাকা document-গুলোর field কি আলাদা হতে পারে?",
+              "answer": "হ্যাঁ। MongoDB flexible document structure সাপোর্ট করে, যদিও consistency বজায় রাখার জন্য application-এ validation rule ব্যবহার করা হয়।"
+            },
+            {
+              "question": "Mongoose কি MongoDB-এর বিকল্প?",
+              "answer": "না। MongoDB হলো database। আর Mongoose হলো একটি ODM library, যা Node.js application-কে MongoDB-এর সাথে সহজে কাজ করতে সাহায্য করে।"
+            },
+            {
+              "question": "`async/await` কি Promises-এর বিকল্প?",
+              "answer": "না। `async/await` হলো Promises-এর ওপর তৈরি একটি syntax, যা asynchronous code লেখা এবং পড়া সহজ করে তোলে।"
+            },
+            {
+              "question": "`package.json` এবং `package-lock.json`-এর মধ্যে পার্থক্য কী?",
+              "answer": "`package.json` প্রজেক্টের dependency এবং script-গুলো define করে। আর `package-lock.json` ইনস্টল হওয়া dependency-গুলোর exact version রেকর্ড করে রাখে, যাতে সব মেশিনে একই version ইনস্টল হয়।"
+            }
+          ],
+          "_star_rating": 5
+        }
+      ]
+    },
+    {
+      "id": "sec-nextjs-modern-web",
+      "title": "PART 3: ▲ NEXT.JS ও MODERN WEB ARCHITECTURE",
+      "description": "Next.js framework-এর feature, rendering strategies (CSR, SSR, SSG, ISR), RSC, Client Components, hydration এবং file-based routing।",
+      "topics": [
+        {
+          "id": "top-nextjs-rendering-strategies",
+          "title": "Next.js এবং Rendering Strategies",
+          "explanation": "-Next.js: এটি একটি full-stack React framework, যা file-based routing, server-side rendering, static generation, Route Handlers, Server Components এবং SEO optimization সুবিধা দেয়।\n\nRendering Strategies:\n- A. Client-Side Rendering (CSR): Browser প্রাথমিক response পায় → JS load হয় → Browser-এ React UI render করে → page interactive হয়। বেশি interactive client-only app-এর জন্য এটি ভালো।\n- B. Server-Side Rendering (SSR): প্রতিটি request-এর জন্য server dynamically HTML তৈরি করে। যেসব data ঘন ঘন পরিবর্তন হয় এবং request-এর সময় দরকার হয়, সেগুলোর জন্য ভালো।\n- C. Static Site Generation (SSG): Build-এর সময় আগে থেকেই static page তৈরি করে রাখা হয়। এটি খুব দ্রুত, CDN-friendly এবং marketing site বা blog-এর জন্য সেরা।\n- D. Incremental Static Regeneration (ISR): পুরো app আবার build না করেই deployment-এর পর background-এ static content নতুন করে generate করা যায়। এটি `revalidate` interval দিয়ে configure করা হয়।",
+          "tldr": "React হলো UI library, আর Next.js হলো React-এর উপর তৈরি full-stack framework। SSR request-এর সময় HTML বানায়, SSG build-এর সময় বানায়, আর ISR static speed-এ updated content দেয়।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "export const revalidate = 60;",
+              "explanation": "Next.js ISR-এ route revalidation interval configure করার উদাহরণ।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "React বনাম Next.js",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "React",
+                "Next.js"
+              ],
+              "rows": [
+                [
+                  "ধরন (Type)",
+                  "UI Library",
+                  "React Framework"
+                ],
+                [
+                  "Routing",
+                  "সাধারণত বাইরের library লাগে",
+                  "Built-in"
+                ],
+                [
+                  "Rendering",
+                  "Client rendering সাপোর্ট করে",
+                  "একাধিক rendering strategy"
+                ],
+                [
+                  "Backend",
+                  "সাধারণত আলাদা setup লাগে",
+                  "Route Handlers আছে"
+                ],
+                [
+                  "SEO",
+                  "Implementation-এর ওপর নির্ভর করে",
+                  "শক্তিশালী server rendering support"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Next.js কি React-এর জায়গা নিয়ে নেয়?",
+              "answer": "না। Next.js নিজেই React-এর ওপর তৈরি। এখানেও আপনি React component-ই লিখবেন, তবে Next.js আপনাকে অতিরিক্ত framework feature দেয়।"
+            },
+            {
+              "question": "SSG এবং ISR-এর মধ্যে মূল পার্থক্য কী?",
+              "answer": "SSG আগে থেকেই (build-এর সময়) content তৈরি করে এবং update-এর জন্য সাধারণত নতুন build লাগে। অন্যদিকে, ISR deployment-এর পরেও static content নতুন করে regenerate করার সুযোগ দেয়।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-server-client-components-hydration",
+          "title": "Server Components এবং Client Components",
+          "explanation": "-React Server Components (RSC): Next.js App Router-এ সব component ডিফল্টভাবে Server Component হয়। এগুলো server-এ চলে, সরাসরি backend resource access করতে পারে এবং client-side JavaScript কমায়। তবে এখানে browser-only interactivity (`useState`, `useEffect`, `onClick`, `window`/`document`) ব্যবহার করা যায় না।\n\n-Client Components: `\"use client\"` directive দিয়ে declare করা হয়। যখন browser interactivity, state, lifecycle hooks বা browser API দরকার হয়, তখন এটি ব্যবহার করা হয়।\n\n-Hydration: Server থেকে আসা pre-rendered HTML-এর সাথে React যখন client-side event handler এবং interactivity যুক্ত করে, সেই প্রক্রিয়াকে Hydration বলে।\nFlow: Server HTML render করে → Browser HTML দেখায় → JS load হয় → React interactivity যুক্ত করে।",
+          "tldr": "Data/server কাজের জন্য Server Component, interaction-এর জন্য Client Component। Server-এর পাঠানো HTML-কে JavaScript দিয়ে interactive করার process হলো hydration।",
+          "codeSnippets": [
+            {
+              "language": "jsx",
+              "code": "\"use client\";\nimport { useState } from \"react\";\n\nexport default function Counter() {\n  const [count, setCount] = useState(0);\n  return (\n    <button onClick={() => setCount(count + 1)}>\n      {count}\n    </button>\n  );\n}",
+              "explanation": "State এবং event listener ব্যবহার করা একটি Client Component।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "Server বনাম Client Components",
+              "headers": [
+                "বৈশিষ্ট্য (Feature)",
+                "Server Component",
+                "Client Component"
+              ],
+              "rows": [
+                [
+                  "কোথায় চলে",
+                  "Server-এ",
+                  "Interactivity-র জন্য Browser-এ"
+                ],
+                [
+                  "useState",
+                  "❌",
+                  "✅"
+                ],
+                [
+                  "useEffect",
+                  "❌",
+                  "✅"
+                ],
+                [
+                  "Event Handlers",
+                  "❌",
+                  "✅"
+                ],
+                [
+                  "Browser APIs",
+                  "❌",
+                  "✅"
+                ],
+                [
+                  "Database Access",
+                  "Server-side থেকে সরাসরি সম্ভব",
+                  "Browser code থেকে সরাসরি সম্ভব নয়"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "App Router-এর default Server Component-এ `useState` ব্যবহার করলে কী হয়?",
+              "answer": "এতে error দেখাবে, কারণ `useState`-এর জন্য Client Component দরকার হয়। Client-side interactivity লাগলে ফাইলের শুরুতে `\"use client\"` যোগ করতে হবে।"
+            },
+            {
+              "question": "Hydration-এ কি কোনো সমস্যা হতে পারে?",
+              "answer": "হ্যাঁ। Server থেকে render হওয়া HTML-এর সাথে client-এ React যা render করতে চায় তা না মিললে hydration error হতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-rsc-usestate",
+              "statement": "App Router-এর default component-এ `'use client'` ছাড়াই `useState` এবং `onClick` handler ব্যবহার করা যায়।",
+              "explanation": "App Router-এ component ডিফল্টভাবে Server Component হয়। `'use client'` ছাড়া `useState` বা `onClick` ব্যবহার করলে build বা runtime error হয়।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-nextjs-routing",
+          "title": "File-Based Routing এবং Dynamic Routes",
+          "explanation": "File-Based Routing: `app/` ফোল্ডারের ভেতরের folder structure অনুযায়ী সরাসরি route তৈরি হয়:\n- `app/page.jsx` → `/`\n- `app/about/page.jsx` → `/about`\n- `app/blog/page.jsx` → `/blog`\n\nDynamic Routes: Dynamic parameter-এর জন্য square bracket ব্যবহার করা হয় (যেমন: `app/blog/[id]/page.jsx` ফাইলটি `/blog/1`, `/blog/react`, `/blog/nextjs` route-গুলো ম্যাচ করে)।",
+          "tldr": "Next.js-এ folder structure দিয়েই routing হয়, আর dynamic value-এর জন্য [id] ব্যবহার করা হয়।",
+          "questions": [
+            {
+              "question": "সাধারণ Next.js application-এ কি React Router লাগে?",
+              "answer": "সাধারণত না। Next.js-এর নিজস্ব built-in routing system আছে।"
+            }
+          ],
+          "_star_rating": 4
+        }
+      ]
+    },
+    {
+      "id": "sec-rest-api-http",
+      "title": "PART 4: 🌐 REST API ও HTTP",
+      "description": "API architecture, HTTP methods, status codes, Route Handlers এবং interview review।",
+      "topics": [
+        {
+          "id": "top-rest-api-http-methods",
+          "title": "REST API এবং HTTP Status Codes",
+          "explanation": "-REST API: এমন একটি interface যা client এবং server-কে HTTP request এবং resource-based endpoint-এর মাধ্যমে যোগাযোগ করতে দেয়।\nFlow: Frontend → HTTP Request → Backend API → Business Logic → Database → HTTP Response।\n\nHTTP Methods:\n- GET: Data retrieve (পড়া) করা\n- POST: নতুন data create করা\n- PUT: পুরো resource replace বা update করা\n- PATCH: Resource-এর আংশিক (partial) update করা\n- DELETE: Data মুছে ফেলা\n\nHTTP Status Codes:\n- 2xx Success: 200 OK, 201 Created, 204 No Content\n- 4xx Client Error: 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found\n- 5xx Server Error: 500 Internal Server Error",
+          "tldr": "PUT সাধারণত পুরো resource update/replace করার জন্য, PATCH শুধু দরকারি অংশ update করার জন্য। 401 = authentication invalid, 403 = authenticated কিন্তু permission নেই।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "// Frontend fetch\nfetch(\"/api/users\", { method: \"POST\" });\n\n// Express backend\napp.post(\"/api/users\", (req, res) => {\n  res.json({ message: \"User created\" });\n});",
+              "explanation": "Frontend থেকে HTTP POST request এবং backend-এ Express handler।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "সাধারণ HTTP Methods",
+              "headers": [
+                "Method",
+                "উদ্দেশ্য (Purpose)",
+                "উদাহরণ"
+              ],
+              "rows": [
+                [
+                  "GET",
+                  "Data পড়া (Retrieve)",
+                  "Users লিস্ট আনা"
+                ],
+                [
+                  "POST",
+                  "নতুন data তৈরি করা",
+                  "নতুন user তৈরি করা"
+                ],
+                [
+                  "PUT",
+                  "পুরো resource update/replace করা",
+                  "পুরো user update করা"
+                ],
+                [
+                  "PATCH",
+                  "আংশিক (partial) update করা",
+                  "শুধু email update করা"
+                ],
+                [
+                  "DELETE",
+                  "Data মুছে ফেলা",
+                  "User ডিলিট করা"
+                ]
+              ]
+            },
+            {
+              "title": "401 বনাম 403 Status",
+              "headers": [
+                "Status",
+                "অর্থ (Meaning)"
+              ],
+              "rows": [
+                [
+                  "401",
+                  "Authentication নেই অথবা invalid"
+                ],
+                [
+                  "403",
+                  "User authenticated, কিন্তু অনুমতি (permission) নেই"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "POST কি শুধুমাত্র database-এ data insert করার জন্যই ব্যবহৃত হয়?",
+              "answer": "না। POST সাধারণত resource create করার জন্য ব্যবহৃত হয়, তবে HTTP method মূলত request-এর ধরন বোঝায় এবং API design অনুযায়ী অন্যান্য action-এর জন্যও POST ব্যবহার করা যেতে পারে।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-401-vs-403",
+              "statement": "401 এবং 403 status code-এর অর্থ একদম একই।",
+              "explanation": "401 মানে authentication নেই বা invalid, আর 403 মানে user authenticated কিন্তু তার এই কাজ করার permission নেই।",
+              "category": "common-mistake"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-nextjs-route-handlers",
+          "title": "Next.js Route Handlers",
+          "explanation": "Next.js App Router-এ আলাদা Express server ছাড়াই Route Handlers ব্যবহার করে সরাসরি backend endpoint তৈরি করা যায়।\nমূল পার্থক্য:\n- MERN: React → Express API → MongoDB\n- Next.js: Next.js Frontend → Route Handler → Database / Service",
+          "tldr": "Next.js App Router-এ Express ছাড়াও Route Handler দিয়ে API তৈরি করা যায়।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "export async function GET() {\n  return Response.json({ message: \"Hello\" });\n}\n\nexport async function POST() {\n  return Response.json({ message: \"Created\" });\n}",
+              "explanation": "JSON response পাঠানো Next.js Route Handlers-এর উদাহরণ।"
+            }
+          ],
+          "questions": [
+            {
+              "question": "Next.js-এর সাথে কি Express ব্যবহার করা যায়?",
+              "answer": "হ্যাঁ, তবে অনেক কাজের জন্য Next.js নিজেই server-side সুবিধা এবং Route Handlers দেয়। Express লাগবে কি না, তা নির্ভর করে application architecture-এর ওপর।"
+            }
+          ],
+          "_star_rating": 4
+        },
+        {
+          "id": "top-interview-qa",
+          "title": "HIGH-FREQUENCY INTERVIEW Q&A",
+          "questions": [
+            {
+              "question": "React কী?",
+              "answer": "React হলো একটি JavaScript library, যা component ব্যবহার করে reusable এবং interactive user interface তৈরি করতে সাহায্য করে।"
+            },
+            {
+              "question": "State এবং Props-এর মধ্যে পার্থক্য কী?",
+              "answer": "State হলো component-এর নিজস্ব internal data, যা state setter দিয়ে পরিবর্তন করা যায়। আর Props হলো read-only input, যা parent থেকে child component-এ পাঠানো হয়।"
+            },
+            {
+              "question": "Virtual DOM কী কাজ করে?",
+              "answer": "React reconciliation-এর সময় Virtual DOM ব্যবহার করে ঠিক করে যে Real DOM-এ কোন ন্যূনতম update-গুলো করতে হবে।"
+            },
+            {
+              "question": "`useEffect` কী কাজ করে?",
+              "answer": "এটি API calls, timers, subscriptions এবং browser interaction-এর মতো side effects handle করে।"
+            },
+            {
+              "question": "React keys কেন গুরুত্বপূর্ণ?",
+              "answer": "List-এ কোনো item যোগ, বিয়োগ বা update হলে প্রতিটি item-কে সঠিকভাবে চিনতে Keys React-কে সাহায্য করে।"
+            },
+            {
+              "question": "Node.js-এ non-blocking বলতে কী বোঝায়?",
+              "answer": "এর মানে হলো asynchronous operation-গুলো এমনভাবে handle করা হয়, যাতে I/O operation শেষ হওয়া পর্যন্ত মূল JavaScript execution flow-কে বসে থাকতে না হয়।"
+            },
+            {
+              "question": "Middleware কী?",
+              "answer": "Middleware হলো এমন একটি function যা request-response lifecycle-এর মাঝখানে চলে এবং final handler-এ পৌঁছানোর আগে request প্রসেস, validate, modify বা reject করতে পারে।"
+            },
+            {
+              "question": "MongoDB কী?",
+              "answer": "MongoDB হলো একটি NoSQL document database, যা flexible BSON document আকারে data store করে।"
+            },
+            {
+              "question": "Mongoose কী?",
+              "answer": "Mongoose হলো একটি ODM library, যা Node.js-এ MongoDB-এর সাথে কাজ করার জন্য schema, model, validation এবং সহজ interface দেয়।"
+            },
+            {
+              "question": "React এবং Next.js-এর মধ্যে পার্থক্য কী?",
+              "answer": "React হলো একটি UI library, আর Next.js হলো React framework যা routing, server rendering, static generation এবং অন্যান্য server-side সুবিধা দেয়।"
+            },
+            {
+              "question": "SSR কী?",
+              "answer": "SSR (Server-Side Rendering) প্রতিটি request-এর জন্য server-এ dynamically HTML তৈরি করে।"
+            },
+            {
+              "question": "SSG কী?",
+              "answer": "SSG (Static Site Generation) আগে থেকেই, সাধারণত build process-এর সময় page-গুলো তৈরি করে রাখে।"
+            },
+            {
+              "question": "ISR কী?",
+              "answer": "ISR (Incremental Static Regeneration) পুরো application আবার build না করেই deployment-এর পর static content নতুন করে regenerate করার সুবিধা দেয়।"
+            },
+            {
+              "question": "Hydration কী?",
+              "answer": "Hydration হলো সেই প্রক্রিয়া, যেখানে React pre-rendered HTML-এর সাথে client-side behavior এবং interactivity যুক্ত করে।"
+            },
+            {
+              "question": "REST API কী?",
+              "answer": "REST API হলো এমন একটি ব্যবস্থা, যা HTTP request এবং resource-based endpoint ব্যবহার করে client ও server-এর মধ্যে যোগাযোগ ঘটায়।"
+            }
+          ],
+          "_star_rating": 5
+        },
+        {
+          "id": "top-flashcards-and-traps",
+          "title": "FINAL TRAPS",
+          "explanation": "⚡ ৩০-সেকেন্ডের FINAL REVISION\nReact: Component-based UI library, State internal data manage করে, Props নিচে (child-এ) data পাঠায়, `useState` state manage করে, `useEffect` side effect handle করে, Keys list item চেনায়।\nNode.js: JavaScript runtime, Event-driven, Non-blocking I/O, asynchronous programming ব্যবহার করে।\nExpress: Node.js web framework, Routing URL handle করে, Middleware request প্রসেস করে।\nMongoDB: NoSQL document database, Collection-এর ভেতর document থাকে।\nMongoose: MongoDB-র ODM, Schema structure define করে, Model data-র সাথে interact করে।\nNext.js: React full-stack framework, File-based routing, SSR / SSG / ISR, ডিফল্টভাবে Server Components, interactivity-র জন্য Client Components।\nREST API: Frontend ও Backend যোগাযোগ করে, GET = Read, POST = Create, PUT/PATCH = Update, DELETE = Remove।",
+          "keyPoints": [
+            "Interview-এ উত্তর দেওয়ার সময়: প্রথমে এক লাইনে definition বলো → কীভাবে কাজ করে তা ব্যাখ্যা করো → একটি practical উদাহরণ দাও → শেষে একটি trade-off বা edge case উল্লেখ করো।"
+          ],
+          "traps": [
+            {
+              "id": "trap-react-framework",
+              "statement": "React একটি framework।",
+              "explanation": "না। React মূলত user interface তৈরির একটি JavaScript library। Next.js-এর মতো framework-গুলো routing এবং server-side rendering-এর মতো অতিরিক্ত feature দেয়।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-spa-automatic",
+              "statement": "React ব্যবহার করলেই প্রতিটি application অটোমেটিক SPA হয়ে যায়।",
+              "explanation": "না। React শুধু একটি UI library। SPA behavior নির্ভর করে application-এর structure ও routing-এর ওপর। React Router বা Next.js-এর মাধ্যমে routing সমাধান করা যায়।",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-vdom-update-one",
+              "statement": "React সবসময় শুধুমাত্র একটি DOM element update করে।",
+              "explanation": "সবসময় এমন হয় না। Reconciliation এবং component-এর পরিবর্তনের ওপর ভিত্তি করে React ন্যূনতম প্রয়োজনীয় UI update-গুলো নির্ধারণ করে।",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-state-direct-mutation",
+              "statement": "`count = count + 1`-এর মতো সরাসরি assignment দিয়ে state update করা যায়।",
+              "explanation": "সরাসরি assignment React-কে state update সম্পর্কে জানায় না। Setter function ব্যবহার করলেই React UI update schedule করতে পারে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-useeffect-render-loop",
+              "statement": "Dependency array ছাড়াই `useEffect`-এর ভেতর data fetch করা ঠিক আছে।",
+              "explanation": "এটি state update করলে আবার নতুন render trigger হয়, যার ফলে বারবার API call হয় এবং infinite render loop তৈরি হয়।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-index-as-key",
+              "statement": "Dynamic list-এর জন্য array index-কে key হিসেবে ব্যবহার করা সবসময় নিরাপদ।",
+              "explanation": "List-এর item-গুলো reorder, insert বা delete হলে index পরিবর্তন হয়ে যায়, যার ফলে React ভুল item-এর সাথে component state যুক্ত করে ফেলতে পারে।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-nodejs-cpu-intensive",
+              "statement": "CPU-intensive synchronous calculation-এর জন্য Node.js সবচেয়ে ভালো।",
+              "explanation": "CPU-heavy synchronous কাজ main JavaScript thread-কে block করে দেয়। এসব কাজের জন্য worker threads বা background processing বেশি উপযুক্ত।",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-middleware-hanging",
+              "statement": "`next()` বা `res` ছাড়াই middleware নিজে থেকে পরবর্তী ধাপে চলে যায়।",
+              "explanation": "Middleware যদি `next()` কল না করে বা response না পাঠায়, তবে request-টি অনির্দিষ্টকালের জন্য hang হয়ে থাকবে।",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-rsc-usestate",
+              "statement": "App Router-এর default component-এ `'use client'` ছাড়াই `useState` এবং `onClick` handler ব্যবহার করা যায়।",
+              "explanation": "App Router-এ component ডিফল্টভাবে Server Component হয়। `'use client'` ছাড়া `useState` বা `onClick` ব্যবহার করলে build বা runtime error হয়।",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-401-vs-403",
+              "statement": "401 এবং 403 status code-এর অর্থ একদম একই।",
+              "explanation": "401 মানে authentication নেই বা invalid, আর 403 মানে user authenticated কিন্তু তার এই কাজ করার permission নেই।",
+              "category": "common-mistake"
+            }
+          ],
+          "memoryMap": {
+            "nodes": [
+              {
+                "id": "node-mern",
+                "label": "Web Development",
+                "description": "Full-stack web architecture"
+              },
+              {
+                "id": "node-react",
+                "label": "React",
+                "description": "Component-based UI library, VDOM, State ও Props"
+              },
+              {
+                "id": "node-node",
+                "label": "Node.js ও Express",
+                "description": "Event Loop, Non-blocking I/O, Routing ও Middleware"
+              },
+              {
+                "id": "node-mongo",
+                "label": "MongoDB ও Mongoose",
+                "description": "NoSQL Document Store, ODM, Schema ও Model"
+              },
+              {
+                "id": "node-next",
+                "label": "Next.js",
+                "description": "React Framework, SSR, SSG, ISR ও Server Components"
+              },
+              {
+                "id": "node-rest",
+                "label": "REST ও HTTP",
+                "description": "HTTP Methods, Status Codes ও Route Handlers"
+              }
+            ],
+            "connections": [
+              {
+                "from": "node-mern",
+                "to": "node-react"
+              },
+              {
+                "from": "node-mern",
+                "to": "node-node"
+              },
+              {
+                "from": "node-mern",
+                "to": "node-mongo"
+              },
+              {
+                "from": "node-react",
+                "to": "node-next"
+              },
+              {
+                "from": "node-node",
+                "to": "node-rest"
+              }
+            ]
+          },
+          "_star_rating": 5
+        }
+      ]
+    }
+  ],
+  "_source_file": "Chapter-6.json"
+}

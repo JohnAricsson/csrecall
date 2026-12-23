@@ -1,0 +1,813 @@
+{
+  "id": "ch-12",
+  "chapterNumber": 12,
+  "title": "🗄️ Database Management Systems (DBMS) & SQL",
+  "description": "Interview revision cheat sheet for DBMS, SQL, database design, queries, joins, transactions, indexing, normalization, and common interview questions.",
+  "estimatedMinutes": 75,
+  "sections": [
+    {
+      "id": "sec-dbms-fundamentals",
+      "title": "PART 1: DBMS FUNDAMENTALS",
+      "description": "Basic database concepts needed for software engineering interviews.",
+      "topics": [
+        {
+          "id": "top-database-dbms",
+          "title": "Database & DBMS",
+          "explanation": "-Database: A Database is an organized collection of data. Example: users, products, orders, and payments.\n\n-Database Management System: DBMS is software that stores, manages, updates, and retrieves data.\n\nExamples of DBMS: MySQL, PostgreSQL, SQL Server, and Oracle.\n\nEasy Memory: Database = The Data and DBMS = The Software That Manages Data",
+          "tldr": "Database data store করে, আর DBMS সেই data manage করে।",
+          "comparisons": [
+            {
+              "title": "Database vs DBMS",
+              "headers": ["Database", "DBMS"],
+              "rows": [
+                ["Collection of data", "Software that manages data"],
+                ["Stores information", "Creates and manages databases"],
+                ["Example: User records", "Example: MySQL"]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Is MySQL a database or a DBMS?",
+              "answer": "MySQL is a DBMS. It is software used to create and manage databases."
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-dbms",
+              "statement": "MySQL is just a database.",
+              "explanation": "MySQL is a Database Management System that manages databases.",
+              "category": "conceptual"
+            }
+          ]
+        },
+        {
+          "id": "top-dbms-types",
+          "title": "Types of Databases",
+          "explanation": "The two main types are:\n\n- Relational Database: Stores data in tables and supports relationships. Examples: MySQL and PostgreSQL.\n\n- Non-Relational Database: Uses flexible data models such as documents, key-value pairs, graphs, or column families."
+        }
+      ]
+    },
+    {
+      "id": "sec-sql-nosql",
+      "title": "PART 2: SQL VS NoSQL",
+      "description": "Relational and non-relational database differences.",
+      "topics": [
+        {
+          "id": "top-sql-vs-nosql",
+          "title": "SQL vs NoSQL",
+          "explanation": "-SQL: SQL databases are relational databases. They store data in tables with rows and columns. They support relationships and JOIN operations.\n\n-NoSQL: NoSQL databases use flexible data models. They can be useful when the data structure changes often or when a document-based model fits the application.\n\nNote:Use SQL when you need strong relationships, complex queries, transactions, and structured data.\n\nNote: Use NoSQL when you need a flexible data model and the data naturally fits a non-relational structure.\n\nImportant: SQL and NoSQL are not competitors where one is always better. The choice depends on the application.",
+          "tldr": "SQL structured relational data-এর জন্য ভালো, আর NoSQL flexible data-এর জন্য useful।",
+          "comparisons": [
+            {
+              "title": "SQL vs NoSQL",
+              "headers": ["SQL", "NoSQL"],
+              "rows": [
+                ["Relational", "Non-relational"],
+                ["Tables", "Flexible data models"],
+                ["Structured schema", "Flexible schema"],
+                ["Supports JOINs", "Different relationship approaches"],
+                ["Good for transactions", "Good for flexible data"]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is the main difference between SQL and NoSQL?",
+              "answer": "SQL databases use relational tables and relationships. NoSQL databases use flexible non-relational data models."
+            },
+            {
+              "question": "Is NoSQL always better for large applications?",
+              "answer": "No. Both SQL and NoSQL can scale. The choice depends on the data model, queries, relationships, and system needs."
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-sql-nosql",
+              "statement": "NoSQL is always better for large applications.",
+              "explanation": "Wrong. Both SQL and NoSQL can support large systems.",
+              "category": "conceptual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-keys-relationships",
+      "title": "PART 3: KEYS, RELATIONSHIPS & CONSTRAINTS",
+      "description": "Primary keys, foreign keys, relationships, and database rules.",
+      "topics": [
+        {
+          "id": "top-table-keys",
+          "title": "Tables, Rows, Columns & Keys",
+          "explanation": "-Table: Collection of related data.\n-Row: One record.\n-Column: One attribute.\n\n-Primary Key: Uniquely identifies each row.\n-Foreign Key: Creates a relationship with another table.",
+          "tldr": "Primary Key একটি row uniquely identify করে, আর Foreign Key দুইটি table-এর মধ্যে relationship তৈরি করে।",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "CREATE TABLE users (\n  id INT PRIMARY KEY,\n  name VARCHAR(100),\n  email VARCHAR(100)\n);",
+              "explanation": "The id column is the Primary Key."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is a Primary Key?",
+              "answer": "A Primary Key uniquely identifies each row in a table. It must be unique and cannot be NULL."
+            },
+            {
+              "question": "What is a Foreign Key?",
+              "answer": "A Foreign Key references a key in another table to create a relationship."
+            }
+          ]
+        },
+        {
+          "id": "top-relationships",
+          "title": "Database Relationships",
+          "explanation": "-One-to-One: One user has one profile.\n\n-One-to-Many: One user has many orders.\n\n-Many-to-Many: Many students can join many courses. This usually needs a junction table.",
+          "tldr": "Database relationship 3 types: One-to-One (1:1), One-to-Many (1), আর Many-to-Many (N)।",
+          "questions": [
+            {
+              "question": "How do you create a Many-to-Many relationship?",
+              "answer": "Usually by creating a junction table with foreign keys from both tables."
+            }
+          ]
+        },
+        {
+          "id": "top-constraints",
+          "title": "Database Constraints",
+          "explanation": "Constraints are rules that protect data quality.\n\n-PRIMARY KEY: Unique and NOT NULL.\n-Foreign Key: Maintains relationships.\n-UNIQUE: Prevents duplicate values.\n-NOT NULL: Requires a value.\n-CHECK: Validates a condition.\n-DEFAULT: Provides a default value.",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "CREATE TABLE users (\n  id INT PRIMARY KEY,\n  email VARCHAR(100) UNIQUE,\n  name VARCHAR(100) NOT NULL,\n  age INT CHECK (age >= 18),\n  status VARCHAR(20) DEFAULT 'active'\n);",
+              "explanation": "Example of common SQL constraints."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is the difference between Primary Key and UNIQUE?",
+              "answer": "Both prevent duplicates. A Primary Key uniquely identifies a row and cannot be NULL."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sql-crud",
+      "title": "PART 4: CRUD & SQL COMMANDS",
+      "description": "Basic SQL commands used in applications and interviews.",
+      "topics": [
+        {
+          "id": "top-sql-crud",
+          "title": "CRUD Operations",
+          "explanation": "-CRUD: CRUD means Create, Read, Update, and Delete.\n\n-INSERT: Creates data.\n-SELECT: Reads data.\n-UPDATE: Changes data.\n-DELETE: Removes data.",
+          "tldr": "CRUD = Create, Read, Update, Delete.",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "INSERT INTO users (name, email)\nVALUES ('John', 'john@email.com');\n\nSELECT * FROM users;\n\nUPDATE users\nSET name = 'John Doe'\nWHERE id = 1;\n\nDELETE FROM users\nWHERE id = 1;",
+              "explanation": "Basic CRUD operations."
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-update-delete",
+              "statement": "UPDATE and DELETE are safe without WHERE.",
+              "explanation": "Without WHERE, all matching rows can be changed or deleted.",
+              "category": "common-mistake"
+            }
+          ]
+        },
+        {
+          "id": "top-delete-truncate-drop",
+          "title": "DELETE vs TRUNCATE vs DROP",
+          "explanation": "-DELETE: Removes rows and can use WHERE.\n\n-TRUNCATE: Removes all rows from a table.\n\n-DROP: Removes the table itself.",
+          "tldr": "DELETE = rows remove করে, TRUNCATE = সব rows remove করে, DROP = পুরো table remove করে।",
+          "comparisons": [
+            {
+              "title": "DELETE vs TRUNCATE vs DROP",
+              "headers": ["Command", "Result"],
+              "rows": [
+                ["DELETE", "Removes selected rows"],
+                ["TRUNCATE", "Removes all rows"],
+                ["DROP", "Removes the table"]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is the difference between DELETE, TRUNCATE, and DROP?",
+              "answer": "DELETE removes rows. TRUNCATE removes all rows. DROP removes the table."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-filtering-null",
+      "title": "PART 5: FILTERING, SORTING & NULL",
+      "description": "WHERE, operators, sorting, and NULL handling.",
+      "topics": [
+        {
+          "id": "top-filtering",
+          "title": "WHERE & Filtering",
+          "explanation": "-WHERE: Filters rows.\n\nCommon operators: = Equal, > Greater than, < Less than, >= Greater than or equal, <= Less than or equal, <> Not equal\n\nUseful keywords:AND, OR, IN, BETWEEN, LIKE",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "SELECT * FROM users\nWHERE age >= 18\nAND city = 'Dhaka';",
+              "explanation": "Filters users by age and city."
+            }
+          ]
+        },
+        {
+          "id": "top-sorting-limit",
+          "title": "ORDER BY & LIMIT",
+          "explanation": "-ORDER BY: Sorts query results.\n-ASC: Means ascending.\n-DESC: Means descending.\n\n-LIMIT: Restricts the number of returned rows.",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "SELECT * FROM users\nORDER BY age DESC\nLIMIT 10;",
+              "explanation": "Returns the first 10 users sorted by age."
+            }
+          ]
+        },
+        {
+          "id": "top-null",
+          "title": "NULL Values",
+          "explanation": "-NULL: Null means the value is missing or unknown.\n\nNote: NULL is not zero.NULL is not an empty string. Use \"IS NULL\" or \"IS NOT NULL\" to check NULL values.",
+          "tldr": "NULL মানে কোনো data missing বা unknown।",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "SELECT * FROM users\nWHERE phone IS NULL;",
+              "explanation": "Finds users with no phone value."
+            }
+          ],
+          "questions": [
+            {
+              "question": "Is NULL the same as zero or an empty string?",
+              "answer": "No. NULL means the value is missing or unknown."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-aggregation",
+      "title": "PART 6: AGGREGATION, GROUP BY & HAVING",
+      "description": "Aggregate functions and grouped query results.",
+      "topics": [
+        {
+          "id": "top-aggregation",
+          "title": "Aggregate Functions",
+          "explanation": "-Aggregate Functions: Aggregate functions calculate values from multiple rows.\n\n-COUNT(): Counts rows.\n-SUM(): Adds values.\n-AVG(): Finds the average.\n-MAX(): Finds the highest value.\n-MIN(): Finds the lowest value.",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "SELECT COUNT(*) AS total_users,\nAVG(age) AS average_age\nFROM users;",
+              "explanation": "Counts users and calculates average age."
+            }
+          ]
+        },
+        {
+          "id": "top-groupby-having",
+          "title": "GROUP BY & HAVING",
+          "explanation": "-GROUP BY: Groups rows with the same value.\n\n-HAVING: Filters grouped results.\n\n-WHERE: Filters rows before grouping.\n-HAVING: Filters groups after grouping.",
+          "tldr": "WHERE individual rows filter করে, আর HAVING grouped data filter করে।",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "SELECT city, COUNT(*)\nFROM users\nWHERE age >= 18\nGROUP BY city\nHAVING COUNT(*) > 5;",
+              "explanation": "Filters rows, groups by city, and filters groups."
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "WHERE vs HAVING",
+              "headers": ["WHERE", "HAVING"],
+              "rows": [
+                ["Filters rows", "Filters groups"],
+                ["Before GROUP BY", "After GROUP BY"],
+                ["Used for row conditions", "Used for aggregate conditions"]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is the difference between WHERE and HAVING?",
+              "answer": "WHERE filters rows before grouping. HAVING filters grouped results."
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-where-having",
+              "statement": "WHERE and HAVING are the same.",
+              "explanation": "WHERE filters rows. HAVING filters groups and aggregate results.",
+              "category": "common-mistake"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-joins",
+      "title": "PART 7: SQL JOINS",
+      "description": "Combining related data from multiple tables.",
+      "topics": [
+        {
+          "id": "top-joins",
+          "title": "INNER JOIN, LEFT JOIN & Other JOINs",
+          "explanation": "-JOIN: Combines related data from multiple tables.\n\n-INNER JOIN: Returns matching rows from both tables.\n\n-LEFT JOIN: Returns all rows from the left table and matching rows from the right table.\n\n-RIGHT JOIN: Returns all rows from the right table and matching rows from the left table.\n\n-FULL JOIN: Returns matching and unmatched rows from both tables.",
+          "tldr": "INNER = শুধু matching data, LEFT = left table-এর সব data, FULL = দুই table-এর সব data।",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "SELECT users.name, orders.product\nFROM users\nINNER JOIN orders\nON users.id = orders.user_id;",
+              "explanation": "Returns users with matching orders."
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "JOIN Comparison",
+              "headers": ["JOIN", "Returns"],
+              "rows": [
+                ["INNER JOIN", "Only matching rows"],
+                ["LEFT JOIN", "All left and matching right"],
+                ["RIGHT JOIN", "All right and matching left"],
+                ["FULL JOIN", "All rows from both"]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is the difference between INNER JOIN and LEFT JOIN?",
+              "answer": "INNER JOIN returns only matching rows. LEFT JOIN returns all rows from the left table and matching rows from the right table."
+            },
+            {
+              "question": "What happens when there is no match in a LEFT JOIN?",
+              "answer": "The left table row is returned and the right table values are NULL."
+            }
+          ]
+        },
+        {
+          "id": "top-self-join",
+          "title": "SELF JOIN",
+          "explanation": "-SELF JOIN: Joins a table with itself. It is useful for hierarchical data such as employee and manager relationships.",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "SELECT employee.name, manager.name\nFROM employees employee\nLEFT JOIN employees manager\nON employee.manager_id = manager.id;",
+              "explanation": "Connects each employee with a manager from the same table."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is a Self JOIN?",
+              "answer": "A Self JOIN joins a table with itself. It is useful for hierarchical relationships."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-subquery-cte",
+      "title": "PART 8: SUBQUERY & CTE",
+      "description": "Breaking complex SQL queries into smaller logical parts.",
+      "topics": [
+        {
+          "id": "top-subquery",
+          "title": "Subquery",
+          "explanation": "-Subquery: A query inside another query. It can be used in SELECT, FROM, or WHERE.",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "SELECT name, salary\nFROM employees\nWHERE salary > (\n  SELECT AVG(salary)\n  FROM employees\n);",
+              "explanation": "Finds employees with salary above the average."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is a Subquery?",
+              "answer": "A Subquery is a SQL query inside another SQL query."
+            }
+          ]
+        },
+        {
+          "id": "top-cte",
+          "title": "Common Table Expression (CTE)",
+          "explanation": "-CTE: Creates a temporary named result for a query. It can make complex SQL easier to read and organize.",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "WITH high_salary AS (\n  SELECT *\n  FROM employees\n  WHERE salary > 50000\n)\nSELECT * FROM high_salary;",
+              "explanation": "Creates a temporary named result and queries it."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is a CTE?",
+              "answer": "A CTE is a temporary named result used inside a SQL query."
+            },
+            {
+              "question": "What is the difference between a Subquery and a CTE?",
+              "answer": "A Subquery is written inside another query. A CTE gives a temporary result a name and can make complex queries easier to read."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-transactions-acid",
+      "title": "PART 9: TRANSACTIONS & ACID",
+      "description": "Reliable database operations and transaction properties.",
+      "topics": [
+        {
+          "id": "top-transactions",
+          "title": "Database Transactions",
+          "explanation": "-Transaction: A Transaction is a group of database operations treated as one unit of work.\n\n-BEGIN: Starts a transaction.\n-COMMIT: Saves changes.\n-ROLLBACK: Cancels changes after an error.\n\nExample: Money should not leave one account without reaching the other account.",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "BEGIN;\n\nUPDATE accounts\nSET balance = balance - 100\nWHERE id = 1;\n\nUPDATE accounts\nSET balance = balance + 100\nWHERE id = 2;\n\nCOMMIT;",
+              "explanation": "A simple bank transfer transaction."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is a Transaction?",
+              "answer": "A Transaction is a group of database operations treated as one unit of work."
+            },
+            {
+              "question": "What is the difference between COMMIT and ROLLBACK?",
+              "answer": "COMMIT saves changes permanently. ROLLBACK cancels transaction changes."
+            }
+          ]
+        },
+        {
+          "id": "top-acid",
+          "title": "ACID Properties",
+          "explanation": "-Atomicity: All operations succeed together or fail together.\n\n-Consistency: Data follows database rules and stays valid.\n\n-Isolation: Concurrent transactions should not incorrectly affect each other.\n\n-Durability: Committed data should survive crashes or restarts.",
+          "tldr": "ACID = Atomicity, Consistency, Isolation, Durability.",
+          "comparisons": [
+            {
+              "title": "ACID Summary",
+              "headers": ["Property", "Simple Meaning"],
+              "rows": [
+                ["Atomicity", "All or nothing"],
+                ["Consistency", "Data stays valid"],
+                ["Isolation", "Transactions do not conflict incorrectly"],
+                ["Durability", "Committed data stays saved"]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "What does ACID stand for?",
+              "answer": "Atomicity, Consistency, Isolation, and Durability."
+            },
+            {
+              "question": "What is the difference between Atomicity and Durability?",
+              "answer": "Atomicity means all operations succeed or fail together. Durability means committed data remains saved."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-indexing",
+      "title": "PART 10: DATABASE INDEXING",
+      "description": "Improving database query performance.",
+      "topics": [
+        {
+          "id": "top-indexing",
+          "title": "Database Index",
+          "explanation": "-Database Index: A data structure that helps the database find data faster without checking every row.\n\nNote:Indexes can improve WHERE, JOIN, ORDER BY, and other queries.\n\n-Highlight: However, indexes use extra storage and add extra work during INSERT, UPDATE, and DELETE.",
+          "tldr": "Index data খোঁজা faster করে, কিন্তু INSERT/UPDATE/DELETE একটু slower করতে পারে।",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "CREATE INDEX idx_users_email\nON users(email);",
+              "explanation": "Creates an index on the email column."
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is an Index?",
+              "answer": "An Index is a data structure that helps the database find data faster."
+            },
+            {
+              "question": "Why not create an Index on every column?",
+              "answer": "Indexes use storage and add extra work during INSERT, UPDATE, and DELETE."
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-index",
+              "statement": "More indexes always make a database faster.",
+              "explanation": "Indexes improve many read operations but can slow down write operations.",
+              "category": "common-mistake"
+            }
+          ]
+        },
+        {
+          "id": "top-btree",
+          "title": "B-Tree Index",
+          "explanation": "-B-Tree: A balanced tree structure commonly used for database indexes. It helps search data efficiently and supports ordered and range queries.",
+          "questions": [
+            {
+              "question": "Why is B-Tree useful for database indexes?",
+              "answer": "It supports efficient searching, ordered data, and range queries."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-normalization",
+      "title": "PART 11: NORMALIZATION",
+      "description": "Reducing duplicate data and improving database design.",
+      "topics": [
+        {
+          "id": "top-normalization",
+          "title": "Normalization & Database Anomalies",
+          "explanation": "-Normalization: Organizes database data to reduce duplication and improve consistency.\n\n-Update Anomaly: The same data must be updated in many places.\n\n-Insert Anomaly: Data cannot be added without other unrelated data.\n\n-Delete Anomaly: Deleting data accidentally removes useful related data.",
+          "tldr": "Normalization duplicate data কমায় এবং database-এর data সমস্যা (anomalies) prevent করে।"
+        },
+        {
+          "id": "top-normal-forms",
+          "title": "1NF, 2NF & 3NF",
+          "explanation": "-1NF: Each field should contain atomic values.\n\n-2NF: The table must be in 1NF and should not have partial dependency.\n\n-3NF: The table must be in 2NF and should not have transitive dependency.\n\nFor most software engineering interviews, clearly understanding 1NF, 2NF, and 3NF is enough.",
+          "tldr": "1NF = প্রতিটি cell-এ single value, 2NF = partial dependency নেই, 3NF = transitive dependency নেই।",
+          "comparisons": [
+            {
+              "title": "Normal Forms",
+              "headers": ["Normal Form", "Main Rule"],
+              "rows": [
+                ["1NF", "Atomic values"],
+                ["2NF", "No partial dependency"],
+                ["3NF", "No transitive dependency"]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "What is Normalization?",
+              "answer": "Normalization organizes data to reduce duplication and improve consistency."
+            },
+            {
+              "question": "What is the difference between 1NF, 2NF, and 3NF?",
+              "answer": "1NF uses atomic values. 2NF removes partial dependency. 3NF removes transitive dependency."
+            }
+          ]
+        },
+        {
+          "id": "top-denormalization",
+          "title": "Denormalization",
+          "explanation": "-Denormalization: Intentionally adds some duplicate data to improve read performance and reduce expensive JOIN operations.\n\n-It can improve speed but may increase data duplication.",
+          "questions": [
+            {
+              "question": "What is Denormalization?",
+              "answer": "Denormalization intentionally adds some duplicate data to improve read performance."
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-normalization",
+              "statement": "Normalization always makes queries faster.",
+              "explanation": "Normalization improves data organization, but highly normalized data may require more JOIN operations.",
+              "category": "conceptual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-sql-interview-practice",
+      "title": "PART 12: SQL INTERVIEW PRACTICE",
+      "description": "Common SQL query patterns asked in software engineering interviews.",
+      "topics": [
+        {
+          "id": "top-sql-common-patterns",
+          "title": "Common SQL Query Patterns",
+          "explanation": "Software engineering interviews often test SQL problem solving. Learn common query patterns instead of memorizing only syntax.",
+          "codeSnippets": [
+            {
+              "language": "sql",
+              "code": "-- Find duplicate emails\nSELECT email, COUNT(*)\nFROM users\nGROUP BY email\nHAVING COUNT(*) > 1;",
+              "explanation": "Groups emails and returns duplicates."
+            },
+            {
+              "language": "sql",
+              "code": "-- Find users without orders\nSELECT users.name\nFROM users\nLEFT JOIN orders\nON users.id = orders.user_id\nWHERE orders.id IS NULL;",
+              "explanation": "Uses LEFT JOIN and NULL to find unmatched users."
+            },
+            {
+              "language": "sql",
+              "code": "-- Find second highest salary\nSELECT MAX(salary)\nFROM employees\nWHERE salary < (\n  SELECT MAX(salary)\n  FROM employees\n);",
+              "explanation": "Uses a Subquery to find the second highest salary."
+            }
+          ],
+          "questions": [
+            {
+              "question": "How do you find duplicate records?",
+              "answer": "Usually use GROUP BY with COUNT and HAVING COUNT greater than 1."
+            },
+            {
+              "question": "How do you find records without a matching record?",
+              "answer": "A common solution is LEFT JOIN with IS NULL."
+            },
+            {
+              "question": "How do you find the second highest salary?",
+              "answer": "You can use a Subquery, LIMIT and OFFSET, or a window function depending on the database."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sec-dbms-interview-qa",
+      "title": "PART 13: INTERVIEW Q&A & FLASHCARDS",
+      "description": "High-yield database questions for software engineering interviews.",
+      "topics": [
+        {
+          "id": "topic-dbms-interview-qa",
+          "title": "High-Yield Interview Questions",
+          "explanation": "Common database and SQL questions asked in software engineering interviews.",
+          "questions": [
+            {
+              "question": "Q1: What is the difference between DBMS and RDBMS?",
+              "answer": "A DBMS manages database data. An RDBMS stores data in related tables and supports relationships."
+            },
+            {
+              "question": "Q2: What is the difference between SQL and NoSQL?",
+              "answer": "SQL databases use relational tables. NoSQL databases use flexible non-relational data models."
+            },
+            {
+              "question": "Q3: What is a Primary Key?",
+              "answer": "A Primary Key uniquely identifies each row and cannot be NULL."
+            },
+            {
+              "question": "Q4: What is a Foreign Key?",
+              "answer": "A Foreign Key creates a relationship by referencing a key from another table."
+            },
+            {
+              "question": "Q5: What is NULL?",
+              "answer": "NULL means a value is missing or unknown. It is not zero or an empty string."
+            },
+            {
+              "question": "Q6: What is the difference between WHERE and HAVING?",
+              "answer": "WHERE filters rows before grouping. HAVING filters grouped results."
+            },
+            {
+              "question": "Q7: What is the difference between DELETE, TRUNCATE, and DROP?",
+              "answer": "DELETE removes rows. TRUNCATE removes all rows. DROP removes the table."
+            },
+            {
+              "question": "Q8: What is the difference between INNER JOIN and LEFT JOIN?",
+              "answer": "INNER JOIN returns matching rows. LEFT JOIN returns all left rows and matching right rows."
+            },
+            {
+              "question": "Q9: What is a Subquery?",
+              "answer": "A Subquery is a query inside another SQL query."
+            },
+            {
+              "question": "Q10: What is a CTE?",
+              "answer": "A CTE is a temporary named result used inside a SQL query."
+            },
+            {
+              "question": "Q11: What is a Transaction?",
+              "answer": "A Transaction is a group of database operations treated as one unit."
+            },
+            {
+              "question": "Q12: What does ACID stand for?",
+              "answer": "Atomicity, Consistency, Isolation, and Durability."
+            },
+            {
+              "question": "Q13: What is an Index?",
+              "answer": "An Index helps the database find data faster."
+            },
+            {
+              "question": "Q14: Why not index every column?",
+              "answer": "Indexes use storage and can slow down INSERT, UPDATE, and DELETE."
+            },
+            {
+              "question": "Q15: What is Normalization?",
+              "answer": "Normalization reduces duplicate data and improves consistency."
+            },
+            {
+              "question": "Q16: What is Denormalization?",
+              "answer": "Denormalization adds some duplicate data to improve read performance."
+            },
+            {
+              "question": "Q17: How do you implement Many-to-Many relationships?",
+              "answer": "Usually with a junction table containing foreign keys from both tables."
+            },
+            {
+              "question": "Q18: Can SQL databases scale?",
+              "answer": "Yes. SQL databases can scale. The choice depends on application requirements."
+            }
+          ]
+        },
+        {
+          "id": "topic-dbms-flashcards",
+          "title": "Quick Flashcards",
+          "flashcards": [
+            {
+              "id": "fc-db-1",
+              "question": "What is DBMS?",
+              "answer": "Software that manages database data.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-db-2",
+              "question": "Primary Key?",
+              "answer": "Uniquely identifies a row.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-db-3",
+              "question": "Foreign Key?",
+              "answer": "Connects related tables.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-db-4",
+              "question": "WHERE vs HAVING?",
+              "answer": "WHERE filters rows. HAVING filters groups.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-db-5",
+              "question": "INNER vs LEFT JOIN?",
+              "answer": "INNER returns matches. LEFT returns all left rows and matches.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-db-6",
+              "question": "ACID?",
+              "answer": "Atomicity, Consistency, Isolation, Durability.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-db-7",
+              "question": "Index?",
+              "answer": "Faster lookup with extra write overhead.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-db-8",
+              "question": "1NF?",
+              "answer": "Atomic values.",
+              "difficulty": "easy"
+            },
+            {
+              "id": "fc-db-9",
+              "question": "2NF?",
+              "answer": "No partial dependency.",
+              "difficulty": "medium"
+            },
+            {
+              "id": "fc-db-10",
+              "question": "3NF?",
+              "answer": "No transitive dependency.",
+              "difficulty": "medium"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-final-1",
+              "statement": "NULL means zero.",
+              "explanation": "NULL means missing or unknown data.",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-final-2",
+              "statement": "HAVING and WHERE do the same job.",
+              "explanation": "WHERE filters rows. HAVING filters grouped results.",
+              "category": "interview-gotcha"
+            },
+            {
+              "id": "trap-final-3",
+              "statement": "More indexes always improve performance.",
+              "explanation": "Too many indexes can slow down write operations.",
+              "category": "common-mistake"
+            },
+            {
+              "id": "trap-final-4",
+              "statement": "SQL cannot scale.",
+              "explanation": "SQL databases can scale. Database choice depends on system requirements.",
+              "category": "conceptual"
+            },
+            {
+              "id": "trap-final-5",
+              "statement": "Normalization always makes queries faster.",
+              "explanation": "Normalization improves data design but may require more JOIN operations.",
+              "category": "conceptual"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1595 @@
+[
+  {
+    "orig_id": "ch3:topic-1:trap-1-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-1",
+    "orig_topic_title": "Linear Search",
+    "kind": "trap",
+    "q_en": "When is Linear Search better than Binary Search?",
+    "a_en": "Linear Search is useful when the data is unsorted, very small, or stored in a linked list where random access is inefficient.",
+    "q_bn": "কখন Binary Search-এর চেয়ে Linear Search বেশি ভালো?",
+    "a_bn": "যখন data unsorted থাকে, dataset অনেক ছোট হয়, অথবা data linked list-এ রাখা থাকে যেখানে random access inefficient — তখন Linear Search বেশি কার্যকর।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-1:trap-1-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-2:trap-2-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-2",
+    "orig_topic_title": "Binary Search",
+    "kind": "trap",
+    "q_en": "Can Binary Search work on an unsorted array?",
+    "a_en": "No. Standard Binary Search requires sorted data.",
+    "q_bn": "Unsorted array-তে কি Binary Search কাজ করতে পারে?",
+    "a_bn": "না। Standard Binary Search কাজ করার জন্য data অবশ্যই sorted হতে হয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch3:topic-2:trap-2-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-2:trap-2-2",
+    "orig_ch": 3,
+    "orig_topic": "topic-2",
+    "orig_topic_title": "Binary Search",
+    "kind": "trap",
+    "q_en": "What happens if duplicate elements exist in Binary Search?",
+    "a_en": "Standard Binary Search may return any matching index. Finding the first or last occurrence requires a modified Binary Search.",
+    "q_bn": "Binary Search-এ duplicate elements থাকলে কী হয়?",
+    "a_bn": "Standard Binary Search যেকোনো একটি matching index return করতে পারে। First বা last occurrence বের করতে হলে modified Binary Search ব্যবহার করতে হয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-2:trap-2-2"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-3:trap-3-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-3",
+    "orig_topic_title": "Bubble Sort",
+    "kind": "trap",
+    "q_en": "Why can Bubble Sort have O(n) best-case complexity?",
+    "a_en": "With a swapped flag, the algorithm stops after the first pass if no swaps occur, meaning the array is already sorted.",
+    "q_bn": "Bubble Sort-এর best-case complexity কীভাবে O(n) হতে পারে?",
+    "a_bn": "একটি swapped flag ব্যবহার করলে, প্রথম pass-এ কোনো swap না হলেই algorithm থেমে যায় — এর মানে array-টি আগে থেকেই sorted ছিল।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-3:trap-3-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-4:trap-4-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-4",
+    "orig_topic_title": "Selection Sort",
+    "kind": "trap",
+    "q_en": "Why is Selection Sort always O(n²), even if the array is already sorted?",
+    "a_en": "It still scans the remaining unsorted portion to find the minimum element during every pass.",
+    "q_bn": "Array আগে থেকেই sorted থাকলেও Selection Sort কেন সবসময় O(n²)?",
+    "a_bn": "কারণ এটি প্রতিটি pass-এ minimum element খোঁজার জন্য বাকি পুরো unsorted অংশটাই scan করে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch3:topic-4:trap-4-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-5:trap-5-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-5",
+    "orig_topic_title": "Insertion Sort",
+    "kind": "trap",
+    "q_en": "When is Insertion Sort useful in practice?",
+    "a_en": "For small arrays or nearly sorted data. It is also used as part of some hybrid sorting algorithms.",
+    "q_bn": "বাস্তবে (in practice) Insertion Sort কখন কাজে লাগে?",
+    "a_bn": "ছোট array বা nearly sorted data-র জন্য এটি খুবই উপকারী। এছাড়া কিছু hybrid sorting algorithm-এর অংশ হিসেবেও এটি ব্যবহার করা হয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-5:trap-5-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-6:trap-6-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-6",
+    "orig_topic_title": "Merge Sort",
+    "kind": "trap",
+    "q_en": "Why is Merge Sort preferred for Linked Lists?",
+    "a_en": "Linked Lists can be efficiently split and merged using pointers, while Quick Sort relies more heavily on partitioning and efficient element access.",
+    "q_bn": "Linked Lists-এর জন্য Merge Sort কেন বেশি পছন্দ করা হয়?",
+    "a_bn": "Linked Lists-এ pointers ব্যবহার করে সহজেই split ও merge করা যায়, কিন্তু Quick Sort-এ partitioning এবং দ্রুত element access বেশি প্রয়োজন হয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-6:trap-6-1",
+      "ch3:topic-8:q3"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-7:trap-7-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-7",
+    "orig_topic_title": "Quick Sort",
+    "kind": "trap",
+    "q_en": "When does Quick Sort become O(n²)?",
+    "a_en": "When partitions are consistently unbalanced, such as repeatedly choosing the smallest or largest element as the pivot.",
+    "q_bn": "কখন Quick Sort-এর complexity O(n²) হয়ে যায়?",
+    "a_bn": "যখন partitions বারবার unbalanced হয় — যেমন প্রতিবার সবচেয়ে ছোট বা সবচেয়ে বড় element-কে pivot হিসেবে বেছে নেওয়া হলে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch3:topic-7:trap-7-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-8:q1",
+    "orig_ch": 3,
+    "orig_topic": "topic-8",
+    "orig_topic_title": "Important Sorting Concepts & Master Comparison",
+    "kind": "question",
+    "q_en": "Why use low + (high - low) / 2 in Binary Search?",
+    "a_en": "It avoids potential integer overflow caused by (low + high).",
+    "q_bn": "Binary Search-এ কেন low + (high - low) / 2 ব্যবহার করা হয়?",
+    "a_bn": "এটি (low + high) যোগ করার ফলে হতে পারা সম্ভাব্য integer overflow এড়াতে সাহায্য করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch3:topic-8:q1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-8:q2",
+    "orig_ch": 3,
+    "orig_topic": "topic-8",
+    "orig_topic_title": "Important Sorting Concepts & Master Comparison",
+    "kind": "question",
+    "q_en": "What is a stable sorting algorithm?",
+    "a_en": "A stable sorting algorithm preserves the relative order of elements with equal keys.",
+    "q_bn": "Stable sorting algorithm কাকে বলে?",
+    "a_bn": "যে sorting algorithm সমান key থাকা elements-এর আগের relative order বজায় রাখে, তাকে stable sorting algorithm বলে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch3:topic-8:q2"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-8:q4",
+    "orig_ch": 3,
+    "orig_topic": "topic-8",
+    "orig_topic_title": "Important Sorting Concepts & Master Comparison",
+    "kind": "question",
+    "q_en": "When should you choose Merge Sort over Quick Sort?",
+    "a_en": "Choose Merge Sort when you need: Stable sorting, Guaranteed O(n log n) performance, Predictable worst-case behavior. Choose Quick Sort when: Extra memory is limited, Average practical performance is more important.",
+    "q_bn": "কখন Quick Sort-এর বদলে Merge Sort বেছে নেবে?",
+    "a_bn": "Merge Sort বেছে নেবে যখন দরকার: Stable sorting, Guaranteed O(n log n) performance, এবং Predictable worst-case behavior। আর Quick Sort বেছে নেবে যখন: Extra memory সীমিত থাকে এবং বাস্তবে average performance বেশি গুরুত্বপূর্ণ হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch3:topic-8:q4"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-8:trap-8-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-8",
+    "orig_topic_title": "Important Sorting Concepts & Master Comparison",
+    "kind": "trap",
+    "q_en": "Why does stability matter in sorting?",
+    "a_en": "Stability is important when sorting records by multiple fields while preserving the order established by previous sorting operations.",
+    "q_bn": "Sorting-এ stability কেন গুরুত্বপূর্ণ?",
+    "a_bn": "যখন কোনো records-কে একাধিক field অনুযায়ী sort করতে হয় এবং আগের sorting-এর order ধরে রাখতে হয়, তখন stability খুব গুরুত্বপূর্ণ।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-8:trap-8-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-9:trap-9-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-9",
+    "orig_topic_title": "Greedy Algorithms & Fractional Knapsack",
+    "kind": "trap",
+    "q_en": "Does every problem have a valid Greedy solution?",
+    "a_en": "No. Greedy algorithms work only when the problem has properties that guarantee local optimal choices lead to a global optimum.",
+    "q_bn": "সব problem-এর কি valid Greedy solution থাকে?",
+    "a_bn": "না। Greedy algorithm কেবল তখনই কাজ করে যখন problem-এ এমন properties থাকে যা নিশ্চিত করে যে local optimal choices মিলে global optimum দেবে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch3:topic-9:trap-9-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-9:trap-9-2",
+    "orig_ch": 3,
+    "orig_topic": "topic-9",
+    "orig_topic_title": "Greedy Algorithms & Fractional Knapsack",
+    "kind": "trap",
+    "q_en": "Can the same Greedy approach solve 0/1 Knapsack?",
+    "a_en": "No. In 0/1 Knapsack, an item must be taken completely or not taken at all. Dynamic Programming is commonly used.",
+    "q_bn": "একই Greedy approach দিয়ে কি 0/1 Knapsack solve করা যাবে?",
+    "a_bn": "না। 0/1 Knapsack-এ একটি item পুরোপুরি নিতে হবে অথবা একদমই নেওয়া যাবে না। এর জন্য সাধারণত Dynamic Programming ব্যবহার করা হয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-9:trap-9-2"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-10:trap-10-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-10",
+    "orig_topic_title": "Minimum Spanning Tree (MST) & Kruskal's Algorithm",
+    "kind": "trap",
+    "q_en": "Can a disconnected graph have a single MST?",
+    "a_en": "No. A disconnected graph produces a Minimum Spanning Forest, not one spanning tree covering all vertices.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch3:topic-10:trap-10-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-10:trap-10-2",
+    "orig_ch": 3,
+    "orig_topic": "topic-10",
+    "orig_topic_title": "Minimum Spanning Tree (MST) & Kruskal's Algorithm",
+    "kind": "trap",
+    "q_en": "Why is DSU important in Kruskal's Algorithm?",
+    "a_en": "DSU efficiently detects whether adding an edge connects vertices already in the same component, which would create a cycle.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-10:trap-10-2"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-12:trap-12-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-12",
+    "orig_topic_title": "Prim's Algorithm",
+    "kind": "trap",
+    "q_en": "Does Prim's Algorithm need a starting vertex?",
+    "a_en": "Yes, but for a connected graph, starting from different vertices still produces an MST. The exact MST may differ when multiple valid MSTs exist.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch3:topic-12:trap-12-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-13:trap-13-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-13",
+    "orig_topic_title": "Dijkstra's Shortest Path Algorithm",
+    "kind": "trap",
+    "q_en": "Why does Dijkstra fail with negative edge weights?",
+    "a_en": "Dijkstra relies on a greedy premise: once a vertex is extracted from the priority queue, its shortest distance is finalized. A negative edge encountered later can produce a shorter path to an already processed node, violating this assumption. Use Bellman-Ford instead.",
+    "q_bn": "Negative edge weights থাকলে Dijkstra কেন fail করে?",
+    "a_bn": "Dijkstra একটি greedy ধারণার ওপর কাজ করে: কোনো vertex একবার priority queue থেকে বের হলে তার shortest distance চূড়ান্ত হয়ে গেছে। কিন্তু পরে কোনো negative edge এলে আগে process করা node-এ যাওয়ার আরও ছোট path তৈরি হতে পারে, যা এই assumption ভেঙে দেয়। এমন ক্ষেত্রে Bellman-Ford ব্যবহার করতে হয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch3:topic-13:trap-13-1",
+      "ch3:topic-15:q3"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-13:trap-13-2",
+    "orig_ch": 3,
+    "orig_topic": "topic-13",
+    "orig_topic_title": "Dijkstra's Shortest Path Algorithm",
+    "kind": "trap",
+    "q_en": "What algorithm can handle negative weights?",
+    "a_en": "Bellman-Ford can handle negative edge weights and can also detect negative cycles.",
+    "q_bn": "কোন algorithm negative weights handle করতে পারে?",
+    "a_bn": "Bellman-Ford algorithm negative edge weights handle করতে পারে এবং negative cycles-ও detect করতে পারে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-13:trap-13-2"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-14:trap-14-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-14",
+    "orig_topic_title": "Dynamic Programming Concepts",
+    "kind": "trap",
+    "q_en": "When should you use DP?",
+    "a_en": "Use DP when a problem has overlapping subproblems and optimal substructure.",
+    "q_bn": "কখন DP ব্যবহার করা উচিত?",
+    "a_bn": "যখন কোনো problem-এ overlapping subproblems এবং optimal substructure — এই দুটি বৈশিষ্ট্য থাকে, তখন DP ব্যবহার করবে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch3:topic-14:trap-14-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-15:q1",
+    "orig_ch": 3,
+    "orig_topic": "topic-15",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "When does Quick Sort degrade to O(n²), and how can it be prevented?",
+    "a_en": "Quick Sort degrades to O(n²) when the chosen pivot consistently divides the array unevenly (e.g., choosing the first or last element on already sorted data). It is mitigated using Randomized Pivot selection or the Median-of-Three strategy.",
+    "q_bn": "Quick Sort কখন O(n²)-এ নেমে যায় এবং কীভাবে এটি প্রতিরোধ করা যায়?",
+    "a_bn": "যখন বেছে নেওয়া pivot বারবার array-কে অসমানভাবে ভাগ করে (যেমন আগে থেকেই sorted data-তে প্রথম বা শেষ element-কে pivot নিলে), তখন Quick Sort-এর complexity O(n²) হয়ে যায়। Randomized Pivot selection অথবা Median-of-Three strategy ব্যবহার করে এটি এড়ানো যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch3:topic-15:q1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-15:q2",
+    "orig_ch": 3,
+    "orig_topic": "topic-15",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is the difference between Stable and Unstable sorting algorithms?",
+    "a_en": "A stable sort preserves the original relative order of elements with equal keys (e.g., Merge Sort, Insertion Sort). An unstable sort does not guarantee this order (e.g., Quick Sort, Selection Sort, Heap Sort).",
+    "q_bn": "Stable এবং Unstable sorting algorithm-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Stable sort সমান key থাকা elements-এর মূল relative order বজায় রাখে (যেমন Merge Sort, Insertion Sort)। অন্যদিকে, unstable sort এই order বজায় রাখার নিশ্চয়তা দেয় না (যেমন Quick Sort, Selection Sort, Heap Sort)।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch3:topic-15:q2"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-15:q4",
+    "orig_ch": 3,
+    "orig_topic": "topic-15",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Kruskal's vs Prim's algorithm: Which one should you choose?",
+    "a_en": "Kruskal's runs in O(E log E) using Disjoint Set Union (DSU) and is ideal for sparse graphs. Prim's runs in O(E log V) using a Min-Heap and is faster for dense graphs where E is close to V².",
+    "q_bn": "Greedy vs Dynamic Programming: Greedy কখন fail করে?",
+    "a_bn": "Greedy কোনো backtracking ছাড়াই তাৎক্ষণিক locally optimal choice নেয়। যখন globally optimal solution পাওয়ার জন্য একটি locally suboptimal ধাপ নেওয়া দরকার হয়, তখন Greedy fail করে (যেমন 0/1 Knapsack-এ Greedy fail করে, কিন্তু DP সফল হয়)।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch3:topic-15:q4"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-15:q5",
+    "orig_ch": 3,
+    "orig_topic": "topic-15",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is the fundamental difference between Minimum Spanning Tree (MST) and Shortest Path?",
+    "a_en": "An MST minimizes the total cumulative weight of all connecting edges across the entire graph without cycles. A Shortest Path algorithm minimizes the path distance between a specific source and target node.",
+    "q_bn": "Dynamic Programming দিয়ে কোনো problem solve করার দুটি পূর্বশর্ত কী?",
+    "a_bn": "১. Overlapping Subproblems (একই subproblems বারবার solve করতে হয়)। ২. Optimal Substructure (মূল problem-এর optimal solution তার subproblems-এর optimal solutions-এর সমন্বয়ে গঠিত হয়)।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch3:topic-15:q5"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-15:q6",
+    "orig_ch": 3,
+    "orig_topic": "topic-15",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Greedy vs Dynamic Programming: When does Greedy fail?",
+    "a_en": "Greedy makes the immediate locally optimal choice without backtracking. It fails when a locally suboptimal step is required to achieve a globally optimal solution (e.g., 0/1 Knapsack fails with Greedy but succeeds with DP).",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch3:topic-15:q6"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-15:q7",
+    "orig_ch": 3,
+    "orig_topic": "topic-15",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What are the two prerequisites for solving a problem with Dynamic Programming?",
+    "a_en": "1. Overlapping Subproblems (the same subproblems are solved repeatedly). 2. Optimal Substructure (the optimal solution to the problem contains optimal solutions to its subproblems).",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch3:topic-15:q7"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-16:trap-final-1",
+    "orig_ch": 3,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Binary Search works directly on any collection.",
+    "a_en": "Binary search requires sorted data and random index access (e.g., Arrays, not standard Linked Lists).",
+    "q_bn": "Binary Search সরাসরি যেকোনো collection-এ কাজ করে।",
+    "a_bn": "Binary Search-এর জন্য sorted data এবং random index access দরকার হয় (যেমন Arrays; standard Linked Lists-এ সরাসরি কাজ করে না)।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch3:topic-16:trap-final-1"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-16:trap-final-2",
+    "orig_ch": 3,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Quick Sort is always O(n log n).",
+    "a_en": "Worst-case time complexity is O(n²) if partitions are unbalanced.",
+    "q_bn": "Quick Sort সবসময় O(n log n) সময় নেয়।",
+    "a_bn": "Partitions unbalanced হলে Quick Sort-এর worst-case time complexity O(n²) হয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch3:topic-16:trap-final-2"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-16:trap-final-3",
+    "orig_ch": 3,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Standard Merge Sort is an in-place sort.",
+    "a_en": "Standard Merge Sort requires O(n) auxiliary space for merging arrays.",
+    "q_bn": "Standard Merge Sort একটি in-place sort।",
+    "a_bn": "Standard Merge Sort-এ arrays merge করার জন্য O(n) অতিরিক্ত (auxiliary) space লাগে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch3:topic-16:trap-final-3"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-16:trap-final-4",
+    "orig_ch": 3,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Dijkstra works with negative edges as long as there are no negative cycles.",
+    "a_en": "Dijkstra fails on any negative edge weight because its greedy distance finalization is broken.",
+    "q_bn": "Negative cycle না থাকলে Dijkstra negative edges নিয়েও কাজ করে।",
+    "a_bn": "যেকোনো negative edge weight থাকলেই Dijkstra fail করে, কারণ এর greedy distance finalization ধারণাটি ভেঙে যায়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch3:topic-16:trap-final-4"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-16:trap-final-5",
+    "orig_ch": 3,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Greedy algorithms always yield the optimal solution.",
+    "a_en": "Greedy only guarantees optimality when the problem exhibits the greedy choice property and optimal substructure.",
+    "q_bn": "Greedy algorithms সবসময় optimal solution দেয়।",
+    "a_bn": "Greedy কেবল তখনই optimal solution নিশ্চিত করে যখন problem-এ greedy choice property এবং optimal substructure থাকে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch3:topic-16:trap-final-5"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-16:trap-final-6",
+    "orig_ch": 3,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "A Minimum Spanning Tree (MST) guarantees the shortest path between two vertices.",
+    "a_en": "MST minimizes the total sum of all edge weights in the graph, not the path distance between any specific pair.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch3:topic-16:trap-final-6"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-16:trap-final-7",
+    "orig_ch": 3,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Divide & Conquer and Dynamic Programming are identical.",
+    "a_en": "Divide & Conquer solves independent subproblems; DP is specifically used when subproblems overlap.",
+    "q_bn": "Divide & Conquer এবং Dynamic Programming একই জিনিস।",
+    "a_bn": "Divide & Conquer স্বাধীন (independent) subproblems solve করে; আর DP মূলত তখনই ব্যবহৃত হয় যখন subproblems একে অপরের সাথে overlap করে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch3:topic-16:trap-final-7"
+    ]
+  },
+  {
+    "orig_id": "ch3:topic-16:trap-final-8",
+    "orig_ch": 3,
+    "orig_topic": "topic-16",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Bubble Sort is faster than Selection Sort because it can terminate early.",
+    "a_en": "While optimized Bubble Sort can terminate early in O(n), both are O(n²) average/worst case, and Selection Sort minimizes memory writes (O(n) swaps).",
+    "q_bn": "Early terminate করতে পারে বলে Bubble Sort, Selection Sort-এর চেয়ে দ্রুত।",
+    "a_bn": "Optimized Bubble Sort best case-এ O(n)-এ থামতে পারলেও, দুটোরই average/worst case O(n²); তাছাড়া Selection Sort memory writes কমায় (মাত্র O(n) swaps করে)।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch3:topic-16:trap-final-8"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-what-is-html:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-what-is-html",
+    "orig_topic_title": "HTML",
+    "kind": "question",
+    "q_en": "Is HTML a programming language?",
+    "a_en": "HTML is a markup language used to structure content, not a programming language.",
+    "q_bn": "",
+    "a_bn": "HTML কোনো programming language নয়; এটি content-এর structure তৈরি করার একটি markup language।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-what-is-html:q1",
+      "ch4:top-what-is-html:trap-html-1",
+      "ch4:top-flashcards-and-traps:trap-final-1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-html-structure:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-html-structure",
+    "orig_topic_title": "BASIC HTML DOCUMENT STRUCTURE",
+    "kind": "question",
+    "q_en": "Is content inside <head> visible on the webpage?",
+    "a_en": "Usually no. The <head> contains metadata and resources, while visible content goes inside <body>.",
+    "q_bn": "<head>-এর ভেতরের content কি webpage-এ দেখা যায়?",
+    "a_bn": "সাধারণত না। <head>-এ metadata এবং resources থাকে, আর দৃশ্যমান (visible) content <body>-এর ভেতরে থাকে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-html-structure:q1",
+      "ch4:top-html-structure:trap-head-visibility"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-block-vs-inline:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-block-vs-inline",
+    "orig_topic_title": "BLOCK VS INLINE ELEMENTS",
+    "kind": "question",
+    "q_en": "Can an inline element become a block element?",
+    "a_en": "Yes, it can. CSS display can change how an element is rendered.",
+    "q_bn": "একটি inline element কি block element হতে পারে?",
+    "a_bn": "হ্যাঁ, হতে পারে। CSS display property দিয়ে element-এর rendering behavior পরিবর্তন করা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-block-vs-inline:q1",
+      "ch4:top-block-vs-inline:trap-inline-to-block"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-semantic-html:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-semantic-html",
+    "orig_topic_title": "SEMANTIC HTML",
+    "kind": "question",
+    "q_en": "Why is semantic HTML important?",
+    "a_en": "It improves accessibility, SEO, readability, and helps browsers and assistive technologies understand page structure.",
+    "q_bn": "Semantic HTML কেন গুরুত্বপূর্ণ?",
+    "a_bn": "এটি accessibility, SEO এবং code-এর readability উন্নত করে, পাশাপাশি browser ও assistive technology-কে page-এর structure বুঝতে সাহায্য করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-semantic-html:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-links:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-links",
+    "orig_topic_title": "LINKS",
+    "kind": "question",
+    "q_en": "Why use noopener noreferrer with target=\"_blank\"?",
+    "a_en": "It helps prevent security and performance issues related to the newly opened page accessing the original page.",
+    "q_bn": "target=\"_blank\"-এর সাথে কেন noopener noreferrer ব্যবহার করা হয়?",
+    "a_bn": "নতুন open হওয়া page যেন মূল (original) page-এ access করতে না পারে এবং security ও performance-সংক্রান্ত সমস্যা এড়ানো যায়, সেজন্য এটি ব্যবহার করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-links:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-links:trap-links-blank",
+    "orig_ch": 4,
+    "orig_topic": "top-links",
+    "orig_topic_title": "LINKS",
+    "kind": "trap",
+    "q_en": "target=\"_blank\" is safe to use alone without rel attributes.",
+    "a_en": "It can cause security and performance issues. Always use rel=\"noopener noreferrer\" to prevent the newly opened page from accessing the original page.",
+    "q_bn": "rel attribute ছাড়া শুধু target=\"_blank\" ব্যবহার করা নিরাপদ।",
+    "a_bn": "এটি security এবং performance সমস্যা তৈরি করতে পারে। নতুন open হওয়া page যেন মূল page-এ access করতে না পারে, তাই সবসময় rel=\"noopener noreferrer\" ব্যবহার করা উচিত।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch4:top-links:trap-links-blank"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-images:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-images",
+    "orig_topic_title": "IMAGES",
+    "kind": "question",
+    "q_en": "Why is the alt attribute important?",
+    "a_en": "It provides alternative information for screen readers and when an image cannot be displayed.",
+    "q_bn": "alt attribute কেন গুরুত্বপূর্ণ?",
+    "a_bn": "এটি screen reader-এর জন্য এবং কোনো কারণে image দেখানো না গেলে বিকল্প তথ্য (alternative information) প্রদান করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-images:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-forms:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-forms",
+    "orig_topic_title": "HTML FORMS, LABELS & PLACEHOLDERS",
+    "kind": "question",
+    "q_en": "Can a placeholder replace a label?",
+    "a_en": "No. Labels provide better accessibility and should normally be used.",
+    "q_bn": "Placeholder কি label-এর বিকল্প হতে পারে?",
+    "a_bn": "না। Label অনেক ভালো accessibility দেয় এবং সাধারণত সবসময় ব্যবহার করা উচিত।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-forms:q1",
+      "ch4:top-forms:trap-placeholder-label"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-accessibility-and-id-class:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-accessibility-and-id-class",
+    "orig_topic_title": "HTML ACCESSIBILITY BASICS & id vs class",
+    "kind": "question",
+    "q_en": "Why should we use a real <button> instead of a clickable <div>?",
+    "a_en": "A button provides built-in accessibility, keyboard behavior, and semantic meaning.",
+    "q_bn": "Clickable <div>-এর বদলে আসল <button> কেন ব্যবহার করা উচিত?",
+    "a_bn": "একটি <button> built-in accessibility, keyboard behavior এবং semantic meaning প্রদান করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-accessibility-and-id-class:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-accessibility-and-id-class:trap-id-reuse",
+    "orig_ch": 4,
+    "orig_topic": "top-accessibility-and-id-class",
+    "orig_topic_title": "HTML ACCESSIBILITY BASICS & id vs class",
+    "kind": "trap",
+    "q_en": "id can be reused like class.",
+    "a_en": "Bad practice. id should generally uniquely identify an element.",
+    "q_bn": "class-এর মতো id-ও বারবার reuse করা যায়।",
+    "a_bn": "এটি bad practice। একটি element-কে uniquely চেনার জন্য id ব্যবহার করা উচিত।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-accessibility-and-id-class:trap-id-reuse"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-specificity-and-cascade:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-specificity-and-cascade",
+    "orig_topic_title": "CSS SPECIFICITY & CASCADE",
+    "kind": "question",
+    "q_en": "Does higher specificity always win?",
+    "a_en": "Usually yes, but !important, cascade order, inheritance, and importance can also affect the final result.",
+    "q_bn": "বেশি specificity কি সবসময় জিতে যায়?",
+    "a_bn": "সাধারণত হ্যাঁ, তবে !important, cascade order, inheritance এবং importance-ও চূড়ান্ত ফলাফলে প্রভাব ফেলতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-specificity-and-cascade:q1",
+      "ch4:top-specificity-and-cascade:trap-specificity-win"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-box-model-and-sizing:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-box-model-and-sizing",
+    "orig_topic_title": "CSS BOX MODEL",
+    "kind": "question",
+    "q_en": "What is the difference between content-box and border-box?",
+    "a_en": "content-box applies width only to content, while border-box includes padding and border inside the specified width.",
+    "q_bn": "content-box এবং border-box-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "content-box-এ width শুধু content-এর ওপর apply হয়, আর border-box-এ নির্ধারিত width-এর ভেতরেই padding ও border অন্তর্ভুক্ত থাকে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-box-model-and-sizing:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-box-model-and-sizing:trap-margin-padding",
+    "orig_ch": 4,
+    "orig_topic": "top-box-model-and-sizing",
+    "orig_topic_title": "CSS BOX MODEL",
+    "kind": "trap",
+    "q_en": "Margin and padding are the same.",
+    "a_en": "Wrong. Padding is inside the border, Margin is outside the border.",
+    "q_bn": "Margin এবং padding একই জিনিস।",
+    "a_bn": "ভুল। Padding হলো border-এর ভেতরের জায়গা, আর Margin হলো border-এর বাইরের জায়গা।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-box-model-and-sizing:trap-margin-padding"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-display-and-none-vs-hidden:trap-display-none-hidden",
+    "orig_ch": 4,
+    "orig_topic": "top-display-and-none-vs-hidden",
+    "orig_topic_title": "CSS DISPLAY",
+    "kind": "trap",
+    "q_en": "display: none and visibility: hidden are the same.",
+    "a_en": "Wrong. display: none removes layout space; visibility: hidden keeps layout space.",
+    "q_bn": "display: none এবং visibility: hidden একই কাজ করে।",
+    "a_bn": "ভুল। display: none layout-এর জায়গা সরিয়ে দেয়; আর visibility: hidden layout-এর জায়গা ধরে রাখে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-display-and-none-vs-hidden:trap-display-none-hidden"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-position-and-z-index:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-position-and-z-index",
+    "orig_topic_title": "CSS POSITION & Z-INDEX",
+    "kind": "question",
+    "q_en": "What does an absolutely positioned element position itself relative to?",
+    "a_en": "Usually its nearest ancestor with a non-static position. Otherwise, it may use the initial containing block.",
+    "q_bn": "একটি absolutely positioned element কিসের সাপেক্ষে নিজের অবস্থান ঠিক করে?",
+    "a_bn": "সাধারণত এর সবচেয়ে কাছের non-static position-যুক্ত ancestor-এর সাপেক্ষে। এমন কোনো ancestor না থাকলে এটি initial containing block ব্যবহার করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-position-and-z-index:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-position-and-z-index:q2",
+    "orig_ch": 4,
+    "orig_topic": "top-position-and-z-index",
+    "orig_topic_title": "CSS POSITION & Z-INDEX",
+    "kind": "question",
+    "q_en": "Why doesn't increasing z-index always solve overlap issues?",
+    "a_en": "Because elements can belong to different stacking contexts.",
+    "q_bn": "z-index বাড়ালেই কেন সবসময় overlap সমস্যা সমাধান হয় না?",
+    "a_bn": "কারণ element-গুলো ভিন্ন ভিন্ন stacking context-এর অধীনে থাকতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-position-and-z-index:q2"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-position-and-z-index:trap-position-absolute",
+    "orig_ch": 4,
+    "orig_topic": "top-position-and-z-index",
+    "orig_topic_title": "CSS POSITION & Z-INDEX",
+    "kind": "trap",
+    "q_en": "Absolute position always uses the parent.",
+    "a_en": "Wrong. It uses the nearest appropriate positioned ancestor, not simply any parent.",
+    "q_bn": "Absolute position সবসময় সরাসরি parent-কে ব্যবহার করে।",
+    "a_bn": "ভুল। এটি যেকোনো parent নয়, বরং সবচেয়ে কাছের উপযুক্ত positioned ancestor-কে ব্যবহার করে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-position-and-z-index:trap-position-absolute"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-flexbox-core:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-flexbox-core",
+    "orig_topic_title": "FLEXBOX ESSENTIALS",
+    "kind": "question",
+    "q_en": "Does justify-content always align horizontally?",
+    "a_en": "justify-content aligns along the main axis, which switches to vertical when flex-direction is column.",
+    "q_bn": "justify-content কি সবসময় horizontally align করে?",
+    "a_bn": "justify-content main axis বরাবর align করে, যা flex-direction: column হলে vertical হয়ে যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-flexbox-core:q1",
+      "ch4:top-flexbox-core:trap-justify-content",
+      "ch4:top-flashcards-and-traps:trap-final-6"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-grid-core:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-grid-core",
+    "orig_topic_title": "CSS GRID & FLEXBOX",
+    "kind": "question",
+    "q_en": "Should we always choose Grid instead of Flexbox because Grid is more powerful?",
+    "a_en": "No. Choose based on the layout. Flexbox is often simpler and better for one-dimensional alignment.",
+    "q_bn": "Grid বেশি শক্তিশালী বলে কি আমাদের সবসময় Flexbox-এর বদলে Grid ব্যবহার করা উচিত?",
+    "a_bn": "না। Layout-এর ধরন অনুযায়ী বেছে নিন। One-dimensional alignment-এর জন্য Flexbox প্রায়ই বেশি সহজ এবং কার্যকর।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-grid-core:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-grid-core:trap-grid-replaces-flexbox",
+    "orig_ch": 4,
+    "orig_topic": "top-grid-core",
+    "orig_topic_title": "CSS GRID & FLEXBOX",
+    "kind": "trap",
+    "q_en": "Grid replaces Flexbox.",
+    "a_en": "Wrong. They solve different layout problems.",
+    "q_bn": "Grid পুরোপুরি Flexbox-কে replace করে।",
+    "a_bn": "ভুল। এরা দুইটি ভিন্ন ধরনের layout সমস্যার সমাধান করে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-grid-core:trap-grid-replaces-flexbox"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-responsive-essentials:trap-responsive-media-queries-only",
+    "orig_ch": 4,
+    "orig_topic": "top-responsive-essentials",
+    "orig_topic_title": "RESPONSIVE DESIGN CONCEPTS",
+    "kind": "trap",
+    "q_en": "Responsive design means only media queries.",
+    "a_en": "Wrong. Responsive design can also use flexible layouts, Grid, Flexbox, relative units, min(), max(), clamp(), and responsive images.",
+    "q_bn": "Responsive design মানেই শুধু media query ব্যবহার করা।",
+    "a_bn": "ভুল। Responsive design-এ flexible layout, Grid, Flexbox, relative units, min(), max(), clamp() এবং responsive images-ও ব্যবহার করা হয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-responsive-essentials:trap-responsive-media-queries-only",
+      "ch4:top-flashcards-and-traps:trap-final-10"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-pseudo-elements-classes:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-pseudo-elements-classes",
+    "orig_topic_title": "PSEUDO-CLASSES & PSEUDO-ELEMENTS",
+    "kind": "question",
+    "q_en": "What is the difference between :hover and ::before?",
+    "a_en": ":hover is a pseudo-class for state, while ::before is a pseudo-element that creates virtual content.",
+    "q_bn": ":hover এবং ::before-এর মধ্যে পার্থক্য কী?",
+    "a_bn": ":hover হলো একটি pseudo-class যা state-এর জন্য কাজ করে, আর ::before হলো একটি pseudo-element যা virtual content তৈরি করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-pseudo-elements-classes:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-tailwind-fundamentals:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-tailwind-fundamentals",
+    "orig_topic_title": "TAILWIND FUNDAMENTALS & UTILITIES",
+    "kind": "question",
+    "q_en": "Does Tailwind eliminate CSS completely?",
+    "a_en": "No. Tailwind is built on CSS and generates CSS. You may still need custom CSS in some cases.",
+    "q_bn": "Tailwind কি CSS-কে পুরোপুরি বাদ দিয়ে দেয়?",
+    "a_bn": "না। Tailwind নিজেই CSS-এর ওপর তৈরি এবং CSS generate করে। কিছু ক্ষেত্রে আপনার এখনো custom CSS-এর প্রয়োজন হতে পারে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-tailwind-fundamentals:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-tailwind-fundamentals:trap-tailwind-inline",
+    "orig_ch": 4,
+    "orig_topic": "top-tailwind-fundamentals",
+    "orig_topic_title": "TAILWIND FUNDAMENTALS & UTILITIES",
+    "kind": "trap",
+    "q_en": "Tailwind is inline CSS.",
+    "a_en": "Tailwind compiles to standard CSS classes supporting media queries, states, and CSS variables, which inline styles cannot do.",
+    "q_bn": "Tailwind হলো inline CSS।",
+    "a_bn": "Tailwind standard CSS class-এ compile হয় এবং media query, state ও CSS variable সাপোর্ট করে, যা inline style পারে না।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch4:top-tailwind-fundamentals:trap-tailwind-inline",
+      "ch4:top-flashcards-and-traps:trap-final-9"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-tailwind-layout-and-states:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-tailwind-layout-and-states",
+    "orig_topic_title": "TAILWIND LAYOUT, RESPONSIVE, STATES & PATTERNS",
+    "kind": "question",
+    "q_en": "Is md: applied only to medium screens?",
+    "a_en": "No. Tailwind breakpoints are generally mobile-first minimum-width breakpoints, so md: applies at the medium breakpoint and above.",
+    "q_bn": "md: কি শুধুমাত্র medium screen-এ apply হয়?",
+    "a_bn": "না। Tailwind-এর breakpoint-গুলো সাধারণত mobile-first minimum-width breakpoint, তাই md: medium breakpoint এবং তার চেয়ে বড় সব screen-এ apply হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-tailwind-layout-and-states:q1",
+      "ch4:top-tailwind-layout-and-states:trap-tailwind-md"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-interview-qa:q1",
+    "orig_ch": 4,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is the key difference between Semantic HTML and non-semantic <div> elements?",
+    "a_en": "Semantic HTML tags (such as <main>, <header>, <article>) carry explicit structural and accessibility meaning for assistive readers and search engine indexing, whereas generic <div> elements act purely as unopinionated styling containers.",
+    "q_bn": "Semantic HTML এবং non-semantic <div> element-এর মধ্যে মূল পার্থক্য কী?",
+    "a_bn": "Semantic HTML tag (যেমন <main>, <header>, <article>) screen reader এবং search engine indexing-এর জন্য স্পষ্ট structural ও accessibility অর্থ বহন করে, অন্যদিকে সাধারণ <div> element শুধু styling-এর জন্য container হিসেবে কাজ করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-interview-qa:q1"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-interview-qa:q2",
+    "orig_ch": 4,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "How does box-sizing: border-box fundamentally change the CSS Box Model?",
+    "a_en": "In content-box, width and height only apply to the content area, causing padding and borders to expand total element dimensions. Under border-box, padding and border values are absorbed within the specified width.",
+    "q_bn": "box-sizing: border-box কীভাবে CSS Box Model-কে মৌলিকভাবে পরিবর্তন করে?",
+    "a_bn": "content-box-এ width এবং height শুধু content area-তে apply হয়, ফলে padding ও border যোগ হয়ে element-এর মোট size বেড়ে যায়। কিন্তু border-box-এ নির্ধারিত width-এর ভেতরেই padding ও border হিসাব করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-interview-qa:q2"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-interview-qa:q3",
+    "orig_ch": 4,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "How does display: none differ from visibility: hidden?",
+    "a_en": "display: none completely removes the element from the layout flow and rendering tree, taking up zero space. visibility: hidden hides the element visually but preserves its full layout geometry and space.",
+    "q_bn": "display: none এবং visibility: hidden-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "display: none element-কে layout flow এবং rendering tree থেকে সম্পূর্ণ সরিয়ে দেয়, ফলে কোনো জায়গা নেয় না। আর visibility: hidden element-কে চোখে অদৃশ্য করে, কিন্তু layout-এ তার পুরো জায়গা ধরে রাখে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-interview-qa:q3"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-interview-qa:q4",
+    "orig_ch": 4,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What determines the containing block of an absolutely positioned element?",
+    "a_en": "An absolutely positioned element positions itself relative to its nearest ancestor that has a position property other than static. If none exists, it defaults to the initial containing block.",
+    "q_bn": "একটি absolutely positioned element-এর containing block কীভাবে নির্ধারিত হয়?",
+    "a_bn": "একটি absolutely positioned element তার সবচেয়ে কাছের non-static position-যুক্ত ancestor-এর সাপেক্ষে অবস্থান নেয়। তেমন কোনো ancestor না থাকলে এটি default হিসেবে initial containing block ব্যবহার করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-interview-qa:q4"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-interview-qa:q5",
+    "orig_ch": 4,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Why is Tailwind CSS not simply equivalent to inline styles?",
+    "a_en": "Tailwind compiles to standard CSS classes and stylesheets. Unlike inline styles, it supports media queries, hover and focus pseudo-classes, pseudo-elements, CSS variables, and full build-step purging.",
+    "q_bn": "Tailwind CSS কেন শুধু inline style-এর মতো নয়?",
+    "a_bn": "Tailwind standard CSS class এবং stylesheet-এ compile হয়। Inline style-এর মতো না হয়ে এটি media query, hover ও focus pseudo-class, pseudo-element, CSS variable এবং build-step purging সমর্থন করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-interview-qa:q5"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-interview-qa:q6",
+    "orig_ch": 4,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "When should you choose CSS Grid over Flexbox?",
+    "a_en": "Choose Flexbox for one-dimensional layouts where elements align along a single axis (such as navbars or buttons). Choose Grid for two-dimensional layouts where rows and columns must align simultaneously.",
+    "q_bn": "কখন Flexbox-এর বদলে CSS Grid বেছে নেওয়া উচিত?",
+    "a_bn": "যখন element-গুলোকে একটি axis বরাবর সাজাতে হয় (যেমন navbar বা button), তখন one-dimensional layout-এর জন্য Flexbox বেছে নিন। আর যখন row এবং column একসাথে align করতে হয়, তখন two-dimensional layout-এর জন্য Grid বেছে নিন।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch4:top-interview-qa:q6"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-flashcards-and-traps:trap-final-2",
+    "orig_ch": 4,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "div and section are interchangeable.",
+    "a_en": "div is a generic non-semantic container; section semantically groups thematically related content.",
+    "q_bn": "div এবং section একে অপরের বদলে ব্যবহার করা যায়।",
+    "a_bn": "div হলো একটি সাধারণ non-semantic container; আর section একই বিষয়ের content-কে semantically group করে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-2"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-flashcards-and-traps:trap-final-3",
+    "orig_ch": 4,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "id attributes can be reused across multiple elements.",
+    "a_en": "An id must remain globally unique within a document. Use classes for reusable styles.",
+    "q_bn": "একাধিক element-এ একই id attribute reuse করা যায়।",
+    "a_bn": "একটি document-এ id অবশ্যই unique হতে হবে। Reusable style-এর জন্য class ব্যবহার করুন।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-3"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-flashcards-and-traps:trap-final-4",
+    "orig_ch": 4,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Margin and padding are identical spacing properties.",
+    "a_en": "Padding creates space inside the border; margin creates space outside the border.",
+    "q_bn": "Margin এবং padding একই ধরনের spacing property।",
+    "a_bn": "Padding border-এর ভেতরে জায়গা তৈরি করে; আর margin border-এর বাইরে জায়গা তৈরি করে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-4"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-flashcards-and-traps:trap-final-5",
+    "orig_ch": 4,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "display: none and visibility: hidden produce the same layout outcome.",
+    "a_en": "display: none removes the element from layout calculations; visibility: hidden retains its occupied space.",
+    "q_bn": "display: none এবং visibility: hidden একই layout ফলাফল দেয়।",
+    "a_bn": "display: none element-কে layout হিসাব থেকে সরিয়ে দেয়; আর visibility: hidden তার দখলকৃত জায়গা ধরে রাখে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-5"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-flashcards-and-traps:trap-final-7",
+    "orig_ch": 4,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "position: absolute always positions relative to its immediate parent.",
+    "a_en": "It positions relative to its nearest non-static positioned ancestor, not necessarily its immediate parent.",
+    "q_bn": "position: absolute সবসময় তার ঠিক ওপরের (immediate) parent-এর সাপেক্ষে position হয়।",
+    "a_bn": "এটি সবসময় immediate parent নয়, বরং সবচেয়ে কাছের non-static positioned ancestor-এর সাপেক্ষে অবস্থান নেয়।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-7"
+    ]
+  },
+  {
+    "orig_id": "ch4:top-flashcards-and-traps:trap-final-8",
+    "orig_ch": 4,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "CSS Grid completely replaces Flexbox.",
+    "a_en": "Grid and Flexbox solve complementary problems; Flexbox is optimal for 1D alignment, while Grid manages 2D layouts.",
+    "q_bn": "CSS Grid পুরোপুরি Flexbox-কে replace করে।",
+    "a_bn": "Grid এবং Flexbox একে অপরের পরিপূরক সমস্যার সমাধান করে; 1D alignment-এর জন্য Flexbox সেরা, আর 2D layout-এর জন্য Grid।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch4:top-flashcards-and-traps:trap-final-8"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-functions-syntax:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-functions-syntax",
+    "orig_topic_title": "JAVASCRIPT FUNCTIONS & SYNTAX VARIATIONS",
+    "kind": "question",
+    "q_en": "What is the biggest difference between a normal function and an arrow function?",
+    "a_en": "The most important difference is that arrow functions do not have their own this; they inherit it lexically from the surrounding scope.",
+    "q_bn": "Normal function এবং arrow function-এর মধ্যে সবচেয়ে বড় পার্থক্য কী?",
+    "a_bn": "সবচেয়ে গুরুত্বপূর্ণ পার্থক্য হলো arrow function-এর নিজের কোনো this নেই; এটি বাইরের lexical scope থেকে this inherit করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-functions-syntax:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-functions-syntax:trap-func-hoisting",
+    "orig_ch": 5,
+    "orig_topic": "topic-functions-syntax",
+    "orig_topic_title": "JAVASCRIPT FUNCTIONS & SYNTAX VARIATIONS",
+    "kind": "trap",
+    "q_en": "Are all functions hoisted in the same way?",
+    "a_en": "No. Function declarations are fully hoisted. Function expressions and arrow functions depend on how their variables are declared.",
+    "q_bn": "সব function কি একইভাবে hoist হয়?",
+    "a_bn": "না। Function declarations পুরোপুরি hoisted হয়। আর function expressions এবং arrow functions কীভাবে hoist হবে তা নির্ভর করে তাদের variable কীভাবে declare করা হয়েছে তার ওপর।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch5:topic-functions-syntax:trap-func-hoisting"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-functions-syntax:trap-var-func-expression",
+    "orig_ch": 5,
+    "orig_topic": "topic-functions-syntax",
+    "orig_topic_title": "JAVASCRIPT FUNCTIONS & SYNTAX VARIATIONS",
+    "kind": "trap",
+    "q_en": "Is var function expression hoisted?",
+    "a_en": "The variable declaration is hoisted and initialized with undefined, but the function assignment is not available until execution reaches that line (e.g., console.log(add); // undefined).",
+    "q_bn": "var দিয়ে লেখা function expression কি hoist হয়?",
+    "a_bn": "শুধু variable declaration-টা hoist হয় এবং undefined দিয়ে initialize হয়, কিন্তু ওই লাইনে execution পৌঁছানোর আগে function assignment পাওয়া যায় না (যেমন, console.log(add); // undefined)।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch5:topic-functions-syntax:trap-var-func-expression"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-functions-syntax:trap-arrow-method",
+    "orig_ch": 5,
+    "orig_topic": "topic-functions-syntax",
+    "orig_topic_title": "JAVASCRIPT FUNCTIONS & SYNTAX VARIATIONS",
+    "kind": "trap",
+    "q_en": "Avoid using an arrow function as an object method when you need the object's dynamic this.",
+    "a_en": "Arrow functions inherit this lexically from the surrounding scope, not the object calling the method.",
+    "q_bn": "Object-এর dynamic this দরকার হলে object method হিসেবে arrow function ব্যবহার করা এড়িয়ে চলুন।",
+    "a_bn": "Arrow functions যে object method-টা call করছে তার this নয়, বরং বাইরের lexical scope থেকে this inherit করে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch5:topic-functions-syntax:trap-arrow-method"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-objects-methods:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-objects-methods",
+    "orig_topic_title": "JAVASCRIPT OBJECTS & METHODS",
+    "kind": "question",
+    "q_en": "What does this refer to inside an object method?",
+    "a_en": "In a normal method call like user.greet(), this usually refers to the object before the dot, which is user.",
+    "q_bn": "Object method-এর ভেতরে this কাকে নির্দেশ করে?",
+    "a_bn": "user.greet()-এর মতো normal method call-এ this সাধারণত dot-এর আগের object-কে নির্দেশ করে, অর্থাৎ এখানে user-কে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-objects-methods:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-es6:trap-es6-identity",
+    "orig_ch": 5,
+    "orig_topic": "topic-es6",
+    "orig_topic_title": "WHAT IS ES6?",
+    "kind": "trap",
+    "q_en": "Is ES6 a separate programming language?",
+    "a_en": "No. ES6 is a version/specification of JavaScript based on the ECMAScript standard.",
+    "q_bn": "ES6 কি আলাদা কোনো programming language?",
+    "a_bn": "না। ES6 হলো ECMAScript standard-এর ওপর ভিত্তি করে তৈরি JavaScript-এর একটি version বা specification।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch5:topic-es6:trap-es6-identity"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-closures:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-closures",
+    "orig_topic_title": "CLOSURES",
+    "kind": "question",
+    "q_en": "Does a closure copy the outer variable?",
+    "a_en": "No. A closure maintains access to the variable's lexical environment. Changes to that variable can be observed by functions sharing the same closure.",
+    "q_bn": "Closure কি outer variable-এর একটা copy তৈরি করে?",
+    "a_bn": "না। Closure ওই variable-এর lexical environment-এর সরাসরি access ধরে রাখে। তাই সেই variable-এ কোনো পরিবর্তন হলে একই closure শেয়ার করা সব function সেটি দেখতে পায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-closures:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-prototypes:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-prototypes",
+    "orig_topic_title": "PROTOTYPES & PROTOTYPE INHERITANCE",
+    "kind": "question",
+    "q_en": "Where does an array's map() method come from?",
+    "a_en": "From Array.prototype.",
+    "q_bn": "একটি array-এর map() method কোথা থেকে আসে?",
+    "a_bn": "Array.prototype থেকে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-prototypes:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-prototypes:trap-prototype-pollution",
+    "orig_ch": 5,
+    "orig_topic": "topic-prototypes",
+    "orig_topic_title": "PROTOTYPES & PROTOTYPE INHERITANCE",
+    "kind": "trap",
+    "q_en": "Avoid modifying built-in prototypes in production unless you have a very specific reason.",
+    "a_en": "Modifying built-in prototypes can cause naming conflicts, break third-party libraries, and create unexpected behaviors.",
+    "q_bn": "খুব নির্দিষ্ট কোনো কারণ না থাকলে production-এ built-in prototypes modify করা এড়িয়ে চলুন।",
+    "a_bn": "Built-in prototypes modify করলে naming conflict হতে পারে, third-party libraries ভেঙে যেতে পারে এবং অপ্রত্যাশিত আচরণ তৈরি হতে পারে।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch5:topic-prototypes:trap-prototype-pollution"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-sync-async:trap-js-threading",
+    "orig_ch": 5,
+    "orig_topic": "topic-sync-async",
+    "orig_topic_title": "SYNCHRONOUS VS ASYNCHRONOUS JAVASCRIPT",
+    "kind": "trap",
+    "q_en": "Is JavaScript itself multi-threaded?",
+    "a_en": "JavaScript execution is typically single-threaded, but asynchronous behavior is supported through the runtime environment, event loop, browser APIs, Node.js APIs, and task queues.",
+    "q_bn": "JavaScript নিজেই কি multi-threaded?",
+    "a_bn": "JavaScript execution সাধারণত single-threaded, তবে runtime environment, event loop, browser APIs, Node.js APIs এবং task queues-এর মাধ্যমে asynchronous behavior কাজ করে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch5:topic-sync-async:trap-js-threading"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-promises:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-promises",
+    "orig_topic_title": "PROMISES",
+    "kind": "question",
+    "q_en": "Can a Promise change from fulfilled to rejected?",
+    "a_en": "No. Once a Promise is settled, its state cannot change.",
+    "q_bn": "একটি Promise কি fulfilled থেকে rejected-এ পরিবর্তন হতে পারে?",
+    "a_bn": "না। একবার Promise settled হয়ে গেলে তার state আর পরিবর্তন করা যায় না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-promises:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-async-await:trap-await-blocking",
+    "orig_ch": 5,
+    "orig_topic": "topic-async-await",
+    "orig_topic_title": "ASYNC / AWAIT",
+    "kind": "trap",
+    "q_en": "Does await block the entire JavaScript application?",
+    "a_en": "No. await only pauses execution inside the async function in which it is called; it does not block the single thread or the event loop from executing other tasks.",
+    "q_bn": "await কি পুরো JavaScript application-কে block করে দেয়?",
+    "a_bn": "না। await শুধু যে async function-এর ভেতরে call করা হয়েছে তার execution থামায়; এটি single thread বা event loop-এর অন্য কাজ চালানো বন্ধ করে না।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch5:topic-async-await:trap-await-blocking",
+      "ch5:top-interview-qa:q3",
+      "ch5:top-flashcards-and-traps:trap-hf-3"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-fetch-api:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-fetch-api",
+    "orig_topic_title": "FETCH API",
+    "kind": "question",
+    "q_en": "Does fetch() automatically reject on a 404 response?",
+    "a_en": "No. You usually need to check response.ok manually.",
+    "q_bn": "404 response এলে কি fetch() নিজে থেকে reject হয়?",
+    "a_bn": "না। সাধারণত আপনাকে manually response.ok চেক করতে হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-fetch-api:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-fetch-api:trap-fetch-status",
+    "orig_ch": 5,
+    "orig_topic": "topic-fetch-api",
+    "orig_topic_title": "FETCH API",
+    "kind": "trap",
+    "q_en": "fetch() does not automatically reject for every HTTP error status.",
+    "a_en": "HTTP status codes like 404 or 500 do not reject the fetch promise automatically; you must manually check response.ok.",
+    "q_bn": "fetch() প্রতিটি HTTP error status-এ নিজে থেকে reject করে না।",
+    "a_bn": "404 বা 500-এর মতো HTTP status code এলেও fetch promise নিজে থেকে reject হয় না; আপনাকে manually response.ok চেক করতে হবে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch5:topic-fetch-api:trap-fetch-status"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-spread-operator:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-spread-operator",
+    "orig_topic_title": "SPREAD OPERATOR (...)",
+    "kind": "question",
+    "q_en": "Does spread create a deep copy?",
+    "a_en": "When an object contains nested objects or arrays, the references to those nested structures are preserved, meaning mutations to nested objects affect both copies.",
+    "q_bn": "Spread operator কি deep copy তৈরি করে?",
+    "a_bn": "কোনো object-এর ভেতরে nested objects বা arrays থাকলে সেগুলোর reference-ই কপি হয়, ফলে nested object পরিবর্তন করলে দুটো copy-তেই প্রভাব পড়ে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-spread-operator:q1",
+      "ch5:top-flashcards-and-traps:trap-hf-5",
+      "ch5:topic-spread-operator:trap-spread-shallow"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-array-map:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-array-map",
+    "orig_topic_title": "ARRAY .map()",
+    "kind": "question",
+    "q_en": "When should you use map()?",
+    "a_en": "When you need to transform every element and create a new array.",
+    "q_bn": "কখন map() ব্যবহার করা উচিত?",
+    "a_bn": "যখন প্রতিটি element transform করে একটি নতুন array তৈরি করতে হবে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-array-map:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-generators:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-generators",
+    "orig_topic_title": "GENERATORS & yield",
+    "kind": "question",
+    "q_en": "What is the difference between a generator and a normal function?",
+    "a_en": "A normal function runs until completion, while a generator can pause at each yield and resume later.",
+    "q_bn": "",
+    "a_bn": "",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-generators:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-dom-manipulation:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-dom-manipulation",
+    "orig_topic_title": "DOCUMENT OBJECT MODEL (DOM) & MANIPULATION",
+    "kind": "question",
+    "q_en": "Which one is safer for user-generated text?",
+    "a_en": "textContent, because it does not parse the input as HTML.",
+    "q_bn": "User-generated text দেখানোর জন্য কোনটি বেশি নিরাপদ?",
+    "a_bn": "textContent, কারণ এটি input-কে HTML হিসেবে parse করে না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-dom-manipulation:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-dom-manipulation:q2",
+    "orig_ch": 5,
+    "orig_topic": "topic-dom-manipulation",
+    "orig_topic_title": "DOCUMENT OBJECT MODEL (DOM) & MANIPULATION",
+    "kind": "question",
+    "q_en": "Why is classList generally preferred over element.style?",
+    "a_en": "It keeps styling logic inside CSS and behavior logic inside JavaScript.",
+    "q_bn": "element.style-এর চেয়ে classList কেন সাধারণত বেশি পছন্দ করা হয়?",
+    "a_bn": "এটি styling logic-কে CSS-এ এবং behavior logic-কে JavaScript-এ আলাদা রাখে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-dom-manipulation:q2"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-dom-manipulation:trap-xss-innerhtml",
+    "orig_ch": 5,
+    "orig_topic": "topic-dom-manipulation",
+    "orig_topic_title": "DOCUMENT OBJECT MODEL (DOM) & MANIPULATION",
+    "kind": "trap",
+    "q_en": "Be careful when using innerHTML with untrusted user input.",
+    "a_en": "It can create security vulnerabilities such as Cross-Site Scripting (XSS). Prefer textContent when inserting plain text.",
+    "q_bn": "Untrusted user input-এর সাথে innerHTML ব্যবহার করার সময় সতর্ক থাকুন।",
+    "a_bn": "এটি Cross-Site Scripting (XSS)-এর মতো security vulnerability তৈরি করতে পারে। Plain text বসাতে হলে textContent ব্যবহার করা ভালো।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch5:topic-dom-manipulation:trap-xss-innerhtml"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-dom-manipulation:trap-event-targets",
+    "orig_ch": 5,
+    "orig_topic": "topic-dom-manipulation",
+    "orig_topic_title": "DOCUMENT OBJECT MODEL (DOM) & MANIPULATION",
+    "kind": "trap",
+    "q_en": "What is the difference between target and currentTarget?",
+    "a_en": "target is where the event originated. currentTarget is the element whose event listener is currently running.",
+    "q_bn": "target এবং currentTarget-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "target হলো সেই element যেখানে event-টি আসলে ঘটেছে। আর currentTarget হলো সেই element যার event listener-টি এখন চলছে।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch5:topic-dom-manipulation:trap-event-targets"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-nodelist-array:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-nodelist-array",
+    "orig_topic_title": "NODELIST VS ARRAY",
+    "kind": "question",
+    "q_en": "How can you convert a NodeList to an Array?",
+    "a_en": "Use Array.from(nodeList) or the spread operator [...nodeList].",
+    "q_bn": "কীভাবে একটি NodeList-কে Array-তে রূপান্তর করবেন?",
+    "a_bn": "Array.from(nodeList) অথবা spread operator [...nodeList] ব্যবহার করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-nodelist-array:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-equality:trap-loose-equality",
+    "orig_ch": 5,
+    "orig_topic": "topic-equality",
+    "orig_topic_title": "== VS ===",
+    "kind": "trap",
+    "q_en": "Is == always bad?",
+    "a_en": "Not necessarily, but === is generally preferred because its behavior is more predictable and avoids unintended coercion bugs.",
+    "q_bn": "== কি সবসময়ই খারাপ?",
+    "a_bn": "সবসময় না, তবে === সাধারণত বেশি পছন্দ করা হয় কারণ এর আচরণ বেশি predictable এবং অনাকাঙ্ক্ষিত type coercion bug এড়ানো যায়।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch5:topic-equality:trap-loose-equality"
+    ]
+  },
+  {
+    "orig_id": "ch5:topic-variables-hoisting-tdz:q1",
+    "orig_ch": 5,
+    "orig_topic": "topic-variables-hoisting-tdz",
+    "orig_topic_title": "var VS let VS const",
+    "kind": "question",
+    "q_en": "Is const object completely immutable?",
+    "a_en": "No. The reference cannot be reassigned, but object properties can still be modified unless the object is explicitly made immutable.",
+    "q_bn": "const দিয়ে তৈরি object কি পুরোপুরি immutable?",
+    "a_bn": "না। এর reference reassign করা যায় না, কিন্তু আলাদাভাবে freeze না করা পর্যন্ত object-এর ভেতরের properties পরিবর্তন করা যায়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:topic-variables-hoisting-tdz:q1"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-interview-qa:q1",
+    "orig_ch": 5,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Can arrow functions be used as object methods?",
+    "a_en": "No. Arrow functions do not have their own this; they inherit this lexically from the surrounding scope. Use normal functions or methods when dynamic object this is required.",
+    "q_bn": "Arrow function কি object method হিসেবে ব্যবহার করা যায়?",
+    "a_bn": "না। Arrow function-এর নিজের কোনো this নেই; এটি বাইরের lexical scope থেকে this inherit করে। Object-এর dynamic this দরকার হলে normal function বা method ব্যবহার করুন।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:top-interview-qa:q1",
+      "ch5:top-flashcards-and-traps:trap-hf-1"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-interview-qa:q2",
+    "orig_ch": 5,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Does declaring a variable with const make its value immutable?",
+    "a_en": "No. const prevents reassignment of the variable identifier itself, but does not freeze internal properties of objects or arrays assigned to it.",
+    "q_bn": "const দিয়ে variable declare করলে কি তার মান immutable হয়ে যায়?",
+    "a_bn": "না। const শুধু variable identifier-এ নতুন মান reassign করা আটকায়, কিন্তু এর ভেতরের object বা array-এর properties freeze করে না।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:top-interview-qa:q2"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-interview-qa:q4",
+    "orig_ch": 5,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Does the fetch API reject the promise on HTTP errors like 404 or 500?",
+    "a_en": "No. fetch resolves successfully on HTTP error responses like 404 and 500; handling them requires explicitly checking response.ok.",
+    "q_bn": "404 বা 500-এর মতো HTTP error-এ fetch API কি promise reject করে?",
+    "a_bn": "না। 404 এবং 500-এর মতো HTTP error response-এও fetch সফলভাবে resolve হয়; এগুলো handle করতে হলে আলাদাভাবে response.ok চেক করতে হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:top-interview-qa:q4"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-interview-qa:q5",
+    "orig_ch": 5,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Does the spread operator create a deep copy of an object or array?",
+    "a_en": "No. The spread operator creates a shallow copy, copying top-level properties by value and nested objects or arrays by reference.",
+    "q_bn": "Spread operator কি object বা array-এর deep copy তৈরি করে?",
+    "a_bn": "না। Spread operator shallow copy তৈরি করে—top-level properties value হিসেবে copy হয়, কিন্তু nested objects বা arrays reference হিসেবে copy হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:top-interview-qa:q5"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-interview-qa:q6",
+    "orig_ch": 5,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "Is a NodeList a true JavaScript Array?",
+    "a_en": "No. A NodeList is an array-like DOM collection that lacks native array methods like map() and filter() until converted via Array.from() or the spread operator.",
+    "q_bn": "NodeList কি আসল JavaScript Array?",
+    "a_bn": "না। NodeList হলো array-like একটি DOM collection, যাতে map() ও filter()-এর মতো native array methods থাকে না যতক্ষণ না Array.from() বা spread operator দিয়ে Array-তে রূপান্তর করা হয়।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:top-interview-qa:q6"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-interview-qa:q7",
+    "orig_ch": 5,
+    "orig_topic": "top-interview-qa",
+    "orig_topic_title": "HIGH-FREQUENCY INTERVIEW Q&A",
+    "kind": "question",
+    "q_en": "What is the difference between loose equality (==) and strict equality (===)?",
+    "a_en": "Loose equality (==) performs type coercion before comparison, whereas strict equality (===) compares both value and type without converting types.",
+    "q_bn": "Loose equality (==) এবং strict equality (===)-এর মধ্যে পার্থক্য কী?",
+    "a_bn": "Loose equality (==) তুলনা করার আগে type coercion করে, আর strict equality (===) কোনো type conversion ছাড়াই value এবং type দুটোই তুলনা করে।",
+    "trap_cat": null,
+    "merged_ids": [
+      "ch5:top-interview-qa:q7"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-flashcards-and-traps:trap-hf-2",
+    "orig_ch": 5,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "const Means Immutable",
+    "a_en": "Wrong. const user = { name: \"John\" }; user.name = \"David\"; works because const guards reference reassignment, not internal property updates.",
+    "q_bn": "const মানেই Immutable",
+    "a_bn": "ভুল। const user = { name: \"John\" }; user.name = \"David\"; ঠিকই কাজ করে, কারণ const শুধু reference reassign করা আটকায়, ভেতরের property update করা নয়।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch5:top-flashcards-and-traps:trap-hf-2"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-flashcards-and-traps:trap-hf-4",
+    "orig_ch": 5,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "Fetch Rejects on Every HTTP Error",
+    "a_en": "Wrong. A 404 or 500 response still resolves the promise; it usually requires manual checking using response.ok.",
+    "q_bn": "প্রতিটি HTTP Error-এ Fetch Reject করে",
+    "a_bn": "ভুল। 404 বা 500 response-এও promise resolve হয়; সাধারণত response.ok দিয়ে manually চেক করতে হয়।",
+    "trap_cat": "interview-gotcha",
+    "merged_ids": [
+      "ch5:top-flashcards-and-traps:trap-hf-4"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-flashcards-and-traps:trap-hf-6",
+    "orig_ch": 5,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "NodeList Is a Normal Array",
+    "a_en": "Wrong. Convert it first using Array.from(nodeList) or [...nodeList] if you need Array-specific methods like map().",
+    "q_bn": "NodeList একটি সাধারণ Array",
+    "a_bn": "ভুল। map()-এর মতো Array-specific methods ব্যবহার করতে চাইলে আগে Array.from(nodeList) বা [...nodeList] দিয়ে convert করে নিন।",
+    "trap_cat": "common-mistake",
+    "merged_ids": [
+      "ch5:top-flashcards-and-traps:trap-hf-6"
+    ]
+  },
+  {
+    "orig_id": "ch5:top-flashcards-and-traps:trap-hf-7",
+    "orig_ch": 5,
+    "orig_topic": "top-flashcards-and-traps",
+    "orig_topic_title": "RAPID REVISION FLASHCARDS & FINAL TRAPS",
+    "kind": "trap",
+    "q_en": "== and === Are Basically the Same",
+    "a_en": "Wrong. == allows type coercion, while === compares both value and type without coercion.",
+    "q_bn": "== এবং === মূলত একই জিনিস",
+    "a_bn": "ভুল। == type coercion করতে দেয়, আর === কোনো coercion ছাড়াই value এবং type দুটোই compare করে।",
+    "trap_cat": "conceptual",
+    "merged_ids": [
+      "ch5:top-flashcards-and-traps:trap-hf-7"
+    ]
+  }
+]
