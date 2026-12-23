@@ -20,13 +20,13 @@ export function OfflinePackBanner() {
           </span>
 
           <h2 className="text-base sm:text-lg lg:text-xl font-black text-[#FFF8E7] leading-snug tracking-tight">
-            মাত্র ২০০ টাকায় ২টি PDF প্যাক — ৫০০ ইন্টারভিউ + ফুল CS Recall অফলাইন
-            গাইড
+            মাত্র ২০০ টাকায় ২টি PDF প্যাক — ৫০০ টি ইন্টারভিউ প্রশ্নব্যাংক + ফুল
+            CS Recall অফলাইন গাইড
           </h2>
 
           <p className="text-xs sm:text-sm font-medium text-[#E8D8D8] leading-relaxed max-w-2xl">
-            সবকিছু অফলাইনে পড়ার মতো কমপ্লিট প্যাক: ৫৩-পেজ স্টার-রেটেড ইন্টারভিউ
-            গাইড ও ফুল CS Recall হ্যান্ডবুক একসাথে।
+            সবকিছু অফলাইনে পড়ার মতো কমপ্লিট প্যাক: ৫৩-পেজ স্টার-রেটেড ৫০০ টি
+            ইন্টারভিউ প্রশ্নব্যাংক ও ২০০ পেজের ফুল CS Recall হ্যান্ডবুক একসাথে।
           </p>
         </div>
 
@@ -38,7 +38,10 @@ export function OfflinePackBanner() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-black border-[3px] border-black font-black text-sm sm:text-base shadow-[3px_3px_0px_0px_#000] hover:-translate-y-0.5 active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all whitespace-nowrap cursor-pointer"
           >
-            <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-black shrink-0" strokeWidth={2.5} />
+            <MessageCircle
+              className="w-4 h-4 sm:w-5 sm:h-5 text-black shrink-0"
+              strokeWidth={2.5}
+            />
             <span>WhatsApp Inbox →</span>
           </a>
 
