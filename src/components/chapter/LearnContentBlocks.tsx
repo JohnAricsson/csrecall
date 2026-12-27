@@ -348,7 +348,7 @@ export function BanglaTldr({
         )}
       >
         <span className="font-mono font-black text-xs uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24] mr-2">
-          TL;DR:
+          এক নজরে:
         </span>
         {text}
       </p>
