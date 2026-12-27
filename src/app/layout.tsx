@@ -48,8 +48,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: "/logo.png",
-        width: 2048,
-        height: 2048,
+        width: 512,
+        height: 512,
         alt: "CSRecall",
       },
     ],
@@ -62,10 +62,7 @@ export const metadata: Metadata = {
     images: ["/logo.png"],
   },
   icons: {
-    icon: [
-      { url: "/logo.svg", type: "image/svg+xml" },
-      { url: "/logo.png", type: "image/png" },
-    ],
+    icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
     apple: "/logo.png",
   },
 };
