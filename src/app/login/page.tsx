@@ -265,7 +265,7 @@ export default function LoginPage() {
           <h1 className="text-2xl sm:text-3xl font-black text-[#090D16] dark:text-[#F8FAFC] tracking-tight leading-[1.15]">
             CS CONCEPTS MADE VISUAL
             <span className="block mt-1.5">
-              <span className="inline-block bg-[#F59E0B] px-3 py-0.5 border-2 border-[#090D16] shadow-[3px_3px_0px_0px_#090D16] rounded-xl text-[#090D16] text-lg sm:text-xl font-black">
+              <span className="inline-block bg-[#2563EB] px-3 py-0.5 border-2 border-[#090D16] dark:border-[#60A5FA] shadow-[3px_3px_0px_0px_#090D16] rounded-xl text-white text-lg sm:text-xl font-black">
                 RECALL FASTER
               </span>
             </span>
