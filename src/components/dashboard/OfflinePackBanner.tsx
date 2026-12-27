@@ -1,9 +1,5 @@
 import { MessageCircle } from "lucide-react";
-
-const WHATSAPP_BUSINESS_NUMBER = "8801618620213";
-const WHATSAPP_MESSAGE =
-  "হ্যালো! আমি ২০০ টাকার ২টি PDF প্যাক (CSRecall Interview Vault — ৫০০ ইন্টারভিউ + ফুল CS Recall অফলাইন গাইড) নিতে চাই।";
-const WHATSAPP_URL = `https://wa.me/${WHATSAPP_BUSINESS_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`;
+import { WHATSAPP_OFFLINE_PACK_URL } from "@/lib/constants";
 
 export function OfflinePackBanner() {
   return (
@@ -36,7 +32,7 @@ export function OfflinePackBanner() {
         {/* Right: WhatsApp CTA + partner credit */}
         <div className="flex flex-col items-stretch md:items-center shrink-0 gap-1">
           <a
-            href={WHATSAPP_URL}
+            href={WHATSAPP_OFFLINE_PACK_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-[#090D16] border border-[#090D16] font-black text-xs sm:text-sm shadow-[0_3px_0_0_#090D16] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all whitespace-nowrap cursor-pointer"

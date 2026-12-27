@@ -21,7 +21,7 @@ import { ChapterDiagram } from "@/components/dashboard/ChapterDiagram";
 import { Modal } from "@/components/ui/Modal";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { useGameStore } from "@/stores/gameStore";
-import { isTopicCompleted } from "@/lib/topicUtils";
+import { isTopicCompleted, toChapterTitleCase as toTitleCase } from "@/lib/topicUtils";
 import { getLevelInfo } from "@/lib/gameConstants";
 import { useHydration } from "@/hooks/useHydration";
 import { cn } from "@/lib/utils";
@@ -34,43 +34,6 @@ export interface QuestChapterSummary {
   learnableTopicIds: string[];
   flashcardCount: number;
   trapCount: number;
-}
-
-function toTitleCase(title: string): string {
-  const ACRONYMS = new Set([
-    "OOP",
-    "OS",
-    "SQL",
-    "CPU",
-    "RAM",
-    "CAP",
-    "I/O",
-    "API",
-    "REST",
-    "HTTP",
-    "TCP",
-    "IP",
-    "DNS",
-    "ACID",
-    "JVM",
-    "AI",
-    "ML",
-    "HTML",
-    "CSS",
-    "DBMS",
-  ]);
-  return title
-    .replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, "")
-    .split(" ")
-    .map((word) => {
-      if (!word) return "";
-      const cleanWord = word.replace(/[^a-zA-Z0-9/]/g, "").toUpperCase();
-      if (ACRONYMS.has(cleanWord)) {
-        return word.replace(cleanWord, cleanWord);
-      }
-      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-    })
-    .join(" ");
 }
 
 function getTierStyle(num: number) {

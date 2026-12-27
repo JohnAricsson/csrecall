@@ -26,6 +26,7 @@ import {
   toBengaliDigits,
   getLearnableTopics,
   isTopicCompleted,
+  stripLeadingEmoji,
 } from "@/lib/topicUtils";
 
 const PracticeMode = dynamic(
@@ -335,10 +336,7 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
                     CH {String(chapter.chapterNumber).padStart(2, "0")}
                   </span>
                   <span className="truncate">
-                    {chapter.title.replace(
-                      /^[\p{Extended_Pictographic}\uFE0F\s]+/u,
-                      "",
-                    )}
+                    {stripLeadingEmoji(chapter.title)}
                   </span>
                   {isChapterCompleted && (
                     <Trophy className="w-4 h-4 text-[#F59E0B] flex-shrink-0" />

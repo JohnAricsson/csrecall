@@ -6,7 +6,7 @@ import { Footer } from "@/components/shell/Footer";
 import { Providers } from "@/components/shell/Providers";
 import { ArcadeAmbientBg } from "@/components/dashboard/ArcadeAmbientBg";
 import { getAllChapters } from "@/lib/chapters";
-import { getLearnableTopics } from "@/lib/topicUtils";
+import { getLearnableTopics, stripLeadingEmoji } from "@/lib/topicUtils";
 import type { SearchEntry } from "@/components/shell/CommandPalette";
 
 const geistSans = Geist({
@@ -77,7 +77,7 @@ function buildSearchIndex(): SearchEntry[] {
   const chapters = getAllChapters();
   const entries: SearchEntry[] = [];
   for (const ch of chapters) {
-    const cleanTitle = ch.title.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, "");
+    const cleanTitle = stripLeadingEmoji(ch.title);
     entries.push({
       kind: "chapter",
       chapterId: ch.id,

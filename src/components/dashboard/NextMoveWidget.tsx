@@ -6,45 +6,8 @@ import { Zap, Target, Trophy, Sparkles, ArrowRight } from "lucide-react";
 import type { QuestChapterSummary } from "@/components/dashboard/QuestMap";
 import { useGameStore } from "@/stores/gameStore";
 import { useHydration } from "@/hooks/useHydration";
-import { isTopicCompleted } from "@/lib/topicUtils";
+import { isTopicCompleted, toChapterTitleCase as toTitleCase } from "@/lib/topicUtils";
 import { getLevelInfo } from "@/lib/gameConstants";
-
-function toTitleCase(title: string): string {
-  const ACRONYMS = new Set([
-    "OOP",
-    "OS",
-    "SQL",
-    "CPU",
-    "RAM",
-    "CAP",
-    "I/O",
-    "API",
-    "REST",
-    "HTTP",
-    "TCP",
-    "IP",
-    "DNS",
-    "ACID",
-    "JVM",
-    "AI",
-    "ML",
-    "HTML",
-    "CSS",
-    "DBMS",
-  ]);
-  return title
-    .replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, "")
-    .split(" ")
-    .map((word) => {
-      if (!word) return "";
-      const cleanWord = word.replace(/[^a-zA-Z0-9/]/g, "").toUpperCase();
-      if (ACRONYMS.has(cleanWord)) {
-        return word.replace(cleanWord, cleanWord);
-      }
-      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
-    })
-    .join(" ");
-}
 
 interface NextMoveWidgetProps {
   chapters?: QuestChapterSummary[];

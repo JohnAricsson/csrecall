@@ -76,6 +76,53 @@ export function isTopicCompleted(
 }
 
 /**
+ * Strips leading emoji/pictographs and whitespace from a chapter title.
+ */
+export function stripLeadingEmoji(title: string): string {
+  return title.replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, "");
+}
+
+const CHAPTER_ACRONYMS = new Set([
+  "OOP",
+  "OS",
+  "SQL",
+  "CPU",
+  "RAM",
+  "CAP",
+  "I/O",
+  "API",
+  "REST",
+  "HTTP",
+  "TCP",
+  "IP",
+  "DNS",
+  "ACID",
+  "JVM",
+  "AI",
+  "ML",
+  "HTML",
+  "CSS",
+  "DBMS",
+]);
+
+/**
+ * Formats a chapter title into clean Title Case while preserving CS acronyms.
+ */
+export function toChapterTitleCase(title: string): string {
+  return stripLeadingEmoji(title)
+    .split(" ")
+    .map((word) => {
+      if (!word) return "";
+      const cleanWord = word.replace(/[^a-zA-Z0-9/]/g, "").toUpperCase();
+      if (CHAPTER_ACRONYMS.has(cleanWord)) {
+        return word.replace(cleanWord, cleanWord);
+      }
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    })
+    .join(" ");
+}
+
+/**
  * Converts Western digits to Bengali numerals.
  */
 export function toBengaliDigits(num: number | string): string {
