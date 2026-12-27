@@ -18,6 +18,7 @@ export interface GameState {
 
   // Actions
   completeTopic: (id: string, chapterId?: string) => void;
+  completeDailyWarmup: (dateKey: string) => void;
   masterFlashcard: (id: string) => void;
   defuseTrap: (
     canonicalId: string,
@@ -54,8 +55,41 @@ const debouncedSyncProgress = (state: GameState) => {
     }).catch((err) => {
       console.error("[gameStore] Sync failed:", err);
     });
-  }, 400); // 400ms debounce
+  }, 400);
 };
+
+function postIdempotentAction(
+  payload: Record<string, unknown>,
+  onServerData: (data: {
+    xp?: number;
+    streakDays?: number;
+    completedChapterIds?: string[];
+    completedTopics?: string[];
+    defusedTraps?: string[];
+    masteredFlashcards?: string[];
+  }) => void,
+  onFallback: () => void,
+) {
+  if (typeof window === "undefined") return;
+  fetch("/api/user/progress", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload),
+  })
+    .then(async (res) => {
+      if (res.ok) {
+        const resData = await res.json();
+        if (resData?.data) {
+          onServerData(resData.data);
+        }
+      } else if (res.status !== 401) {
+        onFallback();
+      }
+    })
+    .catch(() => {
+      onFallback();
+    });
+}
 
 function todayStr(): string {
   return new Date().toISOString().split("T")[0]!;
@@ -93,7 +127,43 @@ export const useGameStore = create<GameState>()((set, get) => ({
       completedTopics: nextTopics,
       xp: nextXp,
     });
-    debouncedSyncProgress(get());
+
+    postIdempotentAction(
+      { action: "completeTopic", topicKey: compoundId },
+      (data) =>
+        set((cur) => ({
+          completedTopics: Array.from(
+            new Set([...cur.completedTopics, ...(data.completedTopics || [])]),
+          ),
+          xp: typeof data.xp === "number" ? data.xp : cur.xp,
+        })),
+      () => debouncedSyncProgress(get()),
+    );
+  },
+
+  completeDailyWarmup: (dateKey) => {
+    const s = get();
+    const dailyKey = `daily::${dateKey}`;
+    if (s.completedTopics.includes(dailyKey)) return;
+
+    const nextTopics = [...s.completedTopics, dailyKey];
+    const nextXp = s.xp + XP_REWARDS.DAILY_WARMUP;
+    set({
+      completedTopics: nextTopics,
+      xp: nextXp,
+    });
+
+    postIdempotentAction(
+      { action: "dailyWarmup", dateKey },
+      (data) =>
+        set((cur) => ({
+          completedTopics: Array.from(
+            new Set([...cur.completedTopics, ...(data.completedTopics || [])]),
+          ),
+          xp: typeof data.xp === "number" ? data.xp : cur.xp,
+        })),
+      () => debouncedSyncProgress(get()),
+    );
   },
 
   masterFlashcard: (id) => {
@@ -105,7 +175,21 @@ export const useGameStore = create<GameState>()((set, get) => ({
       masteredFlashcardIds: nextCards,
       xp: nextXp,
     });
-    debouncedSyncProgress(get());
+
+    postIdempotentAction(
+      { action: "masterFlashcard", flashcardKey: id },
+      (data) =>
+        set((cur) => ({
+          masteredFlashcardIds: Array.from(
+            new Set([
+              ...cur.masteredFlashcardIds,
+              ...(data.masteredFlashcards || []),
+            ]),
+          ),
+          xp: typeof data.xp === "number" ? data.xp : cur.xp,
+        })),
+      () => debouncedSyncProgress(get()),
+    );
   },
 
   defuseTrap: (id, chapterId, topicId) => {
@@ -130,50 +214,27 @@ export const useGameStore = create<GameState>()((set, get) => ({
       xp: nextXp,
     });
 
-    if (typeof window !== "undefined") {
-      const parts = canonicalId.split("::");
-      const effChapterId = parts.length === 3 ? parts[0] : (chapterId ?? "");
-      const effTopicId = parts.length === 3 ? parts[1] : (topicId ?? "");
-      const effTrapId = parts.length === 3 ? parts[2] : id;
+    const effChapterId = parts.length === 3 ? parts[0] : (chapterId ?? "");
+    const effTopicId = parts.length === 3 ? parts[1] : (topicId ?? "");
+    const effTrapId = parts.length === 3 ? parts[2] : id;
 
-      fetch("/api/user/progress", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "defuseTrap",
-          chapterId: effChapterId,
-          topicId: effTopicId,
-          trapId: effTrapId,
-          scopedTrapId: canonicalId,
-        }),
-      })
-        .then(async (res) => {
-          if (res.ok) {
-            const resData = await res.json();
-            if (resData?.data?.defusedTraps) {
-              set((cur) => ({
-                defusedTrapIds: Array.from(
-                  new Set([
-                    ...cur.defusedTrapIds,
-                    ...resData.data.defusedTraps,
-                  ]),
-                ),
-                xp:
-                  typeof resData.data.xp === "number"
-                    ? Math.max(cur.xp, resData.data.xp)
-                    : cur.xp,
-              }));
-            }
-          } else {
-            debouncedSyncProgress(get());
-          }
-        })
-        .catch(() => {
-          debouncedSyncProgress(get());
-        });
-    } else {
-      debouncedSyncProgress(get());
-    }
+    postIdempotentAction(
+      {
+        action: "defuseTrap",
+        chapterId: effChapterId,
+        topicId: effTopicId,
+        trapId: effTrapId,
+        scopedTrapId: canonicalId,
+      },
+      (data) =>
+        set((cur) => ({
+          defusedTrapIds: Array.from(
+            new Set([...cur.defusedTrapIds, ...(data.defusedTraps || [])]),
+          ),
+          xp: typeof data.xp === "number" ? data.xp : cur.xp,
+        })),
+      () => debouncedSyncProgress(get()),
+    );
   },
 
   completeChapter: (id) => {
@@ -185,7 +246,21 @@ export const useGameStore = create<GameState>()((set, get) => ({
       completedChapterIds: nextChapters,
       xp: nextXp,
     });
-    debouncedSyncProgress(get());
+
+    postIdempotentAction(
+      { action: "completeChapter", chapterId: id },
+      (data) =>
+        set((cur) => ({
+          completedChapterIds: Array.from(
+            new Set([
+              ...cur.completedChapterIds,
+              ...(data.completedChapterIds || []),
+            ]),
+          ),
+          xp: typeof data.xp === "number" ? data.xp : cur.xp,
+        })),
+      () => debouncedSyncProgress(get()),
+    );
   },
 
   updateStreak: () => {
@@ -214,7 +289,6 @@ export const useGameStore = create<GameState>()((set, get) => ({
       masteredFlashcardIds: [],
       isHydrated: true,
     });
-    // Fire immediate sync to reset remote data
     if (typeof window !== "undefined") {
       fetch("/api/user/progress", {
         method: "POST",

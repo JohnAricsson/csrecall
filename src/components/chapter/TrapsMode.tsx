@@ -2,16 +2,11 @@
 
 import { useState, useCallback, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown, Shield, ShieldCheck } from "lucide-react";
+import { RotateCw, Shield, ShieldCheck } from "lucide-react";
 import type { Chapter, Trap } from "@/lib/schema";
-import { Card } from "@/components/ui/Card";
-import { Badge } from "@/components/ui/Badge";
-import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useGameStore } from "@/stores/gameStore";
 import { cn } from "@/lib/utils";
 import { toBengaliDigits, isTrapDefused } from "@/lib/topicUtils";
-
-// ─── Helpers ──────────────────────────────────────────────────────────────────
 
 export interface ScopedTrap extends Trap {
   chapterId: string;
@@ -19,7 +14,6 @@ export interface ScopedTrap extends Trap {
   canonicalId: string;
 }
 
-/** Aggregates all traps from every topic in every section preserving canonical identity. */
 function getAllTraps(chapter: Chapter): ScopedTrap[] {
   return chapter.sections.flatMap((s) =>
     s.topics.flatMap((t) =>
@@ -33,172 +27,202 @@ function getAllTraps(chapter: Chapter): ScopedTrap[] {
   );
 }
 
-// ─── Category config ──────────────────────────────────────────────────────────
-
 const CATEGORY_META: Record<
   Trap["category"],
-  { label: string; badgeVariant: "rose" | "amber" | "sky"; emoji: string }
+  { label: string; badgeClass: string; emoji: string; railClass: string }
 > = {
   "interview-gotcha": {
     label: "TRICKY",
-    badgeVariant: "rose",
+    badgeClass:
+      "bg-[#FEF2F2] dark:bg-[#7F1D1D]/45 text-[#B91C1C] dark:text-[#FCA5A5] border-[#FECACA] dark:border-[#EF4444]/40",
     emoji: "🎯",
+    railClass: "bg-[#EF4444]",
   },
   "common-mistake": {
     label: "Common Mistake",
-    badgeVariant: "amber",
+    badgeClass:
+      "bg-[#FFFBEB] dark:bg-[#78350F]/45 text-[#B45309] dark:text-[#FCD34D] border-[#FCD34D] dark:border-[#F59E0B]/40",
     emoji: "⚠️",
+    railClass: "bg-[#F59E0B]",
   },
-  conceptual: { label: "Conceptual", badgeVariant: "sky", emoji: "💡" },
+  conceptual: {
+    label: "Conceptual",
+    badgeClass:
+      "bg-[#ECFDF5] dark:bg-[#064E3B]/45 text-[#047857] dark:text-[#6EE7B7] border-[#A7F3D0] dark:border-[#10B981]/40",
+    emoji: "💡",
+    railClass: "bg-[#10B981]",
+  },
 };
 
-// ─── Trap Card ────────────────────────────────────────────────────────────────
-
-interface TrapCardProps {
+interface TrapFlipCardProps {
   trap: Trap;
-  index: number;
   isDefused: boolean;
   onDefuse: () => void;
 }
 
-function TrapCard({ trap, index, isDefused, onDefuse }: TrapCardProps) {
-  const [expanded, setExpanded] = useState(false);
+/**
+ * True 3D Flip Trap Card: Front = Question, Back = Explanation + Defuse Action.
+ */
+function TrapFlipCard({ trap, isDefused, onDefuse }: TrapFlipCardProps) {
+  const [flipped, setFlipped] = useState(false);
+  const [xpPop, setXpPop] = useState(false);
   const meta = CATEGORY_META[trap.category];
 
-  return (
-    <motion.div
-      layout
-      className="mb-4 sm:mb-5"
-      initial={{ opacity: 0, y: 16 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{
-        type: "spring",
-        stiffness: 280,
-        damping: 24,
-        delay: index * 0.04,
-      }}
-    >
-      <Card
-        className={cn(
-          "overflow-hidden transition-all duration-300 relative border-[3px] border-black",
-          isDefused
-            ? "border-emerald-500 shadow-[5px_5px_0px_0px_#000] bg-emerald-50"
-            : "shadow-[5px_5px_0px_0px_#000] bg-[#fffdf7]",
-        )}
-      >
-        {/* Top colored accent line */}
-        <div
-          className={cn(
-            "absolute top-0 left-0 right-0 h-2 border-b-2 border-black",
-            isDefused
-              ? "bg-emerald-400"
-              : trap.category === "interview-gotcha"
-                ? "bg-rose-400"
-                : trap.category === "common-mistake"
-                  ? "bg-amber-400"
-                  : "bg-sky-400",
-          )}
-        />
+  function handleDefuseClick(e: React.MouseEvent) {
+    e.stopPropagation();
+    if (!isDefused) {
+      onDefuse();
+      setXpPop(true);
+      setTimeout(() => setXpPop(false), 1600);
+    }
+  }
 
-        {/* Card header */}
+  return (
+    <div
+      style={{ perspective: "1100px" }}
+      onClick={() => setFlipped((f) => !f)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setFlipped((f) => !f);
+        }
+      }}
+      role="button"
+      tabIndex={0}
+      aria-label="Flip trap card to reveal answer"
+      className="relative w-full min-h-[240px] sm:min-h-[250px] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-2xl"
+    >
+      <div
+        style={{
+          transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
+          transformStyle: "preserve-3d",
+        }}
+        className="relative w-full h-full min-h-[240px] sm:min-h-[250px] transition-transform duration-500"
+      >
+        {/* FRONT FACE — Trap Question */}
         <div
+          style={{ backfaceVisibility: "hidden" }}
           className={cn(
-            "p-3 sm:p-4 md:px-6 md:py-5 pt-3.5 sm:pt-4.5 md:pt-5.5",
-            isDefused ? "bg-emerald-50" : "bg-[#fffdf7]",
+            "absolute inset-0 w-full h-full rounded-2xl border shadow-[var(--shadow-card)] p-5 flex flex-col justify-between overflow-hidden",
+            isDefused
+              ? "bg-[var(--surface-subtle)] border-[#10B981]/60"
+              : "bg-[var(--surface)] border-[var(--border)]",
           )}
         >
-          {/* Badges row */}
-          <div className="flex items-center gap-2 mb-3 flex-wrap">
-            <Badge variant={meta.badgeVariant}>
+          <div
+            className={cn(
+              "absolute top-0 left-0 right-0 h-1.5",
+              isDefused ? "bg-[#10B981]" : meta.railClass,
+            )}
+          />
+
+          <div className="flex items-center justify-between gap-2 pt-1 flex-wrap">
+            <span
+              className={cn(
+                "px-2.5 py-0.5 rounded-md border text-[10px] font-mono font-black uppercase tracking-wider",
+                meta.badgeClass,
+              )}
+            >
               {meta.emoji} {meta.label}
-            </Badge>
-            {isDefused && (
-              <Badge variant="emerald">
-                <ShieldCheck className="w-3.5 h-3.5 text-black" />✓ ডিফিউজড!
-              </Badge>
+            </span>
+            {isDefused ? (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#ECFDF5] dark:bg-[#064E3B]/45 text-[#047857] dark:text-[#6EE7B7] border border-[#10B981]/40 text-[10px] font-mono font-black">
+                <ShieldCheck className="w-3 h-3" />
+                DEFUSED
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#2563EB] dark:text-[#60A5FA]">
+                <RotateCw className="w-3 h-3" />
+                Tap to flip
+              </span>
             )}
           </div>
 
-          {/* Trap statement */}
           <p
             className={cn(
-              "font-bold text-xs sm:text-sm md:text-lg leading-snug mb-3 sm:mb-4",
-              isDefused ? "line-through text-stone-500" : "text-black",
+              "my-auto py-3 font-black text-base sm:text-lg leading-snug",
+              isDefused
+                ? "line-through text-[var(--ink-muted)]"
+                : "text-[var(--ink-heading)]",
             )}
           >
             🪤 &ldquo;{trap.statement}&rdquo;
           </p>
 
-          {/* Actions row */}
-          <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-            {/* Defuse toggle */}
+          <div className="pt-2.5 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--ink-muted)]">
+            <span>উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+            <span className="text-[#2563EB] dark:text-[#60A5FA] font-mono">
+              FLIP →
+            </span>
+          </div>
+        </div>
+
+        {/* BACK FACE — Explanation + Defuse CTA */}
+        <div
+          style={{
+            backfaceVisibility: "hidden",
+            transform: "rotateY(180deg)",
+          }}
+          className="absolute inset-0 w-full h-full rounded-2xl border border-[#2563EB] bg-[var(--surface-subtle)] shadow-[var(--shadow-card)] p-5 flex flex-col justify-between overflow-hidden"
+        >
+          <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#2563EB]" />
+
+          <div className="flex items-center justify-between gap-2 pt-1">
+            <span className="text-[11px] font-mono font-black uppercase tracking-wider text-[#B91C1C] dark:text-[#FCA5A5]">
+              🔍 কেন ডেভেলপাররা ফাঁদে পড়েন
+            </span>
+            <AnimatePresence>
+              {xpPop && (
+                <motion.span
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  className="px-2 py-0.5 rounded-full bg-[#F59E0B] text-[#090D16] border border-[#090D16] text-[10px] font-mono font-black"
+                >
+                  +15 XP!
+                </motion.span>
+              )}
+            </AnimatePresence>
+          </div>
+
+          <div className="my-auto py-2 overflow-y-auto">
+            <p className="text-sm sm:text-[15px] text-[var(--ink-body)] leading-relaxed font-medium">
+              {trap.explanation}
+            </p>
+          </div>
+
+          <div className="pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2">
             <button
-              onClick={onDefuse}
+              type="button"
+              onClick={handleDefuseClick}
               className={cn(
-                "flex items-center gap-1.5 sm:gap-2 py-1.5 px-3 sm:py-2 sm:px-4 rounded-xl border-2 sm:border-[3px] border-black font-black text-xs sm:text-sm transition-all cursor-pointer",
-                "active:translate-x-[2px] active:translate-y-[2px]",
+                "min-h-[38px] flex items-center gap-1.5 py-1.5 px-3.5 rounded-xl border font-black text-xs transition-all cursor-pointer",
                 isDefused
-                  ? "bg-emerald-400 text-black shadow-[3px_3px_0px_0px_#000] active:shadow-none"
-                  : "bg-rose-500 text-white shadow-[3px_3px_0px_0px_#000] hover:bg-rose-400 active:shadow-none uppercase tracking-wider",
+                  ? "bg-[#ECFDF5] dark:bg-[#064E3B]/45 text-[#047857] dark:text-[#6EE7B7] border-[#10B981]/50"
+                  : "bg-[#EF4444] hover:bg-[#DC2626] text-white border-[#090D16] shadow-[0_2px_0_0_#090D16]",
               )}
             >
               {isDefused ? (
                 <>
-                  <ShieldCheck className="w-4 h-4 text-black" strokeWidth={3} />
-                  ✓ ডিফিউজড (+১৫ XP)
+                  <ShieldCheck className="w-3.5 h-3.5" />✓ ডিফিউজড (+১৫ XP)
                 </>
               ) : (
                 <>
-                  <Shield className="w-4 h-4 text-white" strokeWidth={3} />
-                  🛡️ডিফিউজ করুন
+                  <Shield className="w-3.5 h-3.5" />
+                  🛡️ ডিফিউজ করুন (+১৫ XP)
                 </>
               )}
             </button>
 
-            {/* Expand explanation */}
-            <button
-              onClick={() => setExpanded((e) => !e)}
-              className="flex items-center gap-1.5 py-1.5 px-3 sm:py-2 sm:px-4 rounded-xl border-2 sm:border-[3px] border-black bg-yellow-300 hover:bg-yellow-200 text-black text-xs sm:text-sm font-black transition-colors cursor-pointer shadow-[2px_2px_0px_0px_#000]"
-            >
-              কেন এটা ট্রিকি?
-              <motion.span
-                animate={{ rotate: expanded ? 180 : 0 }}
-                transition={{ type: "spring", stiffness: 400, damping: 25 }}
-              >
-                <ChevronDown className="w-4 h-4 text-black" strokeWidth={3} />
-              </motion.span>
-            </button>
+            <span className="text-[11px] font-mono font-bold text-[var(--ink-muted)]">
+              ↺ Flip back
+            </span>
           </div>
         </div>
-
-        {/* Expandable explanation */}
-        <AnimatePresence initial={false}>
-          {expanded && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ type: "spring", stiffness: 300, damping: 30 }}
-              className="overflow-hidden"
-            >
-              <div className="px-4 sm:px-6 py-3.5 sm:py-4 bg-[#fffdf7] border-t-2 border-black">
-                <p className="text-xs sm:text-sm font-black uppercase tracking-widest text-rose-600 mb-1 flex items-center gap-1">
-                  <span>🔍</span>
-                  <span>কেন ডেভেলপাররা ফাঁদে পড়েন:</span>
-                </p>
-                <p className="text-stone-800 text-xs sm:text-base leading-relaxed font-medium sm:font-bold">
-                  {trap.explanation}
-                </p>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Card>
-    </motion.div>
+      </div>
+    </div>
   );
 }
-
-// ─── Traps Mode ───────────────────────────────────────────────────────────────
 
 interface TrapsModeProps {
   chapter: Chapter;
@@ -209,7 +233,6 @@ export function TrapsMode({ chapter }: TrapsModeProps) {
   const defusedTrapIds = useGameStore((s) => s.defusedTrapIds);
   const defuseTrap = useGameStore((s) => s.defuseTrap);
 
-  // Derive defusal count strictly from the store's traps that belong to this chapter and topic
   const defusedCount = useMemo(() => {
     return traps.filter((t) =>
       isTrapDefused(defusedTrapIds, t.chapterId, t.topicId, t.id),
@@ -223,15 +246,13 @@ export function TrapsMode({ chapter }: TrapsModeProps) {
   const handleDefuse = useCallback(
     (canonicalId: string, isCurrentlyDefused: boolean) => {
       if (!isCurrentlyDefused) {
-        // Award XP + update store + trigger confetti
         defuseTrap(canonicalId);
         void import("canvas-confetti").then(({ default: confetti }) => {
           confetti({
-            particleCount: 50,
-            spread: 70,
-            origin: { y: 0.8 },
-            colors: ["#fb7185", "#f43f5e", "#facc15", "#34d399"],
-            scalar: 0.9,
+            particleCount: 45,
+            spread: 65,
+            origin: { y: 0.78 },
+            colors: ["#2563EB", "#10B981", "#F59E0B", "#EF4444"],
             disableForReducedMotion: true,
           });
         });
@@ -240,82 +261,61 @@ export function TrapsMode({ chapter }: TrapsModeProps) {
     [defuseTrap],
   );
 
-  // Group traps by category for summary
   const gotchas = traps.filter((t) => t.category === "interview-gotcha").length;
   const mistakes = traps.filter((t) => t.category === "common-mistake").length;
   const conceptuals = traps.filter((t) => t.category === "conceptual").length;
 
   return (
-    <div className="space-y-6 pt-4 sm:pt-6">
-      {/* ── Defusal Tracker Banner ─────────────────────────────── */}
-      <motion.div
-        initial={{ opacity: 0, y: -12 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ type: "spring", stiffness: 300, damping: 24 }}
-        className={cn(
-          "mt-4 sm:mt-6 p-3.5 sm:p-5 rounded-2xl border-[3px] border-black shadow-[6px_6px_0px_0px_#000] relative overflow-hidden",
-          defusedCount === totalCount && totalCount > 0
-            ? "bg-emerald-100"
-            : "bg-[#fffdf7]",
-        )}
-      >
-        {/* Top accent line */}
+    <div className="max-w-5xl mx-auto space-y-6 pt-2">
+      {/* Defusal Tracker Banner */}
+      <div className="p-4 sm:p-5 rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-[var(--shadow-card)] relative overflow-hidden">
         <div
           className={cn(
-            "absolute top-0 left-0 right-0 h-2 border-b-2 border-black",
+            "absolute top-0 left-0 right-0 h-1",
             defusedCount === totalCount && totalCount > 0
-              ? "bg-emerald-400"
-              : "bg-rose-500",
+              ? "bg-[#10B981]"
+              : "bg-[#EF4444]",
           )}
         />
 
         <div className="flex items-start justify-between gap-4 mb-4 pt-1">
           <div>
-            <p className="text-xs font-black uppercase tracking-widest text-stone-600 mb-1">
-              Trap Defusal Arena
+            <p className="text-xs font-mono font-black uppercase tracking-widest text-[var(--ink-muted)] mb-1">
+              Trap Defusal Arena · Tap Any Card to Flip
             </p>
-            <p className="font-black text-base sm:text-xl md:text-3xl text-black">
+            <p className="font-black text-lg sm:text-2xl text-[var(--ink-heading)]">
               {toBengaliDigits(totalCount)} টির মধ্যে{" "}
               {toBengaliDigits(defusedCount)} টি ডিফিউজড 🛡️
             </p>
           </div>
-          <div className="w-7 h-7 sm:w-9 sm:h-9 md:w-12 md:h-12 rounded-xl sm:rounded-2xl bg-yellow-300 border-2 sm:border-[3px] border-black flex items-center justify-center text-sm sm:text-xl md:text-2xl shadow-[2px_2px_0px_0px_#000]">
+          <div className="w-11 h-11 rounded-xl bg-[#FFFBEB] dark:bg-[#78350F]/45 border border-[#FCD34D] flex items-center justify-center text-xl">
             {defusedCount === totalCount && totalCount > 0 ? "🏆" : "🪤"}
           </div>
         </div>
 
-        <ProgressBar
-          value={progress}
-          variant={defusedCount === totalCount ? "readiness" : "topic"}
-          showLabel={false}
-        />
-
-        {/* Category summary */}
-        <div className="flex flex-wrap gap-2 mt-4">
-          <Badge
-            variant="rose"
-            className="py-1 px-2.5 sm:py-1.5 sm:px-3 text-[10px] sm:text-xs font-black"
-          >
-            🚨 {toBengaliDigits(gotchas)}টি ট্রিকি পয়েন্ট (Tricky)
-          </Badge>
-          <Badge
-            variant="amber"
-            className="py-1 px-2.5 sm:py-1.5 sm:px-3 text-[10px] sm:text-xs font-black"
-          >
-            ⚠️ {toBengaliDigits(mistakes)}টি সাধারণ ভুল (Mistakes)
-          </Badge>
-          <Badge
-            variant="sky"
-            className="py-1 px-2.5 sm:py-1.5 sm:px-3 text-[10px] sm:text-xs font-black"
-          >
-            💡 {toBengaliDigits(conceptuals)}টি কনসেপচুয়াল (Conceptual)
-          </Badge>
+        <div className="h-2.5 w-full rounded-full bg-[var(--surface-subtle)] border border-[var(--border)] overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-r from-[#10B981] to-[#06B6D4] transition-all duration-300"
+            style={{ width: `${progress}%` }}
+          />
         </div>
-      </motion.div>
 
-      {/* ── Trap Cards ─────────────────────────────────────────── */}
-      <div className="space-y-4 sm:space-y-5">
-        {traps.map((trap, i) => {
+        <div className="flex flex-wrap gap-2 mt-4">
+          <span className="py-1 px-2.5 rounded-lg border bg-[#FEF2F2] dark:bg-[#7F1D1D]/40 text-[#B91C1C] dark:text-[#FCA5A5] border-[#FECACA] text-xs font-black">
+            🚨 {toBengaliDigits(gotchas)}টি ট্রিকি
+          </span>
+          <span className="py-1 px-2.5 rounded-lg border bg-[#FFFBEB] dark:bg-[#78350F]/40 text-[#B45309] dark:text-[#FCD34D] border-[#FCD34D] text-xs font-black">
+            ⚠️ {toBengaliDigits(mistakes)}টি সাধারণ ভুল
+          </span>
+          <span className="py-1 px-2.5 rounded-lg border bg-[#ECFDF5] dark:bg-[#064E3B]/40 text-[#047857] dark:text-[#6EE7B7] border-[#A7F3D0] text-xs font-black">
+            💡 {toBengaliDigits(conceptuals)}টি কনসেপচুয়াল
+          </span>
+        </div>
+      </div>
+
+      {/* 2-Column Flip-Card Grid on Desktop */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+        {traps.map((trap) => {
           const isDefused = isTrapDefused(
             defusedTrapIds,
             trap.chapterId,
@@ -323,10 +323,9 @@ export function TrapsMode({ chapter }: TrapsModeProps) {
             trap.id,
           );
           return (
-            <TrapCard
+            <TrapFlipCard
               key={trap.canonicalId}
               trap={trap}
-              index={i}
               isDefused={isDefused}
               onDefuse={() => handleDefuse(trap.canonicalId, isDefused)}
             />
@@ -334,24 +333,17 @@ export function TrapsMode({ chapter }: TrapsModeProps) {
         })}
       </div>
 
-      {/* ── All clear state ─────────────────────────────────────── */}
-      <AnimatePresence>
-        {defusedCount === totalCount && totalCount > 0 && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="text-center py-10 space-y-3"
-          >
-            <div className="text-5xl">🏆</div>
-            <h3 className="font-black text-2xl text-emerald-400 drop-shadow-[2px_2px_0px_#000]">
-              All Traps Defused!
-            </h3>
-            <p className="text-yellow-100 font-bold text-sm drop-shadow-[1px_1px_0px_#000]">
-              You&apos;re interview-ready. No trap can catch you now.
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {defusedCount === totalCount && totalCount > 0 && (
+        <div className="text-center py-8 space-y-2">
+          <div className="text-5xl">🏆</div>
+          <h3 className="font-black text-2xl text-[#047857] dark:text-[#6EE7B7]">
+            All Traps Defused!
+          </h3>
+          <p className="text-[var(--ink-muted)] font-medium text-sm">
+            You&apos;re interview-ready. No trap can catch you now.
+          </p>
+        </div>
+      )}
     </div>
   );
 }

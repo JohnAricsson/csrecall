@@ -1130,7 +1130,8 @@
               "question": "Q10: What is the difference between QA and Testing?",
               "answer": "QA defect প্রতিরোধ করার জন্য process উন্নত করার ওপর জোর দেয়, আর Testing সফটওয়্যার চালিয়ে defect খুঁজে বের করার ওপর জোর দেয়।"
             }
-          ]
+          ],
+          "tldr": "SDLC, Agile/Scrum, Software Testing, Git এবং CI/CD থেকে Software Engineering ইন্টারভিউয়ের গুরুত্বপূর্ণ প্রশ্নোত্তর এখানে সংকলিত।"
         },
         {
           "id": "topic-revision-flashcards",

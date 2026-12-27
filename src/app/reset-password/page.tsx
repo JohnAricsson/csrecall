@@ -81,8 +81,16 @@ function ResetPasswordForm() {
 
       {/* Brand Pill & Header */}
       <div className="space-y-3 pt-1">
-        <div className="inline-block bg-yellow-300 border-2 border-black px-3 py-1 rounded-md text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000] text-black">
-          ⚡ CSRECALL CREDENTIALS
+        <div className="inline-flex items-center gap-1.5 bg-yellow-300 border-2 border-black px-2.5 py-1 rounded-md text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000] text-black">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.svg"
+            alt="CSRecall"
+            width={18}
+            height={18}
+            className="w-4 h-4 rounded-sm bg-white object-contain border border-black"
+          />
+          <span>CSRECALL CREDENTIALS</span>
         </div>
 
         <div className="flex items-start gap-3">

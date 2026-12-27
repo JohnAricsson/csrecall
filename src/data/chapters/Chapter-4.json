@@ -140,7 +140,8 @@
         {
           "id": "top-common-semantic-tags",
           "title": "প্রচলিত Semantic Tags",
-          "explanation": "• <header>: প্রারম্ভিক (introductory) content, logo অথবা main navigation wrapper-এর জন্য।\n• <nav>: মূল navigation link-গুলোর জন্য নির্ধারিত container।\n• <main>: Page-এর মূল ও unique content (প্রতি document-এ একবারই ব্যবহার করা উচিত)।\n• <section>: একই বিষয়ের (thematic) content-এর grouping, সাধারণত একটি heading-সহ থাকে।\n• <article>: স্বয়ংসম্পূর্ণ এবং স্বাধীনভাবে reusable অংশ (যেমন, blog post, comment, card)।\n• <footer>: শেষ অংশের content, যেমন copyright, author info এবং legal links।"
+          "explanation": "• <header>: প্রারম্ভিক (introductory) content, logo অথবা main navigation wrapper-এর জন্য।\n• <nav>: মূল navigation link-গুলোর জন্য নির্ধারিত container।\n• <main>: Page-এর মূল ও unique content (প্রতি document-এ একবারই ব্যবহার করা উচিত)।\n• <section>: একই বিষয়ের (thematic) content-এর grouping, সাধারণত একটি heading-সহ থাকে।\n• <article>: স্বয়ংসম্পূর্ণ এবং স্বাধীনভাবে reusable অংশ (যেমন, blog post, comment, card)।\n• <footer>: শেষ অংশের content, যেমন copyright, author info এবং legal links।",
+          "tldr": "header, nav, main, article, section এবং footer-এর মতো Semantic tags ব্যবহার করলে SEO, Accessibility এবং কোডের readability অনেক বাড়ে।"
         },
         {
           "id": "top-links",
@@ -633,7 +634,7 @@
     },
     {
       "id": "sec-tailwind-css",
-      "title": "PART 8: ⚡ TAILWIND CSS",
+      "title": "PART 7: ⚡ TAILWIND CSS",
       "description": "Utility-first framework styling, spacing, typography, states এবং responsive patterns।",
       "topics": [
         {
@@ -696,7 +697,7 @@
     },
     {
       "id": "sec-interview-prep",
-      "title": "PARTS 9: ⚖️ তুলনা, TRAPS এবং REVISION",
+      "title": "PART 8: ⚖️ তুলনা, TRAPS এবং REVISION",
       "description": "Master comparison tables, interview checklist traps এবং 30-second formula।",
       "topics": [
         {
@@ -869,7 +870,8 @@
                 ]
               ]
             }
-          ]
+          ],
+          "tldr": "HTML, CSS, Flexbox, Grid এবং Tailwind-এর মূল পার্থক্যগুলো এক নজরে রিভিশন দেওয়ার জন্য এই তুলনামূলক টেবিলগুলো অত্যন্ত কার্যকর।"
         },
         {
           "id": "top-interview-qa",
@@ -899,7 +901,9 @@
               "question": "When should you choose CSS Grid over Flexbox?",
               "answer": "যখন element-গুলোকে একটি axis বরাবর সাজাতে হয় (যেমন navbar বা button), তখন one-dimensional layout-এর জন্য Flexbox বেছে নিন। আর যখন row এবং column একসাথে align করতে হয়, তখন two-dimensional layout-এর জন্য Grid বেছে নিন।"
             }
-          ]
+          ],
+          "tldr": "Frontend ও Web Development ইন্টারভিউতে HTML, CSS এবং Responsive Design নিয়ে সবচেয়ে বেশি আসা প্রশ্নোত্তর এখানে সাজানো আছে।",
+          "explanation": "HTML, CSS, Flexbox, Grid এবং Responsive Design থেকে ফ্রেশার Frontend ইন্টারভিউতে সবচেয়ে বেশি জিজ্ঞাসিত প্রশ্নোত্তরগুলো নিচে প্র্যাকটিস করুন।"
         },
         {
           "id": "top-flashcards-and-traps",

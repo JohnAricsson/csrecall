@@ -138,7 +138,8 @@
             "Easier to troubleshoot",
             "More modular",
             "Each layer has a specific responsibility"
-          ]
+          ],
+          "tldr": "Network Layers জটিল কমিউনিকেশনকে ছোট ও স্বাধীন মডিউলে ভাগ করে, ফলে এক লেয়ারের পরিবর্তন অন্য লেয়ারকে না ভেঙে কাজ করতে পারে।"
         },
         {
           "id": "topic-2-2",
@@ -812,7 +813,9 @@
               "question": "What is the difference between GET and POST?",
               "answer": "GET মূলত data retrieve করতে ব্যবহৃত হয় এবং সাধারণত query parameter ব্যবহার করে। POST সাধারণত request body ব্যবহার করে data submit বা create করতে ব্যবহৃত হয়। কোনো method-ই স্বয়ংক্রিয়ভাবে encryption দেয় না; data পাঠানোর সময় encryption নিশ্চিত করে HTTPS।"
             }
-          ]
+          ],
+          "tldr": "OSI Model, TCP/UDP, HTTP/HTTPS, DNS এবং IP Addressing থেকে নেটওয়ার্কিং ইন্টারভিউয়ের সবচেয়ে গুরুত্বপূর্ণ প্রশ্নোত্তর এখানে দেওয়া হয়েছে।",
+          "explanation": "Computer Networks-এর OSI/TCP-IP layers, HTTP/HTTPS, DNS এবং Routing থেকে ইন্টারভিউতে আসা গুরুত্বপূর্ণ প্রশ্নোত্তরগুলো নিচে প্র্যাকটিস করুন।"
         },
         {
           "id": "topic-15",

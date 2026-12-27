@@ -689,7 +689,9 @@
               "question": "What is a REST API?",
               "answer": "REST API হলো এমন একটি ব্যবস্থা, যা HTTP request এবং resource-based endpoint ব্যবহার করে client ও server-এর মধ্যে যোগাযোগ ঘটায়।"
             }
-          ]
+          ],
+          "tldr": "React, Node.js, Express, MongoDB, Next.js এবং REST API থেকে Full-Stack ইন্টারভিউতে সবচেয়ে বেশি আসা প্রশ্নোত্তর এখানে রয়েছে।",
+          "explanation": "Full-Stack Web Development (React, Next.js, Node.js, Express, MongoDB, REST API) থেকে ইন্টারভিউয়ের গুরুত্বপূর্ণ প্রশ্নোত্তরগুলো নিচে রিভাইজ করুন।"
         },
         {
           "id": "top-flashcards-and-traps",

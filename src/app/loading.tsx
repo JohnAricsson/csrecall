@@ -1,34 +1,23 @@
-/**
- * Next.js App Router global loading UI.
- * Shown while page segments are streaming.
- * Uses CSS animation-delay for staggered bouncing dots — no client JS needed.
- */
 export default function Loading() {
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center gap-6 bg-stone-50">
-      {/* Bouncing dots */}
-      <div className="flex items-center gap-3">
-        {([0, 0.15, 0.3] as const).map((delay, i) => (
-          <div
-            key={i}
-            className="w-4 h-4 rounded-full border-2 border-stone-900 bg-violet-600 animate-bounce"
-            style={{ animationDelay: `${delay}s` }}
-          />
-        ))}
+    <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 animate-pulse">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div className="lg:col-span-7 space-y-4">
+          <div className="h-7 w-56 rounded-full bg-[var(--surface)]/75 border border-[var(--border)]" />
+          <div className="h-14 w-4/5 rounded-2xl bg-[var(--surface)]/80 border border-[var(--border)]" />
+          <div className="h-20 w-full rounded-2xl bg-[var(--surface)]/70 border border-[var(--border)]" />
+          <div className="flex gap-3">
+            <div className="h-12 w-40 rounded-xl bg-[#2563EB]/40" />
+            <div className="h-12 w-44 rounded-xl bg-[var(--surface)]/80" />
+          </div>
+        </div>
+        <div className="lg:col-span-5 h-72 rounded-3xl bg-[var(--surface)]/80 border border-[var(--border)]" />
       </div>
-
-      {/* Label */}
-      <p className="font-black text-stone-500 uppercase tracking-widest text-sm">
-        Loading arena…
-      </p>
-
-      {/* Skeleton cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-3xl px-4 mt-4">
-        {[...Array(3)].map((_, i) => (
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
-            className="h-40 rounded-2xl border-2 border-stone-200 bg-[#fffdf7] animate-pulse"
-            style={{ animationDelay: `${i * 0.1}s` }}
+            className="h-32 rounded-2xl bg-[var(--surface)]/75 border border-[var(--border)]"
           />
         ))}
       </div>

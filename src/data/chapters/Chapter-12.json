@@ -56,7 +56,8 @@
         {
           "id": "top-dbms-types",
           "title": "Types of Databases",
-          "explanation": "The two main types are:\n\n- Relational Database: Stores data in tables and supports relationships. Examples: MySQL and PostgreSQL.\n\n- Non-Relational Database: Uses flexible data models such as documents, key-value pairs, graphs, or column families."
+          "explanation": "The two main types are:\n\n- Relational Database: Stores data in tables and supports relationships. Examples: MySQL and PostgreSQL.\n\n- Non-Relational Database: Uses flexible data models such as documents, key-value pairs, graphs, or column families.",
+          "tldr": "Relational (SQL) ডেটাবেস structured টেবিলে ACID মেনে কাজ করে, আর NoSQL (Document, Key-Value, Graph) flexible schema ও horizontal scaling দেয়।"
         }
       ]
     },
@@ -178,7 +179,8 @@
               "question": "What is the difference between Primary Key and UNIQUE?",
               "answer": "উভয়ই duplicate value আটকায়। তবে Primary Key একটি row-কে uniquely identify করে এবং কখনো NULL হতে পারে না।"
             }
-          ]
+          ],
+          "tldr": "PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL এবং CHECK constraints ডেটাবেসে ডেটার নির্ভুলতা ও integrity স্বয়ংক্রিয়ভাবে নিশ্চিত করে।"
         }
       ]
     },
@@ -260,7 +262,8 @@
               "code": "SELECT * FROM users\nWHERE age >= 18\nAND city = 'Dhaka';",
               "explanation": "বয়স এবং শহর অনুযায়ী users filter করার উদাহরণ।"
             }
-          ]
+          ],
+          "tldr": "WHERE clause নির্দিষ্ট শর্ত অনুযায়ী row ফিল্টার করে; এটি GROUP BY এবং SELECT-এর আগেই execute হয়।"
         },
         {
           "id": "top-sorting-limit",
@@ -272,7 +275,8 @@
               "code": "SELECT * FROM users\nORDER BY age DESC\nLIMIT 10;",
               "explanation": "বয়স অনুযায়ী সাজিয়ে প্রথম ১০ জন user return করে।"
             }
-          ]
+          ],
+          "tldr": "ORDER BY রেজাল্টকে ASC বা DESC ক্রমে সাজায়, আর LIMIT নির্দিষ্ট সংখ্যক শীর্ষ row ফিরিয়ে দেয় (যেমন Top-N query)।"
         },
         {
           "id": "top-null",
@@ -310,7 +314,8 @@
               "code": "SELECT COUNT(*) AS total_users,\nAVG(age) AS average_age\nFROM users;",
               "explanation": "মোট user সংখ্যা গোনে এবং গড় বয়স হিসাব করে।"
             }
-          ]
+          ],
+          "tldr": "COUNT, SUM, AVG, MIN এবং MAX একাধিক row-কে একত্র করে একটি summary value তৈরি করে; NULL মান সাধারণত উপেক্ষা করা হয়।"
         },
         {
           "id": "top-groupby-having",
@@ -435,7 +440,8 @@
               "question": "What is a Self JOIN?",
               "answer": "Self JOIN হলো একটি table-কে নিজের সাথেই join করা। Hierarchical relationship-এর ক্ষেত্রে এটি খুবই কার্যকর।"
             }
-          ]
+          ],
+          "tldr": "SELF JOIN-এ একটি টেবিলকে alias ব্যবহার করে নিজের সাথেই JOIN করা হয়—যেমন Employee টেবিল থেকে প্রতিটি কর্মীর Manager বের করা।"
         }
       ]
     },
@@ -460,7 +466,8 @@
               "question": "What is a Subquery?",
               "answer": "Subquery হলো একটি SQL query-র ভেতরে লেখা আরেকটি SQL query।"
             }
-          ]
+          ],
+          "tldr": "Subquery হলো একটি query-র ভেতরে থাকা আরেকটি nested query, যা ডাইনামিক ফিল্টারিং বা তুলনার জন্য ব্যবহৃত হয়।"
         },
         {
           "id": "top-cte",
@@ -482,7 +489,8 @@
               "question": "What is the difference between a Subquery and a CTE?",
               "answer": "Subquery আরেকটি query-র সরাসরি ভেতরে লেখা হয়। আর CTE একটি temporary result-কে নাম দেয়, ফলে জটিল query পড়া অনেক সহজ হয়।"
             }
-          ]
+          ],
+          "tldr": "CTE (WITH clause) জটিল query-কে পরিষ্কার, পঠনযোগ্য এবং পুনর্ব্যবহারযোগ্য অস্থায়ী রেজাল্ট সেটে ভাগ করে, এবং Recursive query-ও সাপোর্ট করে।"
         }
       ]
     },
@@ -511,7 +519,8 @@
               "question": "What is the difference between COMMIT and ROLLBACK?",
               "answer": "COMMIT পরিবর্তনগুলো স্থায়ীভাবে save করে। আর ROLLBACK transaction-এর পরিবর্তনগুলো বাতিল করে দেয়।"
             }
-          ]
+          ],
+          "tldr": "Transaction হলো একাধিক SQL অপারেশনের একটি অবিভাজ্য ইউনিট—সবগুলো সফল হলে COMMIT হয়, আর কোনো একটি ব্যর্থ হলে ROLLBACK হয়।"
         },
         {
           "id": "top-acid",
@@ -603,7 +612,8 @@
               "question": "Why is B-Tree useful for database indexes?",
               "answer": "এটি দ্রুত searching, ordered data এবং range query সাপোর্ট করে।"
             }
-          ]
+          ],
+          "tldr": "B-Tree Index ডেটাকে balanced tree আকারে sorted রাখে, ফলে equality (=) ও range (BETWEEN, >) query O(log n) সময়ে দ্রুত চলে।"
         }
       ]
     },
@@ -674,7 +684,8 @@
               "explanation": "Normalization data organization ভালো করে, তবে অতিরিক্ত normalized data-র ক্ষেত্রে বেশি JOIN operation লাগতে পারে।",
               "category": "conceptual"
             }
-          ]
+          ],
+          "tldr": "Denormalization-এ ইচ্ছাকৃতভাবে কিছুটা redundancy যোগ করে JOIN কমানো হয়, যাতে read-heavy সিস্টেমে query performance বাড়ে।"
         }
       ]
     },
@@ -717,7 +728,8 @@
               "question": "How do you find the second highest salary?",
               "answer": "Database অনুযায়ী Subquery, `LIMIT` ও `OFFSET`, অথবা window function ব্যবহার করে বের করা যায়।"
             }
-          ]
+          ],
+          "tldr": "Second Highest Salary, Duplicate detection এবং Department-wise Top-N হলো SQL ইন্টারভিউয়ের সবচেয়ে জনপ্রিয় প্র্যাকটিক্যাল প্যাটার্ন।"
         }
       ]
     },
@@ -803,7 +815,8 @@
               "question": "Q18: Can SQL databases scale?",
               "answer": "হ্যাঁ। SQL database-ও scale করতে পারে। কোন database বেছে নেবে তা application-এর requirement-এর ওপর নির্ভর করে।"
             }
-          ]
+          ],
+          "tldr": "DBMS, Normalization, ACID, Indexing এবং SQL Joins থেকে ইন্টারভিউতে বারবার আসা প্রশ্নোত্তরগুলো এখানে দ্রুত রিভিশন দিন।"
         },
         {
           "id": "topic-dbms-flashcards",

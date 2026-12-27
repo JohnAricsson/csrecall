@@ -3,6 +3,12 @@ import { z } from "zod";
 import { auth } from "@/auth";
 import { connectDB } from "@/lib/mongodb";
 import UserModel from "@/models/User";
+import {
+  applyIdempotentReward,
+  mergeProgressSync,
+  sanitizeTopicsList,
+  type RewardAction,
+} from "@/lib/xpDeduplication";
 
 const ProgressSchema = z.object({
   xp: z.number().int().min(0),
@@ -13,10 +19,64 @@ const ProgressSchema = z.object({
   masteredFlashcards: z.array(z.string()),
 });
 
-function sanitizeTopics(topics: string[]): string[] {
-  return Array.from(
-    new Set(topics.map((t) => (t.includes("::") ? t : `chapter-1::${t}`))),
-  );
+function formatUserData(user: {
+  xp?: number;
+  streak?: number;
+  completedChapters?: string[];
+  completedTopics?: string[];
+  defusedTraps?: string[];
+  masteredFlashcards?: string[];
+}) {
+  return {
+    xp: user.xp ?? 0,
+    streakDays: user.streak ?? 0,
+    completedChapterIds: Array.from(user.completedChapters || []),
+    completedTopics: sanitizeTopicsList(user.completedTopics || []),
+    defusedTraps: Array.from(user.defusedTraps || []),
+    masteredFlashcards: Array.from(user.masteredFlashcards || []),
+  };
+}
+
+function parseDedicatedAction(rawBody: Record<string, unknown>): RewardAction | null {
+  if (
+    rawBody.action === "defuseTrap" ||
+    (rawBody.chapterId && rawBody.topicId && rawBody.trapId) ||
+    (typeof rawBody.scopedTrapId === "string" &&
+      rawBody.scopedTrapId.split("::").length >= 2)
+  ) {
+    let scopedId = typeof rawBody.scopedTrapId === "string" ? rawBody.scopedTrapId : "";
+    if (!scopedId || scopedId.split("::").length < 3) {
+      const chapterId = String(rawBody.chapterId || "chapter-1");
+      const topicId = String(rawBody.topicId || "legacy");
+      const rawTrapId = String(rawBody.trapId || scopedId);
+      scopedId = `${chapterId}::${topicId}::${rawTrapId}`;
+    }
+    return { type: "defuseTrap", trapKey: scopedId };
+  }
+
+  if (rawBody.action === "completeTopic" && typeof rawBody.topicKey === "string") {
+    return { type: "completeTopic", topicKey: rawBody.topicKey };
+  }
+
+  if (
+    rawBody.action === "masterFlashcard" &&
+    typeof rawBody.flashcardKey === "string"
+  ) {
+    return { type: "masterFlashcard", flashcardKey: rawBody.flashcardKey };
+  }
+
+  if (
+    rawBody.action === "completeChapter" &&
+    typeof rawBody.chapterId === "string"
+  ) {
+    return { type: "completeChapter", chapterId: rawBody.chapterId };
+  }
+
+  if (rawBody.action === "dailyWarmup" && typeof rawBody.dateKey === "string") {
+    return { type: "dailyWarmup", dateKey: rawBody.dateKey };
+  }
+
+  return null;
 }
 
 export async function GET() {
@@ -38,18 +98,9 @@ export async function GET() {
       return NextResponse.json({ error: "User not found" }, { status: 404 });
     }
 
-    const sanitizedTopics = sanitizeTopics(user.completedTopics || []);
-
     return NextResponse.json({
       ok: true,
-      data: {
-        xp: user.xp ?? 0,
-        streakDays: user.streak ?? 0,
-        completedChapterIds: Array.from(user.completedChapters || []),
-        completedTopics: sanitizedTopics,
-        defusedTraps: Array.from(user.defusedTraps || []),
-        masteredFlashcards: Array.from(user.masteredFlashcards || []),
-      },
+      data: formatUserData(user),
     });
   } catch (err: unknown) {
     console.error("Progress fetch error:", err);
@@ -69,22 +120,11 @@ export async function POST(req: NextRequest) {
   }
 
   try {
-    const rawBody = await req.json();
+    const rawBody = (await req.json()) as Record<string, unknown>;
 
-    // ── Dedicated Trap Defusal Action Mutation ──
-    if (
-      rawBody.action === "defuseTrap" ||
-      (rawBody.chapterId && rawBody.topicId && rawBody.trapId) ||
-      (rawBody.scopedTrapId && rawBody.scopedTrapId.split("::").length >= 2)
-    ) {
-      let scopedId = rawBody.scopedTrapId as string;
-      if (!scopedId || scopedId.split("::").length < 3) {
-        const chapterId = (rawBody.chapterId || "chapter-1") as string;
-        const topicId = (rawBody.topicId || "legacy") as string;
-        const rawTrapId = (rawBody.trapId || scopedId) as string;
-        scopedId = `${chapterId}::${topicId}::${rawTrapId}`;
-      }
-
+    // ── Dedicated Server-Validated Idempotent Action Mutations ──
+    const dedicatedAction = parseDedicatedAction(rawBody);
+    if (dedicatedAction) {
       await connectDB();
       const user = await UserModel.findOne({
         email: session.user.email.toLowerCase(),
@@ -93,31 +133,36 @@ export async function POST(req: NextRequest) {
         return NextResponse.json({ error: "User not found" }, { status: 404 });
       }
 
-      const alreadyDefused = (user.defusedTraps || []).includes(scopedId);
+      const result = applyIdempotentReward(
+        {
+          xp: user.xp ?? 0,
+          streak: user.streak ?? 0,
+          completedChapters: user.completedChapters || [],
+          completedTopics: user.completedTopics || [],
+          defusedTraps: user.defusedTraps || [],
+          masteredFlashcards: user.masteredFlashcards || [],
+        },
+        dedicatedAction,
+      );
 
-      if (!alreadyDefused) {
-        user.defusedTraps = Array.from(
-          new Set([...(user.defusedTraps || []), scopedId]),
-        );
-        user.xp = (user.xp ?? 0) + 15;
+      if (result.mutated) {
+        user.xp = result.next.xp;
+        user.completedChapters = result.next.completedChapters;
+        user.completedTopics = result.next.completedTopics;
+        user.defusedTraps = result.next.defusedTraps;
+        user.masteredFlashcards = result.next.masteredFlashcards;
         await user.save();
       }
 
       return NextResponse.json({
         ok: true,
-        data: {
-          xp: user.xp,
-          streakDays: user.streak,
-          completedChapterIds: Array.from(user.completedChapters || []),
-          completedTopics: sanitizeTopics(user.completedTopics || []),
-          defusedTraps: Array.from(user.defusedTraps || []),
-          masteredFlashcards: Array.from(user.masteredFlashcards || []),
-        },
+        xpAwarded: result.xpAwarded,
+        data: formatUserData(user),
       });
     }
 
+    // ── General Sync Payload (Backward-Compatible, Server-Calculated XP Delta) ──
     const parsed = ProgressSchema.safeParse(rawBody);
-
     if (!parsed.success) {
       return NextResponse.json(
         { error: "Invalid progress payload", details: parsed.error.format() },
@@ -159,41 +204,37 @@ export async function POST(req: NextRequest) {
       user.defusedTraps = [];
       user.masteredFlashcards = [];
     } else {
-      const mergedChapters = Array.from(
-        new Set([...user.completedChapters, ...completedChapterIds]),
-      );
-      const sanitizedIncoming = sanitizeTopics(completedTopics);
-      const sanitizedExisting = sanitizeTopics(user.completedTopics || []);
-      const mergedTopics = Array.from(
-        new Set([...sanitizedExisting, ...sanitizedIncoming]),
-      );
-      const mergedTraps = Array.from(
-        new Set([...user.defusedTraps, ...defusedTraps]),
-      );
-      const mergedFlashcards = Array.from(
-        new Set([...user.masteredFlashcards, ...masteredFlashcards]),
+      const merged = mergeProgressSync(
+        {
+          xp: user.xp ?? 0,
+          streak: user.streak ?? 0,
+          completedChapters: user.completedChapters || [],
+          completedTopics: user.completedTopics || [],
+          defusedTraps: user.defusedTraps || [],
+          masteredFlashcards: user.masteredFlashcards || [],
+        },
+        {
+          streakDays,
+          completedChapterIds,
+          completedTopics,
+          defusedTraps,
+          masteredFlashcards,
+        },
       );
 
-      user.xp = Math.max(user.xp, xp);
-      user.streak = Math.max(user.streak, streakDays);
-      user.completedChapters = mergedChapters;
-      user.completedTopics = mergedTopics;
-      user.defusedTraps = mergedTraps;
-      user.masteredFlashcards = mergedFlashcards;
+      user.xp = merged.xp;
+      user.streak = merged.streak;
+      user.completedChapters = merged.completedChapters;
+      user.completedTopics = merged.completedTopics;
+      user.defusedTraps = merged.defusedTraps;
+      user.masteredFlashcards = merged.masteredFlashcards;
     }
 
     await user.save();
 
     return NextResponse.json({
       ok: true,
-      data: {
-        xp: user.xp,
-        streakDays: user.streak,
-        completedChapterIds: Array.from(user.completedChapters),
-        completedTopics: Array.from(user.completedTopics),
-        defusedTraps: Array.from(user.defusedTraps),
-        masteredFlashcards: Array.from(user.masteredFlashcards),
-      },
+      data: formatUserData(user),
     });
   } catch (err: unknown) {
     console.error("Progress sync error:", err);

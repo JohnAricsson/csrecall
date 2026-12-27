@@ -484,7 +484,8 @@
                 ]
               ]
             }
-          ]
+          ],
+          "tldr": "Stack কাজ করে LIFO (শেষেরটা আগে) নীতিতে, আর Queue কাজ করে FIFO (আগেরটা আগে) নীতিতে—DFS-এ Stack এবং BFS-এ Queue ব্যবহৃত হয়।"
         }
       ]
     },
@@ -516,7 +517,8 @@
         {
           "id": "top-binary-tree",
           "title": "BINARY TREE",
-          "explanation": "-Binary Tree: Binary tree হলো এমন একটি hierarchical tree data structure, যেখানে প্রতিটি node-এর সর্বোচ্চ দুটি child থাকতে পারে—যাদেরকে left child এবং right child বলা হয়।"
+          "explanation": "-Binary Tree: Binary tree হলো এমন একটি hierarchical tree data structure, যেখানে প্রতিটি node-এর সর্বোচ্চ দুটি child থাকতে পারে—যাদেরকে left child এবং right child বলা হয়।",
+          "tldr": "Binary Tree-তে প্রতিটি node-এর সর্বোচ্চ ২টি child (left ও right) থাকে; এটি BST, Heap এবং Expression Tree-এর মূল ভিত্তি।"
         },
         {
           "id": "top-bst",
@@ -616,7 +618,8 @@
         {
           "id": "top-heaps",
           "title": "HEAPS",
-          "explanation": "-Heap: Heap হলো একটি বিশেষ ধরনের complete binary tree যা heap property মেনে চলে।\nMax Heap: প্রতিটি parent node তার children-দের চেয়ে বড় বা সমান হয়, ফলে সবচেয়ে বড় element-টি root-এ থাকে।\nMin Heap: প্রতিটি parent node তার children-দের চেয়ে ছোট বা সমান হয়, ফলে সবচেয়ে ছোট element-টি root-এ থাকে।"
+          "explanation": "-Heap: Heap হলো একটি বিশেষ ধরনের complete binary tree যা heap property মেনে চলে।\nMax Heap: প্রতিটি parent node তার children-দের চেয়ে বড় বা সমান হয়, ফলে সবচেয়ে বড় element-টি root-এ থাকে।\nMin Heap: প্রতিটি parent node তার children-দের চেয়ে ছোট বা সমান হয়, ফলে সবচেয়ে ছোট element-টি root-এ থাকে।",
+          "tldr": "Heap হলো একটি Complete Binary Tree যা O(1) সময়ে min/max element দেয় এবং O(log n) সময়ে insert/delete করে।"
         },
         {
           "id": "top-priority-queue",
@@ -664,7 +667,8 @@
         {
           "id": "top-graphs-intro",
           "title": "GRAPHS",
-          "explanation": "-Graph: Graph G = (V, E) হলো একটি non-linear data structure, যা কিছু vertices (nodes) এবং edges (vertex-গুলোর মধ্যে সংযোগ) নিয়ে গঠিত। Graph হতে পারে directed (edge-এর নির্দিষ্ট একমুখী দিক থাকে) বা undirected (দ্বিমুখী edge), আবার weighted (edge-এর নির্দিষ্ট numerical cost থাকে) বা unweighted।\nপার্থক্য: Tree-এর মতো নয়, বরং graph-এ cycle, self-loop এবং একাধিক বিচ্ছিন্ন (disconnected) component থাকতে পারে।"
+          "explanation": "-Graph: Graph G = (V, E) হলো একটি non-linear data structure, যা কিছু vertices (nodes) এবং edges (vertex-গুলোর মধ্যে সংযোগ) নিয়ে গঠিত। Graph হতে পারে directed (edge-এর নির্দিষ্ট একমুখী দিক থাকে) বা undirected (দ্বিমুখী edge), আবার weighted (edge-এর নির্দিষ্ট numerical cost থাকে) বা unweighted।\nপার্থক্য: Tree-এর মতো নয়, বরং graph-এ cycle, self-loop এবং একাধিক বিচ্ছিন্ন (disconnected) component থাকতে পারে।",
+          "tldr": "Graph হলো Vertices (nodes) এবং Edges (connections)-এর সমন্বয়, যা সোশ্যাল নেটওয়ার্ক, ম্যাপ এবং ডিপেন্ডেন্সি মডেল করতে ব্যবহৃত হয়।"
         },
         {
           "id": "top-adj-matrix",
@@ -753,7 +757,8 @@
                 ]
               ]
             }
-          ]
+          ],
+          "tldr": "Adjacency List প্রতিটি vertex-এর প্রতিবেশীদের একটি list-এ রাখে; Sparse Graph-এর জন্য এটি O(V + E) মেমোরিতে সবচেয়ে কার্যকর।"
         },
         {
           "id": "top-adj-matrix-vs-list",
@@ -869,7 +874,8 @@
               "explanation": "DFS explicit stack অথবা recursion—যেকোনো একটি ব্যবহার করে করা যায়।",
               "category": "common-mistake"
             }
-          ]
+          ],
+          "tldr": "DFS (Depth-First Search) প্রতিটি ব্রাঞ্চের গভীরতম প্রান্ত পর্যন্ত গিয়ে backtrack করে; এটি Recursion বা Stack দিয়ে O(V + E) সময়ে চলে।"
         },
         {
           "id": "top-bfs-vs-dfs",
@@ -1054,7 +1060,8 @@
                 ]
               ]
             }
-          ]
+          ],
+          "tldr": "C++-এ unordered_map/unordered_set গড়ে O(1) সময়ে কাজ করে (Hash Table), আর map/set O(log n) সময়ে sorted order বজায় রাখে (Red-Black Tree)।"
         }
       ]
     },
@@ -1079,7 +1086,8 @@
               "question": "Why is hashing better than nested loops for frequency counting?",
               "answer": "একবার traverse করেই count সংরক্ষণ করার মাধ্যমে hashing সমাধানটির সময় O(n²) থেকে কমিয়ে গড়ে O(n)-এ নিয়ে আসে।"
             }
-          ]
+          ],
+          "explanation": "কোনো array বা string-এ প্রতিটি element কতবার আছে তা O(n) সময়ে গুনতে HashMap (Frequency Counter) ব্যবহার করা হয়। এটি nested loop-এর O(n^2) জটিলতা দূর করে এবং Anagram, Majority Element বা Top-K সমস্যায় সরাসরি কাজে লাগে।"
         },
         {
           "id": "top-pattern-two-sum",
@@ -1105,7 +1113,8 @@
               "explanation": "দুটি আলাদা index প্রয়োজন হলে যাতে একই element ভুল করে দুবার ব্যবহৃত না হয়, সেজন্য আগেই চেক করা হয়।",
               "category": "interview-gotcha"
             }
-          ]
+          ],
+          "explanation": "Two Sum সমস্যায় প্রতিটি সংখ্যা num-এর জন্য target - num আগেই HashMap-এ আছে কিনা O(1) সময়ে চেক করা হয়। ফলে একটি মাত্র pass-এ O(n) Time এবং O(n) Space-এ সঠিক দুটি index পাওয়া যায়।"
         },
         {
           "id": "top-pattern-duplicate-detection",
@@ -1123,7 +1132,8 @@
               "question": "Why not use nested loops?",
               "answer": "Nested loop নিলে O(n²) সময় লাগে, কিন্তু HashSet ব্যবহার করলে গড়ে মাত্র O(n) সময়ে সমাধান হয়ে যায়।"
             }
-          ]
+          ],
+          "explanation": "একটি array-তে কোনো duplicate element আছে কিনা যাচাই করতে HashSet ব্যবহার করা হয়। প্রতিটি element insert করার আগে সেটে আছে কিনা O(1) সময়ে চেক করলে মোট সময় লাগে O(n)।"
         },
         {
           "id": "top-pattern-char-frequency",
@@ -1141,12 +1151,14 @@
               "question": "How can frequency counting help solve anagrams?",
               "answer": "দুটি string তখনই anagram হয় যখন তাদের মধ্যে একই characters হুবহু একই frequency-তে থাকে।"
             }
-          ]
+          ],
+          "explanation": "ASCII অক্ষরের (যেমন lowercase a–z) ফ্রিকোয়েন্সি গুনতে HashMap-এর বদলে ২৬ সাইজের একটি fixed integer array ব্যবহার করলে O(1) extra space এবং আরও দ্রুত performance পাওয়া যায়।"
         },
         {
           "id": "top-hashing-cheatsheet",
           "title": "HASHING PROBLEM-SOLVING CHEAT SHEET",
-          "explanation": "Technical interview-তে সঠিক hashing ও data structure কৌশল বেছে নেওয়ার একটি সহজ গাইড:\n- Frequency / Counting → HashMap\n- Duplicate Detection / Uniqueness → HashSet\n- দ্রুত Membership / Existence চেক → HashSet\n- Target Complement / Pair Search → HashMap\n- Subarray Sum / Prefix Sum → HashMap (Prefix Sum → Index/Count)\n- Unweighted Shortest Path → BFS\n- সব Path খোঁজা / Backtracking → DFS\n- সর্বোচ্চ/সর্বনিম্ন Priority ট্র্যাক করা (Min/Max) → Heap / Priority Queue\n- সরাসরি Contiguous Index Access → Array"
+          "explanation": "Technical interview-তে সঠিক hashing ও data structure কৌশল বেছে নেওয়ার একটি সহজ গাইড:\n- Frequency / Counting → HashMap\n- Duplicate Detection / Uniqueness → HashSet\n- দ্রুত Membership / Existence চেক → HashSet\n- Target Complement / Pair Search → HashMap\n- Subarray Sum / Prefix Sum → HashMap (Prefix Sum → Index/Count)\n- Unweighted Shortest Path → BFS\n- সব Path খোঁজা / Backtracking → DFS\n- সর্বোচ্চ/সর্বনিম্ন Priority ট্র্যাক করা (Min/Max) → Heap / Priority Queue\n- সরাসরি Contiguous Index Access → Array",
+          "tldr": "Frequency counting, pair lookup (Two Sum), বা duplicate detection দেখলেই HashMap/HashSet ব্যবহার করে O(n^2) থেকে O(n)-এ নামিয়ে আনুন।"
         },
         {
           "id": "top-interview-qa",
@@ -1180,7 +1192,9 @@
               "question": "What is the difference between a Heap and a BST?",
               "answer": "Heap শুধুমাত্র parent-child priority সম্পর্ক নিশ্চিত করে। অন্যদিকে BST left subtree, node এবং right subtree-এর মধ্যে পূর্ণ ordering নিশ্চিত করে।"
             }
-          ]
+          ],
+          "tldr": "Data Structures (Arrays, Linked Lists, Trees, Graphs, Hashing) থেকে ফ্রেশার ইন্টারভিউতে বারবার আসা প্রশ্নোত্তরগুলো দ্রুত রিভাইজ করুন।",
+          "explanation": "নিচে Data Structures-এর সবচেয়ে গুরুত্বপূর্ণ ইন্টারভিউ প্রশ্নোত্তরগুলো দেওয়া হলো। প্রতিটি প্রশ্ন নিজে আগে ভাবুন, তারপর উত্তর মিলিয়ে আপনার কনসেপ্ট যাচাই করুন।"
         },
         {
           "id": "top-flashcards-and-traps",

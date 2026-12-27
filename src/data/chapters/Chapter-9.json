@@ -392,7 +392,8 @@
               "question": "What is the primary difference between a Mutex and a Semaphore?",
               "answer": "Mutex হলো একটি ownership lock (যে thread lock করে, শুধু সেই unlock করতে পারে)। আর Semaphore হলো counter-সহ একটি signaling mechanism, যা যেকোনো thread থেকে increment/signal করা যায়।"
             }
-          ]
+          ],
+          "tldr": "Process/Thread, CPU Scheduling, Deadlock, Virtual Memory এবং System Design থেকে ইন্টারভিউতে আসা মূল প্রশ্নোত্তরগুলো এখানে রিভাইজ করুন।"
         },
         {
           "id": "topic-flashcards-and-summary-os",

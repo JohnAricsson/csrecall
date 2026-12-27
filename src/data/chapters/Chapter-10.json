@@ -363,7 +363,8 @@
               "question": "Why is Rate Limiting important on authentication routes?",
               "answer": "এটি আসা request-এর হার সীমিত করে, ফলে attacker-রা login endpoint-এ brute-force script বা credential stuffing tool ব্যবহার করতে পারে না।"
             }
-          ]
+          ],
+          "tldr": "CIA Triad, SQL Injection, XSS, CSRF, Authentication এবং Password Hashing নিয়ে সাইবার সিকিউরিটির মূল ইন্টারভিউ প্রশ্নোত্তর এখানে রয়েছে।"
         },
         {
           "id": "topic-10",

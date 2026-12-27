@@ -3,44 +3,36 @@
 import { motion } from "framer-motion";
 import { cn } from "@/lib/utils";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
-
 export type ProgressBarVariant = "xp" | "readiness" | "topic";
 export type ProgressBarSize = "sm" | "md";
 
 interface ProgressBarProps {
-  /** 0–100 percentage value */
   value: number;
   variant?: ProgressBarVariant;
   size?: ProgressBarSize;
-  /** Show the numeric percentage label above the bar */
   showLabel?: boolean;
   className?: string;
 }
 
-// ─── Variant map ──────────────────────────────────────────────────────────────
-
 const FILL_CLASSES: Record<ProgressBarVariant, string> = {
-  xp: "bg-gradient-to-r from-yellow-300 via-amber-400 to-yellow-500",
-  readiness: "bg-gradient-to-r from-emerald-300 via-emerald-400 to-teal-400",
-  topic: "bg-gradient-to-r from-rose-400 via-red-500 to-rose-600",
+  xp: "bg-gradient-to-r from-[#F59E0B] to-[#FBBF24]",
+  readiness: "bg-gradient-to-r from-[#10B981] to-[#06B6D4]",
+  topic: "bg-gradient-to-r from-[#2563EB] to-[#06B6D4]",
 };
 
 const SIZE_CLASSES: Record<ProgressBarSize, { track: string; height: string }> =
   {
     sm: {
       track:
-        "h-2.5 border-2 border-black bg-stone-200 shadow-[1px_1px_0px_0px_#000]",
+        "h-2 bg-[#E2E8F0] dark:bg-[#1E3A5F] border border-[var(--border)]",
       height: "h-full",
     },
     md: {
       track:
-        "h-4 border-2 border-black bg-stone-200 shadow-[2px_2px_0px_0px_#000]",
+        "h-3 bg-[#E2E8F0] dark:bg-[#1E3A5F] border border-[var(--border)]",
       height: "h-full",
     },
   };
-
-// ─── Component ────────────────────────────────────────────────────────────────
 
 export function ProgressBar({
   value,
@@ -56,42 +48,27 @@ export function ProgressBar({
     <div className={cn("relative w-full", className)}>
       {showLabel && (
         <div className="flex justify-between mb-1.5 items-center">
-          <span className="text-xs font-black text-black uppercase tracking-wider">
-            HP / Progress
+          <span className="text-xs font-mono font-bold text-[var(--ink-muted)] uppercase tracking-wider">
+            Progress
           </span>
-          <span className="text-xs font-black text-black bg-yellow-300 px-2 py-0.5 rounded-md border-2 border-black shadow-[1px_1px_0px_0px_#000]">
+          <span className="text-xs font-mono font-black text-[#2563EB] dark:text-[#93C5FD]">
             {clamped}%
           </span>
         </div>
       )}
 
-      {/* Track */}
       <div
         className={cn(
           "w-full overflow-hidden rounded-full relative",
           sizeCfg.track,
         )}
       >
-        {/* Animated fill with comic striping */}
         <motion.div
-          className={cn(
-            sizeCfg.height,
-            "rounded-full relative overflow-hidden border-r-2 border-black",
-            FILL_CLASSES[variant],
-          )}
+          className={cn(sizeCfg.height, "rounded-full", FILL_CLASSES[variant])}
           initial={{ width: 0 }}
           animate={{ width: `${clamped}%` }}
-          transition={{
-            type: "spring",
-            stiffness: 100,
-            damping: 20,
-            delay: 0.15,
-          }}
-        >
-          {/* Comic health bar diagonal stripes */}
-          <div className="absolute inset-0 bg-comic-stripes opacity-30 pointer-events-none" />
-          <div className="absolute inset-x-0 top-0 h-1/2 bg-white/30 pointer-events-none" />
-        </motion.div>
+          transition={{ type: "spring", stiffness: 120, damping: 22 }}
+        />
       </div>
     </div>
   );

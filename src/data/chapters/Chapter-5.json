@@ -7,8 +7,106 @@
   "sections": [
     {
       "id": "sec-functions-objects-es6",
-      "title": "Functions, Objects এবং ES6",
+      "title": "Variables, Hoisting, Equality, Functions & ES6",
       "topics": [
+        {
+          "id": "topic-variables-hoisting-tdz",
+          "title": "var বনাম let বনাম const",
+          "explanation": "• var: Function-scoped এবং undefined মান নিয়ে hoisted হয়।\n• let & const: Block-scoped, initialization ছাড়াই hoisted হয় এবং declaration-এর আগে Temporal Dead Zone (TDZ)-এ থাকার কারণে access করা যায় না।",
+          "tldr": "var পুরনো function scope, let block scope ও reassign করা যায়, const block scope কিন্তু variable reference reassign করা যায় না। let এবং const variable declare হওয়ার scope-এ থাকলেও initialize হওয়ার আগে access করা যায় না।",
+          "keyPoints": [
+            "Hoisting: কোড execute শুরু হওয়ার আগেই JavaScript variable এবং function-এর নামগুলো memory-তে সেটআপ করে নেয়।",
+            "var বনাম let/const: Declare করার আগে var ব্যবহার করলে undefined দেয়, কিন্তু let এবং const define না হওয়া পর্যন্ত error throw করে।",
+            "const: আপনি variable-এ নতুন মান reassign করতে পারবেন না, তবে এটি যদি object হয় তবে এর ভেতরের properties update করতে পারবেন।"
+          ],
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "if (true) {\n    let a = 1;\n    const b = 2;\n    var c = 3;\n}\nconsole.log(c); // 3\n// console.log(a); // Error\n// console.log(b); // Error",
+              "explanation": "let ও const-এর block scope বনাম var-এর function scope।"
+            },
+            {
+              "language": "javascript",
+              "code": "const user = {\n    name: \"John\"\n};\nuser.name = \"David\"; // Allowed\n// user = {}; // Error: Assignment to constant variable",
+              "explanation": "const variable reassign করা আটকায়, ভেতরের property পরিবর্তন করা নয়।"
+            },
+            {
+              "language": "javascript",
+              "code": "{\n    // TDZ starts for x\n    // console.log(x); // ReferenceError\n    let x = 10; // TDZ ends\n}",
+              "explanation": "Temporal Dead Zone (TDZ)-এর উদাহরণ।"
+            }
+          ],
+          "comparisons": [
+            {
+              "title": "var বনাম let বনাম const",
+              "headers": [
+                "বৈশিষ্ট্য",
+                "var",
+                "let",
+                "const"
+              ],
+              "rows": [
+                [
+                  "Scope",
+                  "Function",
+                  "Block",
+                  "Block"
+                ],
+                [
+                  "Reassign",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ",
+                  "❌ না"
+                ],
+                [
+                  "Redeclare",
+                  "✅ হ্যাঁ",
+                  "❌ না",
+                  "❌ না"
+                ],
+                [
+                  "TDZ",
+                  "❌ না",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ"
+                ],
+                [
+                  "Hoisted",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ",
+                  "✅ হ্যাঁ"
+                ]
+              ]
+            }
+          ],
+          "questions": [
+            {
+              "question": "Is const object completely immutable?",
+              "answer": "না। এর reference reassign করা যায় না, কিন্তু আলাদাভাবে freeze না করা পর্যন্ত object-এর ভেতরের properties পরিবর্তন করা যায়।"
+            }
+          ]
+        },
+        {
+          "id": "topic-equality",
+          "title": "== বনাম ===",
+          "explanation": "নোট: Loose equality (==) শুধু value compare করে (প্রয়োজনে type convert করে)। Strict equality (===) কোনো type conversion ছাড়াই value এবং type দুটোই compare করে।",
+          "tldr": "== type convert করতে পারে, === value এবং type দুটোই check করে।",
+          "codeSnippets": [
+            {
+              "language": "javascript",
+              "code": "5 == \"5\";  // true (type coercion applied)\n5 === \"5\"; // false (different types)",
+              "explanation": "Loose equality এবং strict equality-র তুলনা।"
+            }
+          ],
+          "traps": [
+            {
+              "id": "trap-loose-equality",
+              "statement": "== কি সবসময়ই খারাপ?",
+              "explanation": "সবসময় না, তবে === সাধারণত বেশি পছন্দ করা হয় কারণ এর আচরণ বেশি predictable এবং অনাকাঙ্ক্ষিত type coercion bug এড়ানো যায়।",
+              "category": "conceptual"
+            }
+          ]
+        },
         {
           "id": "topic-functions-syntax",
           "title": "JavaScript Functions এবং Syntax-এর ধরন",
@@ -469,106 +567,8 @@
     },
     {
       "id": "sec-scoping-equality-interview",
-      "title": "Scoping, Equality এবং Interview Reference",
+      "title": "Master Comparisons & Interview Reference",
       "topics": [
-        {
-          "id": "topic-equality",
-          "title": "== বনাম ===",
-          "explanation": "নোট: Loose equality (==) শুধু value compare করে (প্রয়োজনে type convert করে)। Strict equality (===) কোনো type conversion ছাড়াই value এবং type দুটোই compare করে।",
-          "tldr": "== type convert করতে পারে, === value এবং type দুটোই check করে।",
-          "codeSnippets": [
-            {
-              "language": "javascript",
-              "code": "5 == \"5\";  // true (type coercion applied)\n5 === \"5\"; // false (different types)",
-              "explanation": "Loose equality এবং strict equality-র তুলনা।"
-            }
-          ],
-          "traps": [
-            {
-              "id": "trap-loose-equality",
-              "statement": "== কি সবসময়ই খারাপ?",
-              "explanation": "সবসময় না, তবে === সাধারণত বেশি পছন্দ করা হয় কারণ এর আচরণ বেশি predictable এবং অনাকাঙ্ক্ষিত type coercion bug এড়ানো যায়।",
-              "category": "conceptual"
-            }
-          ]
-        },
-        {
-          "id": "topic-variables-hoisting-tdz",
-          "title": "var বনাম let বনাম const",
-          "explanation": "• var: Function-scoped এবং undefined মান নিয়ে hoisted হয়।\n• let & const: Block-scoped, initialization ছাড়াই hoisted হয় এবং declaration-এর আগে Temporal Dead Zone (TDZ)-এ থাকার কারণে access করা যায় না।",
-          "tldr": "var পুরনো function scope, let block scope ও reassign করা যায়, const block scope কিন্তু variable reference reassign করা যায় না। let এবং const variable declare হওয়ার scope-এ থাকলেও initialize হওয়ার আগে access করা যায় না।",
-          "keyPoints": [
-            "Hoisting: কোড execute শুরু হওয়ার আগেই JavaScript variable এবং function-এর নামগুলো memory-তে সেটআপ করে নেয়।",
-            "var বনাম let/const: Declare করার আগে var ব্যবহার করলে undefined দেয়, কিন্তু let এবং const define না হওয়া পর্যন্ত error throw করে।",
-            "const: আপনি variable-এ নতুন মান reassign করতে পারবেন না, তবে এটি যদি object হয় তবে এর ভেতরের properties update করতে পারবেন।"
-          ],
-          "codeSnippets": [
-            {
-              "language": "javascript",
-              "code": "if (true) {\n    let a = 1;\n    const b = 2;\n    var c = 3;\n}\nconsole.log(c); // 3\n// console.log(a); // Error\n// console.log(b); // Error",
-              "explanation": "let ও const-এর block scope বনাম var-এর function scope।"
-            },
-            {
-              "language": "javascript",
-              "code": "const user = {\n    name: \"John\"\n};\nuser.name = \"David\"; // Allowed\n// user = {}; // Error: Assignment to constant variable",
-              "explanation": "const variable reassign করা আটকায়, ভেতরের property পরিবর্তন করা নয়।"
-            },
-            {
-              "language": "javascript",
-              "code": "{\n    // TDZ starts for x\n    // console.log(x); // ReferenceError\n    let x = 10; // TDZ ends\n}",
-              "explanation": "Temporal Dead Zone (TDZ)-এর উদাহরণ।"
-            }
-          ],
-          "comparisons": [
-            {
-              "title": "var বনাম let বনাম const",
-              "headers": [
-                "বৈশিষ্ট্য",
-                "var",
-                "let",
-                "const"
-              ],
-              "rows": [
-                [
-                  "Scope",
-                  "Function",
-                  "Block",
-                  "Block"
-                ],
-                [
-                  "Reassign",
-                  "✅ হ্যাঁ",
-                  "✅ হ্যাঁ",
-                  "❌ না"
-                ],
-                [
-                  "Redeclare",
-                  "✅ হ্যাঁ",
-                  "❌ না",
-                  "❌ না"
-                ],
-                [
-                  "TDZ",
-                  "❌ না",
-                  "✅ হ্যাঁ",
-                  "✅ হ্যাঁ"
-                ],
-                [
-                  "Hoisted",
-                  "✅ হ্যাঁ",
-                  "✅ হ্যাঁ",
-                  "✅ হ্যাঁ"
-                ]
-              ]
-            }
-          ],
-          "questions": [
-            {
-              "question": "Is const object completely immutable?",
-              "answer": "না। এর reference reassign করা যায় না, কিন্তু আলাদাভাবে freeze না করা পর্যন্ত object-এর ভেতরের properties পরিবর্তন করা যায়।"
-            }
-          ]
-        },
         {
           "id": "topic-master-comparisons",
           "title": "JavaScript Interview মাস্টার তুলনা",
@@ -675,7 +675,8 @@
                 ]
               ]
             }
-          ]
+          ],
+          "tldr": "var/let/const, == vs ===, map/filter/reduce এবং Promise/async-await-এর মতো JavaScript-এর গুরুত্বপূর্ণ পার্থক্য এক নজরে মনে রাখুন।"
         },
         {
           "id": "top-interview-qa",
@@ -709,7 +710,9 @@
               "question": "What is the difference between loose equality (==) and strict equality (===)?",
               "answer": "Loose equality (==) তুলনা করার আগে type coercion করে, আর strict equality (===) কোনো type conversion ছাড়াই value এবং type দুটোই তুলনা করে।"
             }
-          ]
+          ],
+          "tldr": "JavaScript ইন্টারভিউতে Closures, Hoisting, Event Loop এবং Async programming থেকে বারবার আসা প্রশ্নোত্তর এখানে প্র্যাকটিস করুন।",
+          "explanation": "JavaScript-এর core concepts (Hoisting, Closures, Promises, Event Loop, DOM) থেকে ইন্টারভিউতে বারবার আসা প্রশ্নোত্তরগুলো নিচে অনুশীলন করুন।"
         },
         {
           "id": "top-flashcards-and-traps",

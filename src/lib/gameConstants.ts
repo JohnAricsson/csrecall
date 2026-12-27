@@ -3,6 +3,7 @@ export const XP_REWARDS = {
   FLASHCARD_MASTERED: 15,
   TRAP_DEFUSED: 15,
   CHAPTER_COMPLETED: 100,
+  DAILY_WARMUP: 10,
 };
 
 export const BADGE_REQUIREMENTS = {
@@ -12,3 +13,67 @@ export const BADGE_REQUIREMENTS = {
   SYSTEM_ARCHITECT: { chapters: 6, name: "System Architect" },
   INTERVIEW_GRANDMASTER: { xp: 1000, name: "Interview Grandmaster" },
 };
+
+export interface LevelTier {
+  level: number;
+  title: string;
+  minXp: number;
+}
+
+export const LEVEL_TIERS: LevelTier[] = [
+  { level: 1, title: "CS Freshman", minXp: 0 },
+  { level: 2, title: "Syntax Explorer", minXp: 100 },
+  { level: 3, title: "Pointer Apprentice", minXp: 250 },
+  { level: 4, title: "Algorithm Builder", minXp: 500 },
+  { level: 5, title: "System Debugger", minXp: 850 },
+  { level: 6, title: "Trap Defuser", minXp: 1300 },
+  { level: 7, title: "Architecture Specialist", minXp: 1900 },
+  { level: 8, title: "Interview Grandmaster", minXp: 2600 },
+];
+
+export interface LevelInfo {
+  level: number;
+  title: string;
+  currentXp: number;
+  currentTierMin: number;
+  nextTierMin: number | null;
+  xpToNext: number;
+  progressPercent: number;
+}
+
+export function getLevelInfo(rawXp: number): LevelInfo {
+  const xp = Math.max(0, Math.floor(rawXp || 0));
+  let idx = 0;
+  for (let i = LEVEL_TIERS.length - 1; i >= 0; i--) {
+    if (xp >= LEVEL_TIERS[i]!.minXp) {
+      idx = i;
+      break;
+    }
+  }
+  const current = LEVEL_TIERS[idx]!;
+  const next = LEVEL_TIERS[idx + 1] ?? null;
+
+  if (!next) {
+    return {
+      level: current.level,
+      title: current.title,
+      currentXp: xp,
+      currentTierMin: current.minXp,
+      nextTierMin: null,
+      xpToNext: 0,
+      progressPercent: 100,
+    };
+  }
+
+  const span = next.minXp - current.minXp;
+  const gained = xp - current.minXp;
+  return {
+    level: current.level,
+    title: current.title,
+    currentXp: xp,
+    currentTierMin: current.minXp,
+    nextTierMin: next.minXp,
+    xpToNext: next.minXp - xp,
+    progressPercent: Math.min(100, Math.max(0, Math.round((gained / span) * 100))),
+  };
+}

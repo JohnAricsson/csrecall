@@ -1254,7 +1254,8 @@
               "question": "Q15. What is Exception Handling?",
               "answer": "Exception handling হলো এমন একটি ব্যবস্থা যার মাধ্যমে program-কে অপ্রত্যাশিতভাবে crash হতে না দিয়ে অস্বাভাবিক পরিস্থিতি শনাক্ত ও handle করা যায়।"
             }
-          ]
+          ],
+          "tldr": "Programming Fundamentals এবং OOP থেকে ইন্টারভিউতে সবচেয়ে বেশি আসা প্রশ্নোত্তরগুলো এখানে একসাথে রিভিশনের জন্য সাজানো হয়েছে।"
         },
         {
           "id": "topic-15",

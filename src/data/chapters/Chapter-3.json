@@ -532,7 +532,8 @@
               "question": "When should you choose Merge Sort over Quick Sort?",
               "answer": "Merge Sort বেছে নেবে যখন দরকার: Stable sorting, Guaranteed O(n log n) performance, এবং Predictable worst-case behavior। আর Quick Sort বেছে নেবে যখন: Extra memory সীমিত থাকে এবং বাস্তবে average performance বেশি গুরুত্বপূর্ণ হয়।"
             }
-          ]
+          ],
+          "explanation": "ইন্টারভিউতে প্রায়ই জানতে চাওয়া হয় কোন পরিস্থিতিতে কোন Sorting Algorithm বেছে নেওয়া উচিত। নিচের তুলনামূলক টেবিলে সব প্রধান sorting algorithm-এর Best/Average/Worst Time Complexity, Space Complexity এবং Stability একসাথে দেওয়া হলো।"
         }
       ]
     },
@@ -829,7 +830,9 @@
               "question": "What are the two prerequisites for solving a problem with Dynamic Programming?",
               "answer": "১. Overlapping Subproblems (একই subproblems বারবার solve করতে হয়)। ২. Optimal Substructure (মূল problem-এর optimal solution তার subproblems-এর optimal solutions-এর সমন্বয়ে গঠিত হয়)।"
             }
-          ]
+          ],
+          "tldr": "Searching, Sorting, Greedy, Graph এবং Dynamic Programming থেকে সবচেয়ে বেশি জিজ্ঞাসিত ইন্টারভিউ প্রশ্নোত্তর এখানে সংকলিত।",
+          "explanation": "নিচে Algorithms অধ্যায়ের হাই-ফ্রিকোয়েন্সি ইন্টারভিউ প্রশ্নোত্তরগুলো সাজানো হয়েছে—প্রতিটি প্রশ্নে Time/Space Complexity ও বাস্তব প্রয়োগের ওপর গুরুত্ব দেওয়া হয়েছে।"
         },
         {
           "id": "topic-16",

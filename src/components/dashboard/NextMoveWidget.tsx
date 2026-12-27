@@ -2,15 +2,12 @@
 
 import Link from "next/link";
 import { useSession } from "next-auth/react";
-import { motion } from "framer-motion";
-import { Zap, Target, Trophy, Sparkles } from "lucide-react";
+import { Zap, Target, Trophy, Sparkles, ArrowRight } from "lucide-react";
 import type { Chapter } from "@/lib/schema";
-import { Button } from "@/components/ui/Button";
 import { useGameStore } from "@/stores/gameStore";
 import { useHydration } from "@/hooks/useHydration";
 import { isTopicCompleted, getLearnableTopics } from "@/lib/topicUtils";
-
-// ─── Title Case Helper ────────────────────────────────────────────────────────
+import { getLevelInfo } from "@/lib/gameConstants";
 
 function toTitleCase(title: string): string {
   const ACRONYMS = new Set([
@@ -29,8 +26,14 @@ function toTitleCase(title: string): string {
     "DNS",
     "ACID",
     "JVM",
+    "AI",
+    "ML",
+    "HTML",
+    "CSS",
+    "DBMS",
   ]);
   return title
+    .replace(/^[\p{Extended_Pictographic}\uFE0F\s]+/u, "")
     .split(" ")
     .map((word) => {
       if (!word) return "";
@@ -50,14 +53,15 @@ interface NextMoveWidgetProps {
 export function NextMoveWidget({ chapters = [] }: NextMoveWidgetProps) {
   const hydrated = useHydration();
   const { status } = useSession();
+  const xp = useGameStore((s) => s.xp);
   const completedChapterIds = useGameStore((s) => s.completedChapterIds);
   const completedTopics = useGameStore((s) => s.completedTopics);
 
   if (!hydrated) return null;
 
   const isAuthenticated = status === "authenticated";
+  const levelInfo = getLevelInfo(xp);
 
-  // Calculate progress for each chapter
   const chapterProgressList = chapters.map((chapter) => {
     const isCompleted = completedChapterIds.includes(chapter.id);
     const learnableTopics = getLearnableTopics(chapter);
@@ -72,16 +76,9 @@ export function NextMoveWidget({ chapters = [] }: NextMoveWidgetProps) {
         ? Math.round((finishedTopics / totalTopics) * 100)
         : 0;
 
-    return {
-      chapter,
-      progress,
-      isCompleted,
-    };
+    return { chapter, progress, isCompleted };
   });
 
-  // ─── Condition Hierarchy & Dynamic Evaluation Logic ─────────────────────────
-
-  // Priority 1: Resume In-Progress Chapter (progress > 0% and < 100%)
   const inProgressChapters = chapterProgressList.filter(
     (c) => c.progress > 0 && c.progress < 100,
   );
@@ -90,22 +87,17 @@ export function NextMoveWidget({ chapters = [] }: NextMoveWidgetProps) {
       ? inProgressChapters.sort((a, b) => b.progress - a.progress)[0]
       : null;
 
-  // Priority 3: Arena Mastered (All chapters at 100%)
   const allMastered =
     chapters.length > 0 &&
     chapterProgressList.every((c) => c.isCompleted || c.progress === 100);
 
-  // Priority 2: Next Unlocked Chapter (First chapter with 0% progress)
   const nextUnlocked =
     chapterProgressList.find((c) => !c.isCompleted && c.progress === 0) || null;
 
   let missionData: {
     icon: typeof Zap;
     iconBg: string;
-    iconColor: string;
     pillText: string;
-    pillBg: string;
-    rewardText: string;
     headline: string;
     subtitle: string;
     buttonText: string;
@@ -113,70 +105,53 @@ export function NextMoveWidget({ chapters = [] }: NextMoveWidgetProps) {
   };
 
   if (highestInProgress) {
-    // Priority 1: Resume In-Progress Chapter
     const ch = highestInProgress.chapter;
-    const formattedTitle = toTitleCase(ch.title);
     missionData = {
       icon: Zap,
-      iconBg: "bg-yellow-300",
-      iconColor: "text-black",
-      pillText: "⚡ চলমান মিশন (ACTIVE)",
-      pillBg: "bg-yellow-300 text-black",
-      rewardText: "পুরস্কার: +100 XP",
-      headline: `Chapter ${ch.chapterNumber}: ${formattedTitle} সম্পন্ন করুন (${highestInProgress.progress}% সম্পন্ন)`,
-      subtitle: `চ্যাপ্টার ${ch.chapterNumber}-এ ফিরে গিয়ে বাকি টপিকগুলো শেষ করুন এবং ব্যাজ ও XP আনলক করুন!`,
-      buttonText: "সম্পন্ন করুন →",
+      iconBg:
+        "bg-[#FFFBEB] dark:bg-[#78350F]/45 border-[#FCD34D] text-[#B45309] dark:text-[#FCD34D]",
+      pillText: `CONTINUE WHERE YOU LEFT OFF • ${highestInProgress.progress}%`,
+      headline: `Continue Chapter ${ch.chapterNumber}: ${toTitleCase(ch.title)}`,
+      subtitle: `বাকি টপিকগুলো শেষ করে চ্যাপ্টার ${ch.chapterNumber} সম্পন্ন করুন এবং +100 XP অর্জন করুন।`,
+      buttonText: "Continue Quest",
       href: `/chapter/${ch.id}?mode=learn`,
     };
   } else if (isAuthenticated && allMastered) {
-    // Priority 3: Arena Mastered (Authenticated user with all 12 chapters 100%)
     missionData = {
       icon: Trophy,
-      iconBg: "bg-amber-300",
-      iconColor: "text-black",
-      pillText: "🏆 এরিনা মাস্টার (ARENA MASTER)",
-      pillBg: "bg-amber-300 text-black",
-      rewardText: "পুরস্কার: +100 XP",
+      iconBg:
+        "bg-[#FFFBEB] dark:bg-[#78350F]/45 border-[#FCD34D] text-[#B45309] dark:text-[#FCD34D]",
+      pillText: "ARENA MASTER",
       headline: "সবগুলো কোয়েস্ট লেভেল সম্পন্ন হয়েছে!",
       subtitle:
-        "অভিনন্দন! আপনি সবগুলো মডিউল শেষ করেছেন। রিকল ধারালো রাখতে ফ্ল্যাশকার্ড দিয়ে প্র্যাকটিস চালিয়ে যান।",
-      buttonText: "প্র্যাকটিস শুরু করুন →",
+        "রিকল ধারালো রাখতে ফ্ল্যাশকার্ড এবং ট্র্যাপস মোডে নিয়মিত প্র্যাকটিস চালিয়ে যান।",
+      buttonText: "Practice Recall",
       href: `/chapter/chapter-1?mode=practice`,
     };
   } else if (isAuthenticated && nextUnlocked) {
-    // Priority 2: Next Unlocked Chapter (Authenticated user starting next chapter)
     const ch = nextUnlocked.chapter;
-    const formattedTitle = toTitleCase(ch.title);
     missionData = {
       icon: Target,
-      iconBg: "bg-sky-300",
-      iconColor: "text-black",
-      pillText: "🎯 পরবর্তী টার্গেট (NEXT)",
-      pillBg: "bg-sky-300 text-black",
-      rewardText: "পুরস্কার: +100 XP",
-      headline: `Chapter ${ch.chapterNumber}: ${formattedTitle} শুরু করুন`,
+      iconBg:
+        "bg-[#ECFDF5] dark:bg-[#064E3B]/45 border-[#A7F3D0] text-[#047857] dark:text-[#6EE7B7]",
+      pillText: "NEXT RECOMMENDED CHAPTER",
+      headline: `Chapter ${ch.chapterNumber}: ${toTitleCase(ch.title)}`,
       subtitle:
-        "পরবর্তী এরিনাতে প্রবেশ করে কোর কনসেপ্ট ও ইন্টারভিউ ট্র্যাপের মুখোমুখি হোন।",
-      buttonText: "চ্যাপ্টার শুরু করুন →",
+        "পরবর্তী মডিউলে প্রবেশ করে কোর কনসেপ্ট, ডায়াগ্রাম ও ইন্টারভিউ ট্র্যাপস শিখুন।",
+      buttonText: "Start Chapter",
       href: `/chapter/${ch.id}?mode=learn`,
     };
   } else {
-    // Priority 4: Unauthenticated Guest Fallback (or Guest starting out)
     const ch1 = chapters.find((c) => c.chapterNumber === 1);
-    const ch1Title = ch1
-      ? toTitleCase(ch1.title)
-      : "Programming Concepts & OOP";
     missionData = {
       icon: Sparkles,
-      iconBg: "bg-emerald-300",
-      iconColor: "text-black",
-      pillText: "👋 স্বাগতম (WELCOME RECRUIT)",
-      pillBg: "bg-emerald-300 text-black",
-      rewardText: "পুরস্কার: +100 XP",
-      headline: `Chapter 1: ${ch1Title} দিয়ে শুরু করুন`,
+      iconBg:
+        "bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 border-[#BFDBFE] text-[#2563EB] dark:text-[#93C5FD]",
+      pillText: "START LEARNING",
+      headline: `Chapter 1: ${ch1 ? toTitleCase(ch1.title) : "Programming Concepts & OOP"}`,
       subtitle:
-        "ফ্রি চ্যাপ্টার দিয়ে প্রস্তুতি নিন অথবা সম্পূর্ণ প্রগ্রেস সেভ ও ফ্ল্যাশকার্ড ডেক আনলক করতে সাইন ইন করুন।",
-      buttonText: "শুরু করুন →",
+        "চ্যাপ্টার ১ ও ২ সম্পূর্ণ ফ্রি। প্রগ্রেস সেভ করতে এবং সব ১২টি চ্যাপ্টার আনলক করতে ফ্রি সাইন ইন করুন।",
+      buttonText: "শুরু করুন",
       href: `/chapter/${ch1?.id || "chapter-1"}?mode=learn`,
     };
   }
@@ -184,58 +159,50 @@ export function NextMoveWidget({ chapters = [] }: NextMoveWidgetProps) {
   const IconComponent = missionData.icon;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 24 }}
-      className="bg-[#fffdf7] border-[3px] border-black rounded-2xl shadow-[5px_5px_0px_0px_#000] p-3.5 sm:p-5 md:p-6 mb-6 sm:mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
-    >
-      <div className="flex items-start gap-3 sm:gap-4">
-        {/* Mission Icon */}
+    <div className="bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-2xl p-4 sm:p-5 md:p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <div className="flex items-start gap-3.5 min-w-0 flex-1">
         <div
-          className={`flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-xl border-2 border-black ${missionData.iconBg} flex items-center justify-center shadow-[2px_2px_0px_0px_#000]`}
+          className={`flex-shrink-0 w-11 h-11 rounded-xl border ${missionData.iconBg} flex items-center justify-center`}
         >
-          <IconComponent
-            className={`w-5 h-5 sm:w-6 sm:h-6 ${missionData.iconColor}`}
-            strokeWidth={2.5}
-          />
+          <IconComponent className="w-5 h-5" strokeWidth={2.5} />
         </div>
 
-        {/* Text Details */}
         <div className="space-y-1.5 flex-1 min-w-0">
-          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-            <span
-              className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded border border-black shadow-[1px_1px_0px_0px_#000] ${missionData.pillBg}`}
-            >
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[10px] font-mono font-black uppercase tracking-wider px-2.5 py-0.5 rounded bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 text-[#2563EB] dark:text-[#93C5FD] border border-[#BFDBFE] dark:border-[#3B82F6]/40">
               {missionData.pillText}
             </span>
-            <span className="text-[10px] font-black uppercase tracking-wider bg-yellow-200 text-black px-2 py-0.5 rounded border border-black shadow-[1px_1px_0px_0px_#000]">
-              {missionData.rewardText}
-            </span>
+            {isAuthenticated && (
+              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-[var(--surface-subtle)] text-[#047857] dark:text-[#6EE7B7] border border-[var(--border)]">
+                LV.{levelInfo.level} {levelInfo.title} •{" "}
+                {levelInfo.xpToNext > 0
+                  ? `${levelInfo.xpToNext} XP to next`
+                  : "Max Level"}
+              </span>
+            )}
           </div>
 
-          <h3 className="font-black text-black text-sm sm:text-base md:text-xl tracking-tight leading-snug">
+          <h3 className="font-black text-[var(--ink-heading)] text-base sm:text-lg md:text-xl tracking-tight leading-snug">
             {missionData.headline}
           </h3>
 
-          <p className="text-xs sm:text-sm md:text-base font-medium text-stone-700 max-w-xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[var(--ink-muted)] max-w-2xl leading-relaxed">
             {missionData.subtitle}
           </p>
         </div>
       </div>
 
-      {/* CTA Button */}
-      <div className="flex-shrink-0 md:self-center mt-2 md:mt-0 w-full md:w-auto">
-        <Link href={missionData.href} className="w-full md:w-auto block">
-          <Button
-            variant="primary"
-            size="md"
-            className="w-full md:w-auto font-black shadow-[3px_3px_0px_0px_#000] border-2 border-black hover:translate-x-0.5 hover:-translate-y-0.5 transition-transform flex items-center gap-2 justify-center py-2.5 sm:py-3 text-xs sm:text-sm md:text-base"
+      <div className="flex-shrink-0 w-full md:w-auto">
+        <Link href={missionData.href} className="block w-full md:w-auto">
+          <button
+            type="button"
+            className="w-full md:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#090D16] dark:border-[#60A5FA] shadow-[0_3px_0_0_#090D16] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none font-black text-sm cursor-pointer transition-all whitespace-nowrap"
           >
             <span>{missionData.buttonText}</span>
-          </Button>
+            <ArrowRight className="w-4 h-4" strokeWidth={2.5} />
+          </button>
         </Link>
       </div>
-    </motion.div>
+    </div>
   );
 }

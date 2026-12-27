@@ -1,13 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
+import { CheckCircle2, Shuffle, Flame } from "lucide-react";
 import type { Chapter, Flashcard } from "@/lib/schema";
 import { cn } from "@/lib/utils";
 import { toBengaliDigits } from "@/lib/topicUtils";
+import { useGameStore } from "@/stores/gameStore";
 
-// ─── Helpers ──────────────────────────────────────────────────────────────────
-
-/** Pulls flashcards from topic-15 (RAPID REVISION FLASHCARDS) or fallbacks across chapter. */
 function getFlashcards(chapter: Chapter): Flashcard[] {
   for (const section of chapter.sections) {
     for (const topic of section.topics) {
@@ -20,70 +19,140 @@ function getFlashcards(chapter: Chapter): Flashcard[] {
       }
     }
   }
-  // Fallback: collect all flashcards across the chapter
   return chapter.sections.flatMap((s) =>
     s.topics.flatMap((t) => t.flashcards ?? []),
   );
 }
 
-// ─── Empty State ──────────────────────────────────────────────────────────────
-
 function EmptyState() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[40vh] gap-4 text-center p-6 bg-[#fffdf7] border-[3px] border-black rounded-2xl shadow-[6px_6px_0px_0px_#000] max-w-md mx-auto">
+    <div className="flex flex-col items-center justify-center min-h-[40vh] gap-4 text-center p-6 bg-[var(--surface)] border border-[var(--border)] rounded-2xl max-w-md mx-auto">
       <span className="text-5xl">🃏</span>
-      <h2 className="font-black text-2xl text-stone-900">No Flashcards Yet</h2>
-      <p className="text-stone-600 font-semibold text-sm">
+      <h2 className="font-black text-2xl text-[var(--ink-heading)]">
+        No Flashcards Yet
+      </h2>
+      <p className="text-[var(--ink-muted)] font-medium text-sm">
         There are no practice cards currently available for this chapter.
       </p>
     </div>
   );
 }
 
-// ─── Practice Mode ────────────────────────────────────────────────────────────
-
 interface PracticeModeProps {
   chapter: Chapter;
 }
 
 export function PracticeMode({ chapter }: PracticeModeProps) {
-  const flashcards = getFlashcards(chapter);
-  const totalCards = flashcards.length;
-
+  const baseCards = useMemo(() => getFlashcards(chapter), [chapter]);
+  const [deck, setDeck] = useState<Flashcard[]>(baseCards);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isFlipped, setIsFlipped] = useState(false);
+  const [sessionStreak, setSessionStreak] = useState(0);
+
+  const masteredFlashcardIds = useGameStore((s) => s.masteredFlashcardIds);
+  const masterFlashcard = useGameStore((s) => s.masterFlashcard);
+
+  const totalCards = deck.length;
+
+  const handleFlip = useCallback(() => setIsFlipped((prev) => !prev), []);
+
+  const handlePrevious = useCallback(() => {
+    setIsFlipped(false);
+    setCurrentIndex((prev) => Math.max(0, prev - 1));
+  }, []);
+
+  const handleNext = useCallback(() => {
+    setIsFlipped(false);
+    setCurrentIndex((prev) => Math.min(totalCards - 1, prev + 1));
+  }, [totalCards]);
+
+  function handleShuffle() {
+    const copy = [...deck];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j]!, copy[i]!];
+    }
+    setDeck(copy);
+    setCurrentIndex(0);
+    setIsFlipped(false);
+  }
+
+  // Keyboard shortcuts: ArrowLeft / ArrowRight / Space
+  useEffect(() => {
+    if (totalCards === 0) return;
+    function onKeyDown(e: KeyboardEvent) {
+      if (
+        e.target instanceof HTMLInputElement ||
+        e.target instanceof HTMLTextAreaElement
+      ) {
+        return;
+      }
+      if (e.key === "ArrowRight") handleNext();
+      else if (e.key === "ArrowLeft") handlePrevious();
+      else if (e.key === " ") {
+        e.preventDefault();
+        handleFlip();
+      }
+    }
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [totalCards, handleNext, handlePrevious, handleFlip]);
 
   if (totalCards === 0) {
     return <EmptyState />;
   }
 
-  const currentCard = flashcards[currentIndex];
+  const currentCard = deck[currentIndex]!;
+  const canonicalCardId = `${chapter.id}::${currentCard.id}`;
+  const isMastered =
+    masteredFlashcardIds.includes(canonicalCardId) ||
+    masteredFlashcardIds.includes(currentCard.id);
 
-  function handleFlip() {
-    setIsFlipped((prev) => !prev);
-  }
-
-  function handlePrevious() {
-    setIsFlipped(false);
-    setCurrentIndex((prev) => Math.max(0, prev - 1));
-  }
-
-  function handleNext() {
-    setIsFlipped(false);
-    setCurrentIndex((prev) => Math.min(totalCards - 1, prev + 1));
+  function handleMaster() {
+    masterFlashcard(canonicalCardId);
+    setSessionStreak((s) => s + 1);
   }
 
   return (
-    <div className="max-w-2xl mx-auto pt-12 sm:pt-16 pb-6">
-      {/* ── 3D Tap-to-Flip Viewer Container ── */}
+    <div className="max-w-2xl mx-auto pt-4 sm:pt-8 pb-6 space-y-5">
+      {/* Top deck status & shuffle */}
+      <div className="flex items-center justify-between gap-2 px-1">
+        <div className="flex items-center gap-2">
+          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-xs font-mono font-bold text-[var(--ink-heading)]">
+            {toBengaliDigits(currentIndex + 1)} / {toBengaliDigits(totalCards)}
+          </span>
+          {sessionStreak > 0 && (
+            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFFBEB] dark:bg-[#78350F]/45 border border-[#F59E0B] text-xs font-mono font-black text-[#B45309] dark:text-[#FCD34D]">
+              <Flame className="w-3.5 h-3.5 text-[#EF4444] fill-[#EF4444]" />
+              {sessionStreak} streak
+            </span>
+          )}
+        </div>
+
+        <button
+          type="button"
+          onClick={handleShuffle}
+          className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-bold text-[var(--ink-heading)] cursor-pointer transition-colors"
+        >
+          <Shuffle className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+          <span>Shuffle</span>
+        </button>
+      </div>
+
+      {/* ── 3D Tap-to-Flip Card ── */}
       <div
         onClick={handleFlip}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            handleFlip();
+          }
+        }}
         role="button"
         tabIndex={0}
         aria-label="Tap to flip card"
-        className="relative w-full max-w-2xl mx-auto h-[320px] sm:h-[360px] [perspective:1000px] cursor-pointer select-none"
+        className="relative w-full mx-auto h-[320px] sm:h-[360px] [perspective:1000px] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-2xl"
       >
-        {/* Rotating canvas */}
         <div
           style={{
             transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)",
@@ -94,104 +163,132 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
             isFlipped && "[transform:rotateY(180deg)]",
           )}
         >
-          {/* ── Front Face (Question) ── */}
+          {/* Front Face (Question) */}
           <div
             style={{ backfaceVisibility: "hidden" }}
-            className="absolute inset-0 w-full h-full [backface-visibility:hidden] bg-[#fffdf7] border-[3px] border-black rounded-2xl shadow-[6px_6px_0px_0px_#000] p-6 sm:p-8 flex flex-col justify-between select-none overflow-hidden"
+            className="absolute inset-0 w-full h-full [backface-visibility:hidden] bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-2xl p-6 sm:p-8 flex flex-col justify-between select-none overflow-hidden"
           >
-            {/* Top accent border */}
-            <div className="absolute top-0 left-0 right-0 h-2 bg-yellow-400 border-b-2 border-black" />
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#2563EB]" />
 
-            {/* Top header row */}
             <div className="flex items-center justify-between pt-1">
-              <span className="bg-amber-300 text-stone-950 font-black text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-black shadow-[2px_2px_0px_0px_#000] uppercase tracking-wider">
-                কার্ড {toBengaliDigits(currentIndex + 1)} /{" "}
-                {toBengaliDigits(totalCards)}
+              <span className="bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 text-[#2563EB] dark:text-[#93C5FD] font-mono font-black text-xs px-3 py-1 rounded-lg border border-[#BFDBFE] dark:border-[#3B82F6]/40 uppercase tracking-wider">
+                QUESTION
               </span>
-              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider bg-yellow-200 text-stone-950 px-2.5 py-1 rounded-md border-2 border-black shadow-[1px_1px_0px_0px_#000]">
-                উল্টাতে ট্যাপ করুন 🔄
+              <span className="text-[11px] font-mono font-bold bg-[var(--surface-subtle)] text-[var(--ink-muted)] px-2.5 py-1 rounded-md border border-[var(--border)]">
+                Space / Tap 🔄
               </span>
             </div>
 
-            {/* Center: Question Text */}
             <div className="my-auto flex items-center justify-center text-center px-2 sm:px-6">
-              <p className="text-xl md:text-2xl font-black text-stone-900 text-center leading-snug">
+              <p className="text-lg sm:text-xl md:text-2xl font-black text-[var(--ink-heading)] text-center leading-snug">
                 {currentCard.question}
               </p>
             </div>
 
-            {/* Bottom hint pill */}
-            <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-1 text-[11px] sm:text-xs font-black text-stone-600 pt-2.5 sm:pt-3 border-t-2 border-black/20 text-center sm:text-left">
-              <span className="text-stone-700">
-                ⚡ উত্তর দেখতে কার্ডে ট্যাপ করুন
-              </span>
-              <span className="text-rose-600 uppercase tracking-wider font-black">
-                কার্ড ফ্লিপ করুন 👆
+            <div className="flex items-center justify-between text-xs font-bold text-[var(--ink-muted)] pt-2.5 border-t border-[var(--border)]">
+              <span>⚡ উত্তর দেখতে কার্ডে ট্যাপ করুন</span>
+              <span className="text-[#2563EB] dark:text-[#60A5FA] font-black">
+                ফ্লিপ করুন 👆
               </span>
             </div>
           </div>
 
-          {/* ── Back Face (Answer) ── */}
+          {/* Back Face (Answer) */}
           <div
             style={{
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
             }}
-            className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-emerald-400 text-stone-950 border-[3px] border-black rounded-2xl shadow-[6px_6px_0px_0px_#000] p-6 sm:p-8 flex flex-col justify-between select-none overflow-hidden"
+            className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[var(--surface-subtle)] text-[var(--ink-body)] border border-[#10B981] shadow-[var(--shadow-card)] rounded-2xl p-6 sm:p-8 flex flex-col justify-between select-none overflow-hidden"
           >
-            {/* Top accent border */}
-            <div className="absolute top-0 left-0 right-0 h-2 bg-yellow-300 border-b-2 border-black" />
+            <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#10B981]" />
 
-            {/* Top header row */}
             <div className="flex items-center justify-between pt-1">
-              <span className="bg-[#fffdf7] text-stone-950 font-black text-xs sm:text-sm px-3 py-1 rounded-lg border-2 border-black shadow-[2px_2px_0px_0px_#000] uppercase tracking-wider">
+              <span className="bg-[#ECFDF5] dark:bg-[#064E3B]/50 text-[#047857] dark:text-[#6EE7B7] font-mono font-black text-xs px-3 py-1 rounded-lg border border-[#A7F3D0] dark:border-[#10B981]/40 uppercase tracking-wider">
                 ✓ সঠিক উত্তর
               </span>
-              <span className="text-[11px] sm:text-xs font-black uppercase tracking-wider bg-yellow-300 text-stone-950 px-2.5 py-1 rounded-md border-2 border-black shadow-[1px_1px_0px_0px_#000]">
-                কার্ড {toBengaliDigits(currentIndex + 1)} /{" "}
+              <span className="text-[11px] font-mono font-bold bg-[var(--surface)] text-[var(--ink-muted)] px-2.5 py-1 rounded-md border border-[var(--border)]">
+                {toBengaliDigits(currentIndex + 1)} /{" "}
                 {toBengaliDigits(totalCards)}
               </span>
             </div>
 
-            {/* Center: Answer Text */}
-            <div className="my-auto flex items-center justify-center text-center px-2 sm:px-6">
-              <p className="text-lg md:text-xl font-black text-stone-950 text-center leading-relaxed">
+            <div className="my-auto flex items-center justify-center text-center px-2 sm:px-6 overflow-y-auto">
+              <p className="text-base sm:text-lg md:text-xl font-bold text-[var(--ink-heading)] text-center leading-relaxed">
                 {currentCard.answer}
               </p>
             </div>
 
-            {/* Bottom hint */}
-            <div className="flex flex-col sm:flex-row items-center sm:justify-between gap-1 text-[11px] sm:text-xs font-black text-stone-900 pt-2.5 sm:pt-3 border-t-2 border-black/20 text-center sm:text-left">
+            <div className="flex items-center justify-between text-xs font-bold text-[var(--ink-muted)] pt-2.5 border-t border-[var(--border)]">
               <span>প্রশ্ন দেখতে আবার ট্যাপ করুন 🔄</span>
-              <span className="bg-[#fffdf7] text-stone-950 px-2 py-0.5 rounded border border-black shadow-[1px_1px_0px_0px_#000] uppercase tracking-wider font-black">
-                উল্টাতে ট্যাপ করুন 🔄
+              <span className="text-[#047857] dark:text-[#6EE7B7] font-black">
+                ← / → নেভিগেট
               </span>
             </div>
           </div>
         </div>
       </div>
 
-      {/* ── Arcade Navigation Controls Below Card ── */}
-      <div className="mt-6 sm:mt-8 flex items-center justify-center gap-2 sm:gap-4">
+      {/* Progress Dots */}
+      <div className="flex items-center justify-center gap-1.5 flex-wrap px-2">
+        {deck.slice(0, 20).map((card, i) => {
+          const cardMastered =
+            masteredFlashcardIds.includes(`${chapter.id}::${card.id}`) ||
+            masteredFlashcardIds.includes(card.id);
+          return (
+            <button
+              key={card.id}
+              type="button"
+              aria-label={`Go to card ${i + 1}`}
+              onClick={() => {
+                setIsFlipped(false);
+                setCurrentIndex(i);
+              }}
+              className={cn(
+                "h-2 rounded-full transition-all cursor-pointer",
+                i === currentIndex
+                  ? "w-6 bg-[#2563EB]"
+                  : cardMastered
+                    ? "w-2 bg-[#10B981]"
+                    : "w-2 bg-[var(--border-strong)]",
+              )}
+            />
+          );
+        })}
+      </div>
+
+      {/* Controls & Mastery */}
+      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
         <button
           type="button"
           disabled={currentIndex === 0}
           onClick={handlePrevious}
-          className="bg-stone-200 hover:bg-stone-300 disabled:opacity-40 disabled:cursor-not-allowed text-black font-black text-xs sm:text-sm md:text-base px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-xl border-[3px] border-black shadow-[3px_3px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2"
+          className="min-h-[44px] bg-[var(--surface)] hover:bg-[var(--surface-subtle)] disabled:opacity-40 disabled:cursor-not-allowed text-[var(--ink-heading)] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-[var(--border)] transition-colors cursor-pointer flex items-center gap-1.5"
         >
           <span>←</span>
           <span>পূর্ববর্তী</span>
         </button>
 
-        <span className="text-xs sm:text-sm font-black text-stone-900 bg-[#fffdf7] px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000]">
-          {toBengaliDigits(currentIndex + 1)} / {toBengaliDigits(totalCards)}
-        </span>
+        <button
+          type="button"
+          disabled={isMastered}
+          onClick={handleMaster}
+          className={cn(
+            "min-h-[44px] px-4 py-2.5 rounded-xl border font-black text-xs sm:text-sm flex items-center gap-1.5 transition-all",
+            isMastered
+              ? "bg-[#ECFDF5] dark:bg-[#064E3B]/45 text-[#047857] dark:text-[#6EE7B7] border-[#A7F3D0] dark:border-[#10B981]/40 cursor-default"
+              : "bg-[#10B981] hover:bg-[#059669] text-[#090D16] border-[#090D16] shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none cursor-pointer",
+          )}
+        >
+          <CheckCircle2 className="w-4 h-4" strokeWidth={2.5} />
+          <span>{isMastered ? "মাস্টার্ড ✓" : "মনে আছে (+৫ XP)"}</span>
+        </button>
 
         <button
           type="button"
           disabled={currentIndex === totalCards - 1}
           onClick={handleNext}
-          className="bg-amber-400 hover:bg-amber-300 disabled:opacity-40 disabled:cursor-not-allowed text-black font-black text-xs sm:text-sm md:text-base px-4 sm:px-6 py-2 sm:py-2.5 rounded-xl border-[3px] border-black shadow-[3px_3px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer flex items-center gap-1.5 sm:gap-2"
+          className="min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-[#090D16] dark:border-[#60A5FA] shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer flex items-center gap-1.5"
         >
           <span>পরবর্তী</span>
           <span>→</span>

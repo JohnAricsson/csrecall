@@ -1,20 +1,38 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, Clock, Trophy, CheckCircle2 } from "lucide-react";
+import {
+  ArrowLeft,
+  Clock,
+  Trophy,
+  CheckCircle2,
+  Sparkles,
+  Maximize2,
+  Minimize2,
+} from "lucide-react";
 import dynamic from "next/dynamic";
 import type { Chapter } from "@/lib/schema";
-import { LearnMode } from "./LearnMode";
+import { LearnMode, type ReadingFontSize } from "./LearnMode";
+import { renderInteractiveTopicModule } from "@/components/interactive/InteractiveRegistry";
+import { Tabs, type TabOption } from "@/components/ui/Tabs";
+import { Modal } from "@/components/ui/Modal";
+import { cn } from "@/lib/utils";
+import { useGameStore } from "@/stores/gameStore";
+import {
+  toBengaliDigits,
+  getLearnableTopics,
+  isTopicCompleted,
+} from "@/lib/topicUtils";
 
 const PracticeMode = dynamic(
   () => import("./PracticeMode").then((m) => m.PracticeMode),
   {
     loading: () => (
-      <div className="flex justify-center items-center py-16 text-stone-500 font-bold text-sm">
+      <div className="flex justify-center items-center py-16 text-[var(--ink-muted)] font-bold text-sm">
         ফ্ল্যাশকার্ড লোড হচ্ছে...
       </div>
     ),
@@ -25,140 +43,20 @@ const TrapsMode = dynamic(
   () => import("./TrapsMode").then((m) => m.TrapsMode),
   {
     loading: () => (
-      <div className="flex justify-center items-center py-16 text-stone-500 font-bold text-sm">
+      <div className="flex justify-center items-center py-16 text-[var(--ink-muted)] font-bold text-sm">
         ট্র্যাপস লোড হচ্ছে...
       </div>
     ),
   },
 );
-import { cn } from "@/lib/utils";
-import { useGameStore } from "@/stores/gameStore";
-import { Button } from "@/components/ui/Button";
-import { toBengaliDigits } from "@/lib/topicUtils";
-
-// ─── Types ────────────────────────────────────────────────────────────────────
 
 type Mode = "learn" | "practice" | "traps";
-
-const MODES: { id: Mode; label: string; emoji: string }[] = [
-  { id: "learn", label: "শিখুন", emoji: "📖" },
-  { id: "practice", label: "প্র্যাকটিস", emoji: "🗂️" },
-  { id: "traps", label: "ট্র্যাপস", emoji: "🪤" },
-];
-
-// ─── Mode Switcher ────────────────────────────────────────────────────────────
-
-function ModeSwitcher({
-  active,
-  isGuest,
-  onChange,
-  onLockedClick,
-}: {
-  active: Mode;
-  isGuest: boolean;
-  onChange: (m: Mode) => void;
-  onLockedClick: (m: Mode) => void;
-}) {
-  return (
-    <div className="flex items-center justify-center sm:justify-start gap-1 sm:gap-2 w-full sm:w-auto bg-stone-100 p-1 border-2 border-black rounded-xl">
-      {MODES.map(({ id, label, emoji }) => {
-        const isActive = active === id;
-        const isLocked = isGuest && (id === "practice" || id === "traps");
-
-        return (
-          <button
-            key={id}
-            type="button"
-            onClick={() => {
-              if (isLocked) {
-                onLockedClick(id);
-              } else {
-                onChange(id);
-              }
-            }}
-            className={cn(
-              "relative px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-lg text-xs sm:text-sm font-bold sm:font-black transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-400 cursor-pointer flex-1 sm:flex-initial text-center justify-center",
-              isActive && !isLocked
-                ? "bg-amber-300 text-black font-black border-2 border-black shadow-[2px_2px_0px_0px_#000]"
-                : isLocked
-                  ? "text-stone-500 opacity-70 hover:opacity-100 border-2 border-dashed border-stone-400"
-                  : "text-stone-700 hover:text-black border-2 border-transparent",
-            )}
-          >
-            <span className="relative z-10 flex items-center justify-center gap-1 sm:gap-1.5 font-bold sm:font-black">
-              <span>{isLocked ? "🔒" : emoji}</span>
-              <span>{label}</span>
-            </span>
-          </button>
-        );
-      })}
-    </div>
-  );
-}
-
-// ─── Comic-Arcade Unlock Modal ────────────────────────────────────────────────
-
-interface UnlockModalProps {
-  chapterId: string;
-  onClose: () => void;
-}
-
-function UnlockModal({ chapterId, onClose }: UnlockModalProps) {
-  return (
-    <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4">
-      <motion.div
-        initial={{ opacity: 0, scale: 0.92, y: 16 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        exit={{ opacity: 0, scale: 0.92, y: 16 }}
-        transition={{ type: "spring", stiffness: 320, damping: 26 }}
-        className="w-full max-w-md"
-      >
-        <div className="bg-[#fffdf7] border-[3px] border-black shadow-[6px_6px_0px_0px_#000] rounded-2xl p-4 sm:p-6 md:p-8 max-w-md mx-auto text-stone-900 space-y-4">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-yellow-300 border-2 border-black flex items-center justify-center text-2xl shadow-[2px_2px_0px_0px_#000] flex-shrink-0">
-              🔒
-            </div>
-            <div>
-              <span className="text-[10px] font-black uppercase tracking-wider bg-rose-500 text-white px-2 py-0.5 rounded border border-black shadow-[1px_1px_0px_0px_#000]">
-                সদস্যদের জন্য
-              </span>
-              <h3 className="font-black text-lg sm:text-xl text-black leading-tight mt-1">
-                ⚡ প্লেয়ার সাইন-ইন প্রয়োজন
-              </h3>
-            </div>
-          </div>
-
-          <p className="text-stone-800 text-sm font-semibold leading-relaxed">
-            সাইন ইন করে আপনার XP ট্র্যাক করুন, ডেইলি স্ট্রিক তৈরি করুন,
-            ফ্ল্যাশকার্ড আনলক করুন এবং ইন্টারভিউ ট্র্যাপস প্র্যাকটিস করুন।
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-2">
-            <Link
-              href={`/login?callbackUrl=/chapter/${chapterId}`}
-              className="w-full sm:flex-1 text-center bg-amber-400 hover:bg-amber-300 text-black font-black border-2 border-black shadow-[3px_3px_0px_0px_#000] px-4 py-2 rounded-xl cursor-pointer active:translate-x-[2px] active:translate-y-[2px] transition-all"
-            >
-              লগইন / রেজিস্টার
-            </Link>
-            <button
-              type="button"
-              onClick={onClose}
-              className="w-full sm:w-auto bg-stone-200 hover:bg-stone-300 border-2 border-black text-black font-bold px-4 py-2 rounded-xl cursor-pointer transition-colors"
-            >
-              পড়া চালিয়ে যান
-            </button>
-          </div>
-        </div>
-      </motion.div>
-    </div>
-  );
-}
-
-// ─── Chapter Arena ────────────────────────────────────────────────────────────
 
 interface ChapterArenaProps {
   chapter: Chapter;
 }
+
+const FONT_SIZES: ReadingFontSize[] = ["sm", "md", "lg"];
 
 export function ChapterArena({ chapter }: ChapterArenaProps) {
   const { status } = useSession();
@@ -168,17 +66,33 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
   const router = useRouter();
 
   const [showUnlockModal, setShowUnlockModal] = useState(false);
+  const [readProgress, setReadProgress] = useState(0);
+  const [chapterToast, setChapterToast] = useState(false);
+  const [fontSize, setFontSize] = useState<ReadingFontSize>("md");
+  const [focusMode, setFocusMode] = useState(false);
 
   const completedChapterIds = useGameStore((s) => s.completedChapterIds);
+  const completedTopics = useGameStore((s) => s.completedTopics);
   const completeChapter = useGameStore((s) => s.completeChapter);
   const isChapterCompleted = completedChapterIds.includes(chapter.id);
 
   // Access Gating Rule: Guest users cannot access chapters beyond Chapter 2
   const isLockedForGuest = isGuest && chapter.chapterNumber > 2;
 
+  const learnableTopics = useMemo(
+    () => getLearnableTopics(chapter),
+    [chapter],
+  );
+  const completedCount = useMemo(
+    () =>
+      learnableTopics.filter((t) =>
+        isTopicCompleted(completedTopics, chapter.id, t.id),
+      ).length,
+    [learnableTopics, completedTopics, chapter.id],
+  );
+
   const rawMode = searchParams.get("mode") ?? "learn";
 
-  // If unauthenticated guest lands on ?mode=practice or ?mode=traps, default to learn
   const activeMode: Mode =
     isGuest && (rawMode === "practice" || rawMode === "traps")
       ? "learn"
@@ -186,13 +100,44 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
         ? rawMode
         : "learn";
 
-  // Direct URL protection: trigger modal when guest lands on locked mode
   useEffect(() => {
     if (isGuest && (rawMode === "practice" || rawMode === "traps")) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setShowUnlockModal(true);
     }
   }, [isGuest, rawMode]);
+
+  // Smooth reading-progress bar tracker
+  useEffect(() => {
+    const onScroll = () => {
+      const doc = document.documentElement;
+      const total = doc.scrollHeight - doc.clientHeight;
+      if (total <= 0) {
+        setReadProgress(0);
+      } else {
+        setReadProgress(Math.min(1, Math.max(0, window.scrollY / total)));
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [activeMode]);
+
+  const modeOptions: TabOption<Mode>[] = [
+    { id: "learn", label: "শিখুন", icon: <span>📖</span> },
+    {
+      id: "practice",
+      label: "প্র্যাকটিস",
+      icon: <span>{isGuest ? "🔒" : "🗂️"}</span>,
+      locked: isGuest,
+    },
+    {
+      id: "traps",
+      label: "ট্র্যাপস",
+      icon: <span>{isGuest ? "🔒" : "🪤"}</span>,
+      locked: isGuest,
+    },
+  ];
 
   function handleModeChange(mode: Mode) {
     const params = new URLSearchParams(searchParams.toString());
@@ -212,49 +157,30 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
     }
   }
 
-  async function handleMasterChapter() {
+  function stepFontSize(delta: -1 | 1) {
+    const idx = FONT_SIZES.indexOf(fontSize);
+    const next = FONT_SIZES[Math.min(FONT_SIZES.length - 1, Math.max(0, idx + delta))];
+    if (next) setFontSize(next);
+  }
+
+  function handleMasterChapter() {
     if (status !== "authenticated") {
       setShowUnlockModal(true);
       return;
     }
 
-    if (isChapterCompleted) {
-      return;
-    }
+    if (isChapterCompleted) return;
 
     completeChapter(chapter.id);
+    setChapterToast(true);
+    setTimeout(() => setChapterToast(false), 3200);
 
-    try {
-      const nextChapters = Array.from(
-        new Set([...completedChapterIds, chapter.id]),
-      );
-      const nextXp = useGameStore.getState().xp || 0;
-
-      await fetch("/api/user/progress", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          xp: nextXp,
-          streakDays: useGameStore.getState().streakDays || 0,
-          completedChapterIds: nextChapters,
-          completedTopics: useGameStore.getState().completedTopics || [],
-          defusedTraps: useGameStore.getState().defusedTrapIds || [],
-          masteredFlashcards:
-            useGameStore.getState().masteredFlashcardIds || [],
-        }),
-      });
-    } catch (err) {
-      console.error("Failed to sync progress:", err);
-    }
-
-    // Multi-colored arcade confetti burst
     void import("canvas-confetti").then(({ default: confetti }) => {
       confetti({
-        particleCount: 150,
-        spread: 100,
-        origin: { y: 0.6 },
-        colors: ["#facc15", "#fb7185", "#34d399", "#38bdf8"],
-        scalar: 1.2,
+        particleCount: 110,
+        spread: 85,
+        origin: { y: 0.65 },
+        colors: ["#2563EB", "#06B6D4", "#10B981", "#F59E0B"],
         disableForReducedMotion: true,
       });
     });
@@ -263,33 +189,35 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
   if (isLockedForGuest) {
     return (
       <div className="min-h-[80vh] flex items-center justify-center p-4 relative overflow-hidden">
-        <div className="relative z-10 max-w-md w-full bg-[#fffdf7] p-6 sm:p-8 rounded-2xl border-[3px] border-black shadow-[8px_8px_0px_0px_#000] text-center space-y-5">
-          <div className="w-16 h-16 rounded-2xl bg-yellow-300 border-[3px] border-black flex items-center justify-center text-3xl mx-auto shadow-[3px_3px_0px_0px_#000]">
+        <div className="relative z-10 max-w-md w-full bg-[var(--surface)] p-6 sm:p-8 rounded-2xl border border-[var(--border-strong)] shadow-[var(--shadow-card)] text-center space-y-5 text-[var(--ink-body)]">
+          <div className="w-16 h-16 rounded-2xl bg-[#FFFBEB] dark:bg-[#78350F]/45 border border-[#F59E0B] flex items-center justify-center text-3xl mx-auto">
             🔒
           </div>
           <div>
-            <span className="text-[10px] font-black uppercase tracking-wider text-black bg-yellow-300 px-2 py-0.5 rounded border border-black shadow-[1px_1px_0px_0px_#000]">
+            <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#2563EB] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 px-2.5 py-0.5 rounded border border-[#BFDBFE]">
               MEMBER EXCLUSIVE
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-black mt-2">
+            <h2 className="text-2xl sm:text-3xl font-black text-[var(--ink-heading)] mt-2">
               Level {chapter.chapterNumber} is Locked
             </h2>
-            <p className="text-stone-800 text-sm font-bold mt-1 leading-relaxed">
+            <p className="text-[var(--ink-muted)] text-sm font-medium mt-1 leading-relaxed">
               Guest access is limited to Chapters 1 and 2. Sign in with a free
               account to unlock all 12 chapters, flashcard decks, and cloud
               progress tracking.
             </p>
           </div>
-          <div className="flex flex-col gap-3 pt-2">
-            <Link href={`/login?callbackUrl=/chapter/${chapter.id}`}>
-              <Button variant="accent" className="w-full">
-                Sign In to Unlock &rarr;
-              </Button>
+          <div className="flex flex-col gap-2.5 pt-2">
+            <Link
+              href={`/login?callbackUrl=/chapter/${chapter.id}`}
+              className="w-full min-h-[44px] inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#090D16] shadow-[0_3px_0_0_#090D16] font-black text-sm"
+            >
+              Sign In to Unlock →
             </Link>
-            <Link href="/">
-              <Button variant="ghost" className="w-full">
-                Back to Quest Map
-              </Button>
+            <Link
+              href="/"
+              className="w-full min-h-[44px] inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-[var(--surface-subtle)] text-[var(--ink-heading)] border border-[var(--border)] font-bold text-sm"
+            >
+              Back to Quest Map
             </Link>
           </div>
         </div>
@@ -298,72 +226,232 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
   }
 
   return (
-    <div className="min-h-screen pt-4 sm:pt-6 pb-20 relative overflow-hidden">
-      {/* ── Unlock Modal ────────────────────────────────────────────────────── */}
+    <div className="min-h-screen pt-2 sm:pt-3 pb-20 relative">
+      {/* ── Accessible Unlock Modal ── */}
+      <Modal
+        open={showUnlockModal}
+        onClose={handleDismissModal}
+        title="Sign in required"
+      >
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <div className="w-12 h-12 rounded-xl bg-[#FFFBEB] dark:bg-[#78350F]/45 border border-[#F59E0B] flex items-center justify-center text-2xl shrink-0">
+              🔒
+            </div>
+            <div>
+              <span className="text-[10px] font-mono font-black uppercase tracking-wider bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 text-[#2563EB] dark:text-[#93C5FD] px-2 py-0.5 rounded border border-[#BFDBFE]">
+                সদস্যদের জন্য
+              </span>
+              <h3 className="font-black text-lg sm:text-xl text-[var(--ink-heading)] leading-tight mt-1">
+                ⚡ প্লেয়ার সাইন-ইন প্রয়োজন
+              </h3>
+            </div>
+          </div>
+
+          <p className="text-[var(--ink-muted)] text-sm font-medium leading-relaxed">
+            সাইন ইন করে আপনার XP ট্র্যাক করুন, ডেইলি স্ট্রিক তৈরি করুন,
+            ফ্ল্যাশকার্ড আনলক করুন এবং ইন্টারভিউ ট্র্যাপস প্র্যাকটিস করুন।
+          </p>
+
+          <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-2">
+            <Link
+              href={`/login?callbackUrl=/chapter/${chapter.id}`}
+              className="w-full sm:flex-1 min-h-[44px] inline-flex items-center justify-center bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-black border border-[#090D16] shadow-[0_3px_0_0_#090D16] px-4 py-2 rounded-xl cursor-pointer transition-all"
+            >
+              লগইন / রেজিস্টার
+            </Link>
+            <button
+              type="button"
+              onClick={handleDismissModal}
+              className="w-full sm:w-auto min-h-[44px] bg-[var(--surface-subtle)] border border-[var(--border)] text-[var(--ink-heading)] font-bold px-4 py-2 rounded-xl cursor-pointer transition-colors"
+            >
+              পড়া চালিয়ে যান
+            </button>
+          </div>
+        </div>
+      </Modal>
+
+      {/* ── Lightweight Chapter-Clear Celebration Toast ── */}
       <AnimatePresence>
-        {showUnlockModal && (
-          <UnlockModal chapterId={chapter.id} onClose={handleDismissModal} />
+        {chapterToast && (
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 16, scale: 0.96 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-[#10B981] text-[#090D16] border border-[#090D16] shadow-[0_4px_0_0_#090D16] font-black text-sm flex items-center gap-2"
+          >
+            <Sparkles className="w-4 h-4" />
+            <span>চ্যাপ্টার সম্পন্ন! +১০০ XP অর্জিত 🎉</span>
+          </motion.div>
         )}
       </AnimatePresence>
 
-      {/* ── Secondary Control Bar (Floating Neo-Brutalist Panel, offset from Navbar) ── */}
-      <div className="sticky top-16 sm:top-20 md:top-24 z-30 px-3.5 sm:px-6 mb-4 sm:mb-5">
-        <div className="bg-[#fffdf7] text-stone-900 border-[3px] border-black shadow-[4px_4px_0px_0px_#000] rounded-2xl p-2.5 sm:p-3 md:p-3.5 max-w-5xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
-          {/* Back + title row */}
-          <div className="flex items-center gap-3 flex-1 min-w-0">
-            <Link
-              href="/"
-              className="flex-shrink-0 flex items-center gap-1.5 text-xs sm:text-sm font-black text-black hover:text-rose-600 transition-colors group cursor-pointer bg-yellow-300 hover:bg-yellow-400 px-3 py-1.5 rounded-xl border-2 border-black shadow-[2px_2px_0px_0px_#000]"
-            >
-              <ArrowLeft
-                className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"
-                strokeWidth={3}
-              />
-              <span>BACK</span>
-            </Link>
-
-            <div className="w-0.5 h-6 bg-black flex-shrink-0" />
-
-            <h1 className="font-black text-stone-900 text-base sm:text-lg leading-tight truncate flex items-center gap-2">
-              {chapter.title}
-              {isChapterCompleted && (
-                <Trophy className="w-5 h-5 text-amber-500 flex-shrink-0" />
-              )}
-            </h1>
-
-            <span className="flex-shrink-0 hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border-2 border-black bg-[#fffdf7] text-stone-900 text-xs font-black shadow-[1px_1px_0px_0px_#000]">
-              <Clock className="w-3.5 h-3.5 text-stone-900" />
-              ⏱️ {toBengaliDigits(chapter.estimatedMinutes)} মিনিট
-            </span>
+      {/* ── Sticky Chapter Control Bar with Reading Progress + Study Tools ── */}
+      <div className="sticky top-[62px] sm:top-[68px] z-30 px-3.5 sm:px-6 mb-5">
+        <div
+          className={cn(
+            "relative overflow-hidden bg-[var(--surface-elevated)] backdrop-blur-md text-[var(--ink-body)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-2xl p-2.5 sm:p-3.5 mx-auto flex flex-col gap-2.5 transition-all",
+            focusMode ? "max-w-[840px]" : "max-w-[1220px]",
+          )}
+        >
+          {/* Reading-progress bar along bottom edge */}
+          <div
+            aria-hidden="true"
+            className="absolute bottom-0 left-0 right-0 h-[3px] bg-[var(--surface-subtle)]"
+          >
+            <div
+              className="h-full bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#10B981] origin-left transition-transform duration-75"
+              style={{ transform: `scaleX(${readProgress})` }}
+            />
           </div>
 
-          {/* Mode switcher */}
-          <div className="flex-shrink-0 cursor-pointer w-full sm:w-auto flex justify-center sm:justify-end">
-            <ModeSwitcher
-              active={activeMode}
-              isGuest={isGuest}
-              onChange={handleModeChange}
-              onLockedClick={() => setShowUnlockModal(true)}
-            />
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4">
+            {/* Back + title + time/progress row */}
+            <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
+              <Link
+                href="/"
+                className="flex-shrink-0 min-h-[38px] flex items-center gap-1.5 text-xs sm:text-sm font-black text-[var(--ink-heading)] hover:text-[#2563EB] hover:border-[#2563EB] transition-colors group cursor-pointer bg-[var(--surface-subtle)] px-3 py-1.5 rounded-xl border border-[var(--border)]"
+              >
+                <ArrowLeft
+                  className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"
+                  strokeWidth={2.5}
+                />
+                <span>MAP</span>
+              </Link>
+
+              <div className="w-px h-6 bg-[var(--border)] flex-shrink-0" />
+
+              <div className="min-w-0 flex-1">
+                <h1 className="font-black text-[var(--ink-heading)] text-sm sm:text-base md:text-lg leading-tight truncate flex items-center gap-2">
+                  <span className="text-[#2563EB] dark:text-[#60A5FA] font-mono text-xs sm:text-sm">
+                    CH {String(chapter.chapterNumber).padStart(2, "0")}
+                  </span>
+                  <span className="truncate">
+                    {chapter.title.replace(
+                      /^[\p{Extended_Pictographic}\uFE0F\s]+/u,
+                      "",
+                    )}
+                  </span>
+                  {isChapterCompleted && (
+                    <Trophy className="w-4 h-4 text-[#F59E0B] flex-shrink-0" />
+                  )}
+                </h1>
+              </div>
+
+              <span className="flex-shrink-0 hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink-muted)] text-xs font-bold">
+                <Clock className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
+                {toBengaliDigits(chapter.estimatedMinutes)} মিনিট
+                <span className="opacity-40">·</span>
+                <span className="text-[#047857] dark:text-[#6EE7B7] font-mono font-black">
+                  {completedCount}/{learnableTopics.length}
+                </span>
+              </span>
+            </div>
+
+            {/* Study Tools (A- / A+ & Focus Mode) + Animated Mode Tabs */}
+            <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+              {activeMode === "learn" && (
+                <div className="flex items-center gap-1.5">
+                  {/* Font Size Controls */}
+                  <div
+                    role="group"
+                    aria-label="Reading font size"
+                    className="inline-flex items-center rounded-xl border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => stepFontSize(-1)}
+                      disabled={fontSize === "sm"}
+                      aria-label="Decrease font size"
+                      title="Decrease text size"
+                      className="min-h-[34px] px-2.5 rounded-lg font-mono font-black text-xs text-[var(--ink-heading)] hover:bg-[var(--surface)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                    >
+                      A-
+                    </button>
+                    <span className="w-px h-4 bg-[var(--border)]" />
+                    <button
+                      type="button"
+                      onClick={() => stepFontSize(1)}
+                      disabled={fontSize === "lg"}
+                      aria-label="Increase font size"
+                      title="Increase text size"
+                      className="min-h-[34px] px-2.5 rounded-lg font-mono font-black text-xs text-[var(--ink-heading)] hover:bg-[var(--surface)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                    >
+                      A+
+                    </button>
+                  </div>
+
+                  {/* Distraction-free Focus Mode */}
+                  <button
+                    type="button"
+                    onClick={() => setFocusMode((f) => !f)}
+                    aria-pressed={focusMode}
+                    title={
+                      focusMode
+                        ? "Exit focus mode (show outline)"
+                        : "Focus mode (hide outline)"
+                    }
+                    className={cn(
+                      "hidden lg:inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-xl border font-bold text-xs cursor-pointer transition-colors",
+                      focusMode
+                        ? "bg-[#2563EB] text-white border-[#090D16]"
+                        : "bg-[var(--surface-subtle)] text-[var(--ink-heading)] border-[var(--border)] hover:border-[#2563EB]",
+                    )}
+                  >
+                    {focusMode ? (
+                      <>
+                        <Minimize2 className="w-3.5 h-3.5" />
+                        <span>Exit Focus</span>
+                      </>
+                    ) : (
+                      <>
+                        <Maximize2 className="w-3.5 h-3.5" />
+                        <span>Focus</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+
+              <Tabs
+                options={modeOptions}
+                active={activeMode}
+                onChange={handleModeChange}
+                onLockedClick={() => setShowUnlockModal(true)}
+                layoutId="chapter-mode-tab"
+                ariaLabel="Chapter study mode"
+                className="flex-1 sm:flex-none"
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      {/* ── Mode content ─────────────────────────────────────────────────────── */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4">
+      {/* ── Mode Content ── */}
+      <div
+        className={cn(
+          "mx-auto px-3.5 sm:px-6 py-2 transition-all",
+          focusMode && activeMode === "learn"
+            ? "max-w-[840px]"
+            : "max-w-[1220px]",
+        )}
+      >
         <AnimatePresence mode="wait">
           {activeMode === "learn" && (
             <motion.div
               key="learn"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
             >
               <LearnMode
                 chapter={chapter}
                 isGuest={isGuest}
+                fontSize={fontSize}
+                focusMode={focusMode}
                 onRequireAuth={() => setShowUnlockModal(true)}
+                renderInteractiveModule={renderInteractiveTopicModule}
               />
             </motion.div>
           )}
@@ -371,10 +459,10 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
           {activeMode === "practice" && (
             <motion.div
               key="practice"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
             >
               <PracticeMode chapter={chapter} />
             </motion.div>
@@ -383,10 +471,10 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
           {activeMode === "traps" && (
             <motion.div
               key="traps"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.18 }}
             >
               <TrapsMode chapter={chapter} />
             </motion.div>
@@ -394,29 +482,26 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
         </AnimatePresence>
 
         {/* ── Chapter Complete Button ── */}
-        <div className="mt-16 text-center">
+        <div className="mt-14 text-center">
           <button
             type="button"
             disabled={isChapterCompleted}
             onClick={handleMasterChapter}
             className={cn(
-              "inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl border-[3px] border-black font-black text-base sm:text-lg uppercase tracking-wider transition-all",
+              "min-h-[52px] inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl border font-black text-base sm:text-lg uppercase tracking-wider transition-all",
               isChapterCompleted
-                ? "bg-emerald-200 text-emerald-950 border-[3px] border-black opacity-90 cursor-default shadow-[3px_3px_0px_0px_#000]"
-                : "bg-emerald-400 hover:bg-emerald-300 text-stone-950 border-[3px] border-black font-black shadow-[4px_4px_0px_0px_#000] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none cursor-pointer hover:-translate-y-0.5",
+                ? "bg-[#ECFDF5] dark:bg-[#064E3B]/45 text-[#047857] dark:text-[#6EE7B7] border-[#A7F3D0] dark:border-[#10B981]/40 cursor-default"
+                : "bg-[#2563EB] hover:bg-[#1D4ED8] text-white border-[#090D16] dark:border-[#60A5FA] shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none cursor-pointer hover:-translate-y-0.5",
             )}
           >
             {isChapterCompleted ? (
               <>
-                <CheckCircle2
-                  className="w-6 h-6 text-emerald-950"
-                  strokeWidth={3}
-                />
+                <CheckCircle2 className="w-6 h-6" strokeWidth={2.5} />
                 <span>✓ চ্যাপ্টার ক্লিয়ার (+১০০ XP)</span>
               </>
             ) : (
               <>
-                <Trophy className="w-6 h-6 text-stone-950" />
+                <Trophy className="w-6 h-6 text-[#F59E0B]" />
                 <span>🏆 চ্যাপ্টার সম্পন্ন (+১০০ XP)</span>
               </>
             )}

@@ -56,6 +56,30 @@
           ]
         },
         {
+          "id": "topic-data-info-knowledge",
+          "title": "Data, Information, Knowledge & CRISP-DM",
+          "explanation": "• Data: Raw, unorganized facts and elements that represent real-world items.\n• Information: Processed data structured with meaning in a specific context.\n• Knowledge: Actionable insights, patterns, and understanding derived from information.\n• CRISP-DM: A standard industry framework for structuring data science and data mining projects.",
+          "tldr": "Raw facts হলো Data, context যোগ হলে Information, আর তা থেকে insights বের করা হলো Knowledge।",
+          "keyPoints": [
+            "Hierarchy: Data → Information → Knowledge.",
+            "CRISP-DM standard phases: Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation, and Deployment.",
+            "Prior Knowledge: Understanding business objectives and problem context helps avoid accepting false or spurious patterns."
+          ],
+          "examples": [
+            "Data: Credit score 720, Income $5000",
+            "Information: Customer has high credit score and stable monthly income",
+            "Knowledge: High credit score customers with stable income are low risk and qualify for lower interest rates"
+          ],
+          "traps": [
+            {
+              "id": "trap-data-vs-info",
+              "statement": "Are data and information the same thing?",
+              "explanation": "No. Data is raw facts without processing, while information is structured and processed data with context.",
+              "category": "conceptual"
+            }
+          ]
+        },
+        {
           "id": "topic-supervised-unsupervised",
           "title": "Supervised vs Unsupervised Learning",
           "explanation": "-Supervised Learning: এখানে labeled data দিয়ে model train করা হয়, যেখানে dataset-এ সঠিক উত্তর (labels বা targets) আগে থেকেই দেওয়া থাকে যাতে model input features এবং সঠিক output-এর সম্পর্ক শিখতে পারে।\n-Unsupervised Learning: এখানে dataset-এ কোনো labels থাকে না; model নিজেই লুকানো patterns, structures বা groups খুঁজে বের করার চেষ্টা করে (যেমন clustering)।",
@@ -169,30 +193,6 @@
               "statement": "Logistic Regression কি regression problem-এর জন্য ব্যবহার করা হয়?",
               "explanation": "নামে Regression থাকলেও, Logistic Regression মূলত classification-এর জন্য ব্যবহৃত হয় — বিশেষ করে binary classification-এ।",
               "category": "interview-gotcha"
-            }
-          ]
-        },
-        {
-          "id": "topic-data-info-knowledge",
-          "title": "Data, Information, Knowledge & CRISP-DM",
-          "explanation": "• Data: Raw, unorganized facts and elements that represent real-world items.\n• Information: Processed data structured with meaning in a specific context.\n• Knowledge: Actionable insights, patterns, and understanding derived from information.\n• CRISP-DM: A standard industry framework for structuring data science and data mining projects.",
-          "tldr": "Raw facts হলো Data, context যোগ হলে Information, আর তা থেকে insights বের করা হলো Knowledge।",
-          "keyPoints": [
-            "Hierarchy: Data → Information → Knowledge.",
-            "CRISP-DM standard phases: Business Understanding, Data Understanding, Data Preparation, Modeling, Evaluation, and Deployment.",
-            "Prior Knowledge: Understanding business objectives and problem context helps avoid accepting false or spurious patterns."
-          ],
-          "examples": [
-            "Data: Credit score 720, Income $5000",
-            "Information: Customer has high credit score and stable monthly income",
-            "Knowledge: High credit score customers with stable income are low risk and qualify for lower interest rates"
-          ],
-          "traps": [
-            {
-              "id": "trap-data-vs-info",
-              "statement": "Are data and information the same thing?",
-              "explanation": "No. Data is raw facts without processing, while information is structured and processed data with context.",
-              "category": "conceptual"
             }
           ]
         }
@@ -676,7 +676,8 @@
               "question": "How does TF-IDF help in NLP classification tasks?",
               "answer": "TF-IDF assigns numerical weights to words by penalizing common ubiquitous words (low IDF) and rewarding distinctive domain words (high IDF), converting unstructured text into clean numerical vectors for machine learning classifiers."
             }
-          ]
+          ],
+          "tldr": "Machine Learning, Overfitting, Evaluation Metrics এবং NLP পাইপলাইন নিয়ে ইন্টারভিউয়ের সাধারণ প্রশ্নোত্তর এখানে একত্রে সাজানো।"
         },
         {
           "id": "topic-flashcards-and-summary",
