@@ -281,7 +281,7 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
           )}
         >
           <CheckCircle2 className="w-4 h-4" strokeWidth={2.5} />
-          <span>{isMastered ? "মাস্টার্ড ✓" : "মনে আছে (+৫ XP)"}</span>
+          <span>{isMastered ? "মাস্টার্ড ✓" : "মনে আছে (+১৫ XP)"}</span>
         </button>
 
         <button
