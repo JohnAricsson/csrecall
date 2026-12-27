@@ -6,13 +6,13 @@ import path from "node:path";
 // Mirrors src/lib/gameConstants.ts getLevelInfo
 const LEVEL_TIERS = [
   { level: 1, title: "CS Freshman", minXp: 0 },
-  { level: 2, title: "Syntax Explorer", minXp: 100 },
-  { level: 3, title: "Pointer Apprentice", minXp: 250 },
-  { level: 4, title: "Algorithm Builder", minXp: 500 },
-  { level: 5, title: "System Debugger", minXp: 850 },
-  { level: 6, title: "Trap Defuser", minXp: 1300 },
-  { level: 7, title: "Architecture Specialist", minXp: 1900 },
-  { level: 8, title: "Interview Grandmaster", minXp: 2600 },
+  { level: 2, title: "Syntax Explorer", minXp: 500 },
+  { level: 3, title: "Pointer Apprentice", minXp: 1000 },
+  { level: 4, title: "Algorithm Builder", minXp: 2000 },
+  { level: 5, title: "System Debugger", minXp: 3500 },
+  { level: 6, title: "Trap Defuser", minXp: 5000 },
+  { level: 7, title: "Architecture Specialist", minXp: 7500 },
+  { level: 8, title: "Interview Grandmaster", minXp: 10000 },
 ];
 
 function getLevelInfo(rawXp) {
@@ -63,18 +63,18 @@ test("getLevelInfo calculates level tiers, boundaries, and clamping accurately",
     level: 1,
     title: "CS Freshman",
     currentXp: 0,
-    xpToNext: 100,
+    xpToNext: 500,
     progressPercent: 0,
   });
 
-  assert.equal(getLevelInfo(50).progressPercent, 50);
-  assert.equal(getLevelInfo(99).level, 1);
-  assert.equal(getLevelInfo(100).level, 2);
-  assert.equal(getLevelInfo(100).title, "Syntax Explorer");
-  assert.equal(getLevelInfo(250).level, 3);
-  assert.equal(getLevelInfo(2600).level, 8);
-  assert.equal(getLevelInfo(9999).progressPercent, 100);
-  assert.equal(getLevelInfo(9999).xpToNext, 0);
+  assert.equal(getLevelInfo(250).progressPercent, 50);
+  assert.equal(getLevelInfo(499).level, 1);
+  assert.equal(getLevelInfo(500).level, 2);
+  assert.equal(getLevelInfo(500).title, "Syntax Explorer");
+  assert.equal(getLevelInfo(1000).level, 3);
+  assert.equal(getLevelInfo(10000).level, 8);
+  assert.equal(getLevelInfo(12000).progressPercent, 100);
+  assert.equal(getLevelInfo(12000).xpToNext, 0);
 });
 
 test("streak progression increments on consecutive day, no-ops same day, resets on gap", () => {

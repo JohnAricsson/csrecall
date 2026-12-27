@@ -22,13 +22,13 @@ export interface LevelTier {
 
 export const LEVEL_TIERS: LevelTier[] = [
   { level: 1, title: "CS Freshman", minXp: 0 },
-  { level: 2, title: "Syntax Explorer", minXp: 100 },
-  { level: 3, title: "Pointer Apprentice", minXp: 250 },
-  { level: 4, title: "Algorithm Builder", minXp: 500 },
-  { level: 5, title: "System Debugger", minXp: 850 },
-  { level: 6, title: "Trap Defuser", minXp: 1300 },
-  { level: 7, title: "Architecture Specialist", minXp: 1900 },
-  { level: 8, title: "Interview Grandmaster", minXp: 2600 },
+  { level: 2, title: "Syntax Explorer", minXp: 500 },
+  { level: 3, title: "Pointer Apprentice", minXp: 1000 },
+  { level: 4, title: "Algorithm Builder", minXp: 2000 },
+  { level: 5, title: "System Debugger", minXp: 3500 },
+  { level: 6, title: "Trap Defuser", minXp: 5000 },
+  { level: 7, title: "Architecture Specialist", minXp: 7500 },
+  { level: 8, title: "Interview Grandmaster", minXp: 10000 },
 ];
 
 export interface LevelInfo {
