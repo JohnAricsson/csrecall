@@ -2,19 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { LogIn, User, Flame, Search, Sun, Moon } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useGameStore } from "@/stores/gameStore";
 import { getLevelInfo } from "@/lib/gameConstants";
 import { useTheme } from "./ThemeProvider";
-import type { SearchEntry } from "./CommandPalette";
+import { CommandPalette, type SearchEntry } from "./CommandPalette";
 import { cn } from "@/lib/utils";
-
-const CommandPalette = dynamic(
-  () => import("./CommandPalette").then((m) => m.CommandPalette),
-  { ssr: false },
-);
 
 interface NavbarProps {
   searchIndex?: SearchEntry[];
@@ -60,20 +54,6 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
-
-  // Warm the lazy CommandPalette chunk during browser idle time so Ctrl+K opens instantly
-  useEffect(() => {
-    if (searchIndex.length === 0) return;
-    const warm = () => {
-      void import("./CommandPalette");
-    };
-    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      const id = window.requestIdleCallback(warm, { timeout: 2000 });
-      return () => window.cancelIdleCallback(id);
-    }
-    const t = setTimeout(warm, 1200);
-    return () => clearTimeout(t);
-  }, [searchIndex.length]);
 
   return (
     <>
