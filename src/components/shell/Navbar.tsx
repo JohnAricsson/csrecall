@@ -53,11 +53,27 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setSearchOpen((prev) => !prev);
+      } else if (e.key === "Escape") {
+        setSearchOpen(false);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
   }, []);
+
+  // Warm the lazy CommandPalette chunk during browser idle time so Ctrl+K opens instantly
+  useEffect(() => {
+    if (searchIndex.length === 0) return;
+    const warm = () => {
+      void import("./CommandPalette");
+    };
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      const id = window.requestIdleCallback(warm, { timeout: 2000 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const t = setTimeout(warm, 1200);
+    return () => clearTimeout(t);
+  }, [searchIndex.length]);
 
   return (
     <>
