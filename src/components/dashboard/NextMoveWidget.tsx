@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { Zap, Target, Trophy, Sparkles, ArrowRight } from "lucide-react";
-import type { Chapter } from "@/lib/schema";
+import type { QuestChapterSummary } from "@/components/dashboard/QuestMap";
 import { useGameStore } from "@/stores/gameStore";
 import { useHydration } from "@/hooks/useHydration";
-import { isTopicCompleted, getLearnableTopics } from "@/lib/topicUtils";
+import { isTopicCompleted } from "@/lib/topicUtils";
 import { getLevelInfo } from "@/lib/gameConstants";
 
 function toTitleCase(title: string): string {
@@ -47,7 +47,7 @@ function toTitleCase(title: string): string {
 }
 
 interface NextMoveWidgetProps {
-  chapters?: Chapter[];
+  chapters?: QuestChapterSummary[];
 }
 
 export function NextMoveWidget({ chapters = [] }: NextMoveWidgetProps) {
@@ -64,10 +64,9 @@ export function NextMoveWidget({ chapters = [] }: NextMoveWidgetProps) {
 
   const chapterProgressList = chapters.map((chapter) => {
     const isCompleted = completedChapterIds.includes(chapter.id);
-    const learnableTopics = getLearnableTopics(chapter);
-    const totalTopics = learnableTopics.length;
-    const finishedTopics = learnableTopics.filter((t) =>
-      isTopicCompleted(completedTopics, chapter.id, t.id),
+    const totalTopics = chapter.learnableTopicIds.length;
+    const finishedTopics = chapter.learnableTopicIds.filter((tid) =>
+      isTopicCompleted(completedTopics, chapter.id, tid),
     ).length;
 
     const progress = isCompleted

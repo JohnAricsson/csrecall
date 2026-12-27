@@ -17,15 +17,24 @@ import {
   Zap,
   Play,
 } from "lucide-react";
-import type { Chapter } from "@/lib/schema";
 import { ChapterDiagram } from "@/components/dashboard/ChapterDiagram";
 import { Modal } from "@/components/ui/Modal";
 import { TiltCard } from "@/components/ui/TiltCard";
 import { useGameStore } from "@/stores/gameStore";
-import { isTopicCompleted, getLearnableTopics } from "@/lib/topicUtils";
+import { isTopicCompleted } from "@/lib/topicUtils";
 import { getLevelInfo } from "@/lib/gameConstants";
 import { useHydration } from "@/hooks/useHydration";
 import { cn } from "@/lib/utils";
+
+export interface QuestChapterSummary {
+  id: string;
+  chapterNumber: number;
+  title: string;
+  estimatedMinutes: number;
+  learnableTopicIds: string[];
+  flashcardCount: number;
+  trapCount: number;
+}
 
 function toTitleCase(title: string): string {
   const ACRONYMS = new Set([
@@ -165,7 +174,7 @@ function NodeMedallion({
 }
 
 interface GameNodeCardProps {
-  chapter: Chapter;
+  chapter: QuestChapterSummary;
   isCompleted: boolean;
   isLocked: boolean;
   isCurrent: boolean;
@@ -173,7 +182,7 @@ interface GameNodeCardProps {
   topicCount: number;
   flashcardCount: number;
   trapCount: number;
-  onLockedClick: (chapter: Chapter) => void;
+  onLockedClick: (chapter: QuestChapterSummary) => void;
 }
 
 const GameNodeCard = memo(function GameNodeCard({
@@ -349,7 +358,7 @@ const GameNodeCard = memo(function GameNodeCard({
 });
 
 interface QuestMapProps {
-  chapters: Chapter[];
+  chapters: QuestChapterSummary[];
 }
 
 export function QuestMap({ chapters }: QuestMapProps) {
@@ -365,9 +374,9 @@ export function QuestMap({ chapters }: QuestMapProps) {
 
   const [showUnlockModal, setShowUnlockModal] = useState(false);
   const [selectedLockedChapter, setSelectedLockedChapter] =
-    useState<Chapter | null>(null);
+    useState<QuestChapterSummary | null>(null);
 
-  const handleLockedClick = useCallback((chapter: Chapter) => {
+  const handleLockedClick = useCallback((chapter: QuestChapterSummary) => {
     setSelectedLockedChapter(chapter);
     setShowUnlockModal(true);
   }, []);
@@ -375,22 +384,10 @@ export function QuestMap({ chapters }: QuestMapProps) {
   const enriched = useMemo(() => {
     return chapters.map((chapter) => {
       const isCompleted = hydrated && completedChapterIds.includes(chapter.id);
-      const learnableTopics = getLearnableTopics(chapter);
-      const totalTopics = learnableTopics.length;
-      const finishedTopics = learnableTopics.filter((t) =>
-        isTopicCompleted(completedTopics, chapter.id, t.id),
+      const totalTopics = chapter.learnableTopicIds.length;
+      const finishedTopics = chapter.learnableTopicIds.filter((tid) =>
+        isTopicCompleted(completedTopics, chapter.id, tid),
       ).length;
-      const flashcardCount = chapter.sections.reduce(
-        (sum, s) =>
-          sum +
-          s.topics.reduce((ts, t) => ts + (t.flashcards?.length ?? 0), 0),
-        0,
-      );
-      const trapCount = chapter.sections.reduce(
-        (sum, s) =>
-          sum + s.topics.reduce((ts, t) => ts + (t.traps?.length ?? 0), 0),
-        0,
-      );
       const progress = isCompleted
         ? 100
         : totalTopics > 0
@@ -404,8 +401,8 @@ export function QuestMap({ chapters }: QuestMapProps) {
         isLocked,
         progress,
         topicCount: totalTopics,
-        flashcardCount,
-        trapCount,
+        flashcardCount: chapter.flashcardCount,
+        trapCount: chapter.trapCount,
       };
     });
   }, [chapters, hydrated, completedChapterIds, completedTopics, isAuthenticated]);

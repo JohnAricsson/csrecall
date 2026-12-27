@@ -2,7 +2,7 @@ import { getAllChapters } from "@/lib/chapters";
 import { getLearnableTopics } from "@/lib/topicUtils";
 import { HeroSection } from "@/components/dashboard/HeroSection";
 import { AlgorithmRaceWidget } from "@/components/dashboard/AlgorithmRaceWidget";
-import { QuestMap } from "@/components/dashboard/QuestMap";
+import { QuestMap, type QuestChapterSummary } from "@/components/dashboard/QuestMap";
 import { DailyWarmupWidget } from "@/components/dashboard/DailyWarmupWidget";
 import { BinaryMiniWidget } from "@/components/dashboard/BinaryMiniWidget";
 import { NextMoveWidget } from "@/components/dashboard/NextMoveWidget";
@@ -20,22 +20,39 @@ import { NextMoveWidget } from "@/components/dashboard/NextMoveWidget";
 export default function HomePage() {
   const chapters = getAllChapters();
 
-  const stats = chapters.reduce(
-    (acc, ch) => {
-      acc.topics += getLearnableTopics(ch).length;
-      acc.minutes += ch.estimatedMinutes;
-      for (const sec of ch.sections) {
-        for (const topic of sec.topics) {
-          acc.flashcards += topic.flashcards?.length ?? 0;
-          acc.traps += topic.traps?.length ?? 0;
-        }
+  const questChapters: QuestChapterSummary[] = chapters.map((ch) => {
+    const learnableTopicIds = getLearnableTopics(ch).map((t) => t.id);
+    let flashcardCount = 0;
+    let trapCount = 0;
+    for (const sec of ch.sections) {
+      for (const topic of sec.topics) {
+        flashcardCount += topic.flashcards?.length ?? 0;
+        trapCount += topic.traps?.length ?? 0;
       }
+    }
+    return {
+      id: ch.id,
+      chapterNumber: ch.chapterNumber,
+      title: ch.title,
+      estimatedMinutes: ch.estimatedMinutes,
+      learnableTopicIds,
+      flashcardCount,
+      trapCount,
+    };
+  });
+
+  const stats = questChapters.reduce(
+    (acc, ch) => {
+      acc.topics += ch.learnableTopicIds.length;
+      acc.minutes += ch.estimatedMinutes;
+      acc.flashcards += ch.flashcardCount;
+      acc.traps += ch.trapCount;
       return acc;
     },
-    { chapters: chapters.length, topics: 0, flashcards: 0, traps: 0, minutes: 0 },
+    { chapters: questChapters.length, topics: 0, flashcards: 0, traps: 0, minutes: 0 },
   );
 
-  const chapterSummaries = chapters.map((c) => ({
+  const chapterSummaries = questChapters.map((c) => ({
     id: c.id,
     chapterNumber: c.chapterNumber,
     title: c.title,
@@ -54,7 +71,7 @@ export default function HomePage() {
         </div>
 
         {/* 3. Chapter Library */}
-        {chapters.length > 0 && <QuestMap chapters={chapters} />}
+        {questChapters.length > 0 && <QuestMap chapters={questChapters} />}
 
         {/* 4. Daily Warmup + Optional Compact Side CSE Mini-Lab */}
         <section
@@ -71,7 +88,7 @@ export default function HomePage() {
         </section>
 
         {/* 5. Continue Quest / Real Progress */}
-        <NextMoveWidget chapters={chapters} />
+        <NextMoveWidget chapters={questChapters} />
       </div>
     </div>
   );
