@@ -67,12 +67,14 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
               <div
                 className={cn(
                   "rounded-xl bg-white border border-[#090D16] dark:border-[#60A5FA] flex items-center justify-center shadow-[0_2px_0_0_#090D16] group-hover:scale-105 transition-all shrink-0 overflow-hidden",
-                  scrolled ? "w-8 h-8 sm:w-9 sm:h-9" : "w-9 h-9 sm:w-10 sm:h-10",
+                  scrolled
+                    ? "w-8 h-8 sm:w-9 sm:h-9"
+                    : "w-9 h-9 sm:w-10 sm:h-10",
                 )}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/logo.svg"
+                  src="/logo.png"
                   alt="CSRecall"
                   width={40}
                   height={40}
@@ -81,7 +83,10 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
               </div>
               <div className="flex items-center gap-2 shrink-0">
                 <span className="tracking-tight text-base sm:text-xl font-black text-[var(--ink-heading)]">
-                  CS<span className="text-[#2563EB] dark:text-[#60A5FA]">RECALL</span>
+                  CS
+                  <span className="text-[#2563EB] dark:text-[#60A5FA]">
+                    RECALL
+                  </span>
                 </span>
                 <span className="hidden lg:inline-flex items-center px-2 py-0.5 rounded-md bg-[var(--surface-subtle)] border border-[var(--border)] text-[#2563EB] dark:text-[#67E8F9] text-[10px] font-mono font-bold uppercase tracking-wider">
                   CSE LAB
@@ -171,7 +176,10 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
                   href="/login"
                   className="inline-flex items-center gap-1.5 h-9 px-3.5 sm:px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-xs sm:text-sm border border-[#090D16] dark:border-[#60A5FA] shadow-[0_2px_0_0_#090D16] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer"
                 >
-                  <LogIn className="w-3.5 h-3.5 sm:w-4 sm:h-4" strokeWidth={2.5} />
+                  <LogIn
+                    className="w-3.5 h-3.5 sm:w-4 sm:h-4"
+                    strokeWidth={2.5}
+                  />
                   <span>Sign In</span>
                 </Link>
               )}
