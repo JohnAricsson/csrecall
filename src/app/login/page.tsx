@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
@@ -18,9 +19,10 @@ import {
   AlertTriangle,
   ArrowRight,
   Loader2,
+  Sparkles,
 } from "lucide-react";
-import dynamic from "next/dynamic";
 import { cn } from "@/lib/utils";
+import { ConsoleMascot } from "@/components/auth/ConsoleMascot";
 
 const ForgotPasswordModal = dynamic(
   () =>
@@ -30,15 +32,33 @@ const ForgotPasswordModal = dynamic(
   { ssr: false },
 );
 
-const MARQUEE_ITEMS = [
-  "⚡ DATA STRUCTURES & ALGORITHMS",
-  "🏗️ SOFTWARE DESIGN",
-  "🧩 OOP & DESIGN PATTERNS",
-  "🗄️ DATABASES & SQL",
-  "🌐 APIs & WEB DEVELOPMENT",
-  "🔐 AUTHENTICATION & SECURITY",
-  "🧪 TESTING & DEBUGGING",
-  "🚀 GIT & CI/CD",
+const PlayerLoginBackdrop = dynamic(
+  () =>
+    import("@/components/auth/PlayerLoginBackdrop").then(
+      (m) => m.PlayerLoginBackdrop,
+    ),
+  { ssr: false },
+);
+
+const MOBILE_COLLECTIBLES = [
+  {
+    badge: "⚡ +15 XP",
+    badgeClass: "bg-[#F59E0B] text-[#090D16] border-[#090D16]",
+    title: "Defused: JavaScript Event Loop Trap",
+    tag: "Trap Defused",
+  },
+  {
+    badge: "🪤 +20 XP",
+    badgeClass: "bg-[#10B981] text-[#090D16] border-[#090D16]",
+    title: "Shallow vs Deep Copy Trap",
+    tag: "OOP & Concurrency",
+  },
+  {
+    badge: "🃏 Flashcard",
+    badgeClass: "bg-[#EFF6FF] text-[#1D4ED8] border-[#2563EB]",
+    title: "Difference between Process and Thread?",
+    tag: "OS Internals",
+  },
 ];
 
 function getPasswordStrength(pw: string): {
@@ -71,7 +91,9 @@ export default function LoginPage() {
   const [showPw, setShowPw] = useState(false);
   const [capsLockOn, setCapsLockOn] = useState(false);
   const [touchedEmail, setTouchedEmail] = useState(false);
+  const [fieldFocused, setFieldFocused] = useState(false);
   const [error, setError] = useState("");
+  const [shakeCount, setShakeCount] = useState(0);
   const [loading, setLoading] = useState(false);
   const [loginSuccess, setLoginSuccess] = useState(false);
 
@@ -89,14 +111,30 @@ export default function LoginPage() {
     emailInputRef.current?.focus();
   }, [tab]);
 
+  useEffect(() => {
+    if (!showForgotModal) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setShowForgotModal(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [showForgotModal]);
+
   const emailInvalid =
-    touchedEmail && email.length > 0 && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    touchedEmail &&
+    email.length > 0 &&
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const pwStrength = getPasswordStrength(password);
 
   function handleKeyEvent(e: React.KeyboardEvent<HTMLInputElement>) {
     if (typeof e.getModifierState === "function") {
       setCapsLockOn(e.getModifierState("CapsLock"));
     }
+  }
+
+  function triggerError(msg: string) {
+    setError(msg);
+    setShakeCount((c) => c + 1);
   }
 
   async function handleCredentials(e: React.FormEvent) {
@@ -119,7 +157,7 @@ export default function LoginPage() {
           requiresVerification?: boolean;
         };
         if (!res.ok) {
-          setError(data.error ?? "Registration failed.");
+          triggerError(data.error ?? "Registration failed.");
           setLoading(false);
           return;
         }
@@ -146,22 +184,33 @@ export default function LoginPage() {
 
         if (isUnverifiedAccount) {
           setIsUnverified(true);
-          setError(
+          triggerError(
             "আপনার ইমেইলটি এখনও ভেরিফাই করা হয়নি। অনুগ্রহ করে ইনবক্স চেক করুন।",
           );
         } else {
           setIsUnverified(false);
-          setError("Invalid email or password.");
+          triggerError("Invalid email or password.");
         }
       } else {
         setLoginSuccess(true);
+        if (!reducedMotion) {
+          void import("canvas-confetti").then(({ default: confetti }) => {
+            confetti({
+              particleCount: 55,
+              spread: 65,
+              origin: { y: 0.55 },
+              colors: ["#2563EB", "#F59E0B", "#10B981", "#06B6D4"],
+              disableForReducedMotion: true,
+            });
+          });
+        }
         setTimeout(() => {
           router.push("/profile");
           router.refresh();
         }, 650);
       }
     } catch {
-      setError("Something went wrong. Try again.");
+      triggerError("Something went wrong. Try again.");
     } finally {
       setLoading(false);
     }
@@ -201,263 +250,205 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="w-full max-w-6xl mx-auto py-6 sm:py-10 px-4 sm:px-6 overflow-x-hidden">
-      <div className="w-full grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        {/* ── Left Column: Why Join Showcase (Existing 3 Cards + Ticker + Fact Row) ── */}
+    <div className="relative w-full min-h-[calc(100vh-140px)] flex flex-col items-center justify-center py-6 sm:py-10 px-4 sm:px-6 overflow-x-hidden">
+      {/* Lazy-loaded desktop orbiting collectible cards with slow mouse parallax */}
+      <PlayerLoginBackdrop />
+
+      <div className="relative z-10 w-full max-w-[460px] mx-auto flex flex-col items-center space-y-5">
+        {/* ── Compact Centered Headline Above the Console ── */}
         <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 14 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.3 }}
-          className="lg:col-span-6 space-y-5"
+          transition={{ duration: 0.25 }}
+          className="text-center space-y-2.5 px-1"
         >
-          <div>
-            <div className="inline-flex items-center gap-2 bg-[#F59E0B] text-[#090D16] border-2 border-[#090D16] px-2.5 py-1 rounded-lg text-[11px] font-mono font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#090D16]">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#090D16] dark:text-[#F8FAFC] tracking-tight leading-[1.15]">
+            CS CONCEPTS MADE VISUAL
+            <span className="block mt-1.5">
+              <span className="inline-block bg-[#F59E0B] px-3 py-0.5 border-2 border-[#090D16] shadow-[3px_3px_0px_0px_#090D16] rounded-xl text-[#090D16] text-lg sm:text-xl font-black">
+                RECALL FASTER
+              </span>
+            </span>
+          </h1>
+
+          <p className="text-[#0F172A] dark:text-[#E2E8F0] font-medium text-xs sm:text-sm leading-[1.7] max-w-md mx-auto">
+            কোর সিএসই কনসেপ্ট, ইন্টারভিউ ট্র্যাপস ও ফ্ল্যাশকার্ড রিভিশন — সব এক
+            জায়গায়। প্রগ্রেস ট্র্যাক করুন ও ফ্রিতে শুরু করুন।
+          </p>
+        </motion.div>
+
+        {/* ── Mobile / Tablet Horizontal Auto-Scrolling Collectible Strip (< xl) ── */}
+        <div
+          aria-hidden="true"
+          className="xl:hidden w-full overflow-hidden py-0.5"
+        >
+          <motion.div
+            animate={reducedMotion ? undefined : { x: ["0%", "-50%"] }}
+            transition={{ repeat: Infinity, duration: 22, ease: "linear" }}
+            className="flex items-center gap-2.5 w-max"
+          >
+            {[...MOBILE_COLLECTIBLES, ...MOBILE_COLLECTIBLES].map((card, i) => (
+              <div
+                key={i}
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--surface)]/95 border border-[#090D16] dark:border-[#3B82F6]/50 shadow-[2px_2px_0px_0px_#090D16] shrink-0"
+              >
+                <span
+                  className={cn(
+                    "px-1.5 py-0.5 rounded border text-[9px] font-mono font-black shrink-0",
+                    card.badgeClass,
+                  )}
+                >
+                  {card.badge}
+                </span>
+                <span className="text-[11px] font-bold text-[#090D16] dark:text-[#F8FAFC] whitespace-nowrap">
+                  {card.title}
+                </span>
+              </div>
+            ))}
+          </motion.div>
+        </div>
+
+        {/* ── Centered Arcade Console Card (max-w-[460px]) ── */}
+        <motion.div
+          key={`console-${shakeCount}`}
+          initial={
+            shakeCount > 0 && !reducedMotion
+              ? { x: 0 }
+              : reducedMotion
+                ? false
+                : { opacity: 0, y: 18 }
+          }
+          animate={
+            shakeCount > 0 && !reducedMotion
+              ? { x: [0, -8, 8, -5, 5, 0], opacity: 1, y: 0 }
+              : { x: 0, opacity: 1, y: 0 }
+          }
+          transition={
+            shakeCount > 0
+              ? { duration: 0.3 }
+              : { duration: 0.3, ease: "easeOut" }
+          }
+          className="relative w-full overflow-hidden rounded-3xl bg-[var(--surface)] border-2 border-[#090D16] dark:border-[#60A5FA]/70 shadow-[0_18px_40px_-14px_rgba(9,13,22,0.32),5px_5px_0px_0px_#090D16]"
+        >
+          {/* Top Arcade Bezel */}
+          <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#0F172A] text-white border-b-2 border-[#090D16]">
+            <div className="flex items-center gap-2 min-w-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/logo.svg"
                 alt="CSRecall"
-                width={20}
-                height={20}
-                className="w-5 h-5 rounded bg-white object-contain border border-[#090D16]"
+                width={24}
+                height={24}
+                className="w-6 h-6 rounded-md bg-white object-contain border border-[#334155] shrink-0"
               />
-              <span>CSRECALL LAB</span>
+              <ConsoleMascot focused={fieldFocused} />
+              <span className="font-mono font-black text-xs tracking-widest uppercase text-white truncate">
+                PLAYER LOGIN
+              </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl font-black text-[#090D16] dark:text-[#F8FAFC] tracking-tight leading-[1.1] mt-3">
-              CS CONCEPTS MADE VISUAL
-              <br />
-              <span className="inline-block bg-[#F59E0B] px-3.5 py-1 mt-1.5 border-2 border-[#090D16] shadow-[3px_3px_0px_0px_#090D16] rounded-xl text-[#090D16] text-xl sm:text-2xl font-black">
-                RECALL FASTER
-              </span>
-            </h1>
-
-            <p className="text-[#0F172A] dark:text-[#E2E8F0] font-semibold text-sm sm:text-base leading-relaxed max-w-lg mt-3 border-l-[3px] border-[#1D4ED8] pl-3.5">
-              কোর সিএসই কনসেপ্ট, ইন্টারভিউ ট্র্যাপস ও ফ্ল্যাশকার্ড রিভিশন — সব
-              এক জায়গায়। প্রগ্রেস ট্র্যাক করুন ও ফ্রিতে শুরু করুন।
-            </p>
+            <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#1E293B] border border-[#334155] text-[10px] font-mono font-black text-[#F59E0B] tracking-wider shrink-0">
+              <span>PRESS START</span>
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "inline-block w-1.5 h-3 bg-[#F59E0B]",
+                  !reducedMotion && "animate-pulse",
+                )}
+              />
+            </div>
           </div>
 
-          {/* 3 Staggered Animated Trap-Defused / Flashcard Cards (Existing Content) */}
-          <div className="space-y-2.5 max-w-lg">
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, x: -16 }}
-              animate={
-                reducedMotion
-                  ? { opacity: 1, x: 0 }
-                  : { opacity: 1, x: 0, y: [0, -3, 0] }
-              }
-              transition={{
-                opacity: { duration: 0.25 },
-                y: { repeat: Infinity, duration: 4.2, ease: "easeInOut" },
-              }}
-              className="py-2.5 px-3.5 rounded-2xl bg-[var(--surface)] border-2 border-[#090D16] dark:border-[#3B82F6]/50 shadow-[3px_3px_0px_0px_#090D16] flex items-center gap-3"
-            >
-              <div className="w-9 h-9 rounded-xl bg-[#EF4444] border-2 border-[#090D16] flex items-center justify-center shrink-0">
-                <ShieldAlert className="w-5 h-5 text-white" strokeWidth={2.5} />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[#F59E0B] text-[#090D16] border border-[#090D16] text-[10px] font-mono font-black">
-                    ⚡ +15 XP
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-[#1E293B] dark:text-[#CBD5E1] uppercase">
-                    Trap Defused
-                  </span>
-                </div>
-                <p className="text-xs sm:text-[13px] font-bold text-[#090D16] dark:text-[#F8FAFC] mt-0.5 truncate">
-                  Defused: JavaScript Event Loop Trap
-                </p>
-              </div>
-              <span className="text-[#090D16] bg-[#10B981] px-2 py-0.5 rounded border border-[#090D16] text-[10px] font-mono font-black shrink-0">
-                ✓ Defused
-              </span>
-            </motion.div>
-
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, x: -16 }}
-              animate={
-                reducedMotion
-                  ? { opacity: 1, x: 0 }
-                  : { opacity: 1, x: 0, y: [0, -4, 0] }
-              }
-              transition={{
-                opacity: { duration: 0.25, delay: 0.1 },
-                y: {
-                  repeat: Infinity,
-                  duration: 4.8,
-                  ease: "easeInOut",
-                  delay: 0.6,
-                },
-              }}
-              className="py-2.5 px-3.5 rounded-2xl bg-[var(--surface)] border-2 border-[#090D16] dark:border-[#3B82F6]/50 shadow-[3px_3px_0px_0px_#090D16] flex items-center gap-3"
-            >
-              <div className="w-9 h-9 rounded-xl bg-[#F59E0B] border-2 border-[#090D16] flex items-center justify-center shrink-0 text-lg">
-                🪤
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="bg-[#FEF2F2] text-[#B91C1C] border border-[#EF4444] font-mono font-black text-[10px] px-2 py-0.5 rounded">
-                    TRAP DEFUSAL
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-[#1E293B] dark:text-[#CBD5E1] uppercase">
-                    OOP &amp; CONCURRENCY
-                  </span>
-                </div>
-                <p className="text-xs sm:text-[13px] font-bold text-[#090D16] dark:text-[#F8FAFC] mt-0.5 truncate">
-                  Shallow vs Deep Copy Trap
-                </p>
-              </div>
-              <span className="bg-[#10B981] text-[#090D16] border border-[#090D16] font-mono font-black text-[10px] px-2 py-0.5 rounded shrink-0">
-                Defused (+20 XP)
-              </span>
-            </motion.div>
-
-            <motion.div
-              initial={reducedMotion ? false : { opacity: 0, x: -16 }}
-              animate={
-                reducedMotion
-                  ? { opacity: 1, x: 0 }
-                  : { opacity: 1, x: 0, y: [0, -3, 0] }
-              }
-              transition={{
-                opacity: { duration: 0.25, delay: 0.2 },
-                y: {
-                  repeat: Infinity,
-                  duration: 4.4,
-                  ease: "easeInOut",
-                  delay: 1.2,
-                },
-              }}
-              className="py-2.5 px-3.5 rounded-2xl bg-[var(--surface)] border-2 border-[#090D16] dark:border-[#3B82F6]/50 shadow-[3px_3px_0px_0px_#090D16] flex items-center gap-3"
-            >
-              <div className="w-9 h-9 rounded-xl bg-[#2563EB] border-2 border-[#090D16] flex items-center justify-center shrink-0">
-                <Layers className="w-5 h-5 text-white" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2">
-                  <span className="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] border border-[#2563EB] text-[10px] font-mono font-black">
-                    🃏 Flashcard
-                  </span>
-                  <span className="text-[10px] font-mono font-bold text-[#1E293B] dark:text-[#CBD5E1] uppercase">
-                    OS Internals
-                  </span>
-                </div>
-                <p className="text-xs sm:text-[13px] font-bold text-[#090D16] dark:text-[#F8FAFC] mt-0.5 truncate">
-                  Difference between Process and Thread?
-                </p>
-              </div>
-              <span className="text-[11px] font-mono font-black text-[#1D4ED8] dark:text-[#60A5FA] shrink-0">
-                Review →
-              </span>
-            </motion.div>
-          </div>
-
-          {/* What You Unlock Row (Existing Facts Only) */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 max-w-lg">
-            {[
-              { icon: BookOpen, label: "12 Chapters", color: "text-[#10B981]" },
-              { icon: Layers, label: "Flashcards", color: "text-[#F59E0B]" },
-              { icon: ShieldAlert, label: "Traps Arena", color: "text-[#EF4444]" },
-              { icon: Zap, label: "XP Progress", color: "text-[#2563EB]" },
-            ].map((feat) => (
-              <div
-                key={feat.label}
-                className="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-[var(--surface)]/90 border border-[var(--border)] text-[11px] font-bold text-[#090D16] dark:text-[#F8FAFC]"
+          {/* Arcade Login Success Overlay */}
+          <AnimatePresence>
+            {loginSuccess && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="absolute inset-0 z-20 bg-[var(--surface)]/95 backdrop-blur-xs flex flex-col items-center justify-center text-center p-6 space-y-3"
               >
-                <feat.icon className={cn("w-3.5 h-3.5 shrink-0", feat.color)} />
-                <span className="truncate">{feat.label}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Existing Marquee Ticker */}
-          <div className="overflow-hidden rounded-xl border-2 border-[#090D16] bg-[#090D16] py-1.5 shadow-[3px_3px_0px_0px_#090D16] max-w-lg">
-            <motion.div
-              animate={reducedMotion ? undefined : { x: [0, -750] }}
-              transition={{ repeat: Infinity, duration: 20, ease: "linear" }}
-              className="flex items-center gap-4 whitespace-nowrap text-[10px] font-mono font-black text-[#F59E0B] uppercase tracking-wider"
-            >
-              {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, idx) => (
-                <span
-                  key={idx}
-                  className="inline-flex items-center gap-2 py-0.5 px-2"
-                >
-                  {item}
-                  <span className="text-slate-500">/</span>
-                </span>
-              ))}
-            </motion.div>
-          </div>
-        </motion.div>
-
-        {/* ── Right Column: Clean Arcade Auth Card ── */}
-        <motion.div
-          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.32, delay: 0.08 }}
-          className="lg:col-span-6 w-full max-w-md mx-auto"
-        >
-          <div className="relative overflow-hidden rounded-3xl bg-[var(--surface)] border-2 border-[#090D16] dark:border-[#3B82F6]/50 shadow-[0_12px_30px_-10px_rgba(15,23,42,0.22),4px_4px_0px_0px_#090D16] p-5 sm:p-6">
-            <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-[#2563EB] via-[#06B6D4] to-[#F59E0B]" />
-
-            {/* Arcade Login Success Overlay */}
-            <AnimatePresence>
-              {loginSuccess && (
                 <motion.div
-                  initial={{ opacity: 0, scale: 0.95 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="absolute inset-0 z-20 bg-[var(--surface)]/95 backdrop-blur-xs flex flex-col items-center justify-center text-center p-6 space-y-3"
+                  initial={reducedMotion ? false : { scale: 0.5 }}
+                  animate={{ scale: 1 }}
+                  transition={{ type: "spring", stiffness: 360, damping: 20 }}
+                  className="w-16 h-16 rounded-2xl bg-[#10B981] border-2 border-[#090D16] shadow-[3px_3px_0px_0px_#090D16] flex items-center justify-center"
                 >
-                  <motion.div
-                    initial={{ scale: 0.5 }}
-                    animate={{ scale: 1 }}
-                    transition={{ type: "spring", stiffness: 360, damping: 20 }}
-                    className="w-16 h-16 rounded-2xl bg-[#10B981] border-2 border-[#090D16] shadow-[3px_3px_0px_0px_#090D16] flex items-center justify-center"
-                  >
-                    <CheckCircle2 className="w-9 h-9 text-[#090D16]" strokeWidth={2.5} />
-                  </motion.div>
-                  <h2 className="text-xl font-black text-[var(--ink-heading)]">
-                    Welcome Back, Player!
-                  </h2>
-                  <p className="text-xs font-mono text-[var(--ink-muted)]">
-                    Loading your Quest Map &amp; XP...
-                  </p>
+                  <CheckCircle2
+                    className="w-9 h-9 text-[#090D16]"
+                    strokeWidth={2.5}
+                  />
                 </motion.div>
-              )}
-            </AnimatePresence>
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F59E0B] text-[#090D16] border border-[#090D16] font-mono font-black text-xs">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  PLAYER READY
+                </span>
+                <h2 className="text-xl font-black text-[#090D16] dark:text-[#F8FAFC]">
+                  Welcome Back, Player!
+                </h2>
+                <p className="text-xs font-mono font-bold text-[#1E293B] dark:text-[#CBD5E1]">
+                  Loading your Quest Map &amp; XP...
+                </p>
+              </motion.div>
+            )}
+          </AnimatePresence>
 
-            {/* Sliding Sign In / Create Account Toggle */}
-            <div className="relative grid grid-cols-2 p-1 rounded-xl bg-[var(--surface-subtle)] border border-[var(--border)] mb-4">
-              {(["signin", "register"] as const).map((t) => {
-                const active = tab === t;
+          {/* Console Body */}
+          <div className="p-5 sm:p-6">
+            {/* Sliding Mode Switch: Returning Player (Sign In) / New Player (Create Account) */}
+            <div
+              role="tablist"
+              aria-label="Authentication mode"
+              className="relative grid grid-cols-2 p-1 rounded-2xl bg-[var(--surface-subtle)] border border-[var(--border)] mb-4"
+            >
+              {(
+                [
+                  { id: "signin", label: "Returning Player", sub: "Sign In" },
+                  { id: "register", label: "New Player", sub: "Create Account" },
+                ] as const
+              ).map((item) => {
+                const active = tab === item.id;
                 return (
                   <button
-                    key={t}
+                    key={item.id}
                     type="button"
+                    role="tab"
+                    aria-selected={active}
                     onClick={() => {
-                      setTab(t);
+                      setTab(item.id);
                       setError("");
                       setIsUnverified(false);
                       setRegistrationSuccess(false);
                     }}
                     className={cn(
-                      "relative min-h-[40px] py-2 px-3 rounded-lg text-xs sm:text-sm font-black transition-colors cursor-pointer",
-                      active ? "text-white" : "text-[#1E293B] dark:text-[#CBD5E1]",
+                      "relative min-h-[48px] py-1.5 px-2.5 rounded-xl transition-colors cursor-pointer flex flex-col items-center justify-center leading-tight",
+                      active
+                        ? "text-white"
+                        : "text-[#1E293B] dark:text-[#CBD5E1] hover:text-[#090D16] dark:hover:text-white",
                     )}
                   >
                     {active && (
                       <motion.span
-                        layoutId="auth-tab-pill"
+                        layoutId="player-login-pill"
                         transition={{
                           type: "spring",
                           stiffness: 420,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-lg bg-[#2563EB] border border-[#090D16] shadow-[0_2px_0_0_#090D16]"
+                        className="absolute inset-0 rounded-xl bg-[#2563EB] border border-[#090D16] shadow-[0_2px_0_0_#090D16]"
                       />
                     )}
-                    <span className="relative z-10">
-                      {t === "signin" ? "🔑 Sign In" : "✨ Create Account"}
+                    <span className="relative z-10 text-xs sm:text-[13px] font-black">
+                      {item.label}
+                    </span>
+                    <span
+                      className={cn(
+                        "relative z-10 text-[10px] font-mono font-bold",
+                        active
+                          ? "text-[#DBEAFE]"
+                          : "text-[#1E293B] dark:text-[#94A3B8]",
+                      )}
+                    >
+                      {item.sub}
                     </span>
                   </button>
                 );
@@ -471,7 +462,7 @@ export default function LoginPage() {
                   <span>🎉</span>
                   <span>অ্যাকাউন্ট তৈরি হয়েছে!</span>
                 </p>
-                <p className="text-xs font-medium text-[var(--ink-body)] leading-relaxed">
+                <p className="text-xs font-medium text-[#0F172A] dark:text-[#E2E8F0] leading-relaxed">
                   <strong>{registeredEmail}</strong> ঠিকানায় ভেরিফিকেশন লিঙ্ক
                   পাঠানো হয়েছে। দয়া করে ইনবক্স চেক করে ইমেইল ভেরিফাই করুন, তারপর
                   লগইন করুন।
@@ -483,7 +474,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => void signIn("google", { callbackUrl: "/profile" })}
-              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-subtle)] text-[var(--ink-heading)] border-2 border-[#090D16] dark:border-[#3B82F6]/50 shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none font-black text-sm cursor-pointer transition-all"
+              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-subtle)] text-[#090D16] dark:text-[#F8FAFC] border-2 border-[#090D16] dark:border-[#60A5FA]/60 shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none font-black text-sm cursor-pointer transition-all"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0">
                 <path
@@ -514,27 +505,40 @@ export default function LoginPage() {
               <div className="flex-1 h-px bg-[var(--border)]" />
             </div>
 
-            {/* Email / Password Form with Floating Labels */}
+            {/* Email / Password Form with Smooth Mode Transition */}
             <form onSubmit={handleCredentials} className="space-y-3.5">
-              {tab === "register" && (
-                <div className="relative">
-                  <input
-                    id="auth-name"
-                    type="text"
-                    autoComplete="name"
-                    value={name}
-                    onChange={(e) => setName(e.target.value)}
-                    placeholder=" "
-                    className="peer w-full h-12 pt-4 pb-1 px-3.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--ink-heading)] font-medium text-sm focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition-all"
-                  />
-                  <label
-                    htmlFor="auth-name"
-                    className="pointer-events-none absolute left-3.5 top-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#93C5FD] transition-all peer-placeholder-shown:top-3.5 peer-placeholder-shown:text-xs peer-placeholder-shown:text-[#0F172A] dark:peer-placeholder-shown:text-[#CBD5E1] peer-focus:top-1.5 peer-focus:text-[10px] peer-focus:text-[#1D4ED8]"
+              <AnimatePresence initial={false}>
+                {tab === "register" && (
+                  <motion.div
+                    key="name-field"
+                    initial={reducedMotion ? false : { opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={reducedMotion ? undefined : { opacity: 0, height: 0 }}
+                    transition={{ duration: 0.18 }}
+                    className="overflow-hidden"
                   >
-                    Full Name
-                  </label>
-                </div>
-              )}
+                    <div className="relative pt-0.5">
+                      <input
+                        id="auth-name"
+                        type="text"
+                        autoComplete="name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        onFocus={() => setFieldFocused(true)}
+                        onBlur={() => setFieldFocused(false)}
+                        placeholder=" "
+                        className="peer w-full h-12 pt-4 pb-1 px-3.5 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[#090D16] dark:text-[#F8FAFC] font-medium text-sm focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 transition-all"
+                      />
+                      <label
+                        htmlFor="auth-name"
+                        className="pointer-events-none absolute left-3.5 top-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[#1D4ED8] dark:text-[#93C5FD] transition-all peer-placeholder-shown:top-4 peer-placeholder-shown:text-xs peer-placeholder-shown:text-[#0F172A] dark:peer-placeholder-shown:text-[#CBD5E1] peer-focus:top-2 peer-focus:text-[10px] peer-focus:text-[#1D4ED8]"
+                      >
+                        Full Name
+                      </label>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
 
               <div>
                 <div className="relative">
@@ -542,17 +546,21 @@ export default function LoginPage() {
                     ref={emailInputRef}
                     id="auth-email"
                     type="email"
-                    autoComplete="email"
+                    autoComplete="username"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    onBlur={() => setTouchedEmail(true)}
+                    onFocus={() => setFieldFocused(true)}
+                    onBlur={() => {
+                      setTouchedEmail(true);
+                      setFieldFocused(false);
+                    }}
                     required
                     placeholder=" "
                     className={cn(
-                      "peer w-full h-12 pt-4 pb-1 px-3.5 rounded-xl border bg-[var(--surface-subtle)] text-[var(--ink-heading)] font-medium text-sm focus:outline-none focus:ring-2 transition-all",
+                      "peer w-full h-12 pt-4 pb-1 px-3.5 rounded-xl border bg-[var(--surface-subtle)] text-[#090D16] dark:text-[#F8FAFC] font-medium text-sm focus:outline-none focus:ring-2 transition-all",
                       emailInvalid
-                        ? "border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/20"
-                        : "border-[var(--border-strong)] focus:border-[#2563EB] focus:ring-[#2563EB]/20",
+                        ? "border-[#EF4444] focus:border-[#EF4444] focus:ring-[#EF4444]/25"
+                        : "border-[var(--border-strong)] focus:border-[#2563EB] focus:ring-[#2563EB]/25",
                     )}
                   />
                   <label
@@ -563,7 +571,7 @@ export default function LoginPage() {
                   </label>
                 </div>
                 {emailInvalid && (
-                  <p className="mt-1 text-[11px] font-semibold text-[#EF4444]">
+                  <p className="mt-1 text-[11px] font-semibold text-[#DC2626] dark:text-[#FCA5A5]">
                     Please enter a valid email address.
                   </p>
                 )}
@@ -579,11 +587,13 @@ export default function LoginPage() {
                     }
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
+                    onFocus={() => setFieldFocused(true)}
+                    onBlur={() => setFieldFocused(false)}
                     onKeyUp={handleKeyEvent}
                     onKeyDown={handleKeyEvent}
                     required
                     placeholder=" "
-                    className="peer w-full h-12 pt-4 pb-1 px-3.5 pr-11 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[var(--ink-heading)] font-medium text-sm focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/20 transition-all"
+                    className="peer w-full h-12 pt-4 pb-1 px-3.5 pr-11 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-subtle)] text-[#090D16] dark:text-[#F8FAFC] font-medium text-sm focus:outline-none focus:border-[#2563EB] focus:ring-2 focus:ring-[#2563EB]/25 transition-all"
                   />
                   <label
                     htmlFor="auth-password"
@@ -650,7 +660,7 @@ export default function LoginPage() {
                 )}
               </div>
 
-              {/* Error Feedback */}
+              {/* Friendly Error State */}
               {error && (
                 <div
                   role="alert"
@@ -663,7 +673,7 @@ export default function LoginPage() {
               {/* Unverified Resend Helper */}
               {isUnverified && (
                 <div className="p-3 bg-[#FFFBEB] dark:bg-[#78350F]/35 border border-[#F59E0B] rounded-xl space-y-2">
-                  <p className="text-xs font-bold text-[var(--ink-heading)] leading-snug">
+                  <p className="text-xs font-bold text-[#090D16] dark:text-[#F8FAFC] leading-snug">
                     📩 আপনার ইনবক্স চেক করুন বা নতুন ভেরিফিকেশন লিঙ্ক চেয়ে
                     পাঠান:
                   </p>
@@ -685,11 +695,11 @@ export default function LoginPage() {
                 </div>
               )}
 
-              {/* Submit Button */}
+              {/* Primary Submit Button with Thick Pressed Edge */}
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white border-2 border-[#090D16] dark:border-[#60A5FA] shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none font-black text-sm uppercase tracking-wider cursor-pointer transition-all"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white border-2 border-[#090D16] dark:border-[#60A5FA] shadow-[0_4px_0_0_#090D16] active:translate-y-[2px] active:shadow-none font-black text-sm uppercase tracking-wider cursor-pointer transition-all"
               >
                 {loading ? (
                   <>
@@ -712,18 +722,36 @@ export default function LoginPage() {
               </button>
             </form>
 
-            {/* Clear Guest Mode Option */}
-            <div className="mt-4 pt-3.5 border-t border-[var(--border)] text-center">
+            {/* Clear Secondary Button for Guest Mode */}
+            <div className="mt-3.5 pt-3.5 border-t border-[var(--border)]">
               <Link
                 href="/"
-                className="inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#1E293B] dark:text-[#CBD5E1] hover:text-[#1D4ED8] dark:hover:text-[#60A5FA] transition-colors"
+                className="w-full min-h-[44px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-[var(--surface-subtle)] hover:bg-[#EFF6FF] dark:hover:bg-[#1E3A5F] text-[#090D16] dark:text-[#F8FAFC] border border-[var(--border-strong)] hover:border-[#2563EB] font-bold text-xs sm:text-sm transition-colors"
               >
                 <span>Continue as guest (Chapters 1–2 are free)</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#1D4ED8] dark:text-[#60A5FA] shrink-0" />
               </Link>
             </div>
           </div>
         </motion.div>
+
+        {/* ── 4 Small Icon Badges Under the Console ── */}
+        <div className="w-full grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+          {[
+            { icon: BookOpen, label: "12 Chapters", color: "text-[#10B981]" },
+            { icon: Layers, label: "Flashcards", color: "text-[#F59E0B]" },
+            { icon: ShieldAlert, label: "Traps Arena", color: "text-[#EF4444]" },
+            { icon: Zap, label: "XP Progress", color: "text-[#2563EB]" },
+          ].map((feat) => (
+            <div
+              key={feat.label}
+              className="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-xl bg-[var(--surface)]/90 border border-[var(--border)] text-[11px] font-bold text-[#090D16] dark:text-[#F8FAFC]"
+            >
+              <feat.icon className={cn("w-3.5 h-3.5 shrink-0", feat.color)} />
+              <span className="truncate">{feat.label}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Forgot Password Modal */}
