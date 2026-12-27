@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { signOut } from "next-auth/react";
 import {
   User,
@@ -25,6 +25,15 @@ import {
 } from "@/lib/gameConstants";
 import { cn } from "@/lib/utils";
 
+export interface InitialProfileProgress {
+  xp: number;
+  streakDays: number;
+  completedChapterIds: string[];
+  completedTopics: string[];
+  defusedTrapIds: string[];
+  masteredFlashcardIds: string[];
+}
+
 interface ProfileClientProps {
   user: {
     name: string;
@@ -32,18 +41,40 @@ interface ProfileClientProps {
     image?: string | null;
     joinDate: string;
   };
+  initialProgress?: InitialProfileProgress;
 }
 
-export function ProfileClient({ user }: ProfileClientProps) {
+export function ProfileClient({ user, initialProgress }: ProfileClientProps) {
   const [showReset, setShowReset] = useState(false);
   const [resetting, setResetting] = useState(false);
   const [resetSuccess, setResetSuccess] = useState(false);
 
-  const xp = useGameStore((s) => s.xp);
-  const completedChapterIds = useGameStore((s) => s.completedChapterIds);
-  const defusedTrapIds = useGameStore((s) => s.defusedTrapIds);
-  const masteredFlashcardIds = useGameStore((s) => s.masteredFlashcardIds);
+  const isHydrated = useGameStore((s) => s.isHydrated);
+  const storeXp = useGameStore((s) => s.xp);
+  const storeCompletedChapters = useGameStore((s) => s.completedChapterIds);
+  const storeDefusedTraps = useGameStore((s) => s.defusedTrapIds);
+  const storeMasteredFlashcards = useGameStore((s) => s.masteredFlashcardIds);
+  const hydrateFromServer = useGameStore((s) => s.hydrateFromServer);
   const reset = useGameStore((s) => s.reset);
+
+  // Always sync fresh SSR-fetched progress into the shared store so Navbar & Profile stay 100% aligned
+  useEffect(() => {
+    if (initialProgress) {
+      hydrateFromServer(initialProgress);
+    }
+  }, [initialProgress, hydrateFromServer]);
+
+  // Render SSR initialProgress immediately on first paint before store hydration finishes (prevents 0 XP flash)
+  const xp = isHydrated ? storeXp : (initialProgress?.xp ?? storeXp);
+  const completedChapterIds = isHydrated
+    ? storeCompletedChapters
+    : (initialProgress?.completedChapterIds ?? storeCompletedChapters);
+  const defusedTrapIds = isHydrated
+    ? storeDefusedTraps
+    : (initialProgress?.defusedTrapIds ?? storeDefusedTraps);
+  const masteredFlashcardIds = isHydrated
+    ? storeMasteredFlashcards
+    : (initialProgress?.masteredFlashcardIds ?? storeMasteredFlashcards);
 
   const totalTrapsDefused = defusedTrapIds.length;
   const levelInfo = getLevelInfo(xp);
@@ -161,6 +192,11 @@ export function ProfileClient({ user }: ProfileClientProps) {
                 <img
                   src={user.image}
                   alt={user.name}
+                  width={72}
+                  height={72}
+                  decoding="async"
+                  fetchPriority="high"
+                  referrerPolicy="no-referrer"
                   className="w-16 h-16 sm:w-[72px] sm:h-[72px] rounded-2xl border border-[#CBD5E1] dark:border-[var(--border)] object-cover shrink-0 shadow-xs"
                 />
               ) : (
