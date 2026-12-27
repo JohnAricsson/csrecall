@@ -11,7 +11,6 @@ import {
   Trophy,
   RotateCcw,
   Lock,
-  Flame,
   CheckCircle2,
   Sparkles,
   Award,
@@ -41,7 +40,6 @@ export function ProfileClient({ user }: ProfileClientProps) {
   const [resetSuccess, setResetSuccess] = useState(false);
 
   const xp = useGameStore((s) => s.xp);
-  const streakDays = useGameStore((s) => s.streakDays);
   const completedChapterIds = useGameStore((s) => s.completedChapterIds);
   const defusedTrapIds = useGameStore((s) => s.defusedTrapIds);
   const masteredFlashcardIds = useGameStore((s) => s.masteredFlashcardIds);
@@ -241,10 +239,10 @@ export function ProfileClient({ user }: ProfileClientProps) {
           </div>
         </section>
 
-        {/* ── 2. 4-Card Stat Strip (Top-Color-Rail Pattern) ── */}
+        {/* ── 2. 3-Card Stat Strip (Top-Color-Rail Pattern) ── */}
         <section
           aria-label="Player statistics"
-          className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"
+          className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4"
         >
           {[
             {
@@ -267,13 +265,6 @@ export function ProfileClient({ user }: ProfileClientProps) {
               iconBg: "bg-[#FEF2F2] dark:bg-[#7F1D1D]/45 text-[#EF4444]",
               val: totalTrapsDefused,
               label: "TRAPS DEFUSED",
-            },
-            {
-              icon: Flame,
-              rail: "bg-[#F59E0B]",
-              iconBg: "bg-[#FFFBEB] dark:bg-[#78350F]/45 text-[#F59E0B]",
-              val: `${streakDays}d`,
-              label: "DAILY STREAK",
             },
           ].map((stat) => (
             <div
