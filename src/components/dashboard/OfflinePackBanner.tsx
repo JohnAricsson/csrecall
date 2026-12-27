@@ -19,13 +19,13 @@ export function OfflinePackBanner() {
           </span>
 
           <h2 className="text-sm sm:text-base lg:text-[17px] font-black text-[var(--ink-heading)] leading-snug tracking-tight">
-            মাত্র ২০০ টাকায় ২টি PDF প্যাক — ৫০০ ইন্টারভিউ + ফুল CS Recall অফলাইন
-            গাইড
+            মাত্র ২০০ টাকায় ২টি PDF প্যাক — ৫০০ ইন্টারভিউ প্রশ্ন + CS Recall
+            Visual Ebook (অধ্যায় ১–১২)
           </h2>
 
           <p className="text-xs sm:text-[13px] font-medium text-[var(--ink-muted)] leading-relaxed max-w-2xl">
-            সবকিছু অফলাইনে পড়ার মতো কমপ্লিট প্যাক: ৫৩-পেজ স্টার-রেটেড ইন্টারভিউ
-            গাইড ও ফুল CS Recall হ্যান্ডবুক একসাথে।
+            ইন্টারনেট ছাড়াই পড়ার মতো ২টি PDF: ৫৩-পেজ স্টার-রেটেড ইন্টারভিউ
+            গাইড ও ১২ অধ্যায়ের ভিজ্যুয়াল নোটস, ফ্ল্যাশকার্ড ও ট্র্যাপস।
           </p>
         </div>
 
