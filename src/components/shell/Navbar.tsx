@@ -2,13 +2,19 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { LogIn, User, Flame, Search, Sun, Moon } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useGameStore } from "@/stores/gameStore";
 import { getLevelInfo } from "@/lib/gameConstants";
 import { useTheme } from "./ThemeProvider";
-import { CommandPalette, type SearchEntry } from "./CommandPalette";
+import type { SearchEntry } from "./CommandPalette";
 import { cn } from "@/lib/utils";
+
+const CommandPalette = dynamic(
+  () => import("./CommandPalette").then((m) => m.CommandPalette),
+  { ssr: false },
+);
 
 interface NavbarProps {
   searchIndex?: SearchEntry[];
@@ -25,10 +31,21 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
   const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const next = window.scrollY > 20;
+        setScrolled((prev) => (prev === next ? prev : next));
+      });
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   useEffect(() => {
@@ -188,11 +205,13 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
         </div>
       </header>
 
-      <CommandPalette
-        open={searchOpen}
-        onClose={() => setSearchOpen(false)}
-        entries={searchIndex}
-      />
+      {searchOpen && (
+        <CommandPalette
+          open={searchOpen}
+          onClose={() => setSearchOpen(false)}
+          entries={searchIndex}
+        />
+      )}
     </>
   );
 }

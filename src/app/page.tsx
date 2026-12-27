@@ -1,11 +1,33 @@
+import dynamic from "next/dynamic";
 import { getAllChapters } from "@/lib/chapters";
 import { getLearnableTopics } from "@/lib/topicUtils";
 import { HeroSection } from "@/components/dashboard/HeroSection";
-import { AlgorithmRaceWidget } from "@/components/dashboard/AlgorithmRaceWidget";
 import { QuestMap, type QuestChapterSummary } from "@/components/dashboard/QuestMap";
-import { DailyWarmupWidget } from "@/components/dashboard/DailyWarmupWidget";
-import { BinaryMiniWidget } from "@/components/dashboard/BinaryMiniWidget";
 import { NextMoveWidget } from "@/components/dashboard/NextMoveWidget";
+
+const AlgorithmRaceWidget = dynamic(
+  () =>
+    import("@/components/dashboard/AlgorithmRaceWidget").then(
+      (m) => m.AlgorithmRaceWidget,
+    ),
+  { ssr: true },
+);
+
+const DailyWarmupWidget = dynamic(
+  () =>
+    import("@/components/dashboard/DailyWarmupWidget").then(
+      (m) => m.DailyWarmupWidget,
+    ),
+  { ssr: true },
+);
+
+const BinaryMiniWidget = dynamic(
+  () =>
+    import("@/components/dashboard/BinaryMiniWidget").then(
+      (m) => m.BinaryMiniWidget,
+    ),
+  { ssr: true },
+);
 
 /**
  * CSRecall Home — Interactive CSE Learning Platform

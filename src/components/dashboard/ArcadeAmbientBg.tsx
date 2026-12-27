@@ -1,14 +1,22 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Animated sky/cyan gradient mesh + mouse-following parallax geometric shapes.
- * Strictly GPU transform-only, disabled on narrow screens & prefers-reduced-motion.
+ * Strictly GPU transform-only, disabled on narrow screens & prefers-reduced-motion,
+ * and pauses CSS animations when the browser tab is hidden.
  */
 export function ArcadeAmbientBg() {
   const layerSlowRef = useRef<HTMLDivElement | null>(null);
   const layerFastRef = useRef<HTMLDivElement | null>(null);
+  const [tabHidden, setTabHidden] = useState(false);
+
+  useEffect(() => {
+    const onVis = () => setTabHidden(document.hidden);
+    document.addEventListener("visibilitychange", onVis);
+    return () => document.removeEventListener("visibilitychange", onVis);
+  }, []);
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -48,7 +56,11 @@ export function ArcadeAmbientBg() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 overflow-hidden -z-10 select-none"
+      className={
+        tabHidden
+          ? "pointer-events-none fixed inset-0 overflow-hidden -z-10 select-none [&_*]:[animation-play-state:paused]"
+          : "pointer-events-none fixed inset-0 overflow-hidden -z-10 select-none"
+      }
     >
       {/* Slowly moving gradient mesh blobs */}
       <div

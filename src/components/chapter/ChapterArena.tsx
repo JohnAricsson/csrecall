@@ -107,20 +107,28 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
     }
   }, [isGuest, rawMode]);
 
-  // Smooth reading-progress bar tracker
+  // Smooth rAF-throttled reading-progress bar tracker
   useEffect(() => {
+    let rafId = 0;
     const onScroll = () => {
-      const doc = document.documentElement;
-      const total = doc.scrollHeight - doc.clientHeight;
-      if (total <= 0) {
-        setReadProgress(0);
-      } else {
-        setReadProgress(Math.min(1, Math.max(0, window.scrollY / total)));
-      }
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = 0;
+        const doc = document.documentElement;
+        const total = doc.scrollHeight - doc.clientHeight;
+        if (total <= 0) {
+          setReadProgress(0);
+        } else {
+          setReadProgress(Math.min(1, Math.max(0, window.scrollY / total)));
+        }
+      });
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
   }, [activeMode]);
 
   const modeOptions: TabOption<Mode>[] = [
