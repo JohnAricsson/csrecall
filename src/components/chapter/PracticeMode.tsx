@@ -114,17 +114,17 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
   }
 
   return (
-    <div className="max-w-2xl mx-auto pt-4 sm:pt-8 pb-6 space-y-5">
+    <div className="max-w-2xl mx-auto pt-1 sm:pt-6 pb-4 space-y-3.5 sm:space-y-5">
       {/* Top deck status & shuffle */}
-      <div className="flex items-center justify-between gap-2 px-1">
-        <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-xs font-mono font-bold text-[var(--ink-heading)]">
+      <div className="flex items-center justify-between gap-2 px-0.5">
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <span className="px-2.5 py-1 rounded-lg bg-[var(--surface)] border border-[var(--border)] text-xs font-mono font-bold text-[var(--ink-heading)] whitespace-nowrap">
             {toBengaliDigits(currentIndex + 1)} / {toBengaliDigits(totalCards)}
           </span>
           {sessionStreak > 0 && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FFFBEB] dark:bg-[#78350F]/45 border border-[#F59E0B] text-xs font-mono font-black text-[#B45309] dark:text-[#FCD34D]">
+            <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-[#FFFBEB] dark:bg-[#78350F]/45 border border-[#F59E0B] text-xs font-mono font-black text-[#B45309] dark:text-[#FCD34D] whitespace-nowrap">
               <Flame className="w-3.5 h-3.5 text-[#EF4444] fill-[#EF4444]" />
-              {sessionStreak} streak
+              {sessionStreak}
             </span>
           )}
         </div>
@@ -132,14 +132,14 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
         <button
           type="button"
           onClick={handleShuffle}
-          className="min-h-[38px] inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-bold text-[var(--ink-heading)] cursor-pointer transition-colors"
+          className="min-h-[36px] inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-subtle)] border border-[var(--border)] text-xs font-bold text-[var(--ink-heading)] cursor-pointer transition-colors shrink-0"
         >
           <Shuffle className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
           <span>Shuffle</span>
         </button>
       </div>
 
-      {/* ── 3D Tap-to-Flip Card ── */}
+      {/* ── 3D Tap-to-Flip Card (Viewport-fit on 360-430px) ── */}
       <div
         onClick={handleFlip}
         onKeyDown={(e) => {
@@ -151,7 +151,7 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
         role="button"
         tabIndex={0}
         aria-label="Tap to flip card"
-        className="relative w-full mx-auto h-[320px] sm:h-[360px] [perspective:1000px] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-2xl"
+        className="relative w-full mx-auto min-h-[260px] h-[clamp(260px,42dvh,350px)] sm:h-[360px] [perspective:1000px] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-2xl"
       >
         <div
           style={{
@@ -166,28 +166,29 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
           {/* Front Face (Question) */}
           <div
             style={{ backfaceVisibility: "hidden" }}
-            className="absolute inset-0 w-full h-full [backface-visibility:hidden] bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-2xl p-6 sm:p-8 flex flex-col justify-between select-none overflow-hidden"
+            className="absolute inset-0 w-full h-full [backface-visibility:hidden] bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-2xl p-4 sm:p-8 flex flex-col justify-between select-none overflow-hidden"
           >
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#2563EB]" />
 
-            <div className="flex items-center justify-between pt-1">
-              <span className="bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 text-[#2563EB] dark:text-[#93C5FD] font-mono font-black text-xs px-3 py-1 rounded-lg border border-[#BFDBFE] dark:border-[#3B82F6]/40 uppercase tracking-wider">
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <span className="bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 text-[#2563EB] dark:text-[#93C5FD] font-mono font-black text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-lg border border-[#BFDBFE] dark:border-[#3B82F6]/40 uppercase tracking-wider">
                 QUESTION
               </span>
               <span className="text-[11px] font-mono font-bold bg-[var(--surface-subtle)] text-[var(--ink-muted)] px-2.5 py-1 rounded-md border border-[var(--border)]">
-                Space / Tap 🔄
+                <span className="sm:hidden">Tap to flip</span>
+                <span className="hidden sm:inline">Space / Tap 🔄</span>
               </span>
             </div>
 
-            <div className="my-auto flex items-center justify-center text-center px-2 sm:px-6">
-              <p className="text-lg sm:text-xl md:text-2xl font-black text-[var(--ink-heading)] text-center leading-snug">
+            <div className="my-auto flex items-center justify-center text-center px-1 sm:px-6 overflow-y-auto">
+              <p className="text-base sm:text-xl md:text-2xl font-black text-[var(--ink-heading)] text-center leading-snug">
                 {currentCard.question}
               </p>
             </div>
 
-            <div className="flex items-center justify-between text-xs font-bold text-[var(--ink-muted)] pt-2.5 border-t border-[var(--border)]">
-              <span>⚡ উত্তর দেখতে কার্ডে ট্যাপ করুন</span>
-              <span className="text-[#2563EB] dark:text-[#60A5FA] font-black">
+            <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-[var(--ink-muted)] pt-2 border-t border-[var(--border)]">
+              <span className="truncate">⚡ উত্তর দেখতে কার্ডে ট্যাপ করুন</span>
+              <span className="text-[#2563EB] dark:text-[#60A5FA] font-black shrink-0">
                 ফ্লিপ করুন 👆
               </span>
             </div>
@@ -199,12 +200,12 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
               backfaceVisibility: "hidden",
               transform: "rotateY(180deg)",
             }}
-            className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[var(--surface-subtle)] text-[var(--ink-body)] border border-[#10B981] shadow-[var(--shadow-card)] rounded-2xl p-6 sm:p-8 flex flex-col justify-between select-none overflow-hidden"
+            className="absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-[var(--surface-subtle)] text-[var(--ink-body)] border border-[#10B981] shadow-[var(--shadow-card)] rounded-2xl p-4 sm:p-8 flex flex-col justify-between select-none overflow-hidden"
           >
             <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#10B981]" />
 
-            <div className="flex items-center justify-between pt-1">
-              <span className="bg-[#ECFDF5] dark:bg-[#064E3B]/50 text-[#047857] dark:text-[#6EE7B7] font-mono font-black text-xs px-3 py-1 rounded-lg border border-[#A7F3D0] dark:border-[#10B981]/40 uppercase tracking-wider">
+            <div className="flex items-center justify-between gap-2 pt-1">
+              <span className="bg-[#ECFDF5] dark:bg-[#064E3B]/50 text-[#047857] dark:text-[#6EE7B7] font-mono font-black text-[11px] sm:text-xs px-2.5 sm:px-3 py-1 rounded-lg border border-[#A7F3D0] dark:border-[#10B981]/40 uppercase tracking-wider">
                 ✓ সঠিক উত্তর
               </span>
               <span className="text-[11px] font-mono font-bold bg-[var(--surface)] text-[var(--ink-muted)] px-2.5 py-1 rounded-md border border-[var(--border)]">
@@ -213,15 +214,15 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
               </span>
             </div>
 
-            <div className="my-auto flex items-center justify-center text-center px-2 sm:px-6 overflow-y-auto">
-              <p className="text-base sm:text-lg md:text-xl font-bold text-[var(--ink-heading)] text-center leading-relaxed">
+            <div className="my-auto flex items-center justify-center text-center px-1 sm:px-6 overflow-y-auto">
+              <p className="text-[15px] sm:text-lg md:text-xl font-bold text-[var(--ink-heading)] text-center leading-relaxed">
                 {currentCard.answer}
               </p>
             </div>
 
-            <div className="flex items-center justify-between text-xs font-bold text-[var(--ink-muted)] pt-2.5 border-t border-[var(--border)]">
-              <span>প্রশ্ন দেখতে আবার ট্যাপ করুন 🔄</span>
-              <span className="text-[#047857] dark:text-[#6EE7B7] font-black">
+            <div className="flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-[var(--ink-muted)] pt-2 border-t border-[var(--border)]">
+              <span className="truncate">প্রশ্ন দেখতে আবার ট্যাপ করুন 🔄</span>
+              <span className="text-[#047857] dark:text-[#6EE7B7] font-black shrink-0">
                 ← / → নেভিগেট
               </span>
             </div>
@@ -257,13 +258,13 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
         })}
       </div>
 
-      {/* Controls & Mastery */}
-      <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5">
+      {/* Controls & Mastery (Single balanced row on 360px+) */}
+      <div className="grid grid-cols-[auto_1fr_auto] sm:flex items-center justify-center gap-2 sm:gap-3.5">
         <button
           type="button"
           disabled={currentIndex === 0}
           onClick={handlePrevious}
-          className="min-h-[44px] bg-[var(--surface)] hover:bg-[var(--surface-subtle)] disabled:opacity-40 disabled:cursor-not-allowed text-[var(--ink-heading)] font-bold text-xs sm:text-sm px-4 py-2.5 rounded-xl border border-[var(--border)] transition-colors cursor-pointer flex items-center gap-1.5"
+          className="min-h-[42px] sm:min-h-[44px] bg-[var(--surface)] hover:bg-[var(--surface-subtle)] disabled:opacity-40 disabled:cursor-not-allowed text-[var(--ink-heading)] font-bold text-xs sm:text-sm px-3 sm:px-4 py-2 rounded-xl border border-[var(--border)] transition-colors cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap"
         >
           <span>←</span>
           <span>পূর্ববর্তী</span>
@@ -274,13 +275,13 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
           disabled={isMastered}
           onClick={handleMaster}
           className={cn(
-            "min-h-[44px] px-4 py-2.5 rounded-xl border font-black text-xs sm:text-sm flex items-center gap-1.5 transition-all",
+            "min-h-[42px] sm:min-h-[44px] px-2.5 sm:px-4 py-2 rounded-xl border font-black text-[11px] sm:text-sm flex items-center justify-center gap-1 sm:gap-1.5 transition-all whitespace-nowrap",
             isMastered
               ? "bg-[#ECFDF5] dark:bg-[#064E3B]/45 text-[#047857] dark:text-[#6EE7B7] border-[#A7F3D0] dark:border-[#10B981]/40 cursor-default"
               : "bg-[#10B981] hover:bg-[#059669] text-[#090D16] border-[#090D16] shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none cursor-pointer",
           )}
         >
-          <CheckCircle2 className="w-4 h-4" strokeWidth={2.5} />
+          <CheckCircle2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" strokeWidth={2.5} />
           <span>{isMastered ? "মাস্টার্ড ✓" : "মনে আছে (+১৫ XP)"}</span>
         </button>
 
@@ -288,7 +289,7 @@ export function PracticeMode({ chapter }: PracticeModeProps) {
           type="button"
           disabled={currentIndex === totalCards - 1}
           onClick={handleNext}
-          className="min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm px-5 py-2.5 rounded-xl border border-[#090D16] dark:border-[#60A5FA] shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer flex items-center gap-1.5"
+          className="min-h-[42px] sm:min-h-[44px] bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-40 disabled:cursor-not-allowed text-white font-black text-xs sm:text-sm px-3 sm:px-5 py-2 rounded-xl border border-[#090D16] dark:border-[#60A5FA] shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer flex items-center justify-center gap-1 whitespace-nowrap"
         >
           <span>পরবর্তী</span>
           <span>→</span>

@@ -49,7 +49,7 @@ export function Tabs<T extends string>({
       role="tablist"
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center gap-1 p-1 rounded-xl bg-[#F0F7FF] dark:bg-[#152C4D] border border-[#BFD7EA] dark:border-[#1E3A5F]",
+        "grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-[#F0F7FF] dark:bg-[#152C4D] border border-[#BFD7EA] dark:border-[#1E3A5F]",
         className,
       )}
     >
@@ -73,7 +73,7 @@ export function Tabs<T extends string>({
               }
             }}
             className={cn(
-              "relative min-h-[38px] px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] flex-1 sm:flex-initial",
+              "relative min-h-[38px] px-2 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] flex-1 sm:flex-initial",
               isActive
                 ? "text-white"
                 : opt.locked
@@ -88,7 +88,7 @@ export function Tabs<T extends string>({
                 className="absolute inset-0 rounded-lg bg-[#2563EB] border border-[#090D16] dark:border-[#60A5FA] shadow-[0_2px_0_0_#090D16]"
               />
             )}
-            <span className="relative z-10 flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <span className="relative z-10 flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap">
               {opt.icon}
               <span>{opt.label}</span>
             </span>

@@ -296,10 +296,10 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
       </AnimatePresence>
 
       {/* ── Sticky Chapter Control Bar with Reading Progress + Study Tools ── */}
-      <div className="sticky top-[62px] sm:top-[68px] z-30 px-3.5 sm:px-6 mb-5">
+      <div className="sticky top-[58px] sm:top-[68px] z-30 px-2.5 sm:px-6 mb-3.5 sm:mb-5">
         <div
           className={cn(
-            "relative overflow-hidden bg-[var(--surface-elevated)] backdrop-blur-md text-[var(--ink-body)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-2xl p-2.5 sm:p-3.5 mx-auto flex flex-col gap-2.5 transition-all",
+            "relative overflow-hidden bg-[var(--surface-elevated)] backdrop-blur-md text-[var(--ink-body)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-xl sm:rounded-2xl p-2 sm:p-3.5 mx-auto flex flex-col gap-2 transition-all",
             focusMode ? "max-w-[840px]" : "max-w-[1220px]",
           )}
         >
@@ -314,37 +314,68 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
             />
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 lg:gap-4">
-            {/* Back + title + time/progress row */}
-            <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2 lg:gap-4">
+            {/* Row 1: Back + Title + (Mobile A-/A+ inline so no awkward 3rd row) */}
+            <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0">
               <Link
                 href="/"
-                className="flex-shrink-0 min-h-[38px] flex items-center gap-1.5 text-xs sm:text-sm font-black text-[var(--ink-heading)] hover:text-[#2563EB] hover:border-[#2563EB] transition-colors group cursor-pointer bg-[var(--surface-subtle)] px-3 py-1.5 rounded-xl border border-[var(--border)]"
+                className="flex-shrink-0 min-h-[34px] sm:min-h-[38px] flex items-center gap-1 sm:gap-1.5 text-[11px] sm:text-sm font-black text-[var(--ink-heading)] hover:text-[#2563EB] hover:border-[#2563EB] transition-colors group cursor-pointer bg-[var(--surface-subtle)] px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl border border-[var(--border)]"
               >
                 <ArrowLeft
-                  className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform"
+                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 group-hover:-translate-x-0.5 transition-transform"
                   strokeWidth={2.5}
                 />
                 <span>MAP</span>
               </Link>
 
-              <div className="w-px h-6 bg-[var(--border)] flex-shrink-0" />
+              <div className="w-px h-5 sm:h-6 bg-[var(--border)] flex-shrink-0" />
 
               <div className="min-w-0 flex-1">
-                <h1 className="font-black text-[var(--ink-heading)] text-sm sm:text-base md:text-lg leading-tight truncate flex items-center gap-2">
-                  <span className="text-[#2563EB] dark:text-[#60A5FA] font-mono text-xs sm:text-sm">
+                <h1 className="font-black text-[var(--ink-heading)] text-[13px] sm:text-base md:text-lg leading-tight truncate flex items-center gap-1.5 sm:gap-2">
+                  <span className="text-[#2563EB] dark:text-[#60A5FA] font-mono text-[11px] sm:text-sm shrink-0">
                     CH {String(chapter.chapterNumber).padStart(2, "0")}
                   </span>
                   <span className="truncate">
                     {stripLeadingEmoji(chapter.title)}
                   </span>
                   {isChapterCompleted && (
-                    <Trophy className="w-4 h-4 text-[#F59E0B] flex-shrink-0" />
+                    <Trophy className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#F59E0B] flex-shrink-0" />
                   )}
                 </h1>
               </div>
 
-              <span className="flex-shrink-0 hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink-muted)] text-xs font-bold">
+              {/* Mobile-inline A-/A+ controls (avoids extra orphan row on 360-430px) */}
+              {activeMode === "learn" && (
+                <div
+                  role="group"
+                  aria-label="Reading font size"
+                  className="inline-flex lg:hidden items-center rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] p-0.5 shrink-0"
+                >
+                  <button
+                    type="button"
+                    onClick={() => stepFontSize(-1)}
+                    disabled={fontSize === "sm"}
+                    aria-label="Decrease font size"
+                    title="Decrease text size"
+                    className="min-h-[30px] px-2 rounded-md font-mono font-black text-[11px] text-[var(--ink-heading)] hover:bg-[var(--surface)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                  >
+                    A-
+                  </button>
+                  <span className="w-px h-3.5 bg-[var(--border)]" />
+                  <button
+                    type="button"
+                    onClick={() => stepFontSize(1)}
+                    disabled={fontSize === "lg"}
+                    aria-label="Increase font size"
+                    title="Increase text size"
+                    className="min-h-[30px] px-2 rounded-md font-mono font-black text-[11px] text-[var(--ink-heading)] hover:bg-[var(--surface)] disabled:opacity-40 cursor-pointer disabled:cursor-not-allowed transition-colors"
+                  >
+                    A+
+                  </button>
+                </div>
+              )}
+
+              <span className="flex-shrink-0 hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--surface-subtle)] text-[var(--ink-muted)] text-xs font-bold">
                 <Clock className="w-3.5 h-3.5 text-[#2563EB] dark:text-[#60A5FA]" />
                 {toBengaliDigits(chapter.estimatedMinutes)} মিনিট
                 <span className="opacity-40">·</span>
@@ -354,11 +385,11 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
               </span>
             </div>
 
-            {/* Study Tools (A- / A+ & Focus Mode) + Animated Mode Tabs */}
-            <div className="flex flex-wrap items-center justify-between lg:justify-end gap-2">
+            {/* Row 2 (Mobile): Full-width Segmented Mode Tabs | Desktop: A-/A+ + Focus + Tabs */}
+            <div className="flex items-center justify-end gap-2 w-full lg:w-auto">
               {activeMode === "learn" && (
-                <div className="flex items-center gap-1.5">
-                  {/* Font Size Controls */}
+                <div className="hidden lg:flex items-center gap-1.5">
+                  {/* Desktop Font Size Controls */}
                   <div
                     role="group"
                     aria-label="Reading font size"
@@ -398,7 +429,7 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
                         : "Focus mode (hide outline)"
                     }
                     className={cn(
-                      "hidden lg:inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-xl border font-bold text-xs cursor-pointer transition-colors",
+                      "inline-flex items-center gap-1.5 min-h-[36px] px-3 rounded-xl border font-bold text-xs cursor-pointer transition-colors",
                       focusMode
                         ? "bg-[#2563EB] text-white border-[#090D16]"
                         : "bg-[var(--surface-subtle)] text-[var(--ink-heading)] border-[var(--border)] hover:border-[#2563EB]",
@@ -426,7 +457,7 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
                 onLockedClick={() => setShowUnlockModal(true)}
                 layoutId="chapter-mode-tab"
                 ariaLabel="Chapter study mode"
-                className="flex-1 sm:flex-none"
+                className="w-full lg:w-auto"
               />
             </div>
           </div>

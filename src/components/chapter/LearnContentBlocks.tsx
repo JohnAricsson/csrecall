@@ -15,9 +15,9 @@ import { cn } from "@/lib/utils";
 export type ReadingFontSize = "sm" | "md" | "lg";
 
 export const BODY_TEXT_CLASS: Record<ReadingFontSize, string> = {
-  sm: "text-[15px] sm:text-[16px] leading-[1.8]",
-  md: "text-[16.5px] sm:text-[17.5px] leading-[1.85]",
-  lg: "text-[18px] sm:text-[19.5px] leading-[1.9]",
+  sm: "text-[14.5px] sm:text-[16px] leading-[1.65] sm:leading-[1.8]",
+  md: "text-[15.5px] sm:text-[17.5px] leading-[1.7] sm:leading-[1.85]",
+  lg: "text-[17px] sm:text-[19.5px] leading-[1.75] sm:leading-[1.9]",
 };
 
 // ─── Flowing Study-Format Explanation Renderer ────────────────────────────────
@@ -339,15 +339,15 @@ export function BanglaTldr({
   fontSize: ReadingFontSize;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl bg-[#FFFBEB] dark:bg-[#78350F]/25 border border-[#F59E0B]/70 border-l-4 border-l-[#F59E0B] px-4 py-3">
-      <Lightbulb className="w-4 h-4 text-[#D97706] dark:text-[#FBBF24] shrink-0 mt-1" />
+    <div className="flex items-start gap-2.5 sm:gap-3 rounded-xl bg-[#FFFBEB] dark:bg-[#78350F]/25 border border-[#F59E0B]/70 border-l-4 border-l-[#F59E0B] px-3 py-2.5 sm:px-4 sm:py-3">
+      <Lightbulb className="w-4 h-4 text-[#D97706] dark:text-[#FBBF24] shrink-0 mt-0.5 sm:mt-1" />
       <p
         className={cn(
           "text-[var(--ink-heading)] font-medium",
           BODY_TEXT_CLASS[fontSize],
         )}
       >
-        <span className="font-mono font-black text-xs uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24] mr-2">
+        <span className="font-mono font-black text-xs uppercase tracking-wider text-[#B45309] dark:text-[#FBBF24] mr-1.5 sm:mr-2">
           এক নজরে:
         </span>
         {text}

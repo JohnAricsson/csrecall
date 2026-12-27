@@ -111,12 +111,12 @@ const TopicSection = memo(function TopicSection({
       id={`topic-${topic.id}`}
       data-topic-id={topic.id}
       className={cn(
-        "scroll-mt-36 space-y-5",
-        index > 0 && "pt-10 border-t border-[var(--border)]",
+        "scroll-mt-36 space-y-3.5 sm:space-y-5",
+        index > 0 && "pt-7 sm:pt-10 border-t border-[var(--border)]",
       )}
     >
       {/* 1. Topic Heading + Reading Time + Completion Badge + Thin Divider */}
-      <header className="pb-3.5 border-b border-[var(--border)]/80 space-y-2">
+      <header className="pb-2.5 sm:pb-3.5 border-b border-[var(--border)]/80 space-y-1.5 sm:space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
             <span className="font-mono text-xs font-black uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
@@ -449,13 +449,13 @@ export function LearnMode({
   let runningIndex = 0;
 
   return (
-    <div className="flex flex-col lg:flex-row gap-6 lg:gap-8 items-start justify-center">
+    <div className="flex flex-col lg:flex-row gap-3.5 sm:gap-6 lg:gap-8 items-start justify-center">
       {/* ── Mobile Collapsible Topic Index ── */}
       <div className="w-full lg:hidden">
         <button
           type="button"
           onClick={() => setMobileNavOpen((o) => !o)}
-          className="w-full min-h-[44px] flex items-center justify-between px-4 py-3 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--ink-heading)] font-bold text-sm cursor-pointer"
+          className="w-full min-h-[42px] flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[var(--ink-heading)] font-bold text-xs sm:text-sm cursor-pointer"
         >
           <span className="flex items-center gap-2">
             <List className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
@@ -639,13 +639,13 @@ export function LearnMode({
 
       {/* ── Wide, Calm, Centered Main Reading Canvas (max ~800px) ── */}
       <div className="min-w-0 flex-1 max-w-[800px] w-full mx-auto">
-        <div className="bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-3xl px-5 py-6 sm:px-9 sm:py-9 md:px-12 md:py-10 space-y-12">
+        <div className="bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-2xl sm:rounded-3xl px-4 py-5 sm:px-9 sm:py-9 md:px-12 md:py-10 space-y-8 sm:space-y-12">
           {chapter.sections.map((section) => {
             const learnable = section.topics.filter(isLearnableTopic);
             if (learnable.length === 0) return null;
 
             return (
-              <section key={section.id} className="space-y-8">
+              <section key={section.id} className="space-y-6 sm:space-y-8">
                 <div className="flex items-center gap-3">
                   <span className="text-[11px] font-mono font-black uppercase tracking-widest text-[#2563EB] dark:text-[#60A5FA] shrink-0">
                     {section.title}
@@ -653,7 +653,7 @@ export function LearnMode({
                   <div className="flex-1 h-px bg-[var(--border)]" />
                 </div>
 
-                <div className="space-y-10">
+                <div className="space-y-7 sm:space-y-10">
                   {learnable.map((topic) => {
                     const idx = runningIndex++;
                     return (

@@ -90,20 +90,20 @@ function TrapFlipCard({ trap, isDefused, onDefuse }: TrapFlipCardProps) {
       role="button"
       tabIndex={0}
       aria-label="Flip trap card to reveal answer"
-      className="relative w-full min-h-[240px] sm:min-h-[250px] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-2xl"
+      className="relative w-full min-h-[228px] sm:min-h-[250px] cursor-pointer select-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2563EB] rounded-2xl"
     >
       <div
         style={{
           transform: flipped ? "rotateY(180deg)" : "rotateY(0deg)",
           transformStyle: "preserve-3d",
         }}
-        className="relative w-full h-full min-h-[240px] sm:min-h-[250px] transition-transform duration-500"
+        className="relative w-full h-full min-h-[228px] sm:min-h-[250px] transition-transform duration-500"
       >
         {/* FRONT FACE — Trap Question */}
         <div
           style={{ backfaceVisibility: "hidden" }}
           className={cn(
-            "absolute inset-0 w-full h-full rounded-2xl border shadow-[var(--shadow-card)] p-5 flex flex-col justify-between overflow-hidden",
+            "absolute inset-0 w-full h-full rounded-2xl border shadow-[var(--shadow-card)] p-4 sm:p-5 flex flex-col justify-between overflow-hidden",
             isDefused
               ? "bg-[var(--surface-subtle)] border-[#10B981]/60"
               : "bg-[var(--surface)] border-[var(--border)]",
@@ -140,18 +140,18 @@ function TrapFlipCard({ trap, isDefused, onDefuse }: TrapFlipCardProps) {
 
           <p
             className={cn(
-              "my-auto py-3 font-black text-base sm:text-lg leading-snug",
+              "my-auto py-2.5 sm:py-3 font-black text-[15px] sm:text-lg leading-snug",
               isDefused
-                ? "line-through text-[var(--ink-muted)]"
+                ? "line-through decoration-[#10B981] decoration-2 text-[#475569] dark:text-[#94A3B8]"
                 : "text-[var(--ink-heading)]",
             )}
           >
             🪤 &ldquo;{trap.statement}&rdquo;
           </p>
 
-          <div className="pt-2.5 border-t border-[var(--border)] flex items-center justify-between text-xs font-bold text-[var(--ink-muted)]">
-            <span>উত্তর দেখতে কার্ডে ক্লিক করুন</span>
-            <span className="text-[#2563EB] dark:text-[#60A5FA] font-mono">
+          <div className="pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-[11px] sm:text-xs font-bold text-[var(--ink-muted)]">
+            <span className="truncate">উত্তর দেখতে কার্ডে ক্লিক করুন</span>
+            <span className="text-[#2563EB] dark:text-[#60A5FA] font-mono font-black shrink-0 whitespace-nowrap">
               FLIP →
             </span>
           </div>
@@ -163,7 +163,7 @@ function TrapFlipCard({ trap, isDefused, onDefuse }: TrapFlipCardProps) {
             backfaceVisibility: "hidden",
             transform: "rotateY(180deg)",
           }}
-          className="absolute inset-0 w-full h-full rounded-2xl border border-[#2563EB] bg-[var(--surface-subtle)] shadow-[var(--shadow-card)] p-5 flex flex-col justify-between overflow-hidden"
+          className="absolute inset-0 w-full h-full rounded-2xl border border-[#2563EB] bg-[var(--surface-subtle)] shadow-[var(--shadow-card)] p-4 sm:p-5 flex flex-col justify-between overflow-hidden"
         >
           <div className="absolute top-0 left-0 right-0 h-1.5 bg-[#2563EB]" />
 
@@ -300,14 +300,14 @@ export function TrapsMode({ chapter }: TrapsModeProps) {
           />
         </div>
 
-        <div className="flex flex-wrap gap-2 mt-4">
-          <span className="py-1 px-2.5 rounded-lg border bg-[#FEF2F2] dark:bg-[#7F1D1D]/40 text-[#B91C1C] dark:text-[#FCA5A5] border-[#FECACA] text-xs font-black">
+        <div className="grid grid-cols-3 sm:flex sm:flex-wrap gap-1.5 sm:gap-2 mt-3.5 sm:mt-4">
+          <span className="py-1.5 px-1.5 sm:py-1 sm:px-2.5 rounded-lg border bg-[#FEF2F2] dark:bg-[#7F1D1D]/40 text-[#B91C1C] dark:text-[#FCA5A5] border-[#FECACA] text-[10.5px] sm:text-xs font-black text-center whitespace-nowrap truncate">
             🚨 {toBengaliDigits(gotchas)}টি ট্রিকি
           </span>
-          <span className="py-1 px-2.5 rounded-lg border bg-[#FFFBEB] dark:bg-[#78350F]/40 text-[#B45309] dark:text-[#FCD34D] border-[#FCD34D] text-xs font-black">
+          <span className="py-1.5 px-1.5 sm:py-1 sm:px-2.5 rounded-lg border bg-[#FFFBEB] dark:bg-[#78350F]/40 text-[#B45309] dark:text-[#FCD34D] border-[#FCD34D] text-[10.5px] sm:text-xs font-black text-center whitespace-nowrap truncate">
             ⚠️ {toBengaliDigits(mistakes)}টি সাধারণ ভুল
           </span>
-          <span className="py-1 px-2.5 rounded-lg border bg-[#ECFDF5] dark:bg-[#064E3B]/40 text-[#047857] dark:text-[#6EE7B7] border-[#A7F3D0] text-xs font-black">
+          <span className="py-1.5 px-1.5 sm:py-1 sm:px-2.5 rounded-lg border bg-[#ECFDF5] dark:bg-[#064E3B]/40 text-[#047857] dark:text-[#6EE7B7] border-[#A7F3D0] text-[10.5px] sm:text-xs font-black text-center whitespace-nowrap truncate">
             💡 {toBengaliDigits(conceptuals)}টি কনসেপচুয়াল
           </span>
         </div>
