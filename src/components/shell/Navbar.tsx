@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { LogIn, User, Flame, Search, Sun, Moon } from "lucide-react";
+import { LogIn, User, Flame, Search, Sun, Moon, Zap } from "lucide-react";
 import { useSession } from "next-auth/react";
 import { useGameStore } from "@/stores/gameStore";
 import { getLevelInfo } from "@/lib/gameConstants";
@@ -155,22 +155,29 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
                     </div>
                   )}
 
-                  {/* Compact XP Pill with Mini Level Progress Bar */}
-                  <div
-                    title={`${levelInfo.title} — ${levelInfo.xpToNext > 0 ? `${levelInfo.xpToNext} XP to next level` : "Max Level"}`}
-                    className="px-2.5 py-1 text-[11px] sm:text-xs font-black h-9 flex items-center shrink-0 border border-[#090D16] rounded-xl bg-[#F59E0B] text-[#090D16] shadow-[0_2px_0_0_#090D16] gap-2"
+                  {/* Clean High-Contrast Level & XP Pill (synced with Profile getLevelInfo) */}
+                  <Link
+                    href="/profile"
+                    title={`${levelInfo.title} — ${levelInfo.nextTierMin ? `${levelInfo.xpToNext} XP to LV.${levelInfo.level + 1}` : "Max Level"}`}
+                    className="h-9 px-2.5 sm:px-3 rounded-xl bg-[#F0F7FF] dark:bg-[#13294B] hover:bg-[#EFF6FF] dark:hover:bg-[#1E3A5F] border border-[#CBD5E1] dark:border-[#3B82F6]/45 hover:border-[#2563EB] flex items-center gap-2 shrink-0 whitespace-nowrap transition-colors"
                   >
-                    <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-wide">
+                    <span className="px-1.5 py-0.5 rounded-md bg-[#2563EB] text-white font-mono font-black text-[10px] leading-none tracking-wide">
                       LV.{levelInfo.level}
                     </span>
-                    <span className="font-mono">⚡ {xp}</span>
-                    <span className="hidden lg:inline-block w-12 h-1.5 rounded-full bg-[#090D16]/20 overflow-hidden">
+                    <span
+                      aria-hidden="true"
+                      className="hidden md:inline-block w-14 lg:w-16 h-1.5 rounded-full bg-[#CBD5E1]/80 dark:bg-[#1E3A5F] overflow-hidden"
+                    >
                       <span
-                        className="block h-full bg-[#090D16] rounded-full transition-all duration-300"
+                        className="block h-full bg-gradient-to-r from-[#2563EB] to-[#06B6D4] rounded-full transition-all duration-300"
                         style={{ width: `${levelInfo.progressPercent}%` }}
                       />
                     </span>
-                  </div>
+                    <span className="inline-flex items-center gap-1 font-mono font-black text-[11px] sm:text-xs text-[#090D16] dark:text-[#F8FAFC]">
+                      <Zap className="w-3 h-3 text-[#F59E0B] fill-[#F59E0B] shrink-0" />
+                      <span>{xp} XP</span>
+                    </span>
+                  </Link>
 
                   <Link
                     href="/profile"

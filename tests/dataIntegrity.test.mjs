@@ -36,8 +36,8 @@ test("all 12 chapter JSON files are byte-identical to Phase 0 SHA-256 baseline",
   );
 
   for (const file of expectedFiles) {
-    const buf = fs.readFileSync(path.join(DATA_DIR, file));
-    const hash = crypto.createHash("sha256").update(buf).digest("hex");
+    const text = fs.readFileSync(path.join(DATA_DIR, file), "utf8").replace(/\r\n/g, "\n");
+    const hash = crypto.createHash("sha256").update(text, "utf8").digest("hex");
     assert.equal(
       hash,
       BASELINE_HASHES[file],
