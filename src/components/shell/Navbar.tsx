@@ -155,11 +155,11 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
                     </div>
                   )}
 
-                  {/* Clean High-Contrast Level & XP Pill (synced with Profile getLevelInfo) */}
+                  {/* Clean High-Contrast Level & XP Pill (hidden on mobile to prevent navbar overflow) */}
                   <Link
                     href="/profile"
                     title={`${levelInfo.title} — ${levelInfo.nextTierMin ? `${levelInfo.xpToNext} XP to LV.${levelInfo.level + 1}` : "Max Level"}`}
-                    className="h-9 px-2.5 sm:px-3 rounded-xl bg-[#F0F7FF] dark:bg-[#13294B] hover:bg-[#EFF6FF] dark:hover:bg-[#1E3A5F] border border-[#CBD5E1] dark:border-[#3B82F6]/45 hover:border-[#2563EB] flex items-center gap-2 shrink-0 whitespace-nowrap transition-colors"
+                    className="hidden sm:flex h-9 px-2.5 sm:px-3 rounded-xl bg-[#F0F7FF] dark:bg-[#13294B] hover:bg-[#EFF6FF] dark:hover:bg-[#1E3A5F] border border-[#CBD5E1] dark:border-[#3B82F6]/45 hover:border-[#2563EB] items-center gap-2 shrink-0 whitespace-nowrap transition-colors"
                   >
                     <span className="px-1.5 py-0.5 rounded-md bg-[#2563EB] text-white font-mono font-black text-[10px] leading-none tracking-wide">
                       LV.{levelInfo.level}
@@ -181,12 +181,13 @@ export function Navbar({ searchIndex = [] }: NavbarProps) {
 
                   <Link
                     href="/profile"
-                    className="px-2.5 py-1 text-xs font-bold h-9 flex items-center shrink-0 border border-[var(--border)] rounded-xl max-w-[96px] sm:max-w-none truncate bg-[var(--surface-subtle)] hover:border-[#2563EB] text-[var(--ink-heading)] gap-1.5 cursor-pointer transition-colors"
+                    aria-label="Profile"
+                    className="w-9 sm:w-auto sm:px-2.5 py-1 text-xs font-bold h-9 flex items-center justify-center shrink-0 border border-[var(--border)] rounded-xl bg-[var(--surface-subtle)] hover:border-[#2563EB] text-[var(--ink-heading)] gap-1.5 cursor-pointer transition-colors"
                   >
                     <div className="w-5 h-5 rounded-full bg-[#10B981]/20 border border-[#10B981] flex items-center justify-center shrink-0">
                       <User className="w-3 h-3 text-[#047857] dark:text-[#6EE7B7]" />
                     </div>
-                    <span className="truncate max-w-[52px] sm:max-w-[96px]">
+                    <span className="hidden sm:inline truncate max-w-[96px]">
                       {session.user.name?.split(" ")[0] || "Player"}
                     </span>
                   </Link>
