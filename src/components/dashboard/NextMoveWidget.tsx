@@ -112,7 +112,7 @@ export function NextMoveWidget({ chapters = [] }: NextMoveWidgetProps) {
       pillText: "START LEARNING",
       headline: `Chapter 1: ${ch1 ? toTitleCase(ch1.title) : "Programming Concepts & OOP"}`,
       subtitle:
-        "চ্যাপ্টার ১ ও ২ সম্পূর্ণ ফ্রি। প্রগ্রেস সেভ করতে এবং সব ১২টি চ্যাপ্টার আনলক করতে ফ্রি সাইন ইন করুন।",
+        "সব ১২টি চ্যাপ্টার সম্পূর্ণ ফ্রি! গেস্ট হিসেবে চ্যাপ্টার ১ ও ২ এখনই পড়ুন, আর ফ্রি সাইন ইন করে চ্যাপ্টার ৩–১২ ও প্রগ্রেস সেভ আনলক করুন।",
       buttonText: "শুরু করুন",
       href: `/chapter/${ch1?.id || "chapter-1"}?mode=learn`,
     };

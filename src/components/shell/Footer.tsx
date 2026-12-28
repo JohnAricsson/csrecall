@@ -7,7 +7,7 @@ import { WHATSAPP_OFFLINE_PACK_URL } from "@/lib/constants";
 
 const QUICK_LINKS = [
   { label: "Quest Map", href: "/#quest-map" },
-  { label: "Chapter 1 (Free)", href: "/chapter/chapter-1" },
+  { label: "Chapter 1", href: "/chapter/chapter-1" },
   { label: "Algorithm Race", href: "/#algorithm-race" },
   { label: "Daily Warmup", href: "/#daily-warmup" },
   { label: "Binary Lab", href: "/#daily-warmup" },
@@ -50,7 +50,10 @@ export function Footer() {
             </p>
 
             {/* Social Buttons with Hover Lift */}
-            <nav aria-label="Creator links" className="flex flex-wrap gap-2 pt-1">
+            <nav
+              aria-label="Creator links"
+              className="flex flex-wrap gap-2 pt-1"
+            >
               {SOCIAL_LINKS.map((link) => (
                 <a
                   key={link.label}
@@ -91,7 +94,7 @@ export function Footer() {
             <div className="rounded-2xl bg-[#13294B] border-2 border-[#090D16] shadow-[4px_4px_0px_0px_#090D16] p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F59E0B] text-[#090D16] border border-[#090D16] text-[11px] font-mono font-black">
-                  Offline Pack • মাত্র ৳200
+                  Optional Offline PDF • মাত্র ৳200
                 </span>
                 <span className="text-[11px] font-semibold text-[#CBD5E1]">
                   In partnership with Barqix Academy
@@ -99,13 +102,14 @@ export function Footer() {
               </div>
 
               <h3 className="text-sm sm:text-base font-black text-white leading-snug">
-                মাত্র ২০০ টাকায় ২টি PDF প্যাক — ৫০০ ইন্টারভিউ + ফুল CS Recall
-                অফলাইন গাইড
+                মাত্র ২০০ টাকায় অপশনাল ২টি PDF প্যাক — ৫০০ ইন্টারভিউ প্রশ্ন + CS
+                Recall Visual Ebook (অধ্যায় ১–১২)
               </h3>
 
               <p className="text-xs text-[#CBD5E1] leading-relaxed">
-                সবকিছু অফলাইনে পড়ার মতো কমপ্লিট প্যাক: ৫৩-পেজ স্টার-রেটেড
-                ইন্টারভিউ গাইড ও ফুল CS Recall হ্যান্ডবুক একসাথে।
+                ওয়েবসাইটে সব ১২টি অধ্যায় ১০০% ফ্রি — অফলাইনে বা প্রিন্ট করে
+                পড়ার জন্য অপশনাল ২টি PDF: ৫৩-পেজ ইন্টারভিউ গাইড ও ১২ অধ্যায়ের
+                ভিজ্যুয়াল নোটস।
               </p>
 
               <a

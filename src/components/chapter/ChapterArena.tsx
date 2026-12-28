@@ -203,16 +203,16 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
             🔒
           </div>
           <div>
-            <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#2563EB] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 px-2.5 py-0.5 rounded border border-[#BFDBFE]">
-              MEMBER EXCLUSIVE
+            <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#047857] dark:text-[#6EE7B7] bg-[#ECFDF5] dark:bg-[#064E3B]/45 px-2.5 py-0.5 rounded border border-[#A7F3D0]">
+              100% FREE · NO PAYMENT REQUIRED
             </span>
             <h2 className="text-2xl sm:text-3xl font-black text-[var(--ink-heading)] mt-2">
-              Level {chapter.chapterNumber} is Locked
+              Level {chapter.chapterNumber} — Free Sign-In Required
             </h2>
             <p className="text-[var(--ink-muted)] text-sm font-medium mt-1 leading-relaxed">
-              Guest access is limited to Chapters 1 and 2. Sign in with a free
-              account to unlock all 12 chapters, flashcard decks, and cloud
-              progress tracking.
+              All 12 chapters on CSRecall are 100% free. Chapters 1–2 are open
+              immediately for guests; sign in with a free account to unlock
+              Chapters 3–12, flashcards, interview traps, and progress tracking.
             </p>
           </div>
           <div className="flex flex-col gap-2.5 pt-2">
@@ -220,7 +220,7 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
               href={`/login?callbackUrl=/chapter/${chapter.id}`}
               className="w-full min-h-[44px] inline-flex items-center justify-center py-2.5 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#090D16] shadow-[0_3px_0_0_#090D16] font-black text-sm"
             >
-              Sign In to Unlock →
+              Sign In Free to Unlock →
             </Link>
             <Link
               href="/"
@@ -248,18 +248,19 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
               🔒
             </div>
             <div>
-              <span className="text-[10px] font-mono font-black uppercase tracking-wider bg-[#EFF6FF] dark:bg-[#1E3A8A]/45 text-[#2563EB] dark:text-[#93C5FD] px-2 py-0.5 rounded border border-[#BFDBFE]">
-                সদস্যদের জন্য
+              <span className="text-[10px] font-mono font-black uppercase tracking-wider bg-[#ECFDF5] dark:bg-[#064E3B]/45 text-[#047857] dark:text-[#6EE7B7] px-2 py-0.5 rounded border border-[#A7F3D0]">
+                ১০০% ফ্রি অ্যাকাউন্ট
               </span>
               <h3 className="font-black text-lg sm:text-xl text-[var(--ink-heading)] leading-tight mt-1">
-                ⚡ প্লেয়ার সাইন-ইন প্রয়োজন
+                ⚡ ফ্রি সাইন-ইন করে আনলক করুন
               </h3>
             </div>
           </div>
 
           <p className="text-[var(--ink-muted)] text-sm font-medium leading-relaxed">
-            সাইন ইন করে আপনার XP ট্র্যাক করুন, ডেইলি স্ট্রিক তৈরি করুন,
-            ফ্ল্যাশকার্ড আনলক করুন এবং ইন্টারভিউ ট্র্যাপস প্র্যাকটিস করুন।
+            CSRecall-এর সব ১২টি চ্যাপ্টার, ফ্ল্যাশকার্ড এবং ইন্টারভিউ ট্র্যাপস
+            সম্পূর্ণ ফ্রি — কোনো পেমেন্ট লাগে না। ফ্রি অ্যাকাউন্টে সাইন ইন করে
+            সব চ্যাপ্টার আনলক করুন ও আপনার XP সেভ রাখুন।
           </p>
 
           <div className="flex flex-col sm:flex-row items-center gap-2.5 pt-2">

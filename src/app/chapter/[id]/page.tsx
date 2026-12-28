@@ -1,6 +1,10 @@
+import type { Metadata } from "next";
 import { getChapterById, getAllChapters } from "@/lib/chapters";
+import { stripLeadingEmoji } from "@/lib/topicUtils";
 import { notFound } from "next/navigation";
 import { ChapterArena } from "@/components/chapter/ChapterArena";
+
+const SITE_URL = "https://csrecall.xyz";
 
 // ─── Metadata & Static Params ────────────────────────────────────────────────
 
@@ -15,11 +19,55 @@ export async function generateMetadata({
   params,
 }: {
   params: Promise<{ id: string }>;
-}) {
+}): Promise<Metadata> {
   const { id } = await params;
   const chapter = getChapterById(id);
+  if (!chapter) {
+    return { title: "Chapter Not Found" };
+  }
+
+  const cleanTitle = stripLeadingEmoji(chapter.title);
+  const fullTitle = `Chapter ${chapter.chapterNumber}: ${cleanTitle}`;
+  const flashcardCount = chapter.sections.reduce(
+    (sum, s) =>
+      sum + s.topics.reduce((tSum, t) => tSum + (t.flashcards?.length ?? 0), 0),
+    0,
+  );
+  const trapCount = chapter.sections.reduce(
+    (sum, s) =>
+      sum + s.topics.reduce((tSum, t) => tSum + (t.traps?.length ?? 0), 0),
+    0,
+  );
+  const description = `${chapter.description} — Free bilingual CSE study notes, ${flashcardCount} flashcards, and ${trapCount} interview traps on CSRecall.`;
+  const canonicalPath = `/chapter/${chapter.id}`;
+
   return {
-    title: chapter ? chapter.title : "Chapter Not Found",
+    title: fullTitle,
+    description,
+    alternates: {
+      canonical: canonicalPath,
+    },
+    openGraph: {
+      title: `${fullTitle} | CSRecall`,
+      description,
+      url: `${SITE_URL}${canonicalPath}`,
+      type: "article",
+      siteName: "CSRecall",
+      images: [
+        {
+          url: "/logo.png",
+          width: 512,
+          height: 512,
+          alt: `${fullTitle} — CSRecall`,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${fullTitle} | CSRecall`,
+      description,
+      images: ["/logo.png"],
+    },
   };
 }
 
@@ -40,5 +88,32 @@ export default async function ChapterPage({ params }: Props) {
 
   if (!chapter) notFound();
 
-  return <ChapterArena chapter={chapter} />;
+  const cleanTitle = stripLeadingEmoji(chapter.title);
+  const chapterJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "LearningResource",
+    name: `Chapter ${chapter.chapterNumber}: ${cleanTitle}`,
+    description: chapter.description,
+    url: `${SITE_URL}/chapter/${chapter.id}`,
+    inLanguage: ["en", "bn"],
+    isAccessibleForFree: true,
+    educationalLevel: "University / Fresh Graduate CSE",
+    learningResourceType: "Interactive Study Module, Flashcards, Interview Traps",
+    timeRequired: `PT${chapter.estimatedMinutes}M`,
+    provider: {
+      "@type": "EducationalOrganization",
+      name: "CSRecall",
+      url: SITE_URL,
+    },
+  };
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(chapterJsonLd) }}
+      />
+      <ChapterArena chapter={chapter} />
+    </>
+  );
 }

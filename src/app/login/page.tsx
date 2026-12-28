@@ -272,8 +272,9 @@ export default function LoginPage() {
           </h1>
 
           <p className="text-[#0F172A] dark:text-[#E2E8F0] font-medium text-xs sm:text-sm leading-[1.7] max-w-md mx-auto">
-            কোর সিএসই কনসেপ্ট, ইন্টারভিউ ট্র্যাপস ও ফ্ল্যাশকার্ড রিভিশন — সব এক
-            জায়গায়। প্রগ্রেস ট্র্যাক করুন ও ফ্রিতে শুরু করুন।
+            সব ১২টি চ্যাপ্টার সম্পূর্ণ ফ্রি — কোর সিএসই কনসেপ্ট, ইন্টারভিউ
+            ট্র্যাপস ও ফ্ল্যাশকার্ড রিভিশন এক জায়গায়। ফ্রি অ্যাকাউন্টে সাইন ইন
+            করে সব চ্যাপ্টার আনলক করুন।
           </p>
         </motion.div>
 
@@ -457,7 +458,7 @@ export default function LoginPage() {
 
             {/* Registration Success Banner */}
             {registrationSuccess && (
-              <div className="mb-4 p-3.5 bg-[#ECFDF5] dark:bg-[#064E3B]/40 border border-[#10B981] rounded-xl space-y-1">
+              <div className="mb-4 p-3.5 bg-[#ECFDF5] dark:bg-[#064E3B]/40 border border-[#10B981] rounded-xl space-y-2">
                 <p className="text-xs font-black text-[#047857] dark:text-[#6EE7B7] flex items-center gap-1.5">
                   <span>🎉</span>
                   <span>অ্যাকাউন্ট তৈরি হয়েছে!</span>
@@ -466,6 +467,10 @@ export default function LoginPage() {
                   <strong>{registeredEmail}</strong> ঠিকানায় ভেরিফিকেশন লিঙ্ক
                   পাঠানো হয়েছে। দয়া করে ইনবক্স চেক করে ইমেইল ভেরিফাই করুন, তারপর
                   লগইন করুন।
+                </p>
+                <p className="text-[11px] font-bold text-[#92400E] dark:text-[#FCD34D] bg-[#FFFBEB] dark:bg-[#78350F]/45 border border-[#F59E0B]/70 rounded-lg px-2.5 py-1.5 leading-snug">
+                  ⚠️ Check your Spam / Junk folder if you don&apos;t see the
+                  verification email. (ইনবক্সে না পেলে Spam ফোল্ডার চেক করুন।)
                 </p>
               </div>
             )}
@@ -674,8 +679,12 @@ export default function LoginPage() {
               {isUnverified && (
                 <div className="p-3 bg-[#FFFBEB] dark:bg-[#78350F]/35 border border-[#F59E0B] rounded-xl space-y-2">
                   <p className="text-xs font-bold text-[#090D16] dark:text-[#F8FAFC] leading-snug">
-                    📩 আপনার ইনবক্স চেক করুন বা নতুন ভেরিফিকেশন লিঙ্ক চেয়ে
-                    পাঠান:
+                    📩 আপনার ইনবক্স বা <strong>Spam / Junk</strong> ফোল্ডার চেক
+                    করুন, অথবা নতুন ভেরিফিকেশন লিঙ্ক পাঠান:
+                  </p>
+                  <p className="text-[11px] font-semibold text-[#92400E] dark:text-[#FCD34D]">
+                    Check your Spam folder if you don&apos;t see the
+                    verification email.
                   </p>
                   <button
                     type="button"

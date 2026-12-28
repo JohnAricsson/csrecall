@@ -15,17 +15,18 @@ export function OfflinePackBanner() {
         {/* Left: Offer copy */}
         <div className="flex flex-col items-start gap-1.5 min-w-0 pt-0.5">
           <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F59E0B] text-[#090D16] border border-[#090D16] text-[10px] sm:text-[11px] font-mono font-black tracking-wide">
-            Offline Pack • মাত্র ৳200
+            Optional Offline PDF • মাত্র ৳200
           </span>
 
           <h2 className="text-sm sm:text-base lg:text-[17px] font-black text-[var(--ink-heading)] leading-snug tracking-tight">
-            মাত্র ২০০ টাকায় ২টি PDF প্যাক — ৫০০ ইন্টারভিউ প্রশ্ন + CS Recall
-            Visual Ebook (অধ্যায় ১–১২)
+            মাত্র ২০০ টাকায় অপশনাল ২টি PDF প্যাক — ৫০০ ইন্টারভিউ প্রশ্ন + CS
+            Recall Visual Ebook (অধ্যায় ১–১২)
           </h2>
 
           <p className="text-xs sm:text-[13px] font-medium text-[var(--ink-muted)] leading-relaxed max-w-2xl">
-            ইন্টারনেট ছাড়াই পড়ার মতো ২টি PDF: ৫৩-পেজ স্টার-রেটেড ইন্টারভিউ
-            গাইড ও ১২ অধ্যায়ের ভিজ্যুয়াল নোটস, ফ্ল্যাশকার্ড ও ট্র্যাপস।
+            ওয়েবসাইটে সব ১২টি অধ্যায় ১০০% ফ্রি — তবে ইন্টারনেট ছাড়াই প্রিন্ট
+            বা অফলাইনে পড়ার জন্য অপশনাল ২টি PDF (৫৩-পেজ ইন্টারভিউ গাইড ও ১২
+            অধ্যায়ের ভিজ্যুয়াল হ্যান্ডবুক)।
           </p>
         </div>
 

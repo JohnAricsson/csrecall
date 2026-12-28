@@ -110,19 +110,26 @@ const TopicSection = memo(function TopicSection({
     <article
       id={`topic-${topic.id}`}
       data-topic-id={topic.id}
-      className={cn(
-        "scroll-mt-36 space-y-3.5 sm:space-y-5",
-        index > 0 && "pt-7 sm:pt-10 border-t border-[var(--border)]",
-      )}
+      className="scroll-mt-36 relative overflow-hidden rounded-2xl bg-[var(--surface)] border border-[#CBD5E1] dark:border-[var(--border)] shadow-[var(--shadow-card)] px-4 py-5 sm:px-8 sm:py-7 space-y-4 sm:space-y-5"
     >
-      {/* 1. Topic Heading + Reading Time + Completion Badge + Thin Divider */}
-      <header className="pb-2.5 sm:pb-3.5 border-b border-[var(--border)]/80 space-y-1.5 sm:space-y-2">
+      {/* Crisp top accent rail separating each topic clearly */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "absolute top-0 left-0 right-0 h-1",
+          isCompleted
+            ? "bg-[#10B981]"
+            : "bg-gradient-to-r from-[#2563EB] to-[#06B6D4]",
+        )}
+      />
+
+      {/* 1. Topic Heading + Numbered Badge + Reading Time + Completion Badge */}
+      <header className="pt-1 pb-3 sm:pb-4 border-b border-[var(--border)] space-y-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <span className="font-mono text-xs font-black uppercase tracking-wider text-[#2563EB] dark:text-[#60A5FA]">
+            <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#EFF6FF] dark:bg-[#1E3A8A]/50 border border-[#BFDBFE] dark:border-[#3B82F6]/40 font-mono text-[11px] font-black uppercase tracking-wider text-[#2563EB] dark:text-[#93C5FD]">
               TOPIC {String(index + 1).padStart(2, "0")}
             </span>
-            <span className="text-[var(--ink-muted)] opacity-50">·</span>
             <span className="inline-flex items-center gap-1 text-xs font-bold text-[var(--ink-muted)]">
               <Clock className="w-3.5 h-3.5" />
               ~{toBengaliDigits(readMins)} মিনিট
@@ -637,50 +644,48 @@ export function LearnMode({
         </aside>
       )}
 
-      {/* ── Wide, Calm, Centered Main Reading Canvas (max ~800px) ── */}
-      <div className="min-w-0 flex-1 max-w-[800px] w-full mx-auto">
-        <div className="bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-card)] rounded-2xl sm:rounded-3xl px-4 py-5 sm:px-9 sm:py-9 md:px-12 md:py-10 space-y-8 sm:space-y-12">
-          {chapter.sections.map((section) => {
-            const learnable = section.topics.filter(isLearnableTopic);
-            if (learnable.length === 0) return null;
+      {/* ── Wide, Centered Main Reading Column with Distinct Topic Cards ── */}
+      <div className="min-w-0 flex-1 max-w-[820px] w-full mx-auto space-y-8 sm:space-y-10">
+        {chapter.sections.map((section) => {
+          const learnable = section.topics.filter(isLearnableTopic);
+          if (learnable.length === 0) return null;
 
-            return (
-              <section key={section.id} className="space-y-6 sm:space-y-8">
-                <div className="flex items-center gap-3">
-                  <span className="text-[11px] font-mono font-black uppercase tracking-widest text-[#2563EB] dark:text-[#60A5FA] shrink-0">
-                    {section.title}
-                  </span>
-                  <div className="flex-1 h-px bg-[var(--border)]" />
-                </div>
+          return (
+            <section key={section.id} className="space-y-5 sm:space-y-6">
+              <div className="flex items-center gap-3 px-1 pt-1">
+                <span className="inline-flex items-center px-3 py-1 rounded-lg bg-[var(--surface)] border border-[#CBD5E1] dark:border-[var(--border)] shadow-xs text-[11px] font-mono font-black uppercase tracking-widest text-[#2563EB] dark:text-[#60A5FA] shrink-0">
+                  {section.title}
+                </span>
+                <div className="flex-1 h-px bg-[#CBD5E1] dark:bg-[var(--border)]" />
+              </div>
 
-                <div className="space-y-7 sm:space-y-10">
-                  {learnable.map((topic) => {
-                    const idx = runningIndex++;
-                    return (
-                      <TopicSection
-                        key={topic.id}
-                        topic={topic}
-                        chapterId={chapter.id}
-                        index={idx}
-                        totalCount={flatTopics.length}
-                        fontSize={fontSize}
-                        showDiagram={diagramOwnerTopicIds.has(topic.id)}
-                        isGuest={isGuest}
-                        onRequireAuth={onRequireAuth}
-                        onJumpToTopic={jumpToFlatIndex}
-                        interactiveSlot={
-                          renderInteractiveModule
-                            ? renderInteractiveModule(chapter.id, topic.id)
-                            : undefined
-                        }
-                      />
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
-        </div>
+              <div className="space-y-6 sm:space-y-7">
+                {learnable.map((topic) => {
+                  const idx = runningIndex++;
+                  return (
+                    <TopicSection
+                      key={topic.id}
+                      topic={topic}
+                      chapterId={chapter.id}
+                      index={idx}
+                      totalCount={flatTopics.length}
+                      fontSize={fontSize}
+                      showDiagram={diagramOwnerTopicIds.has(topic.id)}
+                      isGuest={isGuest}
+                      onRequireAuth={onRequireAuth}
+                      onJumpToTopic={jumpToFlatIndex}
+                      interactiveSlot={
+                        renderInteractiveModule
+                          ? renderInteractiveModule(chapter.id, topic.id)
+                          : undefined
+                      }
+                    />
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
       </div>
 
       {/* ── Floating "Back to Top" Button ── */}

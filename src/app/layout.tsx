@@ -30,23 +30,42 @@ const notoBengali = Noto_Sans_Bengali({
   display: "swap",
 });
 
+const SITE_URL = "https://csrecall.xyz";
+
 export const metadata: Metadata = {
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL || "https://csrecall.vercel.app",
-  ),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "CSRecall — Interactive CSE Learning Platform",
+    default: "CSRecall — Free Interactive CSE Learning & Interview Prep",
     template: "%s | CSRecall",
   },
   description:
-    "Interactive CSE learning platform for Bangladeshi university students and fresh graduates — visual concepts, practice, revision, and interview preparation.",
+    "Free interactive CSE learning platform for Bangladeshi university students and fresh graduates — visual CS concepts, flashcards, and interview traps across all 12 core chapters in Bangla & English.",
+  keywords: [
+    "CSRecall",
+    "CSE interview preparation Bangladesh",
+    "Computer Science concepts Bangla",
+    "free CSE learning platform",
+    "Data Structures and Algorithms Bangla",
+    "OOP interview questions Bangladesh",
+    "DBMS Operating System Computer Networks",
+    "fresher software engineer interview Bangladesh",
+    "সিএসই ইন্টারভিউ প্রস্তুতি",
+    "কম্পিউটার সায়েন্স বাংলা নোটস",
+    "ডেটা স্ট্রাকচার অ্যালগরিদম",
+    "ওওপি ইন্টারভিউ প্রশ্ন",
+  ],
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "CSRecall — Interactive CSE Learning Platform",
+    url: SITE_URL,
+    title: "CSRecall — Free Interactive CSE Learning & Interview Prep",
     description:
-      "CS Concepts Made Visual. Understand Deeper. Recall Faster. Interactive CSE learning & interview preparation for Bangladeshi students and fresh graduates.",
+      "CS Concepts Made Visual. Understand Deeper. Recall Faster. 100% free interactive CSE learning, flashcards, and interview traps in Bangla & English.",
     type: "website",
     siteName: "CSRecall",
     locale: "en_US",
+    alternateLocale: ["bn_BD"],
     images: [
       {
         url: "/logo.png",
@@ -58,15 +77,41 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "CSRecall — Interactive CSE Learning Platform",
+    title: "CSRecall — Free Interactive CSE Learning & Interview Prep",
     description:
-      "CS Concepts Made Visual. Understand Deeper. Recall Faster.",
+      "CS Concepts Made Visual. Understand Deeper. Recall Faster. All 12 core CSE chapters free.",
     images: ["/logo.png"],
   },
   icons: {
     icon: [{ url: "/logo.svg", type: "image/svg+xml" }],
     apple: "/logo.png",
   },
+};
+
+const SITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: "CSRecall",
+      description:
+        "Free interactive CSE learning and technical interview preparation platform for Bangladeshi students and fresh graduates.",
+      inLanguage: ["en", "bn"],
+    },
+    {
+      "@type": "EducationalOrganization",
+      "@id": `${SITE_URL}/#organization`,
+      name: "CSRecall",
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo.png`,
+      sameAs: [
+        "https://github.com/JohnAricsson",
+        "https://www.linkedin.com/in/johnaricsson1/",
+      ],
+    },
+  ],
 };
 
 export const viewport: Viewport = {
@@ -112,6 +157,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} ${notoBengali.variable} scroll-smooth antialiased`}
     >
       <body className="min-h-screen w-full max-w-full overflow-x-hidden flex flex-col text-[var(--ink-body)] bg-[var(--canvas-bg)] relative selection:bg-[#2563EB] selection:text-white">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(SITE_JSON_LD) }}
+        />
         <Providers>
           {/* Subtle GPU-friendly animated cyan background */}
           <ArcadeAmbientBg />

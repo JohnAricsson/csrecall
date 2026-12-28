@@ -212,7 +212,7 @@ export function HeroSection({ stats, chapters }: HeroSectionProps) {
                     className="w-full sm:w-auto min-h-[52px] inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-2xl bg-[var(--surface)] hover:bg-[var(--surface-subtle)] text-[var(--ink-heading)] border border-[var(--border-strong)] hover:border-[#2563EB] shadow-[var(--shadow-card)] font-bold text-sm sm:text-base cursor-pointer transition-all"
                   >
                     <BookOpen className="w-4 h-4 text-[#2563EB] dark:text-[#60A5FA]" />
-                    <span>Start Free Chapter 1</span>
+                    <span>START FREE</span>
                   </button>
                 </Link>
               )}

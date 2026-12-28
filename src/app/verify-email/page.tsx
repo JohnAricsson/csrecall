@@ -213,6 +213,10 @@ function VerifyEmailContent() {
               <MailCheck className="w-4 h-4 text-stone-800" />
               <span>নতুন ভেরিফিকেশন লিংক চান?</span>
             </p>
+            <p className="text-[11px] font-bold text-amber-900 bg-amber-100 border border-amber-400 rounded-lg px-2.5 py-1.5 leading-snug">
+              ⚠️ Check your Spam / Junk folder if you don&apos;t see the
+              verification email. (ইনবক্সে না পেলে Spam ফোল্ডার চেক করুন।)
+            </p>
 
             <form onSubmit={handleResend} className="space-y-2.5">
               <input

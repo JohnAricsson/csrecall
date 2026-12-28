@@ -437,8 +437,8 @@ export function QuestMap({ chapters }: QuestMapProps) {
                 QUEST MAP · 12 LEVELS
               </span>
               {!isAuthenticated && (
-                <span className="text-[10px] font-mono font-bold text-[#B45309] dark:text-[#FCD34D] bg-[#FFFBEB] dark:bg-[#78350F]/45 px-2 py-0.5 rounded-full border border-[#F59E0B]">
-                  Ch 1–2 Free
+                <span className="text-[10px] font-mono font-bold text-[#047857] dark:text-[#6EE7B7] bg-[#ECFDF5] dark:bg-[#064E3B]/45 px-2 py-0.5 rounded-full border border-[#A7F3D0]">
+                  All 12 Chapters Free
                 </span>
               )}
             </div>
@@ -524,11 +524,11 @@ export function QuestMap({ chapters }: QuestMapProps) {
               <Lock className="w-5 h-5 text-[#B45309] dark:text-[#FCD34D]" />
             </div>
             <div>
-              <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#2563EB] dark:text-[#93C5FD] bg-[#EFF6FF] dark:bg-[#1E3A8A]/40 px-2 py-0.5 rounded border border-[#BFDBFE]">
-                Free Member Access
+              <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#047857] dark:text-[#6EE7B7] bg-[#ECFDF5] dark:bg-[#064E3B]/40 px-2 py-0.5 rounded border border-[#A7F3D0]">
+                100% Free · No Payment Needed
               </span>
               <h3 className="font-black text-xl text-[var(--ink-heading)] leading-tight mt-1">
-                সব ১২টি চ্যাপ্টার আনলক করুন
+                সব ১২টি চ্যাপ্টার ফ্রিতে আনলক করুন
               </h3>
             </div>
           </div>
@@ -541,8 +541,10 @@ export function QuestMap({ chapters }: QuestMapProps) {
           )}
 
           <p className="text-[var(--ink-muted)] text-sm leading-relaxed">
-            Chapter 3 থেকে 12, সম্পূর্ণ ফ্ল্যাশকার্ড ডেক, ট্র্যাপ ব্যাংক এবং
-            cloud progress tracking ব্যবহার করতে একটি ফ্রি অ্যাকাউন্ট প্রয়োজন।
+            CSRecall-এর সব ১২টি চ্যাপ্টার সম্পূর্ণ ফ্রি — কোনো পেইড প্ল্যান নেই।
+            গেস্ট হিসেবে চ্যাপ্টার ১–২ পড়তে পারবেন; ফ্রি অ্যাকাউন্টে সাইন ইন
+            করলেই চ্যাপ্টার ৩–১২, ফ্ল্যাশকার্ড, ট্র্যাপ ব্যাংক এবং cloud
+            progress আনলক হয়ে যাবে।
           </p>
 
           <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
