@@ -178,7 +178,7 @@ export function CommandPalette({
                         {isLocked ? (
                           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#FFFBEB] dark:bg-[#78350F]/40 border border-[#F59E0B]/60 text-[10px] font-bold text-[#B45309] dark:text-[#FCD34D]">
                             <Lock className="w-3 h-3" />
-                            Sign in
+                            Free sign-in
                           </span>
                         ) : (
                           <ArrowRight className="w-3.5 h-3.5 text-[var(--ink-muted)]" />

@@ -86,7 +86,7 @@ export async function POST(req: NextRequest) {
         process.env.NEXTAUTH_URL ||
         process.env.AUTH_URL ||
         req.headers.get("origin") ||
-        "http://localhost:3000";
+        undefined;
 
       const emailResult = await sendVerificationEmail({
         email,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useEffect, useCallback, useMemo, memo } from "react";
+import dynamic from "next/dynamic";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ChevronDown,
@@ -13,17 +14,21 @@ import {
   List,
   Clock,
   Keyboard,
+  Swords,
+  Trophy,
 } from "lucide-react";
 import type { Chapter, Topic } from "@/lib/schema";
+import type { ChallengeQuestion } from "@/lib/challengeTypes";
 import { cn } from "@/lib/utils";
 import { useGameStore } from "@/stores/gameStore";
 import {
   isTopicCompleted,
   isLearnableTopic,
+  stripLeadingEmoji,
   toBengaliDigits,
 } from "@/lib/topicUtils";
+import { isBossCleared, getStoredBossBadge } from "@/lib/challengeEngine";
 import { TopicDiagram, resolveTopicDiagram } from "./TopicDiagram";
-import { ConceptCheckQuiz } from "./ConceptCheckQuiz";
 import {
   FormattedExplanation,
   CodeBlock,
@@ -33,6 +38,40 @@ import {
   BODY_TEXT_CLASS,
   type ReadingFontSize,
 } from "./LearnContentBlocks";
+
+const QuickChallengeCard = dynamic(
+  () =>
+    import("@/components/challenge/QuickChallengeCard").then(
+      (m) => m.QuickChallengeCard,
+    ),
+  {
+    loading: () => (
+      <div className="h-32 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] animate-pulse" />
+    ),
+  },
+);
+
+const BossFight = dynamic(
+  () =>
+    import("@/components/challenge/BossFight").then((m) => m.BossFight),
+  {
+    loading: () => (
+      <div className="mt-12 h-48 max-w-[820px] mx-auto rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] animate-pulse" />
+    ),
+  },
+);
+
+const InterviewModeCard = dynamic(
+  () =>
+    import("@/components/challenge/InterviewModeCard").then(
+      (m) => m.InterviewModeCard,
+    ),
+  {
+    loading: () => (
+      <div className="h-32 rounded-2xl border border-[var(--border)] bg-[var(--surface-subtle)] animate-pulse" />
+    ),
+  },
+);
 
 export type { ReadingFontSize };
 
@@ -55,6 +94,7 @@ function estimateTopicMinutes(topic: Topic): number {
 interface TopicSectionProps {
   topic: Topic;
   chapterId: string;
+  topicChallenges: ChallengeQuestion[];
   index: number;
   totalCount: number;
   fontSize: ReadingFontSize;
@@ -68,6 +108,7 @@ interface TopicSectionProps {
 const TopicSection = memo(function TopicSection({
   topic,
   chapterId,
+  topicChallenges,
   index,
   totalCount,
   fontSize,
@@ -231,10 +272,43 @@ const TopicSection = memo(function TopicSection({
         <SlimTrapCallout traps={topic.traps} />
       )}
 
-      {/* 10. Inline "Test This Concept" Knowledge Check */}
-      {topic.questions && topic.questions.length > 0 && (
-        <ConceptCheckQuiz questions={topic.questions} />
-      )}
+      {/* 10. Quick Challenge (or Clean Interview Questions List) */}
+      {(() => {
+        const isInterviewTopic =
+          /interview/i.test(topic.title) || /interview-qa/i.test(topic.id);
+
+        if (isInterviewTopic && topic.questions && topic.questions.length > 0) {
+          return (
+            <InterviewModeCard
+              openEndedQuestions={topic.questions}
+              sectionId={`${chapterId}-${topic.id}`}
+            />
+          );
+        }
+
+        if (topicChallenges.length > 0) {
+          return (
+            <QuickChallengeCard
+              chapterId={chapterId}
+              topicId={topic.id}
+              questions={topicChallenges}
+              hasNextTopic={index < totalCount - 1}
+              onNextTopic={() => onJumpToTopic?.(index + 1)}
+            />
+          );
+        }
+
+        if (topic.questions && topic.questions.length > 0) {
+          return (
+            <InterviewModeCard
+              openEndedQuestions={topic.questions}
+              sectionId={`${chapterId}-${topic.id}`}
+            />
+          );
+        }
+
+        return null;
+      })()}
 
       {/* 11. Topic Footer: Prev / Next + Mark Topic as Done */}
       <footer className="pt-4 flex flex-wrap items-center justify-between gap-3">
@@ -296,6 +370,7 @@ const TopicSection = memo(function TopicSection({
 
 interface LearnModeProps {
   chapter: Chapter;
+  chapterChallenges?: ChallengeQuestion[];
   isGuest?: boolean;
   fontSize?: ReadingFontSize;
   focusMode?: boolean;
@@ -308,6 +383,7 @@ interface LearnModeProps {
 
 export function LearnMode({
   chapter,
+  chapterChallenges = [],
   isGuest,
   fontSize = "md",
   focusMode = false,
@@ -321,6 +397,22 @@ export function LearnMode({
     Record<string, boolean>
   >({});
   const completedTopics = useGameStore((s) => s.completedTopics);
+  const completedChapterIds = useGameStore((s) => s.completedChapterIds);
+  const challengesByTopic = useMemo(() => {
+    const map = new Map<string, ChallengeQuestion[]>();
+    for (const q of chapterChallenges) {
+      const list = map.get(q.topicId);
+      if (list) list.push(q);
+      else map.set(q.topicId, [q]);
+    }
+    return map;
+  }, [chapterChallenges]);
+  const bossDefeated = isBossCleared(
+    completedTopics,
+    completedChapterIds,
+    chapter.id,
+  );
+  const bossBadge = getStoredBossBadge(completedTopics, chapter.id);
 
   const flatTopics = useMemo(() => {
     const items: { sectionTitle: string; topic: Topic; flatIndex: number }[] =
@@ -627,6 +719,46 @@ export function LearnMode({
             })}
           </nav>
 
+          {chapterChallenges.length > 0 && (
+            <button
+              type="button"
+              onClick={() => {
+                const el = document.getElementById("chapter-boss-fight");
+                if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              className={cn(
+                "w-full px-3 py-2.5 rounded-xl border text-xs font-bold flex items-center justify-between gap-2 cursor-pointer transition-colors",
+                bossDefeated
+                  ? "bg-[#ECFDF5] dark:bg-[#064E3B]/40 border-[#A7F3D0] text-[#047857] dark:text-[#6EE7B7]"
+                  : "bg-[#FFF1F2] dark:bg-[#7F1D1D]/35 border-[#FECDD3] text-[#BE123C] dark:text-[#FCA5A5] hover:border-[#E11D48]",
+              )}
+            >
+              <span className="inline-flex items-center gap-1.5 truncate">
+                {isGuest ? (
+                  <Lock className="w-3.5 h-3.5 shrink-0 text-[#F59E0B]" />
+                ) : bossDefeated ? (
+                  <Trophy className="w-3.5 h-3.5 shrink-0" />
+                ) : (
+                  <Swords className="w-3.5 h-3.5 shrink-0" />
+                )}
+                <span>
+                  {!isGuest && bossDefeated
+                    ? "Boss Defeated"
+                    : "Chapter Boss Fight"}
+                </span>
+              </span>
+              {bossBadge && (
+                <span className="text-xs shrink-0" title={bossBadge}>
+                  {bossBadge === "gold"
+                    ? "🥇"
+                    : bossBadge === "silver"
+                      ? "🥈"
+                      : "🥉"}
+                </span>
+              )}
+            </button>
+          )}
+
           <div className="pt-3 border-t border-[var(--border)] flex items-center gap-2 text-[11px] text-[var(--ink-muted)]">
             <Keyboard className="w-3.5 h-3.5 shrink-0" />
             <span>
@@ -667,6 +799,7 @@ export function LearnMode({
                       key={topic.id}
                       topic={topic}
                       chapterId={chapter.id}
+                      topicChallenges={challengesByTopic.get(topic.id) ?? []}
                       index={idx}
                       totalCount={flatTopics.length}
                       fontSize={fontSize}
@@ -686,6 +819,17 @@ export function LearnMode({
             </section>
           );
         })}
+
+        {/* ── End-of-Chapter Boss Fight (100 XP for Winning, Signed-In Users) ── */}
+        {chapterChallenges.length > 0 && (
+          <BossFight
+            chapterId={chapter.id}
+            chapterTitle={stripLeadingEmoji(chapter.title)}
+            chapterQuestions={chapterChallenges}
+            isGuest={isGuest}
+            onRequireAuth={onRequireAuth}
+          />
+        )}
       </div>
 
       {/* ── Floating "Back to Top" Button ── */}

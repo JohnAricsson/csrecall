@@ -9,6 +9,9 @@ import {
   sanitizeTopicsList,
   type RewardAction,
 } from "@/lib/xpDeduplication";
+import { evaluateBossSubmission } from "@/lib/challengeEngine";
+import { getChapterChallenges } from "@/data/challenges";
+import type { BossSubmissionItem } from "@/lib/challengeTypes";
 
 const ProgressSchema = z.object({
   xp: z.number().int().min(0),
@@ -37,14 +40,17 @@ function formatUserData(user: {
   };
 }
 
-function parseDedicatedAction(rawBody: Record<string, unknown>): RewardAction | null {
+function parseDedicatedAction(
+  rawBody: Record<string, unknown>,
+): RewardAction | null {
   if (
     rawBody.action === "defuseTrap" ||
     (rawBody.chapterId && rawBody.topicId && rawBody.trapId) ||
     (typeof rawBody.scopedTrapId === "string" &&
       rawBody.scopedTrapId.split("::").length >= 2)
   ) {
-    let scopedId = typeof rawBody.scopedTrapId === "string" ? rawBody.scopedTrapId : "";
+    let scopedId =
+      typeof rawBody.scopedTrapId === "string" ? rawBody.scopedTrapId : "";
     if (!scopedId || scopedId.split("::").length < 3) {
       const chapterId = String(rawBody.chapterId || "chapter-1");
       const topicId = String(rawBody.topicId || "legacy");
@@ -54,8 +60,29 @@ function parseDedicatedAction(rawBody: Record<string, unknown>): RewardAction | 
     return { type: "defuseTrap", trapKey: scopedId };
   }
 
-  if (rawBody.action === "completeTopic" && typeof rawBody.topicKey === "string") {
+  if (
+    rawBody.action === "completeTopic" &&
+    typeof rawBody.topicKey === "string"
+  ) {
     return { type: "completeTopic", topicKey: rawBody.topicKey };
+  }
+
+  if (
+    rawBody.action === "completeBossFight" &&
+    typeof rawBody.chapterId === "string" &&
+    Array.isArray(rawBody.answers)
+  ) {
+    const chapterQuestions = getChapterChallenges(rawBody.chapterId);
+    const evaluation = evaluateBossSubmission(
+      chapterQuestions,
+      rawBody.answers as BossSubmissionItem[],
+    );
+    return {
+      type: "completeBossFight",
+      chapterId: rawBody.chapterId,
+      correctCount: evaluation.correctCount,
+      badge: evaluation.badge,
+    };
   }
 
   if (

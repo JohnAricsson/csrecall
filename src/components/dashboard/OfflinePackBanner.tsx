@@ -14,7 +14,7 @@ export function OfflinePackBanner() {
 
         {/* Left: Offer copy */}
         <div className="flex flex-col items-start gap-1.5 min-w-0 pt-0.5">
-          <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F59E0B] text-[#090D16] border border-[#090D16] text-[10px] sm:text-[11px] font-mono font-black tracking-wide">
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] text-[10px] sm:text-[11px] font-mono font-bold tracking-wide">
             Optional Offline PDF • মাত্র ৳200
           </span>
 
@@ -36,7 +36,7 @@ export function OfflinePackBanner() {
             href={WHATSAPP_OFFLINE_PACK_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-[#090D16] border border-[#090D16] font-black text-xs sm:text-sm shadow-[0_3px_0_0_#090D16] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all whitespace-nowrap cursor-pointer"
+            className="min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-[#090D16] border border-[#15803D] font-bold text-xs sm:text-sm shadow-[0_3px_0_0_#15803D] hover:-translate-y-0.5 active:translate-y-[2px] active:shadow-none transition-all whitespace-nowrap cursor-pointer"
           >
             <MessageCircle
               className="w-4 h-4 text-[#090D16] shrink-0"

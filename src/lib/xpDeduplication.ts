@@ -1,4 +1,13 @@
 import { XP_REWARDS } from "./gameConstants";
+import {
+  BOSS_PASS_MARK,
+  getBossBadgePrefix,
+  getBossClearedKey,
+  getStoredBossBadge,
+  isBossCleared,
+  isHigherBadge,
+} from "./challengeEngine";
+import type { BossBadgeTier } from "./challengeTypes";
 
 export interface ProgressRecord {
   xp: number;
@@ -11,6 +20,12 @@ export interface ProgressRecord {
 
 export type RewardAction =
   | { type: "completeTopic"; topicKey: string }
+  | {
+      type: "completeBossFight";
+      chapterId: string;
+      correctCount: number;
+      badge: BossBadgeTier | null;
+    }
   | { type: "defuseTrap"; trapKey: string }
   | { type: "masterFlashcard"; flashcardKey: string }
   | { type: "completeChapter"; chapterId: string }
@@ -28,7 +43,7 @@ export function sanitizeTopicsList(topics: string[]): string[] {
 /**
  * Pure, deterministic, idempotent reward engine.
  * Guarantees that page refresh, repeated clicks, reopening completed activities,
- * or retrying the same daily warmup never awards duplicate XP.
+ * or retrying the same daily warmup / quick challenge / boss fight never awards duplicate XP.
  */
 export function applyIdempotentReward(
   current: ProgressRecord,
@@ -52,6 +67,52 @@ export function applyIdempotentReward(
       next.completedTopics.push(key);
       next.xp += XP_REWARDS.TOPIC_COMPLETED;
       return { mutated: true, xpAwarded: XP_REWARDS.TOPIC_COMPLETED, next };
+    }
+
+    case "completeBossFight": {
+      const chapterId = action.chapterId.trim();
+      if (!chapterId || action.correctCount < BOSS_PASS_MARK) {
+        return { mutated: false, xpAwarded: 0, next };
+      }
+
+      const alreadyCleared = isBossCleared(
+        next.completedTopics,
+        next.completedChapters,
+        chapterId,
+      );
+      const bossKey = getBossClearedKey(chapterId);
+      const existingBadge = getStoredBossBadge(next.completedTopics, chapterId);
+      const shouldUpgradeBadge = isHigherBadge(action.badge, existingBadge);
+
+      let mutated = false;
+      let xpAwarded = 0;
+
+      // Record bossCleared flag FIRST before awarding XP
+      if (!next.completedTopics.includes(bossKey)) {
+        next.completedTopics.push(bossKey);
+        mutated = true;
+      }
+      if (!next.completedChapters.includes(chapterId)) {
+        next.completedChapters.push(chapterId);
+        mutated = true;
+      }
+
+      if (!alreadyCleared) {
+        next.xp += XP_REWARDS.BOSS_FIGHT_WIN;
+        xpAwarded = XP_REWARDS.BOSS_FIGHT_WIN;
+        mutated = true;
+      }
+
+      if (shouldUpgradeBadge && action.badge) {
+        const badgePrefix = getBossBadgePrefix(chapterId);
+        next.completedTopics = next.completedTopics.filter(
+          (entry) => !entry.startsWith(badgePrefix),
+        );
+        next.completedTopics.push(`${badgePrefix}${action.badge}`);
+        mutated = true;
+      }
+
+      return { mutated, xpAwarded, next };
     }
 
     case "defuseTrap": {
@@ -115,7 +176,9 @@ export function mergeProgressSync(
   },
 ): ProgressRecord {
   const existingChapters = new Set(existing.completedChapters || []);
-  const existingTopics = new Set(sanitizeTopicsList(existing.completedTopics || []));
+  const existingTopics = new Set(
+    sanitizeTopicsList(existing.completedTopics || []),
+  );
   const existingTraps = new Set(existing.defusedTraps || []);
   const existingCards = new Set(existing.masteredFlashcards || []);
 
@@ -124,7 +187,9 @@ export function mergeProgressSync(
   for (const ch of incoming.completedChapterIds || []) {
     if (ch && !existingChapters.has(ch)) {
       existingChapters.add(ch);
-      addedXp += XP_REWARDS.CHAPTER_COMPLETED;
+      if (!existingTopics.has(getBossClearedKey(ch))) {
+        addedXp += XP_REWARDS.CHAPTER_COMPLETED;
+      }
     }
   }
 
@@ -132,9 +197,18 @@ export function mergeProgressSync(
     const key = sanitizeTopicKey(rawTopic);
     if (key && !existingTopics.has(key)) {
       existingTopics.add(key);
-      addedXp += key.startsWith("daily::")
-        ? XP_REWARDS.DAILY_WARMUP
-        : XP_REWARDS.TOPIC_COMPLETED;
+      if (
+        key.startsWith("boss::") ||
+        key.startsWith("bossBadge::") ||
+        key.startsWith("qc::")
+      ) {
+        // Boss XP is strictly awarded via server-graded completeBossFight; Quick Challenges award 0 XP
+        continue;
+      } else if (key.startsWith("daily::")) {
+        addedXp += XP_REWARDS.DAILY_WARMUP;
+      } else {
+        addedXp += XP_REWARDS.TOPIC_COMPLETED;
+      }
     }
   }
 

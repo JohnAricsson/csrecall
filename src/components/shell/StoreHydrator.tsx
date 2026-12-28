@@ -9,6 +9,9 @@ export function StoreHydrator() {
   const { status } = useSession();
   const pathname = usePathname();
   const hydrateFromServer = useGameStore((s) => s.hydrateFromServer);
+  const hydrateGuestFromStorage = useGameStore(
+    (s) => s.hydrateGuestFromStorage,
+  );
   const inFlightRef = useRef(false);
   const hydratedAuthRef = useRef(false);
 
@@ -42,16 +45,9 @@ export function StoreHydrator() {
         });
     } else if (status === "unauthenticated") {
       hydratedAuthRef.current = false;
-      hydrateFromServer({
-        xp: 0,
-        streakDays: 0,
-        completedChapterIds: [],
-        completedTopics: [],
-        defusedTrapIds: [],
-        masteredFlashcardIds: [],
-      });
+      hydrateGuestFromStorage();
     }
-  }, [status, pathname, hydrateFromServer]);
+  }, [status, pathname, hydrateFromServer, hydrateGuestFromStorage]);
 
   return null;
 }

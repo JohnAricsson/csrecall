@@ -85,7 +85,7 @@ export function Tabs<T extends string>({
               <motion.span
                 layoutId={layoutId}
                 transition={{ type: "spring", stiffness: 420, damping: 32 }}
-                className="absolute inset-0 rounded-lg bg-[#2563EB] border border-[#090D16] dark:border-[#60A5FA] shadow-[0_2px_0_0_#090D16]"
+                className="absolute inset-0 rounded-lg bg-[#2563EB] border border-[#1D4ED8] dark:border-[#60A5FA] shadow-[0_2px_0_0_#1E3A8A]"
               />
             )}
             <span className="relative z-10 flex items-center justify-center gap-1 sm:gap-1.5 whitespace-nowrap">

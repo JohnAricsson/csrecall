@@ -5,6 +5,30 @@ import {
   isTrapDefused,
   getCanonicalTrapId,
 } from "@/lib/topicUtils";
+import {
+  evaluateBossSubmission,
+  getBossBadgePrefix,
+  getBossClearedKey,
+  getStoredBossBadge,
+  isBossCleared,
+  isHigherBadge,
+} from "@/lib/challengeEngine";
+import type {
+  BossBadgeTier,
+  BossSubmissionItem,
+  ChallengeQuestion,
+} from "@/lib/challengeTypes";
+
+export const GUEST_STORAGE_KEY = "csrecall_guest_progress_v1";
+
+export interface BossFightOutcome {
+  passed: boolean;
+  correctCount: number;
+  totalCount: number;
+  badge: BossBadgeTier | null;
+  xpAwarded: number;
+  alreadyConquered: boolean;
+}
 
 export interface GameState {
   xp: number;
@@ -15,9 +39,15 @@ export interface GameState {
   defusedTrapIds: string[];
   masteredFlashcardIds: string[];
   isHydrated: boolean;
+  isGuestMode: boolean;
 
   // Actions
   completeTopic: (id: string, chapterId?: string) => void;
+  recordBossFightResult: (
+    chapterId: string,
+    chapterQuestions: ChallengeQuestion[],
+    answers: BossSubmissionItem[],
+  ) => BossFightOutcome;
   completeDailyWarmup: (dateKey: string) => void;
   masterFlashcard: (id: string) => void;
   defuseTrap: (
@@ -29,12 +59,37 @@ export interface GameState {
   updateStreak: () => void;
   reset: () => void;
   hydrateFromServer: (data: Partial<GameState>) => void;
+  hydrateGuestFromStorage: () => void;
 }
 
 let syncTimeout: NodeJS.Timeout | null = null;
 
+function persistGuestState(state: GameState) {
+  if (typeof window === "undefined" || !state.isGuestMode) return;
+  try {
+    localStorage.setItem(
+      GUEST_STORAGE_KEY,
+      JSON.stringify({
+        xp: state.xp,
+        streakDays: state.streakDays,
+        lastActiveDateStr: state.lastActiveDateStr,
+        completedChapterIds: state.completedChapterIds,
+        completedTopics: state.completedTopics,
+        defusedTrapIds: state.defusedTrapIds,
+        masteredFlashcardIds: state.masteredFlashcardIds,
+      }),
+    );
+  } catch {
+    // Ignore storage quota errors
+  }
+}
+
 const debouncedSyncProgress = (state: GameState) => {
   if (typeof window === "undefined") return;
+  if (state.isGuestMode) {
+    persistGuestState(state);
+    return;
+  }
 
   if (syncTimeout) {
     clearTimeout(syncTimeout);
@@ -59,6 +114,7 @@ const debouncedSyncProgress = (state: GameState) => {
 };
 
 function postIdempotentAction(
+  isGuestMode: boolean,
   payload: Record<string, unknown>,
   onServerData: (data: {
     xp?: number;
@@ -70,7 +126,7 @@ function postIdempotentAction(
   }) => void,
   onFallback: () => void,
 ) {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || isGuestMode) return;
   fetch("/api/user/progress", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -109,6 +165,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
   defusedTrapIds: [],
   masteredFlashcardIds: [],
   isHydrated: false,
+  isGuestMode: false,
 
   completeTopic: (id, chapterId) => {
     const s = get();
@@ -127,8 +184,10 @@ export const useGameStore = create<GameState>()((set, get) => ({
       completedTopics: nextTopics,
       xp: nextXp,
     });
+    persistGuestState(get());
 
     postIdempotentAction(
+      s.isGuestMode,
       { action: "completeTopic", topicKey: compoundId },
       (data) =>
         set((cur) => ({
@@ -139,6 +198,81 @@ export const useGameStore = create<GameState>()((set, get) => ({
         })),
       () => debouncedSyncProgress(get()),
     );
+  },
+
+  recordBossFightResult: (chapterId, chapterQuestions, answers) => {
+    const s = get();
+    const evaluation = evaluateBossSubmission(chapterQuestions, answers);
+    const alreadyConquered = isBossCleared(
+      s.completedTopics,
+      s.completedChapterIds,
+      chapterId,
+    );
+
+    if (!evaluation.passed) {
+      return {
+        ...evaluation,
+        xpAwarded: 0,
+        alreadyConquered,
+      };
+    }
+
+    const bossKey = getBossClearedKey(chapterId);
+    const badgePrefix = getBossBadgePrefix(chapterId);
+    const existingBadge = getStoredBossBadge(s.completedTopics, chapterId);
+    const shouldUpgradeBadge = isHigherBadge(evaluation.badge, existingBadge);
+
+    let nextTopics = s.completedTopics.includes(bossKey)
+      ? [...s.completedTopics]
+      : [...s.completedTopics, bossKey];
+
+    if (shouldUpgradeBadge && evaluation.badge) {
+      nextTopics = nextTopics.filter((entry) => !entry.startsWith(badgePrefix));
+      nextTopics.push(`${badgePrefix}${evaluation.badge}`);
+    }
+
+    const nextChapters = s.completedChapterIds.includes(chapterId)
+      ? s.completedChapterIds
+      : [...s.completedChapterIds, chapterId];
+
+    const xpAwarded = alreadyConquered ? 0 : XP_REWARDS.BOSS_FIGHT_WIN;
+
+    // Set bossCleared flag FIRST and award XP only if not already set
+    set({
+      completedTopics: nextTopics,
+      completedChapterIds: nextChapters,
+      xp: s.xp + xpAwarded,
+    });
+    persistGuestState(get());
+
+    postIdempotentAction(
+      s.isGuestMode,
+      {
+        action: "completeBossFight",
+        chapterId,
+        answers,
+      },
+      (data) =>
+        set((cur) => ({
+          completedChapterIds: Array.from(
+            new Set([
+              ...cur.completedChapterIds,
+              ...(data.completedChapterIds || []),
+            ]),
+          ),
+          completedTopics: Array.from(
+            new Set([...cur.completedTopics, ...(data.completedTopics || [])]),
+          ),
+          xp: typeof data.xp === "number" ? data.xp : cur.xp,
+        })),
+      () => debouncedSyncProgress(get()),
+    );
+
+    return {
+      ...evaluation,
+      xpAwarded,
+      alreadyConquered,
+    };
   },
 
   completeDailyWarmup: (dateKey) => {
@@ -152,8 +286,10 @@ export const useGameStore = create<GameState>()((set, get) => ({
       completedTopics: nextTopics,
       xp: nextXp,
     });
+    persistGuestState(get());
 
     postIdempotentAction(
+      s.isGuestMode,
       { action: "dailyWarmup", dateKey },
       (data) =>
         set((cur) => ({
@@ -175,8 +311,10 @@ export const useGameStore = create<GameState>()((set, get) => ({
       masteredFlashcardIds: nextCards,
       xp: nextXp,
     });
+    persistGuestState(get());
 
     postIdempotentAction(
+      s.isGuestMode,
       { action: "masterFlashcard", flashcardKey: id },
       (data) =>
         set((cur) => ({
@@ -213,12 +351,14 @@ export const useGameStore = create<GameState>()((set, get) => ({
       defusedTrapIds: nextTraps,
       xp: nextXp,
     });
+    persistGuestState(get());
 
     const effChapterId = parts.length === 3 ? parts[0] : (chapterId ?? "");
     const effTopicId = parts.length === 3 ? parts[1] : (topicId ?? "");
     const effTrapId = parts.length === 3 ? parts[2] : id;
 
     postIdempotentAction(
+      s.isGuestMode,
       {
         action: "defuseTrap",
         chapterId: effChapterId,
@@ -246,8 +386,10 @@ export const useGameStore = create<GameState>()((set, get) => ({
       completedChapterIds: nextChapters,
       xp: nextXp,
     });
+    persistGuestState(get());
 
     postIdempotentAction(
+      s.isGuestMode,
       { action: "completeChapter", chapterId: id },
       (data) =>
         set((cur) => ({
@@ -279,6 +421,7 @@ export const useGameStore = create<GameState>()((set, get) => ({
       clearTimeout(syncTimeout);
       syncTimeout = null;
     }
+    const wasGuest = get().isGuestMode;
     set({
       xp: 0,
       streakDays: 0,
@@ -290,18 +433,26 @@ export const useGameStore = create<GameState>()((set, get) => ({
       isHydrated: true,
     });
     if (typeof window !== "undefined") {
-      fetch("/api/user/progress", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          xp: 0,
-          streakDays: 0,
-          completedChapterIds: [],
-          completedTopics: [],
-          defusedTraps: [],
-          masteredFlashcards: [],
-        }),
-      }).catch(console.error);
+      if (wasGuest) {
+        try {
+          localStorage.removeItem(GUEST_STORAGE_KEY);
+        } catch {
+          // ignore
+        }
+      } else {
+        fetch("/api/user/progress", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            xp: 0,
+            streakDays: 0,
+            completedChapterIds: [],
+            completedTopics: [],
+            defusedTraps: [],
+            masteredFlashcards: [],
+          }),
+        }).catch(console.error);
+      }
     }
   },
 
@@ -318,6 +469,51 @@ export const useGameStore = create<GameState>()((set, get) => ({
         ((data as Record<string, unknown>).masteredFlashcardIds as string[]) ??
         s.masteredFlashcardIds,
       isHydrated: true,
+      isGuestMode: false,
     }));
+  },
+
+  hydrateGuestFromStorage: () => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = localStorage.getItem(GUEST_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<GameState>;
+        set({
+          xp: typeof parsed.xp === "number" ? parsed.xp : 0,
+          streakDays:
+            typeof parsed.streakDays === "number" ? parsed.streakDays : 0,
+          lastActiveDateStr: parsed.lastActiveDateStr ?? null,
+          completedChapterIds: Array.isArray(parsed.completedChapterIds)
+            ? parsed.completedChapterIds
+            : [],
+          completedTopics: Array.isArray(parsed.completedTopics)
+            ? parsed.completedTopics
+            : [],
+          defusedTrapIds: Array.isArray(parsed.defusedTrapIds)
+            ? parsed.defusedTrapIds
+            : [],
+          masteredFlashcardIds: Array.isArray(parsed.masteredFlashcardIds)
+            ? parsed.masteredFlashcardIds
+            : [],
+          isHydrated: true,
+          isGuestMode: true,
+        });
+        return;
+      }
+    } catch {
+      // ignore corrupted guest localStorage
+    }
+    set({
+      xp: 0,
+      streakDays: 0,
+      lastActiveDateStr: null,
+      completedChapterIds: [],
+      completedTopics: [],
+      defusedTrapIds: [],
+      masteredFlashcardIds: [],
+      isHydrated: true,
+      isGuestMode: true,
+    });
   },
 }));

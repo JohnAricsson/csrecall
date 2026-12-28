@@ -64,15 +64,15 @@ export function PlayerLoginBackdrop() {
         <motion.div
           animate={reducedMotion ? undefined : { y: [0, -8, 0] }}
           transition={{ repeat: Infinity, duration: 5.2, ease: "easeInOut" }}
-          className="absolute top-[16%] left-2 w-72 -rotate-6 opacity-90 dark:opacity-85 py-2.5 px-3.5 rounded-2xl bg-[var(--surface)] border-2 border-[#090D16] dark:border-[#3B82F6]/50 shadow-[4px_4px_0px_0px_#090D16] flex items-center gap-3"
+          className="absolute top-[16%] left-2 w-72 -rotate-6 opacity-90 dark:opacity-85 py-2.5 px-3.5 rounded-2xl bg-[var(--surface)] border border-[#CBD5E1] dark:border-[#3B82F6]/40 shadow-[0_12px_28px_rgba(15,23,42,0.12)] flex items-center gap-3"
         >
-          <div className="w-9 h-9 rounded-xl bg-[#EF4444] border-2 border-[#090D16] flex items-center justify-center shrink-0">
-            <ShieldAlert className="w-5 h-5 text-white" strokeWidth={2.5} />
+          <div className="w-9 h-9 rounded-xl bg-[#FEF2F2] border border-[#FECACA] flex items-center justify-center shrink-0">
+            <ShieldAlert className="w-5 h-5 text-[#DC2626]" strokeWidth={2.25} />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="px-1.5 py-0.5 rounded bg-[#F59E0B] text-[#090D16] border border-[#090D16] text-[9px] font-mono font-black">
-                ⚡ +15 XP
+              <span className="px-1.5 py-0.5 rounded bg-[#FFFBEB] text-[#B45309] border border-[#FDE68A] text-[9px] font-mono font-bold">
+                +15 XP
               </span>
               <span className="text-[9px] font-mono font-bold text-[#1E293B] dark:text-[#CBD5E1] uppercase">
                 Trap Defused
@@ -93,17 +93,17 @@ export function PlayerLoginBackdrop() {
             ease: "easeInOut",
             delay: 0.7,
           }}
-          className="absolute top-[24%] right-2 w-72 rotate-6 opacity-90 dark:opacity-85 py-2.5 px-3.5 rounded-2xl bg-[var(--surface)] border-2 border-[#090D16] dark:border-[#3B82F6]/50 shadow-[4px_4px_0px_0px_#090D16] flex items-center gap-3"
+          className="absolute top-[24%] right-2 w-72 rotate-6 opacity-90 dark:opacity-85 py-2.5 px-3.5 rounded-2xl bg-[var(--surface)] border border-[#CBD5E1] dark:border-[#3B82F6]/40 shadow-[0_12px_28px_rgba(15,23,42,0.12)] flex items-center gap-3"
         >
-          <div className="w-9 h-9 rounded-xl bg-[#F59E0B] border-2 border-[#090D16] flex items-center justify-center shrink-0 text-lg">
+          <div className="w-9 h-9 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] flex items-center justify-center shrink-0 text-lg">
             🪤
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="bg-[#FEF2F2] text-[#B91C1C] border border-[#EF4444] font-mono font-black text-[9px] px-1.5 py-0.5 rounded">
+              <span className="bg-[#FEF2F2] text-[#B91C1C] border border-[#FECACA] font-mono font-bold text-[9px] px-1.5 py-0.5 rounded">
                 TRAP DEFUSAL
               </span>
-              <span className="bg-[#10B981] text-[#090D16] border border-[#090D16] font-mono font-black text-[9px] px-1.5 py-0.5 rounded">
+              <span className="bg-[#ECFDF5] text-[#047857] border border-[#A7F3D0] font-mono font-bold text-[9px] px-1.5 py-0.5 rounded">
                 +20 XP
               </span>
             </div>
@@ -122,14 +122,14 @@ export function PlayerLoginBackdrop() {
             ease: "easeInOut",
             delay: 1.3,
           }}
-          className="absolute bottom-[14%] left-6 w-72 rotate-3 opacity-90 dark:opacity-85 py-2.5 px-3.5 rounded-2xl bg-[var(--surface)] border-2 border-[#090D16] dark:border-[#3B82F6]/50 shadow-[4px_4px_0px_0px_#090D16] flex items-center gap-3"
+          className="absolute bottom-[14%] left-6 w-72 rotate-3 opacity-90 dark:opacity-85 py-2.5 px-3.5 rounded-2xl bg-[var(--surface)] border border-[#CBD5E1] dark:border-[#3B82F6]/40 shadow-[0_12px_28px_rgba(15,23,42,0.12)] flex items-center gap-3"
         >
-          <div className="w-9 h-9 rounded-xl bg-[#2563EB] border-2 border-[#090D16] flex items-center justify-center shrink-0">
-            <Layers className="w-5 h-5 text-white" />
+          <div className="w-9 h-9 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] flex items-center justify-center shrink-0">
+            <Layers className="w-5 h-5 text-[#2563EB]" />
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-1.5">
-              <span className="px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] border border-[#2563EB] text-[9px] font-mono font-black">
+              <span className="px-1.5 py-0.5 rounded bg-[#EFF6FF] text-[#1D4ED8] border border-[#BFDBFE] text-[9px] font-mono font-bold">
                 🃏 Flashcard
               </span>
               <span className="text-[9px] font-mono font-bold text-[#1E293B] dark:text-[#CBD5E1] uppercase">

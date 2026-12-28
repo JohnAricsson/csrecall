@@ -3,6 +3,7 @@ export const XP_REWARDS = {
   FLASHCARD_MASTERED: 15,
   TRAP_DEFUSED: 15,
   CHAPTER_COMPLETED: 100,
+  BOSS_FIGHT_WIN: 100,
   DAILY_WARMUP: 10,
 };
 
@@ -74,6 +75,9 @@ export function getLevelInfo(rawXp: number): LevelInfo {
     currentTierMin: current.minXp,
     nextTierMin: next.minXp,
     xpToNext: next.minXp - xp,
-    progressPercent: Math.min(100, Math.max(0, Math.round((gained / span) * 100))),
+    progressPercent: Math.min(
+      100,
+      Math.max(0, Math.round((gained / span) * 100)),
+    ),
   };
 }

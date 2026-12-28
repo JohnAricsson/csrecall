@@ -83,7 +83,7 @@ export function NextMoveWidget({ chapters = [] }: NextMoveWidgetProps) {
       icon: Trophy,
       iconBg:
         "bg-[#FFFBEB] dark:bg-[#78350F]/45 border-[#FCD34D] text-[#B45309] dark:text-[#FCD34D]",
-      pillText: "ARENA MASTER",
+      pillText: "ALL CHAPTERS MASTERED",
       headline: "সবগুলো কোয়েস্ট লেভেল সম্পন্ন হয়েছে!",
       subtitle:
         "রিকল ধারালো রাখতে ফ্ল্যাশকার্ড এবং ট্র্যাপস মোডে নিয়মিত প্র্যাকটিস চালিয়ে যান।",

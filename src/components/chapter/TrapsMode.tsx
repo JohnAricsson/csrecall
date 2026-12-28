@@ -281,7 +281,7 @@ export function TrapsMode({ chapter }: TrapsModeProps) {
         <div className="flex items-start justify-between gap-4 mb-4 pt-1">
           <div>
             <p className="text-xs font-mono font-black uppercase tracking-widest text-[var(--ink-muted)] mb-1">
-              Trap Defusal Arena · Tap Any Card to Flip
+              Interview Traps · Tap Any Card to Flip
             </p>
             <p className="font-black text-lg sm:text-2xl text-[var(--ink-heading)]">
               {toBengaliDigits(totalCount)} টির মধ্যে{" "}

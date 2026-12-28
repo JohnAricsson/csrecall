@@ -22,14 +22,14 @@ const SOCIAL_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="w-full mt-14 bg-[#0B1B36] text-[#F8FAFC] border-t-[3px] border-[#090D16]">
+    <footer className="w-full mt-14 bg-[#0B1B36] text-[#F8FAFC] border-t border-[#1E3A5F]">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-6">
         {/* Multi-column Top Band */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-white/15">
           {/* Column 1: Brand + Socials */}
           <div className="lg:col-span-4 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-10 h-10 rounded-xl bg-white border-2 border-[#090D16] shadow-[2px_2px_0px_0px_#090D16] flex items-center justify-center shrink-0 overflow-hidden">
+              <div className="w-10 h-10 rounded-xl bg-white border border-white/25 shadow-sm flex items-center justify-center shrink-0 overflow-hidden">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   src="/logo.svg"
@@ -91,9 +91,9 @@ export function Footer() {
 
           {/* Column 3: Prominent Offline Pack Card */}
           <div className="lg:col-span-5">
-            <div className="rounded-2xl bg-[#13294B] border-2 border-[#090D16] shadow-[4px_4px_0px_0px_#090D16] p-4 sm:p-5 space-y-3">
+            <div className="rounded-2xl bg-[#13294B] border border-white/15 shadow-lg p-4 sm:p-5 space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-md bg-[#F59E0B] text-[#090D16] border border-[#090D16] text-[11px] font-mono font-black">
+                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E] border border-[#F59E0B] text-[11px] font-mono font-bold">
                   Optional Offline PDF • মাত্র ৳200
                 </span>
                 <span className="text-[11px] font-semibold text-[#CBD5E1]">
@@ -116,7 +116,7 @@ export function Footer() {
                 href={WHATSAPP_OFFLINE_PACK_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="min-h-[42px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-[#090D16] border-2 border-[#090D16] font-black text-xs sm:text-sm shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer"
+                className="min-h-[42px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-[#090D16] border border-[#15803D] font-bold text-xs sm:text-sm shadow-[0_3px_0_0_#15803D] active:translate-y-[2px] active:shadow-none transition-all cursor-pointer"
               >
                 <MessageCircle className="w-4 h-4 shrink-0" strokeWidth={2.5} />
                 <span>WhatsApp Inbox →</span>

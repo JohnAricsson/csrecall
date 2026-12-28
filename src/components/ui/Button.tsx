@@ -18,13 +18,13 @@ interface ButtonProps extends HTMLMotionProps<"button"> {
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#090D16] dark:border-[#60A5FA] shadow-[0_3px_0_0_#090D16] dark:shadow-[0_3px_0_0_#020617]",
+    "bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#1D4ED8] dark:border-[#60A5FA] shadow-[0_3px_0_0_#1E3A8A] dark:shadow-[0_3px_0_0_#020617]",
   accent:
-    "bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#090D16] dark:border-[#60A5FA] shadow-[0_3px_0_0_#090D16] dark:shadow-[0_3px_0_0_#020617]",
+    "bg-[#2563EB] hover:bg-[#1D4ED8] text-white border border-[#1D4ED8] dark:border-[#60A5FA] shadow-[0_3px_0_0_#1E3A8A] dark:shadow-[0_3px_0_0_#020617]",
   success:
-    "bg-[#10B981] hover:bg-[#059669] text-[#090D16] border border-[#090D16] shadow-[0_3px_0_0_#090D16]",
+    "bg-[#10B981] hover:bg-[#059669] text-white border border-[#059669] shadow-[0_3px_0_0_#047857]",
   danger:
-    "bg-[#EF4444] hover:bg-[#DC2626] text-white border border-[#090D16] shadow-[0_3px_0_0_#090D16]",
+    "bg-[#EF4444] hover:bg-[#DC2626] text-white border border-[#DC2626] shadow-[0_3px_0_0_#991B1B]",
   ghost:
     "bg-[var(--surface)] hover:bg-[var(--surface-subtle)] text-[var(--ink-heading)] border border-[var(--border-strong)]",
 };

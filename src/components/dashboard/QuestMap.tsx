@@ -23,6 +23,8 @@ import { TiltCard } from "@/components/ui/TiltCard";
 import { useGameStore } from "@/stores/gameStore";
 import { isTopicCompleted, toChapterTitleCase as toTitleCase } from "@/lib/topicUtils";
 import { getLevelInfo } from "@/lib/gameConstants";
+import { getStoredBossBadge, isBossCleared } from "@/lib/challengeEngine";
+import type { BossBadgeTier } from "@/lib/challengeTypes";
 import { useHydration } from "@/hooks/useHydration";
 import { cn } from "@/lib/utils";
 
@@ -139,6 +141,8 @@ function NodeMedallion({
 interface GameNodeCardProps {
   chapter: QuestChapterSummary;
   isCompleted: boolean;
+  bossDefeated: boolean;
+  bossBadge: BossBadgeTier | null;
   isLocked: boolean;
   isCurrent: boolean;
   progress: number;
@@ -151,6 +155,8 @@ interface GameNodeCardProps {
 const GameNodeCard = memo(function GameNodeCard({
   chapter,
   isCompleted,
+  bossDefeated,
+  bossBadge,
   isLocked,
   isCurrent,
   progress,
@@ -222,9 +228,16 @@ const GameNodeCard = memo(function GameNodeCard({
                 <Lock className="w-3 h-3" />
                 LOCKED
               </span>
-            ) : isCompleted ? (
-              <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-black bg-[#ECFDF5] dark:bg-[#064E3B]/50 text-[#047857] dark:text-[#6EE7B7] border border-[#10B981]/50">
-                CLEARED
+            ) : isCompleted || bossDefeated ? (
+              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono font-black bg-[#ECFDF5] dark:bg-[#064E3B]/50 text-[#047857] dark:text-[#6EE7B7] border border-[#10B981]/50">
+                {bossBadge === "gold"
+                  ? "🥇"
+                  : bossBadge === "silver"
+                    ? "🥈"
+                    : bossBadge === "bronze"
+                      ? "🥉"
+                      : null}
+                <span>{bossDefeated ? "BOSS DEFEATED" : "CLEARED"}</span>
               </span>
             ) : (
               <span className="text-[11px] font-mono font-black text-[#2563EB] dark:text-[#60A5FA]">
@@ -345,48 +358,43 @@ export function QuestMap({ chapters }: QuestMapProps) {
   }, []);
 
   const enriched = useMemo(() => {
-    return chapters.map((chapter) => {
-      const isCompleted = hydrated && completedChapterIds.includes(chapter.id);
-      const totalTopics = chapter.learnableTopicIds.length;
-      const finishedTopics = chapter.learnableTopicIds.filter((tid) =>
-        isTopicCompleted(completedTopics, chapter.id, tid),
-      ).length;
-      const progress = isCompleted
-        ? 100
-        : totalTopics > 0
-          ? Math.round((finishedTopics / totalTopics) * 100)
-          : 0;
-      const isLocked = !isAuthenticated && chapter.chapterNumber > 2;
+    return [...chapters]
+      .sort((a, b) => a.chapterNumber - b.chapterNumber)
+      .map((chapter) => {
+        const isCompleted = hydrated && completedChapterIds.includes(chapter.id);
+        const bossDefeated =
+          hydrated &&
+          isBossCleared(completedTopics, completedChapterIds, chapter.id);
+        const bossBadge = hydrated
+          ? getStoredBossBadge(completedTopics, chapter.id)
+          : null;
+        const totalTopics = chapter.learnableTopicIds.length;
+        const finishedTopics = chapter.learnableTopicIds.filter((tid) =>
+          isTopicCompleted(completedTopics, chapter.id, tid),
+        ).length;
+        const progress = isCompleted || bossDefeated
+          ? 100
+          : totalTopics > 0
+            ? Math.round((finishedTopics / totalTopics) * 100)
+            : 0;
+        const isLocked = !isAuthenticated && chapter.chapterNumber > 2;
 
-      return {
-        chapter,
-        isCompleted,
-        isLocked,
-        progress,
-        topicCount: totalTopics,
-        flashcardCount: chapter.flashcardCount,
-        trapCount: chapter.trapCount,
-      };
-    });
+        return {
+          chapter,
+          isCompleted,
+          bossDefeated,
+          bossBadge,
+          isLocked,
+          progress,
+          topicCount: totalTopics,
+          flashcardCount: chapter.flashcardCount,
+          trapCount: chapter.trapCount,
+        };
+      });
   }, [chapters, hydrated, completedChapterIds, completedTopics, isAuthenticated]);
 
   const currentItem =
     enriched.find((e) => !e.isLocked && !e.isCompleted) ?? enriched[0] ?? null;
-
-  // Group into winding S-curve rows of 3 on desktop (Row 0 L->R, Row 1 R->L, Row 2 L->R, Row 3 R->L)
-  const rows = useMemo(() => {
-    const out: { rowIdx: number; reversed: boolean; items: typeof enriched }[] =
-      [];
-    for (let i = 0; i < enriched.length; i += 3) {
-      const rowIdx = Math.floor(i / 3);
-      out.push({
-        rowIdx,
-        reversed: rowIdx % 2 === 1,
-        items: enriched.slice(i, i + 3),
-      });
-    }
-    return out;
-  }, [enriched]);
 
   return (
     <section id="quest-map" className="scroll-mt-20 space-y-5">
@@ -461,55 +469,26 @@ export function QuestMap({ chapters }: QuestMapProps) {
         </div>
       </div>
 
-      {/* Winding S-Curve Game Board */}
-      <div className="relative bg-[var(--surface)]/55 dark:bg-[var(--surface)]/35 backdrop-blur-xs border border-[var(--border)] rounded-3xl p-4 sm:p-6 lg:p-8 space-y-6">
-        {rows.map((row, rIdx) => {
-          const orderedItems = row.reversed
-            ? [...row.items].reverse()
-            : row.items;
-          const hasNextRow = rIdx < rows.length - 1;
-
-          return (
-            <div key={row.rowIdx} className="relative">
-              {/* Desktop horizontal winding path rail behind the 3 nodes */}
-              <div
-                aria-hidden="true"
-                className="hidden lg:block absolute top-1/2 left-[14%] right-[14%] h-1.5 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#2563EB]/30 via-[#06B6D4]/45 to-[#10B981]/35"
-              />
-
-              {/* Nodes Row */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7 relative z-10">
-                {orderedItems.map((item) => (
-                  <GameNodeCard
-                    key={item.chapter.id}
-                    chapter={item.chapter}
-                    isCompleted={item.isCompleted}
-                    isLocked={item.isLocked}
-                    isCurrent={currentItem?.chapter.id === item.chapter.id}
-                    progress={item.progress}
-                    topicCount={item.topicCount}
-                    flashcardCount={item.flashcardCount}
-                    trapCount={item.trapCount}
-                    onLockedClick={handleLockedClick}
-                  />
-                ))}
-              </div>
-
-              {/* Winding S-Turn Vertical Connector to Next Row */}
-              {hasNextRow && (
-                <div
-                  aria-hidden="true"
-                  className={cn(
-                    "hidden lg:flex items-center h-6 px-[15%]",
-                    row.reversed ? "justify-start" : "justify-end",
-                  )}
-                >
-                  <div className="w-1.5 h-full rounded-full bg-gradient-to-b from-[#06B6D4]/60 to-[#2563EB]/50" />
-                </div>
-              )}
-            </div>
-          );
-        })}
+      {/* Sequential Chapters Grid (1 → 12 left-to-right on desktop, top-to-bottom on mobile) */}
+      <div className="relative bg-[var(--surface)]/55 dark:bg-[var(--surface)]/35 backdrop-blur-xs border border-[var(--border)] rounded-3xl p-4 sm:p-6 lg:p-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6">
+          {enriched.map((item) => (
+            <GameNodeCard
+              key={item.chapter.id}
+              chapter={item.chapter}
+              isCompleted={item.isCompleted}
+              bossDefeated={item.bossDefeated}
+              bossBadge={item.bossBadge}
+              isLocked={item.isLocked}
+              isCurrent={currentItem?.chapter.id === item.chapter.id}
+              progress={item.progress}
+              topicCount={item.topicCount}
+              flashcardCount={item.flashcardCount}
+              trapCount={item.trapCount}
+              onLockedClick={handleLockedClick}
+            />
+          ))}
+        </div>
       </div>
 
       {/* Accessible Unlock Modal */}

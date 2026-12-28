@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import dynamic from "next/dynamic";
 import type { Chapter } from "@/lib/schema";
+import type { ChallengeQuestion } from "@/lib/challengeTypes";
 import { LearnMode, type ReadingFontSize } from "./LearnMode";
 import { renderInteractiveTopicModule } from "@/components/interactive/InteractiveRegistry";
 import { Tabs, type TabOption } from "@/components/ui/Tabs";
@@ -55,11 +56,15 @@ type Mode = "learn" | "practice" | "traps";
 
 interface ChapterArenaProps {
   chapter: Chapter;
+  chapterChallenges?: ChallengeQuestion[];
 }
 
 const FONT_SIZES: ReadingFontSize[] = ["sm", "md", "lg"];
 
-export function ChapterArena({ chapter }: ChapterArenaProps) {
+export function ChapterArena({
+  chapter,
+  chapterChallenges = [],
+}: ChapterArenaProps) {
   const { status } = useSession();
   const isGuest = status === "unauthenticated";
 
@@ -76,6 +81,7 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
   const completedTopics = useGameStore((s) => s.completedTopics);
   const completeChapter = useGameStore((s) => s.completeChapter);
   const isChapterCompleted = completedChapterIds.includes(chapter.id);
+  const hasBossFight = chapterChallenges.length > 0;
 
   // Access Gating Rule: Guest users cannot access chapters beyond Chapter 2
   const isLockedForGuest = isGuest && chapter.chapterNumber > 2;
@@ -485,6 +491,7 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
             >
               <LearnMode
                 chapter={chapter}
+                chapterChallenges={chapterChallenges}
                 isGuest={isGuest}
                 fontSize={fontSize}
                 focusMode={focusMode}
@@ -519,32 +526,34 @@ export function ChapterArena({ chapter }: ChapterArenaProps) {
           )}
         </AnimatePresence>
 
-        {/* ── Chapter Complete Button ── */}
-        <div className="mt-14 text-center">
-          <button
-            type="button"
-            disabled={isChapterCompleted}
-            onClick={handleMasterChapter}
-            className={cn(
-              "min-h-[52px] inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl border font-black text-base sm:text-lg uppercase tracking-wider transition-all",
-              isChapterCompleted
-                ? "bg-[#ECFDF5] dark:bg-[#064E3B]/45 text-[#047857] dark:text-[#6EE7B7] border-[#A7F3D0] dark:border-[#10B981]/40 cursor-default"
-                : "bg-[#2563EB] hover:bg-[#1D4ED8] text-white border-[#090D16] dark:border-[#60A5FA] shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none cursor-pointer hover:-translate-y-0.5",
-            )}
-          >
-            {isChapterCompleted ? (
-              <>
-                <CheckCircle2 className="w-6 h-6" strokeWidth={2.5} />
-                <span>✓ চ্যাপ্টার ক্লিয়ার (+১০০ XP)</span>
-              </>
-            ) : (
-              <>
-                <Trophy className="w-6 h-6 text-[#F59E0B]" />
-                <span>🏆 চ্যাপ্টার সম্পন্ন (+১০০ XP)</span>
-              </>
-            )}
-          </button>
-        </div>
+        {/* ── Chapter Complete Button (Only for chapters without a Boss Fight yet) ── */}
+        {!hasBossFight && (
+          <div className="mt-14 text-center">
+            <button
+              type="button"
+              disabled={isChapterCompleted}
+              onClick={handleMasterChapter}
+              className={cn(
+                "min-h-[52px] inline-flex items-center gap-2.5 px-8 py-3.5 rounded-2xl border font-black text-base sm:text-lg uppercase tracking-wider transition-all",
+                isChapterCompleted
+                  ? "bg-[#ECFDF5] dark:bg-[#064E3B]/45 text-[#047857] dark:text-[#6EE7B7] border-[#A7F3D0] dark:border-[#10B981]/40 cursor-default"
+                  : "bg-[#2563EB] hover:bg-[#1D4ED8] text-white border-[#1D4ED8] dark:border-[#60A5FA] shadow-[0_3px_0_0_#1E3A8A] active:translate-y-[2px] active:shadow-none cursor-pointer hover:-translate-y-0.5",
+              )}
+            >
+              {isChapterCompleted ? (
+                <>
+                  <CheckCircle2 className="w-6 h-6" strokeWidth={2.5} />
+                  <span>✓ চ্যাপ্টার ক্লিয়ার (+১০০ XP)</span>
+                </>
+              ) : (
+                <>
+                  <Trophy className="w-6 h-6 text-[#F59E0B]" />
+                  <span>🏆 চ্যাপ্টার সম্পন্ন (+১০০ XP)</span>
+                </>
+              )}
+            </button>
+          </div>
+        )}
       </div>
     </div>
   );

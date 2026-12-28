@@ -265,7 +265,7 @@ export default function LoginPage() {
           <h1 className="text-2xl sm:text-3xl font-black text-[#090D16] dark:text-[#F8FAFC] tracking-tight leading-[1.15]">
             CS CONCEPTS MADE VISUAL
             <span className="block mt-1.5">
-              <span className="inline-block bg-[#2563EB] px-3 py-0.5 border-2 border-[#090D16] dark:border-[#60A5FA] shadow-[3px_3px_0px_0px_#090D16] rounded-xl text-white text-lg sm:text-xl font-black">
+              <span className="inline-block bg-[#2563EB] px-3 py-0.5 border border-[#1D4ED8] dark:border-[#60A5FA] shadow-[0_3px_0_0_#1E3A8A] rounded-xl text-white text-lg sm:text-xl font-black">
                 RECALL FASTER
               </span>
             </span>
@@ -291,7 +291,7 @@ export default function LoginPage() {
             {[...MOBILE_COLLECTIBLES, ...MOBILE_COLLECTIBLES].map((card, i) => (
               <div
                 key={i}
-                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--surface)]/95 border border-[#090D16] dark:border-[#3B82F6]/50 shadow-[2px_2px_0px_0px_#090D16] shrink-0"
+                className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[var(--surface)]/95 border border-[#CBD5E1] dark:border-[#3B82F6]/40 shadow-sm shrink-0"
               >
                 <span
                   className={cn(
@@ -329,10 +329,13 @@ export default function LoginPage() {
               ? { duration: 0.3 }
               : { duration: 0.3, ease: "easeOut" }
           }
-          className="relative w-full overflow-hidden rounded-3xl bg-[var(--surface)] border-2 border-[#090D16] dark:border-[#60A5FA]/70 shadow-[0_18px_40px_-14px_rgba(9,13,22,0.32),5px_5px_0px_0px_#090D16]"
+          className="relative w-full overflow-hidden rounded-3xl bg-[var(--surface)] border border-[#CBD5E1] dark:border-[#60A5FA]/50 shadow-[0_20px_48px_-14px_rgba(15,23,42,0.22)]"
         >
-          {/* Top Arcade Bezel */}
-          <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#0F172A] text-white border-b-2 border-[#090D16]">
+          {/* Top Sky-Blue / Cyan Accent Bar */}
+          <div className="h-1.5 w-full bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#06B6D4]" />
+
+          {/* Top Console Header */}
+          <div className="flex items-center justify-between gap-2 px-4 py-2.5 bg-[#0F172A] text-white border-b border-[#1E293B]">
             <div className="flex items-center gap-2 min-w-0">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -372,14 +375,14 @@ export default function LoginPage() {
                   initial={reducedMotion ? false : { scale: 0.5 }}
                   animate={{ scale: 1 }}
                   transition={{ type: "spring", stiffness: 360, damping: 20 }}
-                  className="w-16 h-16 rounded-2xl bg-[#10B981] border-2 border-[#090D16] shadow-[3px_3px_0px_0px_#090D16] flex items-center justify-center"
+                  className="w-16 h-16 rounded-2xl bg-[#ECFDF5] border border-[#A7F3D0] shadow-sm flex items-center justify-center"
                 >
                   <CheckCircle2
-                    className="w-9 h-9 text-[#090D16]"
+                    className="w-9 h-9 text-[#059669]"
                     strokeWidth={2.5}
                   />
                 </motion.div>
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#F59E0B] text-[#090D16] border border-[#090D16] font-mono font-black text-xs">
+                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#E0F2FE] text-[#0369A1] border border-[#BAE6FD] font-mono font-bold text-xs">
                   <Sparkles className="w-3.5 h-3.5" />
                   PLAYER READY
                 </span>
@@ -435,7 +438,7 @@ export default function LoginPage() {
                           stiffness: 420,
                           damping: 32,
                         }}
-                        className="absolute inset-0 rounded-xl bg-[#2563EB] border border-[#090D16] shadow-[0_2px_0_0_#090D16]"
+                        className="absolute inset-0 rounded-xl bg-[#2563EB] border border-[#1D4ED8] shadow-[0_2px_0_0_#1E3A8A]"
                       />
                     )}
                     <span className="relative z-10 text-xs sm:text-[13px] font-black">
@@ -479,7 +482,7 @@ export default function LoginPage() {
             <button
               type="button"
               onClick={() => void signIn("google", { callbackUrl: "/profile" })}
-              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-[var(--surface)] hover:bg-[var(--surface-subtle)] text-[#090D16] dark:text-[#F8FAFC] border-2 border-[#090D16] dark:border-[#60A5FA]/60 shadow-[0_3px_0_0_#090D16] active:translate-y-[2px] active:shadow-none font-black text-sm cursor-pointer transition-all"
+              className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-[var(--surface)] hover:bg-[#F8FAFC] dark:hover:bg-[var(--surface-subtle)] text-[#090D16] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#60A5FA]/50 shadow-sm hover:border-[#94A3B8] active:translate-y-[1px] font-bold text-sm cursor-pointer transition-all"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0">
                 <path
@@ -708,7 +711,7 @@ export default function LoginPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white border-2 border-[#090D16] dark:border-[#60A5FA] shadow-[0_4px_0_0_#090D16] active:translate-y-[2px] active:shadow-none font-black text-sm uppercase tracking-wider cursor-pointer transition-all"
+                className="w-full min-h-[48px] inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white border border-[#1D4ED8] dark:border-[#60A5FA] shadow-[0_3px_0_0_#1E3A8A] active:translate-y-[2px] active:shadow-none font-bold text-sm uppercase tracking-wider cursor-pointer transition-all"
               >
                 {loading ? (
                   <>

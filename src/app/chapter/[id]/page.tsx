@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { auth } from "@/auth";
 import { getChapterById, getAllChapters } from "@/lib/chapters";
+import { getChapterChallenges } from "@/data/challenges";
 import { stripLeadingEmoji } from "@/lib/topicUtils";
 import { notFound } from "next/navigation";
 import { ChapterArena } from "@/components/chapter/ChapterArena";
@@ -88,6 +90,17 @@ export default async function ChapterPage({ params }: Props) {
 
   if (!chapter) notFound();
 
+  // Protect locked chapter (3–12) challenge & boss data on the server so it is
+  // never serialized into the HTML/RSC payload or client bundle for guests.
+  let canAccessChallenges = chapter.chapterNumber <= 2;
+  if (!canAccessChallenges) {
+    const session = await auth();
+    canAccessChallenges = Boolean(session?.user);
+  }
+  const chapterChallenges = canAccessChallenges
+    ? getChapterChallenges(chapter.id)
+    : [];
+
   const cleanTitle = stripLeadingEmoji(chapter.title);
   const chapterJsonLd = {
     "@context": "https://schema.org",
@@ -113,7 +126,7 @@ export default async function ChapterPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(chapterJsonLd) }}
       />
-      <ChapterArena chapter={chapter} />
+      <ChapterArena chapter={chapter} chapterChallenges={chapterChallenges} />
     </>
   );
 }
