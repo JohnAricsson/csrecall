@@ -96,14 +96,12 @@ function applyChallengeReward(state, action) {
   return { mutated: false, xpAwarded: 0, next };
 }
 
-test("Chapters 1, 2, and 3 cover all learnable topics, have >=15 boss pool, and keep locked challenge data server-only", () => {
-  const checks = [
-    { jsonFile: "chapter-1.json", tsFile: "chapter-1.ts" },
-    { jsonFile: "chapter-2.json", tsFile: "chapter-2.ts" },
-    { jsonFile: "chapter-3.json", tsFile: "chapter-3.ts" },
-  ];
+test("All 12 chapters cover 100% of learnable topics, have >=15 boss pool, unique IDs, and keep locked challenge data server-only", () => {
+  const allIds = new Set();
 
-  for (const { jsonFile, tsFile } of checks) {
+  for (let n = 1; n <= 12; n++) {
+    const jsonFile = `chapter-${n}.json`;
+    const tsFile = `chapter-${n}.ts`;
     const chJson = JSON.parse(
       fs.readFileSync(path.join(process.cwd(), "src/data/chapters", jsonFile), "utf8"),
     );
@@ -133,11 +131,15 @@ test("Chapters 1, 2, and 3 cover all learnable topics, have >=15 boss pool, and 
       );
     }
 
-    const idMatches = tsSrc.match(/\bid:\s*"[^"]+"/g) || [];
+    const idMatches = [...tsSrc.matchAll(/\bid:\s*"([^"]+)"/g)].map((m) => m[1]);
     assert.ok(
       idMatches.length >= 15,
       `${tsFile} boss pool (${idMatches.length}) must be >= 15`,
     );
+    for (const id of idMatches) {
+      assert.equal(allIds.has(id), false, `Duplicate challenge ID: ${id}`);
+      allIds.add(id);
+    }
   }
 
   // Ensure no client component or store imports @/data/challenges directly
