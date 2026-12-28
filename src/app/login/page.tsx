@@ -22,6 +22,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { sanitizeRelativeCallbackUrl } from "@/lib/authOrigin";
 import { ConsoleMascot } from "@/components/auth/ConsoleMascot";
 
 const ForgotPasswordModal = dynamic(
@@ -205,7 +206,15 @@ export default function LoginPage() {
           });
         }
         setTimeout(() => {
-          router.push("/profile");
+          const params =
+            typeof window !== "undefined"
+              ? new URLSearchParams(window.location.search)
+              : null;
+          const nextPath = sanitizeRelativeCallbackUrl(
+            params?.get("callbackUrl"),
+            "/profile",
+          );
+          router.push(nextPath);
           router.refresh();
         }, 650);
       }
@@ -481,7 +490,17 @@ export default function LoginPage() {
             {/* Google Sign-In First */}
             <button
               type="button"
-              onClick={() => void signIn("google", { callbackUrl: "/profile" })}
+              onClick={() => {
+                const params =
+                  typeof window !== "undefined"
+                    ? new URLSearchParams(window.location.search)
+                    : null;
+                const safeCallback = sanitizeRelativeCallbackUrl(
+                  params?.get("callbackUrl"),
+                  "/profile",
+                );
+                void signIn("google", { callbackUrl: safeCallback });
+              }}
               className="w-full min-h-[46px] inline-flex items-center justify-center gap-2.5 px-4 py-2.5 rounded-xl bg-[var(--surface)] hover:bg-[#F8FAFC] dark:hover:bg-[var(--surface-subtle)] text-[#090D16] dark:text-[#F8FAFC] border border-[#CBD5E1] dark:border-[#60A5FA]/50 shadow-sm hover:border-[#94A3B8] active:translate-y-[1px] font-bold text-sm cursor-pointer transition-all"
             >
               <svg viewBox="0 0 24 24" className="w-4 h-4 shrink-0">

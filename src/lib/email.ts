@@ -1,6 +1,5 @@
 import nodemailer from "nodemailer";
-
-const DEFAULT_APP_URL = "https://csrecall.xyz";
+import { resolveCanonicalOrigin } from "./authOrigin";
 
 interface SendVerificationEmailOptions {
   email: string;
@@ -26,9 +25,7 @@ function escapeHtml(value: string): string {
 }
 
 export function resolveAppBaseUrl(baseUrl?: string): string {
-  const configured = process.env.NEXT_PUBLIC_APP_URL?.trim();
-  const candidate = configured || baseUrl?.trim() || DEFAULT_APP_URL;
-  return candidate.replace(/\/+$/, "");
+  return resolveCanonicalOrigin(baseUrl).replace(/\/+$/, "");
 }
 
 export function buildPasswordResetEmailHtml({

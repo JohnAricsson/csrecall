@@ -5,6 +5,10 @@ import Credentials from "next-auth/providers/credentials";
 import bcrypt from "bcryptjs";
 import { dbConnect } from "@/lib/mongodb";
 import UserModel from "@/models/User";
+import {
+  isVercelAppHost,
+  resolveCanonicalOrigin,
+} from "@/lib/authOrigin";
 
 class UnverifiedEmailError extends CredentialsSignin {
   code = "unverified_email";
@@ -15,6 +19,17 @@ const config: NextAuthConfig = {
   session: {
     strategy: "jwt",
     maxAge: 30 * 24 * 60 * 60, // 30 days
+  },
+
+  cookies: {
+    sessionToken: {
+      options: {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        secure: process.env.NODE_ENV === "production",
+      },
+    },
   },
 
   providers: [
@@ -145,15 +160,30 @@ const config: NextAuthConfig = {
     },
 
     async redirect({ url, baseUrl }) {
-      // Allows relative callback URLs
-      if (url.startsWith("/")) return `${baseUrl}${url}`;
-      // Allows callback URLs on the same origin
-      try {
-        if (new URL(url).origin === baseUrl) return url;
-      } catch {
-        // invalid URL format, fallback to baseUrl
+      const canonicalOrigin = resolveCanonicalOrigin(baseUrl);
+
+      // Allows safe relative callback URLs (rejecting protocol-relative "//")
+      if (url.startsWith("/") && !url.startsWith("//")) {
+        return `${canonicalOrigin}${url}`;
       }
-      return baseUrl;
+
+      // Allows callback URLs on the canonical origin; rewrites stale *.vercel.app
+      // paths in production back to canonicalOrigin (never leaking to vercel.app)
+      try {
+        const parsed = new URL(url);
+        if (parsed.origin === canonicalOrigin) {
+          return url;
+        }
+        if (
+          process.env.VERCEL_ENV !== "preview" &&
+          isVercelAppHost(parsed.hostname)
+        ) {
+          return `${canonicalOrigin}${parsed.pathname}${parsed.search}${parsed.hash}`;
+        }
+      } catch {
+        // invalid URL format, fallback to canonicalOrigin
+      }
+      return canonicalOrigin;
     },
   },
 
