@@ -7,12 +7,12 @@ import {
   CheckCircle2,
   AlertTriangle,
   ArrowRight,
+  ArrowLeft,
+  BookOpen,
   MailCheck,
   Send,
   Loader2,
 } from "lucide-react";
-import { Card } from "@/components/ui/Card";
-import { Button } from "@/components/ui/Button";
 
 function VerifyEmailContent() {
   const searchParams = useSearchParams();
@@ -26,7 +26,7 @@ function VerifyEmailContent() {
     "verifying" | "success" | "alreadyVerified" | "error"
   >(isMissingParams ? "error" : "verifying");
   const [errorMessage, setErrorMessage] = useState(
-    isMissingParams ? "ভেরিফিকেশন লিংকটি অসম্পূর্ণ বা অবৈধ। " : "",
+    isMissingParams ? "ভেরিফিকেশন লিংকটি অসম্পূর্ণ বা অবৈধ।" : "",
   );
   const [resendEmail, setResendEmail] = useState(email);
   const [resendLoading, setResendLoading] = useState(false);
@@ -66,14 +66,14 @@ function VerifyEmailContent() {
         } else {
           setStatus("error");
           setErrorMessage(
-            data.error || "ভেরিফিকেশন ব্যর্থ হয়েছে বা লিংকের মেয়াদ শেষ।",
+            data.error || "ভেরিফিকেশন ব্যর্থ হয়েছে বা লিংকের মেয়াদ শেষ।",
           );
         }
       } catch {
         if (!isMounted) return;
         setStatus("error");
         setErrorMessage(
-          "সার্ভারে যোগাযোগ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+          "সার্ভারে যোগাযোগ করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
         );
       }
     }
@@ -110,179 +110,257 @@ function VerifyEmailContent() {
         setResendMsg(
           data.alreadyVerified
             ? "আপনার অ্যাকাউন্ট ইতোমধ্যে ভেরিফাইড! আপনি সরাসরি লগইন করতে পারেন।"
-            : "নতুন ভেরিফিকেশন লিংক পাঠানো হয়েছে! অনুগ্রহ করে আপনার ইনবক্স চেক করুন।",
+            : "নতুন ভেরিফিকেশন লিংক পাঠানো হয়েছে! অনুগ্রহ করে আপনার ইনবক্স বা Spam ফোল্ডার চেক করুন।",
         );
       } else {
-        setResendMsg(data.error || "লিংক পাঠাতে ব্যর্থ হয়েছে।");
+        setResendMsg(data.error || "লিংক পাঠাতে ব্যর্থ হয়েছে।");
       }
     } catch {
-      setResendMsg("সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+      setResendMsg("সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
     } finally {
       setResendLoading(false);
     }
   }
 
+  const isVerifiedState = status === "success" || status === "alreadyVerified";
+
+  const topRailClass = isVerifiedState
+    ? "from-[#10B981] via-[#06B6D4] to-[#2563EB]"
+    : status === "error"
+      ? "from-[#EF4444] via-[#F59E0B] to-[#0284C7]"
+      : "from-[#0284C7] via-[#2563EB] to-[#06B6D4]";
+
+  const badgeLabel = isVerifiedState
+    ? "CSRECALL • EMAIL VERIFIED"
+    : status === "error"
+      ? "CSRECALL • VERIFICATION ISSUE"
+      : "CSRECALL • VERIFYING EMAIL";
+
+  const badgeStyle = isVerifiedState
+    ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#047857]"
+    : status === "error"
+      ? "bg-[#FFF1F2] border-[#FECDD3] text-[#BE123C]"
+      : "bg-[#E0F2FE] border-[#BAE6FD] text-[#0369A1]";
+
   return (
-    <Card className="bg-[#fffdf7] border-[3px] border-black rounded-2xl shadow-[6px_6px_0px_0px_#000] p-6 sm:p-8 max-w-md w-full mx-auto space-y-6 relative overflow-hidden">
-      {/* Top Accent Line */}
-      <div className="absolute top-0 left-0 right-0 h-2 bg-yellow-400 border-b-2 border-black" />
+    <div className="relative overflow-hidden bg-[var(--surface)] border border-[#CBD5E1] dark:border-[var(--border)] rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.10)] max-w-md w-full mx-auto">
+      {/* Top Sky-Blue / Cyan Accent Bar */}
+      <div className={`h-1.5 w-full bg-gradient-to-r ${topRailClass}`} />
 
-      {/* Brand Badge */}
-      <div className="pt-1">
-        <div className="inline-flex items-center gap-1.5 bg-yellow-300 border-2 border-black px-2.5 py-1 rounded-md text-[11px] font-black uppercase tracking-wider shadow-[2px_2px_0px_0px_#000] text-black">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo.svg"
-            alt="CSRecall"
-            width={18}
-            height={18}
-            className="w-4 h-4 rounded-sm bg-white object-contain border border-black"
-          />
-          <span>CSRECALL VERIFICATION</span>
-        </div>
-      </div>
-
-      {/* Loading State */}
-      {status === "verifying" && (
-        <div className="text-center py-8 space-y-4">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-amber-300 border-[3px] border-black flex items-center justify-center shadow-[3px_3px_0px_0px_#000]">
-            <Loader2
-              className="w-7 h-7 animate-spin text-black"
-              strokeWidth={3}
+      <div className="p-6 sm:p-8 space-y-6">
+        {/* Brand Emblem & Status Badge */}
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <div className="w-8 h-8 rounded-xl bg-white border border-[#CBD5E1] flex items-center justify-center shadow-xs shrink-0 overflow-hidden p-0.5">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.svg"
+              alt="CSRecall"
+              width={28}
+              height={28}
+              className="w-full h-full object-contain"
             />
           </div>
-          <h2 className="text-xl font-black text-black">
-            ইমেইল যাচাই করা হচ্ছে…
-          </h2>
-        </div>
-      )}
-
-      {/* Success State */}
-      {(status === "success" || status === "alreadyVerified") && (
-        <div className="space-y-5">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 rounded-xl bg-emerald-300 border-[3px] border-black flex items-center justify-center shadow-[3px_3px_0px_0px_#000] shrink-0 mt-0.5">
-              <CheckCircle2 className="w-6 h-6 text-black" strokeWidth={3} />
-            </div>
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black text-black leading-tight">
-                {status === "alreadyVerified"
-                  ? "ইতোমধ্যে ভেরিফাইড!"
-                  : "ইমেইল ভেরিফিকেশন সফল!"}
-              </h2>
-            </div>
-          </div>
-
-          <div className="p-4 bg-emerald-100 border-2 border-black rounded-xl text-xs sm:text-sm text-stone-900 font-semibold leading-relaxed shadow-[2px_2px_0px_0px_#000]">
-            ✅ আপনার ইমেইল সফলভাবে নিশ্চিত হয়েছে। এখন আপনার অ্যাকাউন্ট দিয়ে লগইন
-            করুন।
-          </div>
-
-          <Button
-            variant="accent"
-            onClick={() => router.push("/login")}
-            className="w-full py-3 text-sm font-black flex items-center justify-center gap-2 shadow-[3px_3px_0px_0px_#000] cursor-pointer"
+          <span
+            className={`inline-flex items-center px-2.5 py-1 rounded-full border font-mono text-[11px] font-bold tracking-wider uppercase ${badgeStyle}`}
           >
-            <span>লগইন করুন (Sign In)</span>
-            <ArrowRight className="w-4 h-4" strokeWidth={3} />
-          </Button>
+            {badgeLabel}
+          </span>
         </div>
-      )}
 
-      {/* Error State */}
-      {status === "error" && (
-        <div className="space-y-5">
-          <div className="flex items-start gap-3">
-            <div className="w-12 h-12 rounded-xl bg-rose-300 border-[3px] border-black flex items-center justify-center shadow-[3px_3px_0px_0px_#000] shrink-0 mt-0.5">
-              <AlertTriangle className="w-6 h-6 text-black" strokeWidth={3} />
-            </div>
-            <div>
-              <h2 className="text-xl sm:text-2xl font-black text-black leading-tight">
-                ভেরিফিকেশন ব্যর্থ
-              </h2>
-            </div>
-          </div>
-
-          <div className="p-4 bg-rose-50 border-2 border-rose-300 rounded-xl text-xs sm:text-sm text-rose-800 font-bold leading-relaxed shadow-[2px_2px_0px_0px_#000]">
-            ⚠️ {errorMessage}
-          </div>
-
-          {/* Resend Form */}
-          <div className="bg-[#fcfaf2] border-2 border-black rounded-xl p-4 space-y-3 shadow-[2px_2px_0px_0px_#000]">
-            <p className="text-xs font-black uppercase tracking-wider text-stone-800 flex items-center gap-1.5">
-              <MailCheck className="w-4 h-4 text-stone-800" />
-              <span>নতুন ভেরিফিকেশন লিংক চান?</span>
-            </p>
-            <p className="text-[11px] font-bold text-amber-900 bg-amber-100 border border-amber-400 rounded-lg px-2.5 py-1.5 leading-snug">
-              ⚠️ Check your Spam / Junk folder if you don&apos;t see the
-              verification email. (ইনবক্সে না পেলে Spam ফোল্ডার চেক করুন।)
-            </p>
-
-            <form onSubmit={handleResend} className="space-y-2.5">
-              <input
-                type="email"
-                required
-                value={resendEmail}
-                onChange={(e) => setResendEmail(e.target.value)}
-                placeholder="আপনার ইমেইল লিখুন"
-                className="w-full px-3 py-2 bg-white border-2 border-black rounded-lg text-xs font-bold text-stone-900 shadow-[2px_2px_0px_0px_#000] focus:outline-none focus:bg-amber-50"
+        {/* Loading State */}
+        {status === "verifying" && (
+          <div className="text-center py-8 space-y-4">
+            <div className="w-14 h-14 mx-auto rounded-2xl bg-[#E0F2FE] border border-[#BAE6FD] flex items-center justify-center">
+              <Loader2
+                className="w-7 h-7 animate-spin text-[#0284C7]"
+                strokeWidth={2.5}
               />
-              <Button
-                type="submit"
-                disabled={resendLoading}
-                className="w-full py-2 text-xs font-black flex items-center justify-center gap-1.5 bg-yellow-300 hover:bg-yellow-400 text-black border-2 border-black shadow-[2px_2px_0px_0px_#000] cursor-pointer"
-              >
-                {resendLoading ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>পাঠানো হচ্ছে…</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-3.5 h-3.5" />
-                    <span>নতুন লিংক পাঠান (Resend Link)</span>
-                  </>
-                )}
-              </Button>
-            </form>
-
-            {resendMsg && (
-              <p
-                className={`text-xs font-bold p-2 rounded-lg border border-black ${
-                  resendSuccess
-                    ? "bg-emerald-100 text-emerald-900"
-                    : "bg-rose-100 text-rose-900"
-                }`}
-              >
-                {resendMsg}
+            </div>
+            <div className="space-y-1">
+              <h1 className="text-xl font-extrabold text-[var(--ink-heading)]">
+                ইমেইল যাচাই করা হচ্ছে…
+              </h1>
+              <p className="text-xs font-medium text-[var(--ink-muted)]">
+                Verifying your account link, please wait a moment.
               </p>
-            )}
+            </div>
           </div>
+        )}
 
-          <div className="pt-2 text-center">
-            <Link
-              href="/login"
-              className="inline-flex items-center gap-1.5 text-xs font-black text-stone-700 hover:text-black underline underline-offset-4 cursor-pointer"
+        {/* Success & Already Verified States */}
+        {isVerifiedState && (
+          <div className="space-y-5">
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-[#ECFDF5] border border-[#A7F3D0] flex items-center justify-center shrink-0">
+                <CheckCircle2
+                  className="w-6 h-6 text-[#059669]"
+                  strokeWidth={2.5}
+                />
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--ink-heading)] leading-snug tracking-tight">
+                  {status === "alreadyVerified"
+                    ? "ইতোমধ্যে ভেরিফাইড!"
+                    : "ইমেইল ভেরিফিকেশন সফল!"}
+                </h1>
+              </div>
+            </div>
+
+            <div className="p-4 bg-[#ECFDF5] border border-[#A7F3D0] rounded-xl space-y-2">
+              <p className="text-sm font-semibold text-[#0F172A] leading-relaxed">
+                আপনার ইমেইল সফলভাবে নিশ্চিত হয়েছে। এখন আপনার অ্যাকাউন্ট দিয়ে
+                লগইন করুন।
+              </p>
+              <p className="text-xs font-medium text-[#1E293B] leading-relaxed">
+                লগইন করলেই CSRecall-এর সব ১২টি CSE অধ্যায়, ফ্ল্যাশকার্ড ও
+                ইন্টারভিউ ট্র্যাপস ১০০% ফ্রিতে অ্যাক্সেস করতে পারবেন।
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => router.push("/login")}
+              className="min-h-[48px] w-full px-5 py-3 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm shadow-[0_3px_0_0_#1E3A8A] active:translate-y-[2px] active:shadow-none transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
             >
-              <span>← লগইন পেইজে ফিরে যান (Back to Login)</span>
-            </Link>
+              <span>লগইন করুন (Sign In)</span>
+              <ArrowRight className="w-4 h-4 shrink-0" strokeWidth={2.5} />
+            </button>
+
+            <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#1E293B] dark:text-[var(--ink-muted)]">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 py-1.5 hover:text-[#1D4ED8] transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back to Home</span>
+              </Link>
+              <Link
+                href="/chapter/chapter-1"
+                className="inline-flex items-center gap-1.5 py-1.5 text-[#1D4ED8] hover:underline underline-offset-4"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Browse Free Chapters 1–2</span>
+              </Link>
+            </div>
           </div>
-        </div>
-      )}
-    </Card>
+        )}
+
+        {/* Error & Resend State */}
+        {status === "error" && (
+          <div className="space-y-5">
+            <div className="flex items-center gap-3.5">
+              <div className="w-11 h-11 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] flex items-center justify-center shrink-0">
+                <AlertTriangle
+                  className="w-6 h-6 text-[#E11D48]"
+                  strokeWidth={2.5}
+                />
+              </div>
+              <div className="min-w-0">
+                <h1 className="text-xl sm:text-2xl font-extrabold text-[var(--ink-heading)] leading-snug tracking-tight">
+                  ভেরিফিকেশন ব্যর্থ
+                </h1>
+              </div>
+            </div>
+
+            <div className="p-4 bg-[#FFF1F2] border border-[#FECDD3] rounded-xl text-sm font-semibold text-[#9F1239] leading-relaxed break-words">
+              {errorMessage}
+            </div>
+
+            {/* Resend Verification Form */}
+            <div className="bg-[#F8FAFC] dark:bg-[var(--surface-muted)] border border-[#CBD5E1] dark:border-[var(--border)] rounded-xl p-4 space-y-3">
+              <p className="text-xs font-bold uppercase tracking-wider text-[var(--ink-heading)] flex items-center gap-1.5">
+                <MailCheck className="w-4 h-4 text-[#2563EB] shrink-0" />
+                <span>নতুন ভেরিফিকেশন লিংক চান?</span>
+              </p>
+
+              <p className="text-xs font-semibold text-[#92400E] bg-[#FFFBEB] border border-[#FDE68A] rounded-lg px-3 py-2 leading-relaxed">
+                Check your Spam / Junk folder if you don&apos;t see the
+                verification email. (ইনবক্সে না পেলে Spam ফোল্ডার চেক করুন।)
+              </p>
+
+              <form onSubmit={handleResend} className="space-y-2.5">
+                <input
+                  type="email"
+                  required
+                  value={resendEmail}
+                  onChange={(e) => setResendEmail(e.target.value)}
+                  placeholder="আপনার ইমেইল লিখুন (you@example.com)"
+                  className="min-h-[44px] w-full px-3.5 py-2.5 bg-white dark:bg-[var(--surface)] border border-[#CBD5E1] dark:border-[var(--border)] rounded-xl text-sm font-medium text-[#0F172A] dark:text-[var(--ink-body)] placeholder:text-[#64748B] focus:outline-none focus:ring-2 focus:ring-[#2563EB]/25 focus:border-[#2563EB]"
+                />
+                <button
+                  type="submit"
+                  disabled={resendLoading}
+                  className="min-h-[44px] w-full px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] disabled:opacity-60 text-white font-bold text-sm shadow-[0_3px_0_0_#1E3A8A] active:translate-y-[2px] active:shadow-none transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {resendLoading ? (
+                    <>
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                      <span>পাঠানো হচ্ছে…</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-4 h-4" />
+                      <span>নতুন লিংক পাঠান (Resend Link)</span>
+                    </>
+                  )}
+                </button>
+              </form>
+
+              {resendMsg && (
+                <p
+                  className={`text-xs font-semibold p-3 rounded-lg border leading-relaxed ${
+                    resendSuccess
+                      ? "bg-[#ECFDF5] border-[#A7F3D0] text-[#065F46]"
+                      : "bg-[#FFF1F2] border-[#FECDD3] text-[#9F1239]"
+                  }`}
+                >
+                  {resendMsg}
+                </p>
+              )}
+            </div>
+
+            <div className="pt-1 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-[#1E293B] dark:text-[var(--ink-muted)]">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-1.5 py-1.5 hover:text-[#1D4ED8] transition-colors"
+              >
+                <ArrowLeft className="w-3.5 h-3.5" />
+                <span>Back to Home</span>
+              </Link>
+              <Link
+                href="/login"
+                className="inline-flex items-center gap-1.5 py-1.5 text-[#1D4ED8] hover:underline underline-offset-4"
+              >
+                <span>Sign In →</span>
+              </Link>
+              <Link
+                href="/chapter/chapter-1"
+                className="inline-flex items-center gap-1.5 py-1.5 text-[#1D4ED8] hover:underline underline-offset-4"
+              >
+                <BookOpen className="w-3.5 h-3.5" />
+                <span>Browse Free Chapters 1–2</span>
+              </Link>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }
 
 export default function VerifyEmailPage() {
   return (
-    <div className="min-h-[85vh] flex items-center justify-center px-4 py-12">
+    <div className="min-h-[calc(100vh-140px)] flex items-center justify-center px-4 py-10 sm:py-14">
       <Suspense
         fallback={
-          <Card className="p-8 max-w-md w-full mx-auto text-center border-[3px] border-black rounded-2xl bg-[#fffdf7] shadow-[6px_6px_0px_0px_#000]">
-            <p className="text-sm font-bold text-stone-800">
-              লোড হচ্ছে... (Loading...)
-            </p>
-          </Card>
+          <div className="relative overflow-hidden bg-[var(--surface)] border border-[#CBD5E1] rounded-2xl shadow-[0_16px_40px_rgba(15,23,42,0.10)] max-w-md w-full mx-auto">
+            <div className="h-1.5 w-full bg-gradient-to-r from-[#0284C7] via-[#2563EB] to-[#06B6D4]" />
+            <div className="p-8 text-center">
+              <p className="text-sm font-semibold text-[#1E293B]">
+                লোড হচ্ছে… (Loading…)
+              </p>
+            </div>
+          </div>
         }
       >
         <VerifyEmailContent />
