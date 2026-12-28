@@ -30,7 +30,7 @@ const notoBengali = Noto_Sans_Bengali({
   display: "swap",
 });
 
-const SITE_URL = "https://csrecall.xyz";
+const SITE_URL = "https://www.csrecall.xyz";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

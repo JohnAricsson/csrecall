@@ -3,7 +3,7 @@ import path from "node:path";
 import type { MetadataRoute } from "next";
 import { getAllChapters } from "@/lib/chapters";
 
-const SITE_URL = "https://csrecall.xyz";
+const SITE_URL = "https://www.csrecall.xyz";
 const FALLBACK_DATE = new Date("2026-12-28T00:00:00.000Z");
 
 function getChapterLastModified(chapterNumber: number): Date {

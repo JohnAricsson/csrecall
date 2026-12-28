@@ -8,7 +8,7 @@ export const metadata: Metadata = {
     canonical: "/login",
   },
   openGraph: {
-    url: "https://csrecall.xyz/login",
+    url: "https://www.csrecall.xyz/login",
     title: "Sign In | CSRecall",
     description:
       "All 12 core CSE chapters are 100% free. Sign in to unlock Chapters 3–12 and save your progress.",

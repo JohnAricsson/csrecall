@@ -6,7 +6,7 @@ import { stripLeadingEmoji } from "@/lib/topicUtils";
 import { notFound } from "next/navigation";
 import { ChapterArena } from "@/components/chapter/ChapterArena";
 
-const SITE_URL = "https://csrecall.xyz";
+const SITE_URL = "https://www.csrecall.xyz";
 
 // ─── Metadata & Static Params ────────────────────────────────────────────────
 
