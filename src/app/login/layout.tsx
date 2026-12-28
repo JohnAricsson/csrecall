@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Sign In",
   description:
-    "Sign in or create a 100% free CSRecall account to unlock Chapters 3–12, Chapter Boss Fights, flashcards, interview traps, and cloud XP tracking.",
+    "Sign in or create a free CSRecall account to unlock Chapters 3–12, Chapter Boss Fights, flashcards, interview traps, and progress tracking.",
   alternates: {
     canonical: "/login",
   },
@@ -11,7 +11,24 @@ export const metadata: Metadata = {
     url: "https://www.csrecall.xyz/login",
     title: "Sign In | CSRecall",
     description:
-      "All 12 core CSE chapters are 100% free. Sign in to unlock Chapters 3–12 and save your progress.",
+      "Sign in or create a free CSRecall account to unlock Chapters 3–12, flashcards, interview traps, and progress tracking.",
+    type: "website",
+    siteName: "CSRecall",
+    images: [
+      {
+        url: "/logo.png",
+        width: 512,
+        height: 512,
+        alt: "CSRecall",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sign In | CSRecall",
+    description:
+      "Sign in or create a free CSRecall account to unlock Chapters 3–12, flashcards, interview traps, and progress tracking.",
+    images: ["/logo.png"],
   },
 };
 

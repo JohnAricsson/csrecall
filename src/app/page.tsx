@@ -29,6 +29,14 @@ const BinaryMiniWidget = dynamic(
   { ssr: true },
 );
 
+const WEBSITE_JSON_LD = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "CSRecall",
+  alternateName: "CS Recall",
+  url: "https://www.csrecall.xyz/",
+};
+
 /**
  * CSRecall Home — Interactive CSE Learning Platform
  *
@@ -82,6 +90,10 @@ export default function HomePage() {
 
   return (
     <div className="relative w-full">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(WEBSITE_JSON_LD) }}
+      />
       {/* 1. Hero, START QUEST, Barqix Academy PDF Offer, Real Stats */}
       <HeroSection stats={stats} chapters={chapterSummaries} />
 

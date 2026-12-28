@@ -311,23 +311,17 @@ const GameNodeCard = memo(function GameNodeCard({
     </TiltCard>
   );
 
-  return isLocked ? (
-    <div
-      onClick={triggerLockedShake}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
+  return (
+    <Link
+      href={`/chapter/${chapter.id}`}
+      onClick={(e) => {
+        if (isLocked) {
           e.preventDefault();
           triggerLockedShake();
         }
       }}
       className="block w-full h-full cursor-pointer"
     >
-      {inner}
-    </div>
-  ) : (
-    <Link href={`/chapter/${chapter.id}`} className="block w-full h-full">
       {inner}
     </Link>
   );

@@ -8,6 +8,69 @@ import { ChapterArena } from "@/components/chapter/ChapterArena";
 
 const SITE_URL = "https://www.csrecall.xyz";
 
+const CHAPTER_SEO: Record<number, { topic: string; description: string }> = {
+  1: {
+    topic: "Programming & OOP",
+    description:
+      "Revise variables, pointers, stack vs heap memory, recursion, Big-O complexity, and OOP pillars with visual notes, flashcards, and interview traps.",
+  },
+  2: {
+    topic: "Data Structures, Graphs & Hashing",
+    description:
+      "Master arrays, linked lists, stacks, queues, trees, graphs, and hashing with memory maps, flashcards, quick challenges, and interview traps.",
+  },
+  3: {
+    topic: "Algorithms",
+    description:
+      "Review searching, sorting, greedy algorithms, Dijkstra's shortest path, MST, and dynamic programming with visual notes, flashcards, and traps.",
+  },
+  4: {
+    topic: "HTML, CSS & Tailwind CSS",
+    description:
+      "Prepare for frontend interviews covering semantic HTML, CSS box model, Flexbox, Grid, responsive design, and Tailwind CSS with flashcards and traps.",
+  },
+  5: {
+    topic: "JavaScript Fundamentals",
+    description:
+      "Master JavaScript var/let/const, closures, prototypes, promises, async/await, and DOM manipulation with bilingual notes, flashcards, and traps.",
+  },
+  6: {
+    topic: "MERN, React, Node.js & Next.js",
+    description:
+      "Revise React hooks, state vs props, Node.js, Express, MongoDB, Next.js, and REST API concepts with interactive notes, flashcards, and traps.",
+  },
+  7: {
+    topic: "Computer Networks",
+    description:
+      "Study the OSI and TCP/IP models, DNS, HTTP/HTTPS, TCP vs UDP, status codes, cookies, and web auth with visual notes, flashcards, and interview traps.",
+  },
+  8: {
+    topic: "AI, Data Science & Machine Learning",
+    description:
+      "Explore AI vs ML vs Deep Learning, supervised and unsupervised models, overfitting, and evaluation metrics with bilingual notes, flashcards, and traps.",
+  },
+  9: {
+    topic: "Operating Systems",
+    description:
+      "Understand processes, threads, CPU scheduling, deadlocks, synchronization, and virtual memory with visual notes, flashcards, and interview traps.",
+  },
+  10: {
+    topic: "Software Security",
+    description:
+      "Learn the CIA triad, SQL injection, XSS, CSRF, password hashing, and web defense best practices with bilingual notes, flashcards, and interview traps.",
+  },
+  11: {
+    topic: "Software Engineering",
+    description:
+      "Revise SDLC models, Agile, Scrum, requirements engineering, testing levels, and Git workflows with interactive notes, flashcards, and interview traps.",
+  },
+  12: {
+    topic: "DBMS & SQL",
+    description:
+      "Master relational databases, SQL queries, joins, keys, normalization, ACID transactions, and indexing with visual notes, flashcards, and interview traps.",
+  },
+};
+
 // ─── Metadata & Static Params ────────────────────────────────────────────────
 
 export async function generateStaticParams() {
@@ -28,29 +91,23 @@ export async function generateMetadata({
     return { title: "Chapter Not Found" };
   }
 
-  const cleanTitle = stripLeadingEmoji(chapter.title);
-  const fullTitle = `Chapter ${chapter.chapterNumber}: ${cleanTitle}`;
-  const flashcardCount = chapter.sections.reduce(
-    (sum, s) =>
-      sum + s.topics.reduce((tSum, t) => tSum + (t.flashcards?.length ?? 0), 0),
-    0,
-  );
-  const trapCount = chapter.sections.reduce(
-    (sum, s) =>
-      sum + s.topics.reduce((tSum, t) => tSum + (t.traps?.length ?? 0), 0),
-    0,
-  );
-  const description = `${chapter.description} — Free bilingual CSE study notes, ${flashcardCount} flashcards, and ${trapCount} interview traps on CSRecall.`;
+  const seo = CHAPTER_SEO[chapter.chapterNumber];
+  const topicTitle = seo?.topic ?? stripLeadingEmoji(chapter.title);
+  const pageTitle = `${topicTitle} Interview Prep`;
+  const fullTitle = `${pageTitle} | CSRecall`;
+  const description =
+    seo?.description ??
+    `${chapter.description} — Interactive CSE notes, flashcards, and interview traps on CSRecall.`;
   const canonicalPath = `/chapter/${chapter.id}`;
 
   return {
-    title: fullTitle,
+    title: pageTitle,
     description,
     alternates: {
       canonical: canonicalPath,
     },
     openGraph: {
-      title: `${fullTitle} | CSRecall`,
+      title: fullTitle,
       description,
       url: `${SITE_URL}${canonicalPath}`,
       type: "article",
@@ -60,13 +117,13 @@ export async function generateMetadata({
           url: "/logo.png",
           width: 512,
           height: 512,
-          alt: `${fullTitle} — CSRecall`,
+          alt: `${topicTitle} Interview Prep — CSRecall`,
         },
       ],
     },
     twitter: {
       card: "summary_large_image",
-      title: `${fullTitle} | CSRecall`,
+      title: fullTitle,
       description,
       images: ["/logo.png"],
     },

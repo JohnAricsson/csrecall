@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
-import { useSearchParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -68,8 +68,18 @@ export function ChapterArena({
   const { status } = useSession();
   const isGuest = status === "unauthenticated";
 
-  const searchParams = useSearchParams();
   const router = useRouter();
+  const [rawMode, setRawMode] = useState<string>("learn");
+
+  useEffect(() => {
+    const syncFromUrl = () => {
+      const m = new URLSearchParams(window.location.search).get("mode") ?? "learn";
+      setRawMode(m);
+    };
+    syncFromUrl();
+    window.addEventListener("popstate", syncFromUrl);
+    return () => window.removeEventListener("popstate", syncFromUrl);
+  }, []);
 
   const [showUnlockModal, setShowUnlockModal] = useState(false);
   const [readProgress, setReadProgress] = useState(0);
@@ -97,8 +107,6 @@ export function ChapterArena({
       ).length,
     [learnableTopics, completedTopics, chapter.id],
   );
-
-  const rawMode = searchParams.get("mode") ?? "learn";
 
   const activeMode: Mode =
     isGuest && (rawMode === "practice" || rawMode === "traps")
@@ -155,18 +163,17 @@ export function ChapterArena({
   ];
 
   function handleModeChange(mode: Mode) {
-    const params = new URLSearchParams(searchParams.toString());
+    setRawMode(mode);
+    const params = new URLSearchParams(window.location.search);
     params.set("mode", mode);
     router.push(`?${params.toString()}`, { scroll: false });
   }
 
   function handleDismissModal() {
     setShowUnlockModal(false);
-    if (
-      searchParams.get("mode") === "practice" ||
-      searchParams.get("mode") === "traps"
-    ) {
-      const params = new URLSearchParams(searchParams.toString());
+    if (rawMode === "practice" || rawMode === "traps") {
+      setRawMode("learn");
+      const params = new URLSearchParams(window.location.search);
       params.set("mode", "learn");
       router.replace(`?${params.toString()}`, { scroll: false });
     }
@@ -212,9 +219,9 @@ export function ChapterArena({
             <span className="text-[10px] font-mono font-black uppercase tracking-wider text-[#047857] dark:text-[#6EE7B7] bg-[#ECFDF5] dark:bg-[#064E3B]/45 px-2.5 py-0.5 rounded border border-[#A7F3D0]">
               100% FREE · NO PAYMENT REQUIRED
             </span>
-            <h2 className="text-2xl sm:text-3xl font-black text-[var(--ink-heading)] mt-2">
+            <h1 className="text-2xl sm:text-3xl font-black text-[var(--ink-heading)] mt-2">
               Level {chapter.chapterNumber} — Free Sign-In Required
-            </h2>
+            </h1>
             <p className="text-[var(--ink-muted)] text-sm font-medium mt-1 leading-relaxed">
               All 12 chapters on CSRecall are 100% free. Chapters 1–2 are open
               immediately for guests; sign in with a free account to unlock
